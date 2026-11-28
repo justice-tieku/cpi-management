@@ -29,7 +29,7 @@ import { formatPhone } from '../../utils/validation';
 
 type PpitMember = Database['public']['Tables']['ppit_members']['Row'];
 type PpitAttendance = Database['public']['Tables']['ppit_attendance_records']['Row'];
-type PpitTab = 'roster' | 'attendance' | 'red-list';
+type PpitTab = 'roster' | 'attendance' | 'red-list' | 'history';
 type AttendanceMark = 'Present' | 'Absent';
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -48,6 +48,12 @@ export const PPITManagement: React.FC = () => {
   const [isTransferring, setIsTransferring] = useState(false);
   const [transferError, setTransferError] = useState('');
   const [transferSuccess, setTransferSuccess] = useState('');
+  const [historyMonth, setHistoryMonth] = useState(() => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  });
+  const [isExporting, setIsExporting] = useState(false);
+  const [exportError, setExportError] = useState('');
   const [members, setMembers] = useState<PpitMember[]>([]);
   const [attendance, setAttendance] = useState<PpitAttendance[]>([]);
   const [activeTab, setActiveTab] = useState<PpitTab>('roster');
@@ -199,6 +205,38 @@ export const PPITManagement: React.FC = () => {
   const criticalAbsentees = rosterMembers
     .map((member) => ({ member, streak: absenceStreaks.get(member.id) }))
     .filter((item) => item.streak && item.streak.count >= 3);
+
+  const historyData = useMemo(() => {
+    const monthStr = historyMonth;
+    const monthRecords = attendance.filter(
+      (r) => r.session_date.startsWith(monthStr) && r.ppit_member_id !== PPIT_MEETING_LEADER_ID
+    );
+    const sessionDates = Array.from(new Set(monthRecords.map((r) => r.session_date))).sort();
+    const sessionSummaries = sessionDates.map((date) => {
+      const dayRecords = monthRecords.filter((r) => r.session_date === date);
+      const present = dayRecords.filter((r) => r.status === 'Present').length;
+      const absent = dayRecords.filter((r) => r.status === 'Absent').length;
+      const total = present + absent;
+      return { date, present, absent, total, pct: total > 0 ? Math.round((present / total) * 100) : 0 };
+    });
+    const memberSummaries = rosterMembers.map((member) => {
+      const memberRecords = monthRecords.filter((r) => r.ppit_member_id === member.id);
+      const present = memberRecords.filter((r) => r.status === 'Present').length;
+      const absent = memberRecords.filter((r) => r.status === 'Absent').length;
+      const sessionsRecorded = present + absent;
+      return {
+        member,
+        present,
+        absent,
+        sessionsRecorded,
+        pct: sessionsRecorded > 0 ? Math.round((present / sessionsRecorded) * 100) : null,
+      };
+    }).sort((a, b) => (a.pct ?? 101) - (b.pct ?? 101));
+    const totalPresent = sessionSummaries.reduce((s, r) => s + r.present, 0);
+    const totalSlots = sessionSummaries.reduce((s, r) => s + r.total, 0);
+    const avgPct = totalSlots > 0 ? Math.round((totalPresent / totalSlots) * 100) : null;
+    return { sessionDates, sessionSummaries, memberSummaries, avgPct, totalSessions: sessionDates.length };
+  }, [attendance, historyMonth, rosterMembers]);
   const activeReportMembers = activeTab === 'roster'
     ? filteredMembers
     : activeTab === 'attendance'

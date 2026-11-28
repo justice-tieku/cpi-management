@@ -14,11 +14,19 @@ import { useCMS } from '../../context/CMSContext';
 export const AttendanceGrowthCharts: React.FC = () => {
   const { members, shepherds, cellMeetings, attendanceRecords, financeRecords, isCloudConnected } = useCMS();
   const [activeTab, setActiveTab] = useState<'attendance' | 'offering' | 'demographics' | 'cells'>('attendance');
+  const [selectedWeeks, setSelectedWeeks] = useState(6);
+  const periodOptions = [
+    { label: '4W',  weeks: 4  },
+    { label: '6W',  weeks: 6  },
+    { label: '3M',  weeks: 13 },
+    { label: '6M',  weeks: 26 },
+    { label: '12M', weeks: 52 },
+  ];
 
-  const weeklyTrends = Array.from({ length: 6 }, (_, index) => {
+  const weeklyTrends = Array.from({ length: selectedWeeks }, (_, index) => {
     const end = new Date();
     end.setHours(23, 59, 59, 999);
-    end.setDate(end.getDate() - ((5 - index) * 7));
+    end.setDate(end.getDate() - ((selectedWeeks - 1 - index) * 7));
     const start = new Date(end);
     start.setDate(start.getDate() - 6);
 
@@ -47,7 +55,9 @@ export const AttendanceGrowthCharts: React.FC = () => {
       .reduce((sum, record) => sum + record.amount, 0);
 
     return {
-      label: start.toLocaleDateString('en-GH', { month: 'short', day: 'numeric' }),
+      label: selectedWeeks >= 13
+        ? start.toLocaleDateString('en-GH', { month: 'short', year: selectedWeeks >= 26 ? '2-digit' : undefined })
+        : start.toLocaleDateString('en-GH', { month: 'short', day: 'numeric' }),
       sunday,
       midweek,
       vigil,
@@ -151,7 +161,7 @@ export const AttendanceGrowthCharts: React.FC = () => {
           </div>
           <div>
             <h3 className="text-sm font-bold text-white tracking-wide">Church Analytics &amp; Insights</h3>
-            <p className="text-[11px] text-[#a6c4eb]">Live metrics · 6-week window</p>
+            <p className="text-[11px] text-[#a6c4eb]">Live metrics · {periodOptions.find(p => p.weeks === selectedWeeks)?.label ?? '6W'} window</p>
           </div>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
@@ -165,6 +175,23 @@ export const AttendanceGrowthCharts: React.FC = () => {
           <span className="px-2.5 py-1 bg-[#0a122e] text-[11px] font-bold text-amber-300">
             GH₵ {latestWeek.offerings.toLocaleString()}
           </span>
+          {/* Period selector */}
+          <div className="flex items-center gap-1 bg-[#0a122e] p-0.5">
+            {periodOptions.map((opt) => (
+              <button
+                key={opt.weeks}
+                type="button"
+                onClick={() => setSelectedWeeks(opt.weeks)}
+                className={`px-2.5 py-1 text-[11px] font-bold transition-colors cursor-pointer ${
+                  selectedWeeks === opt.weeks
+                    ? 'bg-[#00f0ff] text-[#070c1e]'
+                    : 'text-[#a6c4eb] hover:text-white'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
           {isCloudConnected && (
             <span className="px-2.5 py-1 bg-[#043621] text-[11px] font-bold text-[#00ff9d]">
               Live synced

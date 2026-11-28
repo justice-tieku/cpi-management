@@ -464,6 +464,29 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           })));
         }
 
+        // Shepherd Reports (monthly narrative submissions — load full history)
+        const { data: dbReports } = await (supabase.from('shepherd_reports') as any)
+          .select('*')
+          .order('submitted_at', { ascending: false });
+        if (dbReports && isMounted) {
+          setShepherdReports(
+            (dbReports as any[]).map((r: any) => ({
+              id: r.id,
+              shepherdId: r.shepherd_id || '',
+              shepherdName: r.shepherd_name || '',
+              cellName: r.cell_name || '',
+              period: r.period || new Date(r.submitted_at || Date.now()).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
+              assignedSoulsCount: r.assigned_souls_count || 0,
+              attendanceAvgRate: r.attendance_avg_rate || 0,
+              followUpsCompleted: r.follow_ups_completed || 0,
+              overdueTasks: r.overdue_tasks || 0,
+              narrative: r.narrative || '',
+              status: (r.status as 'Draft' | 'Submitted' | 'Reviewed' | 'Approved') || 'Draft',
+              submittedAt: r.submitted_at ? r.submitted_at.replace('T', ' ').slice(0, 19) : undefined
+            }))
+          );
+        }
+
         if (isMounted) setIsCloudConnected(true);
       } catch (err) {
         console.warn('[CPI Cloud Sync] Running with cached data:', err);
@@ -487,6 +510,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       .on('postgres_changes', { event: '*', schema: 'public', table: 'chat_messages' }, () => syncFromCloud())
       .on('postgres_changes', { event: '*', schema: 'public', table: 'notifications' }, () => syncFromCloud())
       .on('postgres_changes', { event: '*', schema: 'public', table: 'shepherd_assignments' }, () => syncFromCloud())
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'shepherd_reports' }, () => syncFromCloud())
       .subscribe();
 
     return () => {
@@ -2105,6 +2129,10 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           cell_name: targetCell,
           narrative: narrative.trim(),
           status: 'Submitted',
+          period: new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
+          assigned_souls_count: members.filter((m) => m.currentShepherdId === currentUser.id).length,
+          follow_ups_completed: followUpTasks.filter((t) => t.shepherdId === currentUser.id && t.status === 'Completed').length,
+          overdue_tasks: followUpTasks.filter((t) => t.shepherdId === currentUser.id && t.status !== 'Completed' && t.status !== 'Cancelled' && t.dueDate ? t.dueDate < new Date().toISOString().split('T')[0] : false).length,
           submitted_at: new Date().toISOString()
         });
 
@@ -2127,9 +2155,19 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         cellName: targetCell,
         period: new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
         assignedSoulsCount: members.filter((m) => m.currentShepherdId === currentUser.id).length,
-        attendanceAvgRate: 85,
+        attendanceAvgRate: (() => {
+          const thirtyDaysAgo = new Date();
+          thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+          const cutoff = thirtyDaysAgo.toISOString().split('T')[0];
+          const myRecords = attendanceRecords.filter(
+            (a) => (a.shepherdId === currentUser.id || a.cellGroup === currentUser.assignedCell) && a.serviceDate >= cutoff
+          );
+          if (myRecords.length === 0) return 0;
+          const present = myRecords.filter((a) => a.status === 'Present').length;
+          return Math.round((present / myRecords.length) * 100);
+        })(),
         followUpsCompleted: followUpTasks.filter((t) => t.shepherdId === currentUser.id && t.status === 'Completed').length,
-        overdueTasks: 0,
+        overdueTasks: followUpTasks.filter((t) => t.shepherdId === currentUser.id && t.status !== 'Completed' && t.status !== 'Cancelled' && t.dueDate ? t.dueDate < new Date().toISOString().split('T')[0] : false).length,
         narrative: narrative.trim(),
         status: 'Submitted',
         submittedAt: new Date().toISOString().replace('T', ' ').slice(0, 19)
@@ -2150,6 +2188,14 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setShepherdReports((prev) =>
       prev.map((r) => (r.id === reportId ? { ...r, status: 'Approved' } : r))
     );
+    if (isSupabaseConfigured) {
+      (supabase.from('shepherd_reports') as any)
+        .update({ status: 'Approved' })
+        .eq('id', reportId)
+        .then(({ error }: any) => {
+          if (error) console.error('[Supabase approveReport] Error:', error);
+        });
+    }
   };
 
   return (

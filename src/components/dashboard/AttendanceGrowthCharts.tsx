@@ -370,6 +370,18 @@ export const AttendanceGrowthCharts: React.FC = () => {
               ))}
             </div>
           </div>
+
+          {/* Year-to-Date Card */}
+          <div className="p-4 bg-[#111d44] space-y-2 rounded-lg border border-white/5">
+            <span className="text-[11px] font-semibold text-amber-400 uppercase tracking-wider">Year to Date</span>
+            <p className="text-xl font-bold text-amber-300 font-mono">
+              GH₵ {financeRecords
+                .filter((r) => r.date.startsWith(new Date().getFullYear().toString()))
+                .reduce((sum, r) => sum + r.amount, 0)
+                .toLocaleString()}
+            </p>
+            <p className="text-[11px] text-[#a6c4eb]">Total giving recorded in {new Date().getFullYear()}</p>
+          </div>
         </div>
       )}
 

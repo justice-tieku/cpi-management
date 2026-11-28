@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertTriangle,
+  Calendar,
   CalendarCheck,
   Check,
   ChevronRight,
@@ -313,6 +314,38 @@ export const PPITManagement: React.FC = () => {
       else await exportReportPdf(report);
     } catch (exportError) {
       setNotice({ message: mapError(exportError).message, isError: true });
+    }
+  };
+
+  const handleHistoryExport = async (format: 'excel' | 'pdf') => {
+    setIsExporting(true);
+    setExportError('');
+    try {
+      const monthLabel = new Date(historyMonth + '-01').toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      const report: ReportExport = {
+        title: `PPIT Attendance Report — ${monthLabel}`,
+        filename: `CPI_PPIT_Report_${historyMonth}`,
+        columns: ['Member', 'Branch', 'Sessions Present', 'Sessions Absent', 'Attendance %'],
+        rows: historyData.memberSummaries.map((item) => [
+          item.member.name,
+          item.member.branch,
+          item.present,
+          item.absent,
+          item.pct !== null ? `${item.pct}%` : '—',
+        ]),
+        summary: [
+          ['Month', monthLabel],
+          ['Total Sessions', historyData.totalSessions],
+          ['Average Attendance', historyData.avgPct !== null ? `${historyData.avgPct}%` : '—'],
+          ['Roster Size', rosterMembers.length],
+        ],
+      };
+      if (format === 'excel') await exportReportExcel(report);
+      else await exportReportPdf(report);
+    } catch (err) {
+      setExportError(err instanceof Error ? err.message : 'Unable to create the report.');
+    } finally {
+      setIsExporting(false);
     }
   };
 
@@ -710,6 +743,7 @@ export const PPITManagement: React.FC = () => {
         {tabButton('roster', 'Roster', Users, rosterMembers.length)}
         {tabButton('attendance', 'Attendance', CalendarCheck)}
         {tabButton('red-list', 'Red List', AlertTriangle, redList.length + criticalAbsentees.length)}
+        {tabButton('history', 'Monthly History', Calendar)}
       </div>
 
       {isLoading ? (
@@ -828,6 +862,156 @@ export const PPITManagement: React.FC = () => {
                 <Save className="h-4 w-4" /> {isSaving ? 'Saving…' : 'Save attendance'}
               </button>
             </div>
+          )}
+        </section>
+      ) : activeTab === 'history' ? (
+        <section className="space-y-5 rounded-xl border border-white/5 bg-[#0c152e] p-4 sm:p-5">
+          {/* Controls */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <label htmlFor="history-month" className="mb-1 block text-xs font-semibold text-[#a6c4eb]">Select Month</label>
+              <input
+                id="history-month"
+                type="month"
+                value={historyMonth}
+                onChange={(e) => setHistoryMonth(e.target.value)}
+                className="rounded-lg bg-[#070c1e] px-3 py-2 text-sm text-white outline-none focus:ring-2 focus:ring-[#00f0ff]"
+              />
+            </div>
+            {(canManage || isPastor) && (
+              <div className="flex items-center gap-2">
+                {exportError && <span className="text-xs text-[#ff9caf]">{exportError}</span>}
+                <button
+                  type="button"
+                  onClick={() => void handleHistoryExport('excel')}
+                  disabled={isExporting || historyData.totalSessions === 0}
+                  className="flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-[#070c1e] disabled:opacity-50"
+                >
+                  <FileSpreadsheet className="h-4 w-4" /> Export Excel
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void handleHistoryExport('pdf')}
+                  disabled={isExporting || historyData.totalSessions === 0}
+                  className="flex items-center gap-2 rounded-lg bg-[#111d44] px-3 py-2 text-xs font-semibold text-[#a6c4eb] border border-white/10 disabled:opacity-50"
+                >
+                  <Download className="h-4 w-4" /> Download PDF
+                </button>
+              </div>
+            )}
+          </div>
+
+          {historyData.totalSessions === 0 ? (
+            <p className="py-8 text-center text-sm text-[#a6c4eb]">
+              No PPIT sessions recorded for {new Date(historyMonth + '-01').toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}.
+            </p>
+          ) : (
+            <>
+              {/* Summary Cards */}
+              <div className="grid gap-3 sm:grid-cols-3">
+                <div className="rounded-xl border border-white/5 bg-[#111d44] p-4">
+                  <div className="flex items-center gap-2 text-xs text-[#a6c4eb]">
+                    <Calendar className="h-4 w-4 text-[#00f0ff]" /> Sessions Held
+                  </div>
+                  <p className="mt-2 text-2xl font-bold text-white font-mono">{historyData.totalSessions}</p>
+                  <p className="text-[11px] text-[#a6c4eb] mt-1">
+                    {new Date(historyMonth + '-01').toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-white/5 bg-[#111d44] p-4">
+                  <div className="flex items-center gap-2 text-xs text-[#a6c4eb]">
+                    <Users className="h-4 w-4 text-[#00f0ff]" /> Avg Attendance
+                  </div>
+                  <p className={`mt-2 text-2xl font-bold font-mono ${
+                    historyData.avgPct !== null && historyData.avgPct >= 75 ? 'text-[#00ff9d]' : 'text-amber-300'
+                  }`}>
+                    {historyData.avgPct !== null ? `${historyData.avgPct}%` : '—'}
+                  </p>
+                  <p className="text-[11px] text-[#a6c4eb] mt-1">Across all sessions</p>
+                </div>
+                <div className="rounded-xl border border-white/5 bg-[#111d44] p-4">
+                  <div className="flex items-center gap-2 text-xs text-[#a6c4eb]">
+                    <AlertTriangle className="h-4 w-4 text-amber-400" /> Perfect Attendance
+                  </div>
+                  <p className="mt-2 text-2xl font-bold text-white font-mono">
+                    {historyData.memberSummaries.filter((m) => m.pct === 100).length}
+                  </p>
+                  <p className="text-[11px] text-[#a6c4eb] mt-1">Members, 100% rate</p>
+                </div>
+              </div>
+
+              {/* Session Breakdown */}
+              <div>
+                <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-[#a6c4eb]">Session Breakdown</h3>
+                <div className="overflow-x-auto rounded-lg">
+                  <table className="w-full min-w-[320px] text-left text-sm">
+                    <thead className="border-b border-white/10 bg-[#111d44] text-xs uppercase text-[#a6c4eb]">
+                      <tr>
+                        <th className="px-3 py-3">Date</th>
+                        <th className="px-3 py-3 text-[#00ff9d]">Present</th>
+                        <th className="px-3 py-3 text-[#ff9caf]">Absent</th>
+                        <th className="px-3 py-3">Attendance %</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-white/5">
+                      {historyData.sessionSummaries.map((s) => (
+                        <tr key={s.date} className="text-white">
+                          <td className="px-3 py-3 font-semibold">
+                            {new Date(s.date + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
+                          </td>
+                          <td className="px-3 py-3 font-mono text-[#00ff9d] font-bold">{s.present}</td>
+                          <td className="px-3 py-3 font-mono text-[#ff9caf] font-bold">{s.absent}</td>
+                          <td className="px-3 py-3">
+                            <span className={`font-bold font-mono ${
+                              s.pct >= 75 ? 'text-[#00ff9d]' : s.pct >= 50 ? 'text-amber-300' : 'text-[#ff9caf]'
+                            }`}>{s.pct}%</span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* Member Breakdown */}
+              <div>
+                <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-[#a6c4eb]">
+                  Member Attendance — {new Date(historyMonth + '-01').toLocaleDateString('en-US', { month: 'long' })}
+                </h3>
+                <div className="overflow-x-auto rounded-lg">
+                  <table className="w-full min-w-[420px] text-left text-sm">
+                    <thead className="border-b border-white/10 bg-[#111d44] text-xs uppercase text-[#a6c4eb]">
+                      <tr>
+                        <th className="px-3 py-3">Member</th>
+                        <th className="px-3 py-3">Branch</th>
+                        <th className="px-3 py-3 text-[#00ff9d]">Present</th>
+                        <th className="px-3 py-3 text-[#ff9caf]">Absent</th>
+                        <th className="px-3 py-3">Attendance %</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-white/5">
+                      {historyData.memberSummaries.map(({ member, present, absent, pct }) => (
+                        <tr key={member.id} className="text-white">
+                          <td className="px-3 py-3 font-semibold">{member.name}</td>
+                          <td className="px-3 py-3 text-[#a6c4eb] text-xs">{member.branch}</td>
+                          <td className="px-3 py-3 font-mono text-[#00ff9d] font-bold">{present}</td>
+                          <td className="px-3 py-3 font-mono text-[#ff9caf] font-bold">{absent}</td>
+                          <td className="px-3 py-3">
+                            {pct !== null ? (
+                              <span className={`font-bold font-mono ${
+                                pct >= 75 ? 'text-[#00ff9d]' : pct >= 50 ? 'text-amber-300' : 'text-[#ff9caf]'
+                              }`}>{pct}%</span>
+                            ) : (
+                              <span className="text-[#a6c4eb] text-xs">Not recorded</span>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </>
           )}
         </section>
       ) : (

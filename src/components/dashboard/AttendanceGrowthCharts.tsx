@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   TrendingUp,
   BarChart3,
@@ -7,63 +7,142 @@ import {
   PieChart,
   Activity,
   ArrowUpRight,
-  ArrowDownRight
+  ArrowDownRight,
+  CalendarCheck
 } from 'lucide-react';
 import { useCMS } from '../../context/CMSContext';
 
-export const AttendanceGrowthCharts: React.FC = () => {
+export interface DashboardPpitSummary {
+  sessionDate: string;
+  presentCount: number;
+  absentCount: number;
+  totalCount: number;
+}
+
+interface AttendanceGrowthChartsProps {
+  ppitSummaries?: DashboardPpitSummary[];
+}
+
+type DashboardPeriod = '2w' | '3w' | 'month' | '3m' | '6m' | '12m';
+
+export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ ppitSummaries = [] }) => {
   const { members, shepherds, cellMeetings, attendanceRecords, financeRecords, isCloudConnected } = useCMS();
-  const [activeTab, setActiveTab] = useState<'attendance' | 'offering' | 'demographics' | 'cells'>('attendance');
-  const [selectedWeeks, setSelectedWeeks] = useState(6);
-  const periodOptions = [
-    { label: '4W',  weeks: 4  },
-    { label: '6W',  weeks: 6  },
-    { label: '3M',  weeks: 13 },
-    { label: '6M',  weeks: 26 },
-    { label: '12M', weeks: 52 },
-  ];
-
-  const weeklyTrends = Array.from({ length: selectedWeeks }, (_, index) => {
-    const end = new Date();
-    end.setHours(23, 59, 59, 999);
-    end.setDate(end.getDate() - ((selectedWeeks - 1 - index) * 7));
-    const start = new Date(end);
-    start.setDate(start.getDate() - 6);
-
-    const weekRecords = attendanceRecords.filter((record) =>
-      record.serviceDate >= start.toISOString().split('T')[0] &&
-      record.serviceDate <= end.toISOString().split('T')[0] &&
-      record.status === 'Present'
-    );
-    const sunday = weekRecords.filter((record) => {
-      const name = record.serviceName.toLowerCase();
-      return name.includes('sunday') || name.includes('communion');
-    }).length;
-    const midweek = weekRecords.filter((record) =>
-      record.serviceName.toLowerCase().includes('midweek') ||
-      record.serviceName.toLowerCase().includes('wednesday')
-    ).length;
-    const vigil = weekRecords.filter((record) => {
-      const name = record.serviceName.toLowerCase();
-      return name.includes('friday') || name.includes('prayer') || name.includes('vigil');
-    }).length;
-    const offerings = financeRecords
-      .filter((record) =>
-        record.date >= start.toISOString().split('T')[0] &&
-        record.date <= end.toISOString().split('T')[0]
-      )
-      .reduce((sum, record) => sum + record.amount, 0);
-
-    return {
-      label: selectedWeeks >= 13
-        ? start.toLocaleDateString('en-GH', { month: 'short', year: selectedWeeks >= 26 ? '2-digit' : undefined })
-        : start.toLocaleDateString('en-GH', { month: 'short', day: 'numeric' }),
-      sunday,
-      midweek,
-      vigil,
-      offerings
-    };
+  const [activeTab, setActiveTab] = useState<'attendance' | 'offering' | 'demographics' | 'cells' | 'ppit'>('attendance');
+  const [period, setPeriod] = useState<DashboardPeriod>('month');
+  const [selectedMonth, setSelectedMonth] = useState(() => {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
   });
+
+  const periodLabel = useMemo(() => {
+    switch (period) {
+      case '2w': return 'Last 2 Weeks';
+      case '3w': return 'Last 3 Weeks';
+      case 'month':
+        return new Date(selectedMonth + '-01').toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      case '3m': return 'Last 3 Months';
+      case '6m': return 'Last 6 Months';
+      case '12m': return 'Last 12 Months';
+    }
+  }, [period, selectedMonth]);
+
+  const { weeklyTrends, periodStartStr, periodEndStr } = useMemo(() => {
+    const todayDate = new Date();
+    todayDate.setHours(23, 59, 59, 999);
+
+    let buckets: { start: Date; end: Date }[] = [];
+
+    if (period === 'month') {
+      const [yearStr, monthStr] = selectedMonth.split('-');
+      const year = Number(yearStr);
+      const monthIdx = Number(monthStr) - 1;
+      const monthStart = new Date(year, monthIdx, 1);
+      const monthEnd = new Date(year, monthIdx + 1, 0, 23, 59, 59, 999);
+      let cursor = new Date(monthStart);
+      while (cursor <= monthEnd) {
+        const bStart = new Date(cursor);
+        const bEnd = new Date(cursor);
+        bEnd.setDate(bEnd.getDate() + 6);
+        bEnd.setHours(23, 59, 59, 999);
+        if (bEnd > monthEnd) bEnd.setTime(monthEnd.getTime());
+        buckets.push({ start: bStart, end: bEnd });
+        cursor = new Date(bEnd);
+        cursor.setDate(cursor.getDate() + 1);
+        cursor.setHours(0, 0, 0, 0);
+      }
+    } else {
+      const numWeeks = period === '2w' ? 2 : period === '3w' ? 3 : period === '3m' ? 13 : period === '6m' ? 26 : 52;
+      buckets = Array.from({ length: numWeeks }, (_, index) => {
+        const end = new Date(todayDate);
+        end.setDate(end.getDate() - ((numWeeks - 1 - index) * 7));
+        const start = new Date(end);
+        start.setDate(start.getDate() - 6);
+        start.setHours(0, 0, 0, 0);
+        return { start, end };
+      });
+    }
+
+    const trends = buckets.map(({ start, end }, index) => {
+      const startStr = start.toISOString().split('T')[0];
+      const endStr = end.toISOString().split('T')[0];
+
+      const weekRecords = attendanceRecords.filter((record) =>
+        record.serviceDate >= startStr &&
+        record.serviceDate <= endStr &&
+        record.status === 'Present'
+      );
+      const sunday = weekRecords.filter((record) => {
+        const name = record.serviceName.toLowerCase();
+        return name.includes('sunday') || name.includes('communion');
+      }).length;
+      const midweek = weekRecords.filter((record) => {
+        const name = record.serviceName.toLowerCase();
+        return name.includes('midweek') || name.includes('wednesday');
+      }).length;
+      const vigil = weekRecords.filter((record) => {
+        const name = record.serviceName.toLowerCase();
+        return name.includes('friday') || name.includes('prayer') || name.includes('vigil');
+      }).length;
+
+      const weekCells = cellMeetings.filter((cm) => cm.date >= startStr && cm.date <= endStr);
+      const cellsAttendance = weekCells.reduce((sum, cm) => sum + (cm.attendeesCount || 0), 0);
+      const cellsOffering = weekCells.reduce((sum, cm) => sum + (cm.offeringAmount || 0), 0);
+
+      const weekPpit = ppitSummaries.filter((p) => p.sessionDate >= startStr && p.sessionDate <= endStr);
+      const ppitPresent = weekPpit.reduce((sum, p) => sum + p.presentCount, 0);
+      const ppitTotal = weekPpit.reduce((sum, p) => sum + p.totalCount, 0);
+
+      const offerings = financeRecords
+        .filter((record) => record.date >= startStr && record.date <= endStr)
+        .reduce((sum, record) => sum + record.amount, 0);
+
+      const dateText = start.toLocaleDateString('en-GH', { month: 'short', day: 'numeric' });
+      const shortDateText = buckets.length >= 13
+        ? start.toLocaleDateString('en-GH', { month: 'short', year: buckets.length >= 26 ? '2-digit' : undefined })
+        : dateText;
+
+      return {
+        weekNumber: index + 1,
+        weekDateLabel: `Week ${index + 1} / ${dateText}`,
+        label: buckets.length >= 13 ? shortDateText : `W${index + 1} · ${dateText}`,
+        startStr,
+        endStr,
+        sunday,
+        midweek,
+        vigil,
+        cellsCount: weekCells.length,
+        cellsAttendance,
+        cellsOffering,
+        ppitPresent,
+        ppitTotal,
+        offerings,
+      };
+    });
+
+    const pStart = buckets[0]?.start.toISOString().split('T')[0] || '';
+    const pEnd = buckets[buckets.length - 1]?.end.toISOString().split('T')[0] || '';
+    return { weeklyTrends: trends, periodStartStr: pStart, periodEndStr: pEnd };
+  }, [attendanceRecords, cellMeetings, financeRecords, period, ppitSummaries, selectedMonth]);
 
   const totalOffering = financeRecords.reduce((sum, record) => sum + record.amount, 0);
   const offeringCategories = Array.from(
@@ -116,10 +195,13 @@ export const AttendanceGrowthCharts: React.FC = () => {
     count: members.filter(m => m.spiritualStage === s.label).length,
   }));
 
-  /* ── Cell stats ── */
+  /* ── Cell stats (filtered to selected period) ── */
+  const periodCellMeetings = cellMeetings.filter(
+    (cm) => cm.date >= periodStartStr && cm.date <= periodEndStr
+  );
   const cellStats = shepherds.map(sh => {
     const flock    = members.filter(m => m.currentShepherdId === sh.id || m.cellGroup === sh.cell);
-    const meetings = cellMeetings.filter(cm => cm.shepherdId === sh.id || cm.cellName === sh.cell);
+    const meetings = periodCellMeetings.filter(cm => cm.shepherdId === sh.id || cm.cellName === sh.cell);
     const totalOff = meetings.reduce((s, m) => s + (m.offeringAmount || 0), 0);
     const totalAtt = meetings.reduce((s, m) => s + (m.attendeesCount || 0), 0);
     const avgAtt   = meetings.length > 0 ? Math.round(totalAtt / meetings.length) : 0;
@@ -129,25 +211,60 @@ export const AttendanceGrowthCharts: React.FC = () => {
       shepherd: sh.name.split(' ').slice(-1)[0],
       flock: flock.length,
       max:   sh.maxCapacity,
-      capPct, avgAtt, totalOff,
+      capPct, avgAtt, totalAtt, totalOff,
       meetings: meetings.length,
     };
   });
 
+  /* ── PPIT stats (filtered to selected period, chronological Week 1..N) ── */
+  const periodPpitSessions = useMemo(() => {
+    const filtered = ppitSummaries
+      .filter((p) => p.sessionDate >= periodStartStr && p.sessionDate <= periodEndStr)
+      .sort((a, b) => a.sessionDate.localeCompare(b.sessionDate));
+    return filtered.map((p, index) => {
+      const pct = p.totalCount > 0 ? Math.round((p.presentCount / p.totalCount) * 100) : 0;
+      const dateText = new Date(p.sessionDate + 'T00:00:00').toLocaleDateString('en-US', {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+      });
+      const prevPct = index > 0 && filtered[index - 1].totalCount > 0
+        ? Math.round((filtered[index - 1].presentCount / filtered[index - 1].totalCount) * 100)
+        : null;
+      return {
+        ...p,
+        weekLabel: `Week ${index + 1}`,
+        displayLabel: `Week ${index + 1} / ${dateText}`,
+        pct,
+        delta: prevPct !== null ? pct - prevPct : null,
+      };
+    });
+  }, [periodEndStr, periodStartStr, ppitSummaries]);
+
+  const ppitPeriodAvgPct = useMemo(() => {
+    const totalPresent = periodPpitSessions.reduce((s, p) => s + p.presentCount, 0);
+    const totalCount = periodPpitSessions.reduce((s, p) => s + p.totalCount, 0);
+    return totalCount > 0 ? Math.round((totalPresent / totalCount) * 100) : null;
+  }, [periodPpitSessions]);
+
   /* ── Chart helpers (safe for empty data — never crash) ── */
   const maxSunday   = Math.max(1, ...weeklyTrends.map(w => w.sunday));
   const maxOffering = Math.max(1, ...weeklyTrends.map(w => w.offerings));
+  const firstWeek   = weeklyTrends[0] || { label: '', sunday: 0, midweek: 0, vigil: 0, offerings: 0 };
   const latestWeek  = weeklyTrends[weeklyTrends.length - 1] || { label: '', sunday: 0, midweek: 0, vigil: 0, offerings: 0 };
   const prevWeek    = weeklyTrends[weeklyTrends.length - 2] || latestWeek;
   const sundayGrowth = latestWeek.sunday   - prevWeek.sunday;
+  const sundayGrowthPct = firstWeek.sunday > 0
+    ? Math.round(((latestWeek.sunday - firstWeek.sunday) / firstWeek.sunday) * 100)
+    : null;
   const offerGrowth  = latestWeek.offerings - prevWeek.offerings;
-  const weekCount    = Math.max(1, weeklyTrends.length);
 
   const tabs = [
-    { id: 'attendance'  as const, label: 'Attendance',   icon: Activity   },
-    { id: 'offering'    as const, label: 'Offerings',    icon: DollarSign },
-    { id: 'demographics'as const, label: 'Demographics', icon: PieChart   },
-    { id: 'cells'       as const, label: 'Cells',        icon: BarChart3  },
+    { id: 'attendance'  as const, label: 'Attendance',   icon: Activity      },
+    { id: 'cells'       as const, label: 'Cells',        icon: BarChart3     },
+    { id: 'ppit'        as const, label: 'PPIT',         icon: CalendarCheck },
+    { id: 'offering'    as const, label: 'Offerings',    icon: DollarSign    },
+    { id: 'demographics'as const, label: 'Demographics', icon: PieChart      },
   ];
 
   return (
@@ -161,7 +278,7 @@ export const AttendanceGrowthCharts: React.FC = () => {
           </div>
           <div>
             <h3 className="text-sm font-bold text-white tracking-wide">Church Analytics &amp; Insights</h3>
-            <p className="text-[11px] text-[#a6c4eb]">Live metrics · {periodOptions.find(p => p.weeks === selectedWeeks)?.label ?? '6W'} window</p>
+            <p className="text-[11px] text-[#a6c4eb]">Live metrics · {periodLabel}</p>
           </div>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
@@ -172,26 +289,29 @@ export const AttendanceGrowthCharts: React.FC = () => {
             {sundayGrowth >= 0 ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3 text-rose-400" />}
             {sundayGrowth >= 0 ? '+' : ''}{sundayGrowth} Sun
           </span>
-          <span className="px-2.5 py-1 bg-[#0a122e] text-[11px] font-bold text-amber-300">
-            GH₵ {latestWeek.offerings.toLocaleString()}
-          </span>
-          {/* Period selector */}
-          <div className="flex items-center gap-1 bg-[#0a122e] p-0.5">
-            {periodOptions.map((opt) => (
-              <button
-                key={opt.weeks}
-                type="button"
-                onClick={() => setSelectedWeeks(opt.weeks)}
-                className={`px-2.5 py-1 text-[11px] font-bold transition-colors cursor-pointer ${
-                  selectedWeeks === opt.weeks
-                    ? 'bg-[#00f0ff] text-[#070c1e]'
-                    : 'text-[#a6c4eb] hover:text-white'
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
+          {/* Period Dropdown */}
+          <select
+            aria-label="Analytics period"
+            value={period}
+            onChange={(e) => setPeriod(e.target.value as DashboardPeriod)}
+            className="bg-[#0a122e] border border-[#16285a] px-2.5 py-1 text-[11px] font-bold text-white outline-none focus:ring-1 focus:ring-[#00f0ff] cursor-pointer"
+          >
+            <option value="2w">Last 2 Weeks</option>
+            <option value="3w">Last 3 Weeks</option>
+            <option value="month">Monthly</option>
+            <option value="3m">Last 3 Months</option>
+            <option value="6m">Last 6 Months</option>
+            <option value="12m">Last 12 Months</option>
+          </select>
+          {period === 'month' && (
+            <input
+              type="month"
+              aria-label="Select analytics month"
+              value={selectedMonth}
+              onChange={(e) => setSelectedMonth(e.target.value)}
+              className="bg-[#0a122e] border border-[#16285a] px-2 py-1 text-[11px] font-bold text-white outline-none focus:ring-1 focus:ring-[#00f0ff]"
+            />
+          )}
           {isCloudConnected && (
             <span className="px-2.5 py-1 bg-[#043621] text-[11px] font-bold text-[#00ff9d]">
               Live synced
@@ -244,8 +364,12 @@ export const AttendanceGrowthCharts: React.FC = () => {
                 </span>
               ))}
             </div>
-            <span className="flex items-center gap-1 text-[#00ff9d] font-extrabold font-mono">
-              <ArrowUpRight className="w-3.5 h-3.5" /> +24.5% 6-Week Growth
+            <span className={`flex items-center gap-1 font-extrabold font-mono ${
+              sundayGrowthPct === null ? 'text-[#a6c4eb]' : sundayGrowthPct >= 0 ? 'text-[#00ff9d]' : 'text-[#ff6b8b]'
+            }`}>
+              {sundayGrowthPct === null
+                ? `${periodLabel} Overview`
+                : `${sundayGrowthPct >= 0 ? '+' : ''}${sundayGrowthPct}% ${periodLabel} Growth`}
             </span>
           </div>
 
@@ -297,17 +421,54 @@ export const AttendanceGrowthCharts: React.FC = () => {
           </div>
 
           {/* Summary row */}
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {[
-              { label: 'Avg Sunday',  val: Math.round(weeklyTrends.reduce((s,w)=>s+w.sunday,0)/weeklyTrends.length),  color: '#00f0ff' },
-              { label: 'Avg Midweek', val: Math.round(weeklyTrends.reduce((s,w)=>s+w.midweek,0)/weeklyTrends.length), color: '#3b82f6' },
-              { label: 'Avg Vigil',   val: Math.round(weeklyTrends.reduce((s,w)=>s+w.vigil,0)/weeklyTrends.length),   color: '#a78bfa' },
+              { label: 'Avg Church (Sun)', val: Math.round(weeklyTrends.reduce((s,w)=>s+w.sunday,0)/Math.max(1, weeklyTrends.length)),  color: '#00f0ff' },
+              { label: 'Avg Midweek',      val: Math.round(weeklyTrends.reduce((s,w)=>s+w.midweek,0)/Math.max(1, weeklyTrends.length)), color: '#3b82f6' },
+              { label: 'Avg Vigil',        val: Math.round(weeklyTrends.reduce((s,w)=>s+w.vigil,0)/Math.max(1, weeklyTrends.length)),   color: '#a78bfa' },
+              { label: 'Avg Cells',        val: Math.round(weeklyTrends.reduce((s,w)=>s+w.cellsAttendance,0)/Math.max(1, weeklyTrends.length)), color: '#00ff9d' },
             ].map(s => (
               <div key={s.label} className="p-3 bg-[#0a122e] text-center">
                 <div className="text-xl font-extrabold font-mono" style={{ color: s.color }}>{s.val}</div>
                 <div className="text-[10px] text-[#a6c4eb] mt-0.5">{s.label}</div>
               </div>
             ))}
+          </div>
+
+          {/* Week-by-Week Breakdown Table (Week 1 / Date) */}
+          <div className="bg-[#0a122e] p-3 overflow-x-auto">
+            <p className="text-[11px] font-bold text-[#00f0ff] uppercase tracking-wider mb-2.5">
+              Period Breakdown — {periodLabel}
+            </p>
+            <table className="w-full min-w-[460px] text-left text-xs">
+              <thead>
+                <tr className="border-b border-[#16285a] text-[10px] uppercase text-[#a6c4eb]">
+                  <th className="py-2 pr-3">Week / Date</th>
+                  <th className="py-2 px-2 text-[#00f0ff]">Church (Sun)</th>
+                  <th className="py-2 px-2 text-[#60a5fa]">Midweek</th>
+                  <th className="py-2 px-2 text-[#c4b5fd]">Vigil</th>
+                  <th className="py-2 px-2 text-[#00ff9d]">Cells</th>
+                  <th className="py-2 pl-2 text-amber-300">PPIT</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#16285a]/60">
+                {weeklyTrends.map((w) => (
+                  <tr key={w.weekNumber} className="text-white">
+                    <td className="py-2 pr-3 font-semibold whitespace-nowrap">{w.weekDateLabel}</td>
+                    <td className="py-2 px-2 font-mono font-bold text-[#00f0ff]">{w.sunday}</td>
+                    <td className="py-2 px-2 font-mono font-bold text-[#60a5fa]">{w.midweek}</td>
+                    <td className="py-2 px-2 font-mono font-bold text-[#c4b5fd]">{w.vigil}</td>
+                    <td className="py-2 px-2 font-mono font-bold text-[#00ff9d]">
+                      {w.cellsAttendance}
+                      {w.cellsCount > 0 && <span className="text-[10px] text-[#a6c4eb] font-normal ml-1">({w.cellsCount}m)</span>}
+                    </td>
+                    <td className="py-2 pl-2 font-mono font-bold text-amber-300">
+                      {w.ppitTotal > 0 ? `${w.ppitPresent}/${w.ppitTotal}` : '—'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       )}
@@ -453,8 +614,8 @@ export const AttendanceGrowthCharts: React.FC = () => {
       {/* ── TAB 4: CELLS ── */}
       {activeTab === 'cells' && (
         <div className="p-5 space-y-5">
-          <div className="flex items-center justify-between text-xs">
-            <span className="font-bold text-white">Shepherd Group Performance</span>
+          <div className="flex items-center justify-between text-xs flex-wrap gap-2">
+            <span className="font-bold text-white">Shepherd Group Performance — {periodLabel}</span>
             <span className="text-[#00f0ff] font-bold font-mono">{shepherds.length} Active Groups</span>
           </div>
 
@@ -470,7 +631,8 @@ export const AttendanceGrowthCharts: React.FC = () => {
                     {[
                       { label: 'Flock',    val: `${c.flock}/${c.max}`, color: 'text-white' },
                       { label: 'Meetings', val: String(c.meetings),    color: 'text-[#00f0ff]' },
-                      { label: 'Offering', val: `GH₵${c.totalOff}`,   color: 'text-amber-300' },
+                      { label: 'Avg Att',  val: String(c.avgAtt),      color: 'text-[#00ff9d]' },
+                      { label: 'Offering', val: `GH₵${c.totalOff}`,    color: 'text-amber-300' },
                     ].map(d => (
                       <div key={d.label}>
                         <p className="text-[10px] text-[#a6c4eb]">{d.label}</p>
@@ -504,6 +666,33 @@ export const AttendanceGrowthCharts: React.FC = () => {
             ))}
           </div>
 
+          {/* Week-by-Week Cell Meetings Breakdown */}
+          <div className="bg-[#0a122e] p-3 overflow-x-auto">
+            <p className="text-[11px] font-bold text-[#00f0ff] uppercase tracking-wider mb-2.5">
+              Weekly Cell Attendance — {periodLabel}
+            </p>
+            <table className="w-full min-w-[380px] text-left text-xs">
+              <thead>
+                <tr className="border-b border-[#16285a] text-[10px] uppercase text-[#a6c4eb]">
+                  <th className="py-2 pr-3">Week / Date</th>
+                  <th className="py-2 px-2">Meetings Held</th>
+                  <th className="py-2 px-2 text-[#00ff9d]">Total Attendance</th>
+                  <th className="py-2 pl-2 text-amber-300">Cell Offering</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#16285a]/60">
+                {weeklyTrends.map((w) => (
+                  <tr key={w.weekNumber} className="text-white">
+                    <td className="py-2 pr-3 font-semibold whitespace-nowrap">{w.weekDateLabel}</td>
+                    <td className="py-2 px-2 font-mono">{w.cellsCount}</td>
+                    <td className="py-2 px-2 font-mono font-bold text-[#00ff9d]">{w.cellsAttendance}</td>
+                    <td className="py-2 pl-2 font-mono font-bold text-amber-300">GH₵ {w.cellsOffering.toLocaleString()}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
           {/* Totals */}
           <div className="grid grid-cols-3 gap-3">
             <div className="p-3 bg-[#0a122e] text-center">
@@ -511,16 +700,94 @@ export const AttendanceGrowthCharts: React.FC = () => {
               <div className="text-[10px] text-[#a6c4eb]">Total Flock</div>
             </div>
             <div className="p-3 bg-[#0a122e] text-center">
-              <div className="text-xl font-extrabold text-[#00ff9d] font-mono">{cellMeetings.length}</div>
-              <div className="text-[10px] text-[#a6c4eb]">Total Meetings</div>
+              <div className="text-xl font-extrabold text-[#00ff9d] font-mono">{periodCellMeetings.length}</div>
+              <div className="text-[10px] text-[#a6c4eb]">Meetings ({periodLabel})</div>
             </div>
             <div className="p-3 bg-[#0a122e] text-center">
               <div className="text-xl font-extrabold text-amber-300 font-mono">
                 GH₵{cellStats.reduce((s, c) => s + c.totalOff, 0).toLocaleString()}
               </div>
-              <div className="text-[10px] text-[#a6c4eb]">Combined Offering</div>
+              <div className="text-[10px] text-[#a6c4eb]">Offering ({periodLabel})</div>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* ── TAB 5: PPIT ── */}
+      {activeTab === 'ppit' && (
+        <div className="p-5 space-y-5">
+          <div className="flex items-center justify-between text-xs flex-wrap gap-2">
+            <span className="font-bold text-white">PPIT Attendance Analysis — {periodLabel}</span>
+            <span className="text-[#00f0ff] font-bold font-mono">{periodPpitSessions.length} Sessions</span>
+          </div>
+
+          {periodPpitSessions.length === 0 ? (
+            <div className="py-12 text-center bg-[#0a122e] text-[#a6c4eb] text-xs">
+              No PPIT sessions recorded for {periodLabel}.
+            </div>
+          ) : (
+            <>
+              <div className="grid grid-cols-3 gap-3">
+                <div className="p-3 bg-[#0a122e] text-center">
+                  <div className="text-xl font-extrabold text-[#00f0ff] font-mono">{periodPpitSessions.length}</div>
+                  <div className="text-[10px] text-[#a6c4eb] mt-0.5">Sessions Held</div>
+                </div>
+                <div className="p-3 bg-[#0a122e] text-center">
+                  <div className={`text-xl font-extrabold font-mono ${
+                    ppitPeriodAvgPct !== null && ppitPeriodAvgPct >= 75 ? 'text-[#00ff9d]' : 'text-amber-300'
+                  }`}>
+                    {ppitPeriodAvgPct !== null ? `${ppitPeriodAvgPct}%` : '—'}
+                  </div>
+                  <div className="text-[10px] text-[#a6c4eb] mt-0.5">Avg Attendance</div>
+                </div>
+                <div className="p-3 bg-[#0a122e] text-center">
+                  <div className="text-xl font-extrabold text-white font-mono">
+                    {Math.max(...periodPpitSessions.map((p) => p.presentCount))}
+                  </div>
+                  <div className="text-[10px] text-[#a6c4eb] mt-0.5">Peak Present</div>
+                </div>
+              </div>
+
+              <div className="bg-[#0a122e] p-3 overflow-x-auto">
+                <table className="w-full min-w-[400px] text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-[#16285a] text-[10px] uppercase text-[#a6c4eb]">
+                      <th className="py-2 pr-3">Week / Date</th>
+                      <th className="py-2 px-2 text-[#00ff9d]">Present</th>
+                      <th className="py-2 px-2 text-[#ff9caf]">Absent</th>
+                      <th className="py-2 px-2">Rate</th>
+                      <th className="py-2 pl-2">Change</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#16285a]/60">
+                    {periodPpitSessions.map((s) => (
+                      <tr key={s.sessionDate} className="text-white">
+                        <td className="py-2.5 pr-3 font-semibold whitespace-nowrap">{s.displayLabel}</td>
+                        <td className="py-2.5 px-2 font-mono font-bold text-[#00ff9d]">{s.presentCount}</td>
+                        <td className="py-2.5 px-2 font-mono font-bold text-[#ff9caf]">{s.absentCount}</td>
+                        <td className="py-2.5 px-2 font-mono font-bold">
+                          <span className={s.pct >= 75 ? 'text-[#00ff9d]' : s.pct >= 50 ? 'text-amber-300' : 'text-[#ff9caf]'}>
+                            {s.pct}%
+                          </span>
+                        </td>
+                        <td className="py-2.5 pl-2 font-mono">
+                          {s.delta === null ? (
+                            <span className="text-[#a6c4eb]">Baseline</span>
+                          ) : s.delta > 0 ? (
+                            <span className="text-[#00ff9d] font-bold">+{s.delta}%</span>
+                          ) : s.delta < 0 ? (
+                            <span className="text-[#ff9caf] font-bold">{s.delta}%</span>
+                          ) : (
+                            <span className="text-[#a6c4eb]">0%</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
         </div>
       )}
         </>

@@ -31,6 +31,7 @@ import { formatPhone } from '../../utils/validation';
 type PpitMember = Database['public']['Tables']['ppit_members']['Row'];
 type PpitAttendance = Database['public']['Tables']['ppit_attendance_records']['Row'];
 type PpitTab = 'roster' | 'attendance' | 'red-list' | 'history';
+type HistoryPeriod = '2w' | '3w' | 'month';
 type AttendanceMark = 'Present' | 'Absent';
 
 const today = () => new Date().toISOString().slice(0, 10);
@@ -49,6 +50,7 @@ export const PPITManagement: React.FC = () => {
   const [isTransferring, setIsTransferring] = useState(false);
   const [transferError, setTransferError] = useState('');
   const [transferSuccess, setTransferSuccess] = useState('');
+  const [historyPeriod, setHistoryPeriod] = useState<HistoryPeriod>('month');
   const [historyMonth, setHistoryMonth] = useState(() => {
     const d = new Date();
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
@@ -208,20 +210,58 @@ export const PPITManagement: React.FC = () => {
     .filter((item) => item.streak && item.streak.count >= 3);
 
   const historyData = useMemo(() => {
-    const monthStr = historyMonth;
-    const monthRecords = attendance.filter(
-      (r) => r.session_date.startsWith(monthStr) && r.ppit_member_id !== PPIT_MEETING_LEADER_ID
-    );
-    const sessionDates = Array.from(new Set(monthRecords.map((r) => r.session_date))).sort();
-    const sessionSummaries = sessionDates.map((date) => {
-      const dayRecords = monthRecords.filter((r) => r.session_date === date);
+    const todayStr = today();
+    const daysBack = historyPeriod === '2w' ? 14 : historyPeriod === '3w' ? 21 : 0;
+    const cutoffDate = daysBack > 0
+      ? (() => {
+          const d = new Date();
+          d.setDate(d.getDate() - (daysBack - 1));
+          return d.toISOString().slice(0, 10);
+        })()
+      : '';
+
+    const periodLabel = historyPeriod === '2w'
+      ? 'Last 2 Weeks'
+      : historyPeriod === '3w'
+      ? 'Last 3 Weeks'
+      : new Date(historyMonth + '-01').toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+    const periodRecords = attendance.filter((r) => {
+      if (r.ppit_member_id === PPIT_MEETING_LEADER_ID) return false;
+      if (historyPeriod === 'month') return r.session_date.startsWith(historyMonth);
+      return r.session_date >= cutoffDate && r.session_date <= todayStr;
+    });
+
+    const sessionDates = Array.from(new Set(periodRecords.map((r) => r.session_date))).sort();
+    const sessionSummaries = sessionDates.map((date, index) => {
+      const dayRecords = periodRecords.filter((r) => r.session_date === date);
       const present = dayRecords.filter((r) => r.status === 'Present').length;
       const absent = dayRecords.filter((r) => r.status === 'Absent').length;
       const total = present + absent;
-      return { date, present, absent, total, pct: total > 0 ? Math.round((present / total) * 100) : 0 };
+      const pct = total > 0 ? Math.round((present / total) * 100) : 0;
+      const formattedDate = new Date(date + 'T00:00:00').toLocaleDateString('en-US', {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+      });
+      return {
+        date,
+        weekLabel: `Week ${index + 1}`,
+        displayLabel: `Week ${index + 1} / ${formattedDate}`,
+        present,
+        absent,
+        total,
+        pct,
+        delta: 0 as number | null,
+      };
     });
+
+    sessionSummaries.forEach((s, idx) => {
+      s.delta = idx > 0 ? s.pct - sessionSummaries[idx - 1].pct : null;
+    });
+
     const memberSummaries = rosterMembers.map((member) => {
-      const memberRecords = monthRecords.filter((r) => r.ppit_member_id === member.id);
+      const memberRecords = periodRecords.filter((r) => r.ppit_member_id === member.id);
       const present = memberRecords.filter((r) => r.status === 'Present').length;
       const absent = memberRecords.filter((r) => r.status === 'Absent').length;
       const sessionsRecorded = present + absent;
@@ -233,11 +273,38 @@ export const PPITManagement: React.FC = () => {
         pct: sessionsRecorded > 0 ? Math.round((present / sessionsRecorded) * 100) : null,
       };
     }).sort((a, b) => (a.pct ?? 101) - (b.pct ?? 101));
+
     const totalPresent = sessionSummaries.reduce((s, r) => s + r.present, 0);
     const totalSlots = sessionSummaries.reduce((s, r) => s + r.total, 0);
     const avgPct = totalSlots > 0 ? Math.round((totalPresent / totalSlots) * 100) : null;
-    return { sessionDates, sessionSummaries, memberSummaries, avgPct, totalSessions: sessionDates.length };
-  }, [attendance, historyMonth, rosterMembers]);
+    const bestSession = sessionSummaries.length > 0
+      ? sessionSummaries.reduce((best, cur) => (cur.pct > best.pct ? cur : best), sessionSummaries[0])
+      : null;
+    const lowestSession = sessionSummaries.length > 0
+      ? sessionSummaries.reduce((low, cur) => (cur.pct < low.pct ? cur : low), sessionSummaries[0])
+      : null;
+    const trendDelta = sessionSummaries.length >= 2
+      ? sessionSummaries[sessionSummaries.length - 1].pct - sessionSummaries[0].pct
+      : null;
+    const consistentCount = memberSummaries.filter((m) => m.pct !== null && m.pct >= 75).length;
+    const atRiskCount = memberSummaries.filter((m) => m.pct !== null && m.pct < 50).length;
+    const perfectCount = memberSummaries.filter((m) => m.pct === 100).length;
+
+    return {
+      periodLabel,
+      sessionDates,
+      sessionSummaries,
+      memberSummaries,
+      avgPct,
+      totalSessions: sessionDates.length,
+      bestSession,
+      lowestSession,
+      trendDelta,
+      consistentCount,
+      atRiskCount,
+      perfectCount,
+    };
+  }, [attendance, historyMonth, historyPeriod, rosterMembers]);
   const activeReportMembers = activeTab === 'roster'
     ? filteredMembers
     : activeTab === 'attendance'
@@ -321,23 +388,27 @@ export const PPITManagement: React.FC = () => {
     setIsExporting(true);
     setExportError('');
     try {
-      const monthLabel = new Date(historyMonth + '-01').toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      const periodKey = historyPeriod === 'month' ? historyMonth : historyPeriod;
       const report: ReportExport = {
-        title: `PPIT Attendance Report — ${monthLabel}`,
-        filename: `CPI_PPIT_Report_${historyMonth}`,
-        columns: ['Member', 'Branch', 'Sessions Present', 'Sessions Absent', 'Attendance %'],
+        title: `PPIT Past Report — ${historyData.periodLabel}`,
+        filename: `CPI_PPIT_Past_Report_${periodKey}`,
+        columns: ['Member', 'Branch', 'Sessions Present', 'Sessions Absent', 'Attendance %', 'Status'],
         rows: historyData.memberSummaries.map((item) => [
           item.member.name,
           item.member.branch,
           item.present,
           item.absent,
           item.pct !== null ? `${item.pct}%` : '—',
+          item.pct === null ? 'Not recorded' : item.pct >= 75 ? 'Consistent' : item.pct >= 50 ? 'Irregular' : 'At Risk',
         ]),
         summary: [
-          ['Month', monthLabel],
+          ['Period', historyData.periodLabel],
           ['Total Sessions', historyData.totalSessions],
           ['Average Attendance', historyData.avgPct !== null ? `${historyData.avgPct}%` : '—'],
+          ['Consistent Members (>=75%)', historyData.consistentCount],
+          ['At-Risk Members (<50%)', historyData.atRiskCount],
           ['Roster Size', rosterMembers.length],
+          ...historyData.sessionSummaries.map((s): [string, string] => [s.displayLabel, `${s.present} Present / ${s.absent} Absent (${s.pct}%)`]),
         ],
       };
       if (format === 'excel') await exportReportExcel(report);
@@ -743,7 +814,7 @@ export const PPITManagement: React.FC = () => {
         {tabButton('roster', 'Roster', Users, rosterMembers.length)}
         {tabButton('attendance', 'Attendance', CalendarCheck)}
         {tabButton('red-list', 'Red List', AlertTriangle, redList.length + criticalAbsentees.length)}
-        {tabButton('history', 'Monthly History', Calendar)}
+        {tabButton('history', 'Past Reports', Calendar)}
       </div>
 
       {isLoading ? (
@@ -867,16 +938,33 @@ export const PPITManagement: React.FC = () => {
       ) : activeTab === 'history' ? (
         <section className="space-y-5 rounded-xl border border-white/5 bg-[#0c152e] p-4 sm:p-5">
           {/* Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <label htmlFor="history-month" className="mb-1 block text-xs font-semibold text-[#a6c4eb]">Select Month</label>
-              <input
-                id="history-month"
-                type="month"
-                value={historyMonth}
-                onChange={(e) => setHistoryMonth(e.target.value)}
-                className="rounded-lg bg-[#070c1e] px-3 py-2 text-sm text-white outline-none focus:ring-2 focus:ring-[#00f0ff]"
-              />
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div className="flex flex-wrap items-end gap-3">
+              <div>
+                <label htmlFor="ppit-history-period" className="mb-1 block text-xs font-semibold text-[#a6c4eb]">Report Period</label>
+                <select
+                  id="ppit-history-period"
+                  value={historyPeriod}
+                  onChange={(e) => setHistoryPeriod(e.target.value as HistoryPeriod)}
+                  className="rounded-lg bg-[#070c1e] px-3 py-2 text-sm font-semibold text-white outline-none focus:ring-2 focus:ring-[#00f0ff]"
+                >
+                  <option value="2w">Last 2 Weeks</option>
+                  <option value="3w">Last 3 Weeks</option>
+                  <option value="month">Monthly</option>
+                </select>
+              </div>
+              {historyPeriod === 'month' && (
+                <div>
+                  <label htmlFor="history-month" className="mb-1 block text-xs font-semibold text-[#a6c4eb]">Select Month</label>
+                  <input
+                    id="history-month"
+                    type="month"
+                    value={historyMonth}
+                    onChange={(e) => setHistoryMonth(e.target.value)}
+                    className="rounded-lg bg-[#070c1e] px-3 py-2 text-sm text-white outline-none focus:ring-2 focus:ring-[#00f0ff]"
+                  />
+                </div>
+              )}
             </div>
             {(canManage || isPastor) && (
               <div className="flex items-center gap-2">
@@ -903,68 +991,128 @@ export const PPITManagement: React.FC = () => {
 
           {historyData.totalSessions === 0 ? (
             <p className="py-8 text-center text-sm text-[#a6c4eb]">
-              No PPIT sessions recorded for {new Date(historyMonth + '-01').toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}.
+              No PPIT sessions recorded for {historyData.periodLabel}.
             </p>
           ) : (
             <>
-              {/* Summary Cards */}
-              <div className="grid gap-3 sm:grid-cols-3">
+              {/* Period Analysis Summary Cards */}
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 <div className="rounded-xl border border-white/5 bg-[#111d44] p-4">
                   <div className="flex items-center gap-2 text-xs text-[#a6c4eb]">
                     <Calendar className="h-4 w-4 text-[#00f0ff]" /> Sessions Held
                   </div>
                   <p className="mt-2 text-2xl font-bold text-white font-mono">{historyData.totalSessions}</p>
-                  <p className="text-[11px] text-[#a6c4eb] mt-1">
-                    {new Date(historyMonth + '-01').toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
-                  </p>
+                  <p className="text-[11px] text-[#a6c4eb] mt-1">{historyData.periodLabel}</p>
                 </div>
                 <div className="rounded-xl border border-white/5 bg-[#111d44] p-4">
                   <div className="flex items-center gap-2 text-xs text-[#a6c4eb]">
                     <Users className="h-4 w-4 text-[#00f0ff]" /> Avg Attendance
                   </div>
-                  <p className={`mt-2 text-2xl font-bold font-mono ${
-                    historyData.avgPct !== null && historyData.avgPct >= 75 ? 'text-[#00ff9d]' : 'text-amber-300'
-                  }`}>
-                    {historyData.avgPct !== null ? `${historyData.avgPct}%` : '—'}
-                  </p>
-                  <p className="text-[11px] text-[#a6c4eb] mt-1">Across all sessions</p>
+                  <div className="mt-2 flex items-baseline gap-2">
+                    <p className={`text-2xl font-bold font-mono ${
+                      historyData.avgPct !== null && historyData.avgPct >= 75 ? 'text-[#00ff9d]' : historyData.avgPct !== null && historyData.avgPct >= 50 ? 'text-amber-300' : 'text-[#ff9caf]'
+                    }`}>
+                      {historyData.avgPct !== null ? `${historyData.avgPct}%` : '—'}
+                    </p>
+                    {historyData.trendDelta !== null && (
+                      <span className={`text-[11px] font-bold font-mono ${
+                        historyData.trendDelta > 0 ? 'text-[#00ff9d]' : historyData.trendDelta < 0 ? 'text-[#ff9caf]' : 'text-[#a6c4eb]'
+                      }`}>
+                        {historyData.trendDelta > 0 ? `+${historyData.trendDelta}%` : historyData.trendDelta < 0 ? `${historyData.trendDelta}%` : '0%'} trend
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-[#a6c4eb] mt-1">Across {historyData.totalSessions} session{historyData.totalSessions === 1 ? '' : 's'}</p>
                 </div>
                 <div className="rounded-xl border border-white/5 bg-[#111d44] p-4">
                   <div className="flex items-center gap-2 text-xs text-[#a6c4eb]">
-                    <AlertTriangle className="h-4 w-4 text-amber-400" /> Perfect Attendance
+                    <ShieldCheck className="h-4 w-4 text-[#00ff9d]" /> Peak vs Lowest
                   </div>
-                  <p className="mt-2 text-2xl font-bold text-white font-mono">
-                    {historyData.memberSummaries.filter((m) => m.pct === 100).length}
+                  <p className="mt-2 text-sm font-bold text-white font-mono">
+                    {historyData.bestSession ? `${historyData.bestSession.weekLabel} (${historyData.bestSession.pct}%)` : '—'}
                   </p>
-                  <p className="text-[11px] text-[#a6c4eb] mt-1">Members, 100% rate</p>
+                  <p className="text-[11px] text-[#a6c4eb] mt-1">
+                    {historyData.lowestSession && historyData.totalSessions > 1
+                      ? `Lowest: ${historyData.lowestSession.weekLabel} (${historyData.lowestSession.pct}%)`
+                      : 'Single session recorded'}
+                  </p>
                 </div>
+                <div className="rounded-xl border border-white/5 bg-[#111d44] p-4">
+                  <div className="flex items-center gap-2 text-xs text-[#a6c4eb]">
+                    <AlertTriangle className="h-4 w-4 text-amber-400" /> Member Consistency
+                  </div>
+                  <p className="mt-2 text-sm font-bold text-[#00ff9d] font-mono">
+                    {historyData.consistentCount} Consistent <span className="text-xs font-normal text-[#a6c4eb]">(≥75%)</span>
+                  </p>
+                  <p className="text-[11px] text-[#ff9caf] mt-1">
+                    {historyData.atRiskCount} needing follow-up (&lt;50%) · {historyData.perfectCount} at 100%
+                  </p>
+                </div>
+              </div>
+
+              {/* Plain-English Period Analysis */}
+              <div className="rounded-xl border border-[#00f0ff]/20 bg-[#111d44] p-4 text-xs leading-relaxed text-[#a6c4eb]">
+                <span className="font-bold text-[#00f0ff] uppercase tracking-wider mr-2">Period Analysis:</span>
+                Over <strong className="text-white">{historyData.periodLabel}</strong>, PPIT held{' '}
+                <strong className="text-white">{historyData.totalSessions}</strong> session{historyData.totalSessions === 1 ? '' : 's'} with an average attendance of{' '}
+                <strong className="text-white">{historyData.avgPct ?? 0}%</strong>.{' '}
+                {historyData.trendDelta !== null && (
+                  <>
+                    Attendance {historyData.trendDelta > 0 ? `improved by +${historyData.trendDelta}%` : historyData.trendDelta < 0 ? `dropped by ${Math.abs(historyData.trendDelta)}%` : 'remained steady'} from{' '}
+                    <strong className="text-white">{historyData.sessionSummaries[0].weekLabel}</strong> to{' '}
+                    <strong className="text-white">{historyData.sessionSummaries[historyData.sessionSummaries.length - 1].weekLabel}</strong>.{' '}
+                  </>
+                )}
+                <strong className="text-[#00ff9d]">{historyData.consistentCount}</strong> member{historyData.consistentCount === 1 ? '' : 's'} maintained ≥75% attendance
+                {historyData.atRiskCount > 0 ? `, while ${historyData.atRiskCount} member${historyData.atRiskCount === 1 ? '' : 's'} fell below 50% and may need pastoral follow-up.` : '.'}
               </div>
 
               {/* Session Breakdown */}
               <div>
-                <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-[#a6c4eb]">Session Breakdown</h3>
+                <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-[#a6c4eb]">Session Breakdown — {historyData.periodLabel}</h3>
                 <div className="overflow-x-auto rounded-lg">
-                  <table className="w-full min-w-[320px] text-left text-sm">
+                  <table className="w-full min-w-[460px] text-left text-sm">
                     <thead className="border-b border-white/10 bg-[#111d44] text-xs uppercase text-[#a6c4eb]">
                       <tr>
-                        <th className="px-3 py-3">Date</th>
+                        <th className="px-3 py-3">Week / Date</th>
                         <th className="px-3 py-3 text-[#00ff9d]">Present</th>
                         <th className="px-3 py-3 text-[#ff9caf]">Absent</th>
                         <th className="px-3 py-3">Attendance %</th>
+                        <th className="px-3 py-3">Change</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-white/5">
                       {historyData.sessionSummaries.map((s) => (
                         <tr key={s.date} className="text-white">
-                          <td className="px-3 py-3 font-semibold">
-                            {new Date(s.date + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}
-                          </td>
+                          <td className="px-3 py-3 font-semibold whitespace-nowrap">{s.displayLabel}</td>
                           <td className="px-3 py-3 font-mono text-[#00ff9d] font-bold">{s.present}</td>
                           <td className="px-3 py-3 font-mono text-[#ff9caf] font-bold">{s.absent}</td>
                           <td className="px-3 py-3">
-                            <span className={`font-bold font-mono ${
-                              s.pct >= 75 ? 'text-[#00ff9d]' : s.pct >= 50 ? 'text-amber-300' : 'text-[#ff9caf]'
-                            }`}>{s.pct}%</span>
+                            <div className="flex items-center gap-2.5">
+                              <span className={`font-bold font-mono w-10 ${
+                                s.pct >= 75 ? 'text-[#00ff9d]' : s.pct >= 50 ? 'text-amber-300' : 'text-[#ff9caf]'
+                              }`}>{s.pct}%</span>
+                              <div className="h-2 w-24 rounded-full bg-[#111d44] overflow-hidden hidden sm:block">
+                                <div
+                                  className="h-full"
+                                  style={{
+                                    width: `${s.pct}%`,
+                                    backgroundColor: s.pct >= 75 ? '#00ff9d' : s.pct >= 50 ? '#f59e0b' : '#ff6b8b',
+                                  }}
+                                />
+                              </div>
+                            </div>
+                          </td>
+                          <td className="px-3 py-3 text-xs font-mono">
+                            {s.delta === null ? (
+                              <span className="text-[#a6c4eb]">Baseline</span>
+                            ) : s.delta > 0 ? (
+                              <span className="text-[#00ff9d] font-bold">+{s.delta}%</span>
+                            ) : s.delta < 0 ? (
+                              <span className="text-[#ff9caf] font-bold">{s.delta}%</span>
+                            ) : (
+                              <span className="text-[#a6c4eb]">0%</span>
+                            )}
                           </td>
                         </tr>
                       ))}
@@ -976,10 +1124,10 @@ export const PPITManagement: React.FC = () => {
               {/* Member Breakdown */}
               <div>
                 <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-[#a6c4eb]">
-                  Member Attendance — {new Date(historyMonth + '-01').toLocaleDateString('en-US', { month: 'long' })}
+                  Member Attendance — {historyData.periodLabel}
                 </h3>
                 <div className="overflow-x-auto rounded-lg">
-                  <table className="w-full min-w-[420px] text-left text-sm">
+                  <table className="w-full min-w-[480px] text-left text-sm">
                     <thead className="border-b border-white/10 bg-[#111d44] text-xs uppercase text-[#a6c4eb]">
                       <tr>
                         <th className="px-3 py-3">Member</th>
@@ -987,6 +1135,7 @@ export const PPITManagement: React.FC = () => {
                         <th className="px-3 py-3 text-[#00ff9d]">Present</th>
                         <th className="px-3 py-3 text-[#ff9caf]">Absent</th>
                         <th className="px-3 py-3">Attendance %</th>
+                        <th className="px-3 py-3">Status</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-white/5">
@@ -1003,6 +1152,17 @@ export const PPITManagement: React.FC = () => {
                               }`}>{pct}%</span>
                             ) : (
                               <span className="text-[#a6c4eb] text-xs">Not recorded</span>
+                            )}
+                          </td>
+                          <td className="px-3 py-3 text-xs">
+                            {pct === null ? (
+                              <span className="rounded px-2 py-0.5 bg-[#111d44] text-[#a6c4eb]">No data</span>
+                            ) : pct >= 75 ? (
+                              <span className="rounded px-2 py-0.5 bg-[#0f382a] text-[#8fffc1] font-semibold">Consistent</span>
+                            ) : pct >= 50 ? (
+                              <span className="rounded px-2 py-0.5 bg-amber-950/60 text-amber-300 font-semibold">Irregular</span>
+                            ) : (
+                              <span className="rounded px-2 py-0.5 bg-[#38141e] text-[#ff9caf] font-semibold">Needs Follow-up</span>
                             )}
                           </td>
                         </tr>

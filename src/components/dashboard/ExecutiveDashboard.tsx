@@ -49,12 +49,13 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
 
   const [selectedShepherdId, setSelectedShepherdId] = useState<string | null>(null);
   const [exportError, setExportError] = useState('');
-  const [ppitSummary, setPpitSummary] = useState<{
+  const [ppitSummaries, setPpitSummaries] = useState<{
     sessionDate: string;
     presentCount: number;
     absentCount: number;
     totalCount: number;
-  } | null>(null);
+  }[]>([]);
+  const ppitSummary = ppitSummaries[0] || null;
 
   useEffect(() => {
     if (!isSupabaseConfigured) return;
@@ -62,16 +63,14 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
     const loadPpitSummary = async () => {
       const { data } = await (supabase.from('ppit_summary') as any)
         .select('*')
-        .order('session_date', { ascending: false })
-        .limit(1)
-        .maybeSingle();
-      if (data) {
-        setPpitSummary({
-          sessionDate: data.session_date,
-          presentCount: data.present_count,
-          absentCount: data.absent_count,
-          totalCount: data.total_count
-        });
+        .order('session_date', { ascending: false });
+      if (Array.isArray(data)) {
+        setPpitSummaries(data.map((row: any) => ({
+          sessionDate: row.session_date,
+          presentCount: row.present_count,
+          absentCount: row.absent_count,
+          totalCount: row.total_count
+        })));
       }
     };
 
@@ -269,7 +268,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
       {/* AppDashboard-inspired operating view */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
         <div className="xl:col-span-8 space-y-6">
-          <AttendanceGrowthCharts />
+          <AttendanceGrowthCharts ppitSummaries={ppitSummaries} />
           <BirthdayWidget
             members={members}
             title="Church Birthday Roster"

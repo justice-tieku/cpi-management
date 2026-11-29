@@ -16,7 +16,7 @@ BEGIN
         role = COALESCE(EXCLUDED.role, public.profiles.role),
         assigned_cell = COALESCE(EXCLUDED.assigned_cell, public.profiles.assigned_cell),
         updated_at = timezone('utc', now());
-    RETURN NEW;
+    RETURN NEW;o
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
 

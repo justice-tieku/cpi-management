@@ -567,15 +567,15 @@ export const AttendanceRecording: React.FC = () => {
 
                       return (
                         <tr key={member.id} className="hover:bg-[#16285a] transition-colors">
-                          <td className="py-3 px-4">
-                            <p className="font-semibold text-white">
-                              {member.firstName} {member.lastName}
+                          <td className="py-3.5 px-4 min-w-[200px]">
+                            <p className="text-sm font-semibold text-white tracking-wide">
+                              {member.lastName === '-' ? member.firstName : `${member.firstName} ${member.lastName}`}
                             </p>
-                            <p className="text-[10px] text-[#7b9dc7] font-mono">{member.id}</p>
+                            <p className="text-[11px] text-[#a6c4eb] font-mono mt-0.5">{member.id}</p>
                           </td>
-                          <td className="py-3 px-4 text-slate-300 font-mono">
+                          <td className="py-3.5 px-4 text-slate-300 font-mono">
                             <div className="flex items-center gap-2">
-                              <span>{formatGhanaianPhone(member.phone)}</span>
+                              <span>{formatGhanaianPhone(member.phone) || '—'}</span>
                               <button
                                 type="button"
                                 onClick={() => {

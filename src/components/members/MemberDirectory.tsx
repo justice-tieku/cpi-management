@@ -213,13 +213,11 @@ export const MemberDirectory: React.FC<{ onRegistered?: () => void }> = ({ onReg
 
                   <td className="py-3 px-4">
                     <p className="font-semibold text-slate-200">{member.cellGroup}</p>
-                    {member.currentShepherdName ? (
+                    {member.currentShepherdName && (
                       <p className="text-[11px] text-[#00f0ff] flex items-center gap-1 font-semibold">
                         <Shield className="w-3 h-3" />
                         <span>{member.currentShepherdName}</span>
                       </p>
-                    ) : (
-                      <p className="text-[11px] text-amber-300 font-semibold">Not yet assigned</p>
                     )}
                   </td>
 

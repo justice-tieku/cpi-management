@@ -3,7 +3,6 @@ import {
   AlertTriangle,
   Calendar,
   CalendarCheck,
-  Check,
   ChevronRight,
   Download,
   FileSpreadsheet,
@@ -526,10 +525,6 @@ export const PPITManagement: React.FC = () => {
       setNotice({ message: 'Attendance date cannot be in the future.', isError: true });
       return;
     }
-    if (rosterMembers.some((member) => !draftMarks[member.id])) {
-      setNotice({ message: 'Mark every member present or absent before saving.', isError: true });
-      return;
-    }
 
     setIsSaving(true);
     setNotice(null);
@@ -544,7 +539,7 @@ export const PPITManagement: React.FC = () => {
       const records = rosterMembers.map((member) => ({
         ppit_member_id: member.id,
         session_date: sessionDate,
-        status: draftMarks[member.id],
+        status: draftMarks[member.id] === 'Present' ? ('Present' as const) : ('Absent' as const),
         recorded_by: authData.user.id,
         recorded_at: new Date().toISOString()
       }));
@@ -894,36 +889,36 @@ export const PPITManagement: React.FC = () => {
           </div>
           {isFutureDate(sessionDate) && <p className="text-xs text-amber-300">Choose today or an earlier date to record attendance.</p>}
           <div className="divide-y divide-white/5">
-            {rosterMembers.map((member) => (
-              <div key={member.id} className="flex min-w-0 flex-nowrap items-center gap-2 py-3">
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold text-white">{member.name}</p>
-                  <p className="mt-1 text-xs text-[#a6c4eb]">{member.branch}</p>
-                </div>
-                <div className="flex shrink-0 items-center gap-1.5">
-                  {(['Present', 'Absent'] as const).map((mark) => (
-                    <button
-                      key={mark}
-                      type="button"
+            {rosterMembers.map((member) => {
+              const isPresent = draftMarks[member.id] === 'Present';
+              return (
+                <div key={member.id} className="flex min-w-0 flex-nowrap items-center gap-3 py-3">
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-semibold text-white">{member.name}</p>
+                    <p className="mt-1 text-xs text-[#a6c4eb]">{member.branch}</p>
+                  </div>
+                  <label className={`flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-bold ${
+                    canManage ? 'cursor-pointer' : 'cursor-default'
+                  } ${isPresent ? 'bg-[#0f382a] text-[#8fffc1]' : 'bg-[#111d44] text-[#a6c4eb]'}`}>
+                    <input
+                      type="checkbox"
+                      checked={isPresent}
                       disabled={!canManage}
-                      aria-pressed={draftMarks[member.id] === mark}
-                      onClick={() => {
-                        setDraftMarks((previous) => ({ ...previous, [member.id]: mark }));
+                      onChange={(event) => {
+                        setDraftMarks((previous) => ({
+                          ...previous,
+                          [member.id]: event.target.checked ? 'Present' : 'Absent'
+                        }));
                         setHasUnsavedAttendance(true);
                       }}
-                      className={`whitespace-nowrap rounded-lg px-2.5 py-2 text-[11px] font-bold sm:px-3 sm:text-xs disabled:cursor-default ${
-                        draftMarks[member.id] === mark
-                          ? mark === 'Present' ? 'bg-[#0f382a] text-[#8fffc1]' : 'bg-[#38141e] text-[#ff9caf]'
-                          : 'bg-[#111d44] text-[#a6c4eb]'
-                      }`}
-                    >
-                      {draftMarks[member.id] === mark && <Check className="mr-1 inline h-3.5 w-3.5" />}
-                      {mark}
-                    </button>
-                  ))}
+                      className="h-4 w-4 accent-[#00f0ff] cursor-pointer disabled:cursor-default"
+                      aria-label={`Present: ${member.name}`}
+                    />
+                    <span>{isPresent ? 'Present' : 'Absent'}</span>
+                  </label>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
           {rosterMembers.length === 0 && <p className="py-6 text-center text-sm text-[#a6c4eb]">The PPIT roster is empty.</p>}
           {canManage && (

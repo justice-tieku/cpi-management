@@ -1764,7 +1764,10 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (!['sunday', 'midweek', 'vigil'].includes(resolvedCategory)) {
       return { success: false, error: 'Select a valid service category.' };
     }
-    const payload = recordsToSave.map((rec) => {
+    const uniqueRecords = Array.from(
+      new Map(recordsToSave.map((rec) => [rec.memberId, rec])).values()
+    );
+    const payload = uniqueRecords.map((rec) => {
       const member = members.find((m) => m.id === rec.memberId);
       const existing = attendanceRecords.find(
         (a) =>
@@ -1772,7 +1775,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           a.serviceDate === rec.date &&
           a.serviceName === resolvedServiceName
       );
-      const id = existing?.id || `ATT-${rec.date.replace(/-/g, '')}-${Date.now().toString().slice(-4)}-${Math.floor(Math.random() * 1000)}`;
+      const id = existing?.id || `ATT-${rec.date.replace(/-/g, '')}-${resolvedCategory}-${rec.memberId}`;
 
       return {
         id,

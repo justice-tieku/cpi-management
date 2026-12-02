@@ -177,7 +177,6 @@ export const MemberDirectory: React.FC<{ onRegistered?: () => void }> = ({ onReg
                 <th className="py-3 px-4">Member</th>
                 <th className="py-3 px-4">Contact</th>
                 <th className="py-3 px-4">Shepherd Group</th>
-                <th className="py-3 px-4">Spiritual Stage</th>
                 <th className="py-3 px-4">Status</th>
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
@@ -185,7 +184,7 @@ export const MemberDirectory: React.FC<{ onRegistered?: () => void }> = ({ onReg
             <tbody className="divide-y divide-[#16285a]">
               {filteredMembers.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-12 text-center text-[#a6c4eb] text-sm">
+                  <td colSpan={5} className="py-12 text-center text-[#a6c4eb] text-sm">
                     No data recorded yet
                   </td>
                 </tr>
@@ -222,12 +221,6 @@ export const MemberDirectory: React.FC<{ onRegistered?: () => void }> = ({ onReg
                     ) : (
                       <p className="text-[11px] text-amber-300 font-semibold">Not yet assigned</p>
                     )}
-                  </td>
-
-                  <td className="py-3 px-4">
-                    <span className="px-2.5 py-0.5 text-[10px] font-bold bg-[#072e54] text-[#00f0ff]">
-                      {member.spiritualStage}
-                    </span>
                   </td>
 
                   <td className="py-3 px-4 space-y-1">

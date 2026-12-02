@@ -157,6 +157,7 @@ export const MemberDirectory: React.FC<{ onRegistered?: () => void }> = ({ onReg
               className="py-2 px-3 bg-[#0a122e] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#00f0ff] cursor-pointer transition-all"
             >
               <option value="all">All Shepherd Groups</option>
+              <option value="Unassigned">Unassigned</option>
               <option value="Bethel">Bethel Cell (Central)</option>
               <option value="Eden">Eden Cell (South)</option>
               <option value="Moriah">Moriah Young Adults</option>
@@ -201,7 +202,7 @@ export const MemberDirectory: React.FC<{ onRegistered?: () => void }> = ({ onReg
                   <td className="py-3 px-4 space-y-0.5">
                     <p className="flex items-center gap-1.5 text-slate-300">
                       <Phone className="w-3 h-3 text-[#a6c4eb]" />
-                      <span>{formatGhanaianPhone(member.phone)}</span>
+                      <span>{formatGhanaianPhone(member.phone) || 'No phone'}</span>
                     </p>
                     {member.email && (
                       <p className="flex items-center gap-1.5 text-[#a6c4eb] text-[11px]">
@@ -213,10 +214,14 @@ export const MemberDirectory: React.FC<{ onRegistered?: () => void }> = ({ onReg
 
                   <td className="py-3 px-4">
                     <p className="font-semibold text-slate-200">{member.cellGroup}</p>
-                    <p className="text-[11px] text-[#00f0ff] flex items-center gap-1 font-semibold">
-                      <Shield className="w-3 h-3" />
-                      <span>{member.currentShepherdName}</span>
-                    </p>
+                    {member.currentShepherdName ? (
+                      <p className="text-[11px] text-[#00f0ff] flex items-center gap-1 font-semibold">
+                        <Shield className="w-3 h-3" />
+                        <span>{member.currentShepherdName}</span>
+                      </p>
+                    ) : (
+                      <p className="text-[11px] text-amber-300 font-semibold">Not yet assigned</p>
+                    )}
                   </td>
 
                   <td className="py-3 px-4">

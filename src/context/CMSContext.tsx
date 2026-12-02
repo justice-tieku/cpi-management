@@ -534,7 +534,9 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     : members.filter(
         (m) =>
           m.currentShepherdId === currentUser.id ||
-          m.cellGroup === currentUser.assignedCell
+          (Boolean(currentUser.assignedCell) &&
+            m.cellGroup !== 'Unassigned' &&
+            m.cellGroup === currentUser.assignedCell)
       );
 
   // 2. Service Attendance:

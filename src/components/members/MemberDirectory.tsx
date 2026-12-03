@@ -203,7 +203,7 @@ export const MemberDirectory: React.FC<{ onRegistered?: () => void }> = ({ onReg
                   </td>
 
                   <td className="py-3 px-4">
-                    <span className="font-semibold text-slate-200">{member.city || 'Central District'}</span>
+                    <span className="font-semibold text-slate-200 uppercase">{member.city || 'Central District'}</span>
                   </td>
 
                   <td className="py-3 px-4">

@@ -51,12 +51,15 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
   isOpen,
   onClose
 }) => {
-  const { updateMember, deleteMember, currentUser, attendanceRecords, followUpTasks } = useCMS();
+  const { updateMember, deleteMember, currentUser, attendanceRecords, followUpTasks, shepherds, reassignMember } = useCMS();
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const [activeTab, setActiveTab] = useState<'profile' | 'attendance' | 'tasks'>('profile');
   const [saveNotice, setSaveNotice] = useState<{ message: string; isError: boolean } | null>(null);
+  const [assignShepherdId, setAssignShepherdId] = useState('');
+  const [assignReason, setAssignReason] = useState('');
+  const [isAssigning, setIsAssigning] = useState(false);
 
   // Editable form state
   const [form, setForm] = useState({
@@ -88,6 +91,8 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
       });
       setIsEditing(false);
       setSaveNotice(null);
+      setAssignShepherdId(member.currentShepherdId || '');
+      setAssignReason('');
     }
   }, [member, isOpen]);
 
@@ -183,6 +188,28 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
   };
 
   const initials = `${member.firstName?.[0] || ''}${member.lastName?.[0] || ''}`.toUpperCase();
+
+  const handleAssign = async () => {
+    if (!assignShepherdId) {
+      setSaveNotice({ message: 'Please select a shepherd to assign this member to.', isError: true });
+      return;
+    }
+    if (!assignReason.trim()) {
+      setSaveNotice({ message: 'Enter a reason for this assignment.', isError: true });
+      return;
+    }
+    setIsAssigning(true);
+    setSaveNotice(null);
+    const result = await reassignMember(member.id, assignShepherdId, assignReason.trim());
+    setIsAssigning(false);
+    if (result.success) {
+      setSaveNotice({ message: 'Member assigned to shepherd successfully.', isError: false });
+      setAssignReason('');
+      setTimeout(() => setSaveNotice(null), 1500);
+    } else {
+      setSaveNotice({ message: result.error || 'Unable to assign this member.', isError: true });
+    }
+  };
 
   return (
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
@@ -399,6 +426,58 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                 <span>Member ID: <strong className="text-white font-mono">{member.id}</strong></span>
                 <span>Enrolled on {member.registeredAt} by {member.registeredBy}</span>
               </div>
+
+              {/* Assign to Shepherd (Pastor only) */}
+              {currentUser.role === 'pastor' && (
+                <div className="p-4 bg-[#0a122e] space-y-3">
+                  <div className="flex items-center gap-2">
+                    <Shield className="w-4 h-4 text-[#00f0ff]" />
+                    <span className="text-[11px] font-bold text-white uppercase tracking-wider">
+                      Assign to Shepherd
+                    </span>
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-semibold text-[#a6c4eb] mb-1">
+                      Shepherd Group
+                    </label>
+                    <select
+                      value={assignShepherdId}
+                      onChange={(e) => setAssignShepherdId(e.target.value)}
+                      className="w-full px-3 py-2 bg-[#111d44] text-white focus:outline-none cursor-pointer"
+                    >
+                      <option value="">Select a shepherd</option>
+                      {shepherds.map((s) => (
+                        <option key={s.id} value={s.id}>
+                          {s.name} — {s.cell}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-semibold text-[#a6c4eb] mb-1">
+                      Reason
+                    </label>
+                    <input
+                      type="text"
+                      value={assignReason}
+                      onChange={(e) => setAssignReason(e.target.value)}
+                      placeholder="e.g. Geographic relocation / Care balancing"
+                      className="w-full px-3 py-2 bg-[#111d44] text-white focus:outline-none"
+                    />
+                  </div>
+                  <div className="flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => void handleAssign()}
+                      disabled={isAssigning}
+                      className="px-4 py-2 bg-[#00f0ff] hover:bg-[#3bf2ff] text-[#070c1e] font-semibold flex items-center gap-1.5 cursor-pointer transition-colors shadow-md disabled:opacity-50"
+                    >
+                      <Save className="w-3.5 h-3.5" />
+                      <span>{isAssigning ? 'Assigning...' : 'Assign Member'}</span>
+                    </button>
+                  </div>
+                </div>
+              )}
 
               {/* Pastoral / General Notes */}
               <div className="space-y-1.5">

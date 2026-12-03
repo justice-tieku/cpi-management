@@ -174,9 +174,10 @@ export const MemberDirectory: React.FC<{ onRegistered?: () => void }> = ({ onReg
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="text-[11px] uppercase tracking-wider text-[#00f0ff] font-extrabold bg-[#0a122e]">
-                <th className="py-3 px-4">Member</th>
+                <th className="py-3 px-4">Name</th>
                 <th className="py-3 px-4">Contact</th>
                 <th className="py-3 px-4">Shepherd Group</th>
+                <th className="py-3 px-4">Gender</th>
                 <th className="py-3 px-4">Status</th>
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
@@ -184,7 +185,7 @@ export const MemberDirectory: React.FC<{ onRegistered?: () => void }> = ({ onReg
             <tbody className="divide-y divide-[#16285a]">
               {filteredMembers.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-12 text-center text-[#a6c4eb] text-sm">
+                  <td colSpan={6} className="py-12 text-center text-[#a6c4eb] text-sm">
                     No data recorded yet
                   </td>
                 </tr>
@@ -192,10 +193,13 @@ export const MemberDirectory: React.FC<{ onRegistered?: () => void }> = ({ onReg
                 pagedMembers.map((member) => (
                 <tr key={member.id} className="hover:bg-[#16285a] transition-colors">
                   <td className="py-3 px-4">
-                    <p className="font-bold text-white">
+                    <button
+                      type="button"
+                      onClick={() => setSelectedMember(member)}
+                      className="font-bold text-white hover:text-[#00f0ff] transition-colors cursor-pointer text-left"
+                    >
                       {member.firstName} {member.lastName}
-                    </p>
-                    <p className="text-[10px] font-mono text-[#a6c4eb]">{member.id}</p>
+                    </button>
                   </td>
 
                   <td className="py-3 px-4 space-y-0.5">
@@ -219,6 +223,10 @@ export const MemberDirectory: React.FC<{ onRegistered?: () => void }> = ({ onReg
                         <span>{member.currentShepherdName}</span>
                       </p>
                     )}
+                  </td>
+
+                  <td className="py-3 px-4 text-[#a6c4eb]">
+                    {member.gender || 'Not specified'}
                   </td>
 
                   <td className="py-3 px-4 space-y-1">

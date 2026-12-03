@@ -175,8 +175,8 @@ export const MemberDirectory: React.FC<{ onRegistered?: () => void }> = ({ onReg
             <thead>
               <tr className="text-[11px] uppercase tracking-wider text-[#00f0ff] font-extrabold bg-[#0a122e]">
                 <th className="py-3 px-4">Name</th>
-                <th className="py-3 px-4">Contact</th>
-                <th className="py-3 px-4">Shepherd Group</th>
+                <th className="py-3 px-4">Location</th>
+                <th className="py-3 px-4">Shepherd</th>
                 <th className="py-3 px-4">Gender</th>
                 <th className="py-3 px-4">Status</th>
                 <th className="py-3 px-4 text-right">Actions</th>
@@ -202,26 +202,18 @@ export const MemberDirectory: React.FC<{ onRegistered?: () => void }> = ({ onReg
                     </button>
                   </td>
 
-                  <td className="py-3 px-4 space-y-0.5">
-                    <p className="flex items-center gap-1.5 text-slate-300">
-                      <Phone className="w-3 h-3 text-[#a6c4eb]" />
-                      <span>{formatGhanaianPhone(member.phone) || 'No phone'}</span>
-                    </p>
-                    {member.email && (
-                      <p className="flex items-center gap-1.5 text-[#a6c4eb] text-[11px]">
-                        <Mail className="w-3 h-3 text-[#a6c4eb]" />
-                        <span>{member.email}</span>
-                      </p>
-                    )}
+                  <td className="py-3 px-4">
+                    <span className="font-semibold text-slate-200">{member.city || 'Central District'}</span>
                   </td>
 
                   <td className="py-3 px-4">
-                    <p className="font-semibold text-slate-200">{member.cellGroup}</p>
-                    {member.currentShepherdName && (
-                      <p className="text-[11px] text-[#00f0ff] flex items-center gap-1 font-semibold">
+                    {member.currentShepherdName ? (
+                      <p className="text-[11px] text-[#00f0ff] flex items-center gap-1 font-semibold uppercase">
                         <Shield className="w-3 h-3" />
                         <span>{member.currentShepherdName}</span>
                       </p>
+                    ) : (
+                      <span className="text-[#a6c4eb]">Unassigned</span>
                     )}
                   </td>
 
@@ -253,34 +245,6 @@ export const MemberDirectory: React.FC<{ onRegistered?: () => void }> = ({ onReg
 
                   <td className="py-3 px-4 text-right">
                     <div className="flex items-center justify-end gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const red = redMap.get(member.id);
-                          const crit = critMap.get(member.id);
-                          const cat = crit
-                            ? 'critical'
-                            : red?.consecutiveMissedSundays === 2
-                            ? 'red_list_2'
-                            : red?.consecutiveMissedSundays === 1
-                            ? 'red_list_1'
-                            : 'custom';
-                          setOutreachMember({
-                            isOpen: true,
-                            name: `${member.firstName} ${member.lastName}`,
-                            phone: formatGhanaianPhone(member.phone),
-                            category: cat,
-                            consecutiveMissed: red ? red.consecutiveMissedSundays : crit ? crit.consecutiveMissedSundays : 0,
-                            cellGroup: member.cellGroup
-                          });
-                        }}
-                        className="px-2.5 py-1.5 bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors shadow-sm"
-                        title="Send WhatsApp or SMS outreach"
-                      >
-                        <MessageSquare className="w-3.5 h-3.5" />
-                        <span className="hidden sm:inline">WhatsApp</span>
-                      </button>
-
                       <button
                         onClick={() => setSelectedMember(member)}
                         title="View & Edit Member Profile"

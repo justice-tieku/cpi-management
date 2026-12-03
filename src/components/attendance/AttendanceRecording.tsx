@@ -568,7 +568,7 @@ export const AttendanceRecording: React.FC = () => {
                       return (
                         <tr key={member.id} className="hover:bg-[#16285a] transition-colors">
                           <td className="py-3.5 px-4 min-w-[200px]">
-                            <p className="text-sm font-semibold text-white tracking-wide">
+                            <p className="text-sm font-semibold text-white tracking-wide uppercase">
                               {member.lastName === '-' ? member.firstName : `${member.firstName} ${member.lastName}`}
                             </p>
                             <p className="text-[11px] text-[#a6c4eb] font-mono mt-0.5">{member.id}</p>
@@ -711,7 +711,7 @@ export const AttendanceRecording: React.FC = () => {
                     redListMembers.map((record) => (
                       <tr key={record.memberId} className="hover:bg-[#16285a] transition-colors">
                         <td className="py-3.5 px-4">
-                          <p className="font-bold text-white text-sm">
+                          <p className="font-bold text-white text-sm uppercase">
                             {record.memberName}
                           </p>
                           <p className="text-[10px] font-mono text-[#7b9dc7]">{record.memberId}</p>
@@ -859,7 +859,7 @@ export const AttendanceRecording: React.FC = () => {
                     criticalAbsenteeMembers.map((record) => (
                       <tr key={record.memberId} className="hover:bg-[#16285a] transition-colors">
                         <td className="py-3.5 px-4">
-                          <p className="font-bold text-white text-sm">
+                          <p className="font-bold text-white text-sm uppercase">
                             {record.memberName}
                           </p>
                           <p className="text-[10px] font-mono text-[#7b9dc7]">{record.memberId}</p>

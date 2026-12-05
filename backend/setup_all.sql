@@ -731,18 +731,16 @@ BEGIN
         new.id,
         new.email,
         COALESCE(NULLIF(new.raw_user_meta_data->>'name', ''), split_part(new.email, '@', 1)),
-        COALESCE(NULLIF(new.raw_user_meta_data->>'role', '')::public.user_role, 'shepherd'::public.user_role),
-        NULLIF(new.raw_user_meta_data->>'assigned_cell', '')
+        'shepherd'::public.user_role,
+        NULL
     )
     ON CONFLICT (email) DO UPDATE SET
-        id = EXCLUDED.id,
         name = COALESCE(EXCLUDED.name, public.profiles.name),
-        role = COALESCE(EXCLUDED.role, public.profiles.role),
-        assigned_cell = COALESCE(EXCLUDED.assigned_cell, public.profiles.assigned_cell),
-        updated_at = timezone('utc', now());
+        updated_at = timezone('utc', now())
+    WHERE public.profiles.id = EXCLUDED.id;
     RETURN NEW;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = pg_catalog, public;
 
 DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
 CREATE TRIGGER on_auth_user_created

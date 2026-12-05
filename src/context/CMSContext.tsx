@@ -59,6 +59,7 @@ interface CMSContextType {
   updateAttendance: (recordId: string, status: AttendanceStatus) => void;
   recordSundayAttendance: (memberId: string, status: AttendanceStatus, date?: string, serviceName?: string, serviceCategory?: string) => Promise<{ success: boolean; error?: string }>;
   batchSaveAttendance: (records: { memberId: string; status: AttendanceStatus; date: string }[], serviceName?: string, serviceCategory?: string) => Promise<{ success: boolean; error?: string; count?: number }>;
+  clearAttendanceSession: (date: string, serviceName: string, serviceCategory: string, memberIds: string[]) => Promise<{ success: boolean; error?: string; count?: number }>;
   sundayAbsenceReports: SundayAbsenceReport[];
   visibleSundayAbsenceReports: SundayAbsenceReport[];
   redListMembers: SundayAbsenceReport[];
@@ -1879,6 +1880,66 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return { success: true, count: payload.length };
   };
 
+  const clearAttendanceSession = async (
+    date: string,
+    serviceName: string,
+    serviceCategory: string,
+    memberIds: string[]
+  ): Promise<{ success: boolean; error?: string; count?: number }> => {
+    if (!date || !serviceName || !['sunday', 'midweek', 'vigil'].includes(serviceCategory)) {
+      return { success: false, error: 'Select a valid service date and session to clear.' };
+    }
+
+    const uniqueMemberIds = Array.from(new Set(memberIds));
+    if (uniqueMemberIds.length === 0) {
+      return { success: false, error: 'There are no attendance records to clear.' };
+    }
+
+    if (
+      currentUser.role !== 'pastor' &&
+      uniqueMemberIds.some((memberId) => !visibleMembers.some((member) => member.id === memberId))
+    ) {
+      return { success: false, error: 'You can only clear attendance for members in your assigned cell.' };
+    }
+
+    const memberIdSet = new Set(uniqueMemberIds);
+    const targetRecordIds = attendanceRecords
+      .filter((record) =>
+        memberIdSet.has(record.memberId) &&
+        isSameAttendanceSession(record, { serviceDate: date, serviceName, serviceCategory })
+      )
+      .map((record) => record.id);
+
+    if (targetRecordIds.length === 0) {
+      return { success: true, count: 0 };
+    }
+
+    if (isSupabaseConfigured) {
+      try {
+        const { data, error } = await (supabase.from('attendance_records') as any)
+          .delete()
+          .in('id', targetRecordIds)
+          .select('id');
+
+        if (error) {
+          console.error('[Supabase clearAttendanceSession] Error:', error);
+          return { success: false, error: mapError(error).message };
+        }
+
+        const deletedIds = new Set((data || []).map((record: { id: string }) => record.id));
+        setAttendanceRecords((prev) => prev.filter((record) => !deletedIds.has(record.id)));
+        return { success: true, count: deletedIds.size };
+      } catch (error: any) {
+        console.error('[Supabase clearAttendanceSession] Catch:', error);
+        return { success: false, error: mapError(error).message };
+      }
+    }
+
+    const targetIdSet = new Set(targetRecordIds);
+    setAttendanceRecords((prev) => prev.filter((record) => !targetIdSet.has(record.id)));
+    return { success: true, count: targetRecordIds.length };
+  };
+
   // Dynamically calculate Sunday streaks comparing all Sunday services
   const sundayAbsenceReports: SundayAbsenceReport[] = React.useMemo(() => {
     const sundayRecords = attendanceRecords.filter(
@@ -2244,6 +2305,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         updateAttendance,
         recordSundayAttendance,
         batchSaveAttendance,
+        clearAttendanceSession,
         sundayAbsenceReports,
         visibleSundayAbsenceReports,
         redListMembers,

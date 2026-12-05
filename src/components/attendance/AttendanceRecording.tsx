@@ -17,7 +17,8 @@ import {
   RotateCcw,
   RefreshCw,
   AlertCircle,
-  MessageSquare
+  MessageSquare,
+  Trash2
 } from 'lucide-react';
 import { useCMS } from '../../context/CMSContext';
 import { DirectOutreachModal } from '../common/DirectOutreachModal';
@@ -33,6 +34,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
     visibleMembers,
     visibleAttendance,
     batchSaveAttendance,
+    clearAttendanceSession,
     redListMembers,
     criticalAbsenteeMembers
   } = useCMS();
@@ -50,6 +52,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
   const [searchTerm, setSearchTerm] = useState('');
   const [cellFilter, setCellFilter] = useState('all');
   const [isSaving, setIsSaving] = useState(false);
+  const [isClearing, setIsClearing] = useState(false);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [saveNotice, setSaveNotice] = useState<{ message: string; isError: boolean } | null>(null);
   const [outreachTarget, setOutreachTarget] = useState<{
@@ -188,6 +191,41 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
     return matchesSearch && matchesCell;
   });
 
+  const clearableSessionRecords = selectedSessionRecords.filter((record) =>
+    cellFilter === 'all' ||
+    visibleMembers.some((member) => member.id === record.memberId && member.cellGroup === cellFilter)
+  );
+
+  const handleClearSession = async () => {
+    if (clearableSessionRecords.length === 0) return;
+    const discardDraft = hasUnsavedChanges ? ' Unsaved checkbox changes will also be discarded.' : '';
+    const confirmed = window.confirm(
+      `Permanently clear ${clearableSessionRecords.length} saved attendance mark(s) for ${serviceName} on ${serviceDate}?${discardDraft} This cannot be undone.`
+    );
+    if (!confirmed) return;
+
+    setIsClearing(true);
+    setSaveNotice(null);
+    const result = await clearAttendanceSession(
+      serviceDate,
+      serviceName,
+      serviceCategory,
+      Array.from(new Set(clearableSessionRecords.map((record) => record.memberId)))
+    );
+    setIsClearing(false);
+
+    if (result.success && (result.count || 0) > 0) {
+      setHasUnsavedChanges(false);
+      setSaveNotice({ message: `Cleared ${result.count} saved attendance mark(s).`, isError: false });
+    } else {
+      setSaveNotice({
+        message: result.error || 'No saved attendance marks were removed. Refresh and try again.',
+        isError: true
+      });
+    }
+    setTimeout(() => setSaveNotice(null), 4000);
+  };
+
   // Calculate metrics
   const totalCount = displayedMembers.length;
   const presentCount = displayedMembers.filter(
@@ -315,7 +353,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
           </button>
           <button
             onClick={handleSave}
-            disabled={isSaving}
+            disabled={isSaving || isClearing}
             className="rounded-lg px-4 py-2 bg-[#00f0ff] hover:bg-[#3bf2ff] text-[#070c1e] text-xs font-semibold flex items-center gap-2 cursor-pointer transition-colors shadow-md shadow-black/40 disabled:opacity-50"
           >
             {isSaving ? (
@@ -323,8 +361,19 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
             ) : (
               <Save className="w-3.5 h-3.5" />
             )}
-            <span>{isSaving ? 'Saving Roster...' : selectedSessionRecords.length > 0 ? (hasUnsavedChanges ? 'Update Attendance *' : 'Update Attendance') : hasUnsavedChanges ? 'Save Attendance *' : 'Save Attendance'}</span>
+            <span>{isSaving ? 'Saving Roster...' : isClearing ? 'Clearing...' : selectedSessionRecords.length > 0 ? (hasUnsavedChanges ? 'Update Attendance *' : 'Update Attendance') : hasUnsavedChanges ? 'Save Attendance *' : 'Save Attendance'}</span>
           </button>
+          {clearableSessionRecords.length > 0 && (
+            <button
+              type="button"
+              onClick={() => void handleClearSession()}
+              disabled={isSaving || isClearing}
+              className="flex items-center gap-2 rounded-lg border border-[#ff6b8b]/30 bg-[#38141e] px-3 py-2 text-xs font-semibold text-[#ff9caf] hover:bg-[#57202e] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <Trash2 className="h-4 w-4" />
+              {isClearing ? 'Clearing…' : 'Clear session'}
+            </button>
+          )}
         </div>
       </div>
 
@@ -523,8 +572,8 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
             </div>
             <p className="w-full text-xs text-[#a6c4eb]" role="status">
               {selectedSessionRecords.length > 0
-                ? `Editing saved attendance for ${serviceDate} · ${serviceName}.`
-                : 'No saved attendance for this date and service yet.'}
+                ? `Editing saved attendance for ${serviceDate} · ${serviceName}. Change the marks and choose Update Attendance.`
+                : `No saved attendance for ${serviceDate} · ${serviceName}.`}
             </p>
           </div>
 

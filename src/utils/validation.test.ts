@@ -2,8 +2,22 @@ import { validatePhone, formatPhone, validateAmount, validateCount, validateEmai
 import { getPpitAbsenceStreaks, getPpitMobileError, getPpitRosterMembers } from './ppit.ts';
 import { getGenderSummary } from './gender.ts';
 import { getConsecutiveSundayAttendance, isSundayDate } from './visitorAttendance.ts';
+import { isSameAttendanceSession } from './attendance.ts';
 
 const assert = (cond: boolean, msg: string) => { if (!cond) throw new Error(msg); };
+
+assert(isSameAttendanceSession(
+  { serviceDate: '2026-03-15', serviceName: 'Sunday Service', serviceCategory: 'sunday' },
+  { serviceDate: '2026-03-15', serviceName: 'Sunday Service', serviceCategory: 'sunday' }
+), 'attendance session identity matches date, name, and category');
+assert(!isSameAttendanceSession(
+  { serviceDate: '2026-03-15', serviceName: 'Sunday Service', serviceCategory: 'sunday' },
+  { serviceDate: '2026-03-15', serviceName: 'Wednesday Midweek', serviceCategory: 'midweek' }
+), 'attendance session identity keeps different services separate');
+assert(isSameAttendanceSession(
+  { serviceDate: '2026-03-15', serviceName: 'Sunday Service' },
+  { serviceDate: '2026-03-15', serviceName: 'Sunday Service', serviceCategory: 'sunday' }
+), 'attendance session identity treats older records without a category as Sunday');
 
 // Phone tests
 assert(validatePhone('0245683836') === null, 'valid 10 digit');

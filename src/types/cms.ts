@@ -94,6 +94,7 @@ export interface AttendanceRecord {
   id: string;
   serviceId: string;
   serviceName: string;
+  serviceCategory?: string;
   serviceDate: string;
   memberId: string;
   memberName: string;

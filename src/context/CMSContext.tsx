@@ -26,6 +26,7 @@ import { getStoredSession } from '../utils/session';
 import { normalizeDate } from '../utils/date';
 import { mapError } from '../utils/errors';
 import { getConsecutiveSundayAttendance, isSundayDate } from '../utils/visitorAttendance';
+import { isSameAttendanceSession } from '../utils/attendance';
 
 export interface CMSNotification {
   id: string;
@@ -243,6 +244,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               id: a.id,
               serviceId: a.service_id,
               serviceName: a.service_name,
+              serviceCategory: a.service_category || 'sunday',
               serviceDate: a.service_date,
               memberId: a.member_id,
               memberName: a.member_name,
@@ -1669,7 +1671,13 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     let targetRecordId = `ATT-${date.replace(/-/g, '')}-${Date.now().toString().slice(-4)}`;
     const existing = attendanceRecords.find(
-      (r) => r.memberId === memberId && r.serviceDate === date
+      (r) =>
+        r.memberId === memberId &&
+        isSameAttendanceSession(r, {
+          serviceDate: date,
+          serviceName: serviceName || 'Sunday 1st Service — Communion',
+          serviceCategory: serviceCategory || 'sunday'
+        })
     );
     if (existing) {
       targetRecordId = existing.id;
@@ -1704,7 +1712,13 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     setAttendanceRecords((prev) => {
       const existingIdx = prev.findIndex(
-        (r) => r.memberId === memberId && r.serviceDate === date
+        (r) =>
+          r.memberId === memberId &&
+          isSameAttendanceSession(r, {
+            serviceDate: date,
+            serviceName: serviceName || 'Sunday 1st Service — Communion',
+            serviceCategory: serviceCategory || 'sunday'
+          })
       );
 
       if (existingIdx >= 0) {
@@ -1721,7 +1735,8 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const newRecord: AttendanceRecord = {
         id: targetRecordId,
         serviceId: 'SRV-SUN-04',
-        serviceName: 'Sunday 1st Service — Communion',
+        serviceName: serviceName || 'Sunday 1st Service — Communion',
+        serviceCategory: serviceCategory || 'sunday',
         serviceDate: date,
         memberId: member.id,
         memberName: `${member.firstName} ${member.lastName}`,
@@ -1772,8 +1787,11 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const existing = attendanceRecords.find(
         (a) =>
           a.memberId === rec.memberId &&
-          a.serviceDate === rec.date &&
-          a.serviceName === resolvedServiceName
+          isSameAttendanceSession(a, {
+            serviceDate: rec.date,
+            serviceName: resolvedServiceName,
+            serviceCategory: resolvedCategory
+          })
       );
       const id = existing?.id || `ATT-${rec.date.replace(/-/g, '')}-${resolvedCategory}-${rec.memberId}`;
 
@@ -1833,11 +1851,12 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setAttendanceRecords((prev) => {
       const updated = [...prev];
       payload.forEach((p) => {
-        const idx = updated.findIndex((r) => r.memberId === p.member_id && r.serviceDate === p.service_date);
+        const idx = updated.findIndex((r) => r.id === p.id);
         const localRec: AttendanceRecord = {
           id: p.id,
           serviceId: undefined,
           serviceName: p.service_name,
+          serviceCategory: resolvedCategory,
           serviceDate: p.service_date,
           memberId: p.member_id,
           memberName: p.member_name,

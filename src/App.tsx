@@ -6,7 +6,6 @@ import { Navbar } from './components/layout/Navbar';
 import { ExecutiveDashboard } from './components/dashboard/ExecutiveDashboard';
 import { ShepherdDashboard } from './components/dashboard/ShepherdDashboard';
 import { MemberDirectory } from './components/members/MemberDirectory';
-import { AttendanceRecording } from './components/attendance/AttendanceRecording';
 import { ShepherdWorkspace } from './components/shepherds/ShepherdWorkspace';
 import { ShepherdAssignmentManagement } from './components/assignments/ShepherdAssignmentManagement';
 import { FirstTimersTracking } from './components/visitors/FirstTimersTracking';
@@ -191,8 +190,8 @@ const CMSApp: React.FC = () => {
       subtitle: 'Shepherd assignments & flocks'
     },
     attendance: {
-      title: 'Attendance & Red List',
-      subtitle: isPastor ? 'Sunday service roll & Red List' : 'Sunday attendance & Red List'
+      title: isPastor ? 'Members' : 'My Flock Members',
+      subtitle: 'Attendance & Red List'
     },
     'first-timers': {
       title: 'First Timers & Visitors',
@@ -249,7 +248,7 @@ const CMSApp: React.FC = () => {
           title={currentMeta.title}
           subtitle={currentMeta.subtitle}
           onOpenAddPerson={() => setIsAddPersonOpen(true)}
-          showAddPerson={activeScreen === 'members' || activeScreen === 'first-timers'}
+          showAddPerson={activeScreen === 'first-timers'}
           onToggleMobileMenu={() => setIsMobileNavOpen((prev) => !prev)}
         />
 
@@ -261,7 +260,7 @@ const CMSApp: React.FC = () => {
           {activeScreen === 'dashboard' && (isPastor ? <ExecutiveDashboard onNavigate={setActiveScreen} /> : <ShepherdDashboard onNavigate={setActiveScreen} />)}
           {activeScreen === 'members' && <MemberDirectory onRegistered={() => setActiveScreen('first-timers')} />}
           {activeScreen === 'shepherds' && <ShepherdAssignmentManagement />}
-          {activeScreen === 'attendance' && <AttendanceRecording />}
+          {activeScreen === 'attendance' && <MemberDirectory initialTab="attendance" onRegistered={() => setActiveScreen('first-timers')} />}
           {activeScreen === 'first-timers' && <FirstTimersTracking />}
           {activeScreen === 'care' && <ShepherdWorkspace />}
           {activeScreen === 'cell-meetings' && <CellMeetingsView />}

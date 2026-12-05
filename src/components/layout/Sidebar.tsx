@@ -3,7 +3,6 @@ import {
   LayoutDashboard,
   Users,
   UserCheck,
-  CalendarCheck,
   UserPlus,
   FileBarChart2,
   LogOut,
@@ -48,7 +47,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   mobileOpen = false,
   onMobileClose
 }) => {
-  const { currentUser, visibleMembers, visibleTasks, visibleMessages, redListMembers } = useCMS();
+  const { currentUser, visibleMembers, visibleTasks, visibleMessages } = useCMS();
   const isPastor = currentUser.role === 'pastor';
   // Simple, direct navigation names as requested
   const navItems = [
@@ -70,13 +69,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
       label: 'Shepherds',
       icon: UserCheck,
       roles: ['pastor']
-    },
-    {
-      id: 'attendance' as ActiveScreen,
-      label: 'Attendance',
-      icon: CalendarCheck,
-      badge: redListMembers.length > 0 ? `Red: ${redListMembers.length}` : undefined,
-      roles: ['pastor', 'shepherd']
     },
     ...(isPastor || currentUser.role === 'shepherd' ? [{
       id: 'ppit' as ActiveScreen,
@@ -191,7 +183,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
           {filteredItems.map((item) => {
             const Icon = item.icon;
-            const isActive = activeScreen === item.id;
+            const isActive = item.id === 'members'
+              ? activeScreen === 'members' || activeScreen === 'attendance'
+              : activeScreen === item.id;
             return (
               <button
                 key={item.id}

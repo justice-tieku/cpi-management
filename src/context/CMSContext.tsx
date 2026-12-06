@@ -77,6 +77,8 @@ interface CMSContextType {
   visitorAttendanceRecords: VisitorAttendanceRecord[];
   recordVisitorAttendance: (visitorId: string, date: string, status: 'Present' | 'Absent') => Promise<{ success: boolean; error?: string }>;
   registerVisitor: (data: Omit<VisitorRecord, 'id' | 'contactAttempts' | 'linkedMemberId'>, linkedMemberId?: string) => Promise<{ success: boolean; error?: string; visitor?: VisitorRecord }>;
+  updateVisitor: (visitorId: string, updates: Partial<VisitorRecord>) => Promise<{ success: boolean; error?: string }>;
+  deleteVisitor: (visitorId: string) => Promise<{ success: boolean; error?: string }>;
   shepherdReports: ShepherdReport[];
   submitReport: (reportId: string, narrative: string) => Promise<{ success: boolean; error?: string }>;
   approveReport: (reportId: string) => void;
@@ -923,7 +925,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       phone: formattedPhone,
       email: newMemData.email?.trim() || '',
       dateOfBirth: normalizedDob || undefined,
-      status: 'Pending Verification',
+      status: newMemData.status || 'Active',
       id: newId,
       registeredAt: new Date().toISOString().split('T')[0],
       registeredBy: currentUser.name || 'Senior Pastor'
@@ -975,28 +977,6 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
     }
 
-    const visitorResult = await registerVisitor({
-      name: `${newMember.firstName} ${newMember.lastName}`.trim(),
-      phone: newMember.phone,
-      email: newMember.email,
-      visitDate: newMember.registeredAt,
-      serviceAttended: 'Sunday Service',
-      assignedShepherdId: newMember.currentShepherdId,
-      assignedShepherdName: newMember.currentShepherdName,
-      journeyStage: 'First Visit',
-      notes: newMember.generalNotes || ''
-    }, newMember.id);
-    if (!visitorResult.success) {
-      if (isSupabaseConfigured) {
-        const { error: rollbackError } = await supabase.from('members').delete().eq('id', newMember.id);
-        if (rollbackError) {
-          console.error('[Supabase registerMember] Could not roll back member after visitor tracking failed:', rollbackError);
-          return { success: false, error: `Member saved, but visitor tracking failed and the member could not be rolled back: ${visitorResult.error}` };
-        }
-      }
-      return { success: false, error: visitorResult.error || 'Unable to add this person to visitor follow-up.' };
-    }
-
     setMembers((prev) => [newMember, ...prev]);
 
     setAuditLogs((prev) => [
@@ -1045,59 +1025,10 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       notes: data.notes || ''
     };
 
-    const nameParts = newVisitor.name.split(' ');
-    const firstName = nameParts[0] || '';
-    const lastName = nameParts.slice(1).join(' ') || '—';
-    const maxMemberNumber = members.reduce((max, member) => {
-      const match = member.id.match(/CPI-M-(\d+)/);
-      return match ? Math.max(max, Number(match[1])) : max;
-    }, 1032);
-    let guestMemberId = linkedMemberId || `CPI-M-${maxMemberNumber + 1}`;
-    while (!linkedMemberId && members.some((member) => member.id === guestMemberId)) {
-      guestMemberId = `CPI-M-${Number(guestMemberId.slice(6)) + 1}`;
-    }
-    const guestMember: Member | undefined = linkedMemberId ? undefined : {
-      id: guestMemberId,
-      firstName,
-      lastName,
-      phone: formattedPhone,
-      email: newVisitor.email,
-      city: 'Central District',
-      status: 'Pending Verification',
-      spiritualStage: 'New Convert',
-      cellGroup: newVisitor.assignedShepherdName ? `${newVisitor.assignedShepherdName}'s Group` : 'First-Timers Care',
-      currentShepherdId: newVisitor.assignedShepherdId,
-      currentShepherdName: newVisitor.assignedShepherdName,
-      registeredAt: newVisitor.visitDate,
-      registeredBy: currentUser.name || 'Senior Pastor',
-      generalNotes: `First-time guest. Invited by: ${newVisitor.invitedBy || 'Walk-in'}. ${newVisitor.notes || ''}`
-    };
-
     if (isSupabaseConfigured) {
       try {
         // Resolve shepherd UUID — column is nullable so null is acceptable
         const shepherdUuid = getProfileUUID(newVisitor.assignedShepherdId) ?? null;
-
-        if (guestMember) {
-          const memberPayload = {
-            id: guestMember.id,
-            first_name: guestMember.firstName,
-            last_name: guestMember.lastName,
-            phone: guestMember.phone,
-            email: guestMember.email || null,
-            city: guestMember.city,
-            status: guestMember.status,
-            spiritual_stage: guestMember.spiritualStage,
-            cell_group: guestMember.cellGroup,
-            current_shepherd_id: shepherdUuid,
-            current_shepherd_name: guestMember.currentShepherdName || null,
-            registered_at: guestMember.registeredAt,
-            registered_by: guestMember.registeredBy,
-            general_notes: guestMember.generalNotes || null
-          };
-          const { error: memberError } = await (supabase.from('members') as any).insert(memberPayload);
-          if (memberError) return { success: false, error: mapError(memberError).message };
-        }
 
         const visitorPayload: Record<string, any> = {
           id: newId,
@@ -1109,7 +1040,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           invited_by: newVisitor.invitedBy || null,
           assigned_shepherd_id: shepherdUuid,
           assigned_shepherd_name: newVisitor.assignedShepherdName || null,
-          linked_member_id: guestMemberId,
+          linked_member_id: linkedMemberId || null,
           journey_stage: newVisitor.journeyStage,
           contact_attempts: 0,
           notes: newVisitor.notes || null
@@ -1126,36 +1057,139 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         }
 
         if (error) {
-          if (guestMember) {
-            const { error: rollbackError } = await supabase.from('members').delete().eq('id', guestMember.id);
-            if (rollbackError) {
-              console.error('[Supabase registerVisitor] Could not roll back pending member after visitor insert failed:', rollbackError);
-              return { success: false, error: `Visitor registration failed and the pending member could not be rolled back: ${mapError(error).message}` };
-            }
-          }
           console.error('[Supabase registerVisitor] Error:', error);
           return { success: false, error: mapError(error).message };
         }
       } catch (err: any) {
-        if (guestMember) {
-          const { error: rollbackError } = await supabase.from('members').delete().eq('id', guestMember.id);
-          if (rollbackError) {
-            console.error('[Supabase registerVisitor] Could not roll back pending member after visitor registration failed:', rollbackError);
-            return {
-              success: false,
-              error: `Visitor registration failed and the pending member could not be rolled back: ${mapError(err).message}`
-            };
-          }
-        }
         console.error('[Supabase registerVisitor] Catch:', err);
         return { success: false, error: mapError(err).message };
       }
     }
 
     setVisitors((prev) => [newVisitor, ...prev]);
-    if (guestMember) setMembers((prev) => [guestMember, ...prev]);
 
     return { success: true, visitor: newVisitor };
+  };
+
+  const updateVisitor = async (
+    visitorId: string,
+    updates: Partial<VisitorRecord>
+  ): Promise<{ success: boolean; error?: string }> => {
+    const existing = visitors.find((v) => v.id === visitorId);
+    if (!existing) {
+      return { success: false, error: 'Visitor record not found.' };
+    }
+
+    const updatedName = updates.name !== undefined ? updates.name.trim() : existing.name;
+    const updatedPhone = updates.phone !== undefined ? formatPhone(updates.phone.trim()) : existing.phone;
+    if (!updatedName || !updatedPhone) {
+      return { success: false, error: 'Name and telephone are required.' };
+    }
+
+    const updatedVisitDate = updates.visitDate !== undefined
+      ? normalizeDate(updates.visitDate) || existing.visitDate
+      : existing.visitDate;
+
+    const merged: VisitorRecord = {
+      ...existing,
+      ...updates,
+      name: updatedName,
+      phone: updatedPhone,
+      email: updates.email !== undefined ? updates.email.trim() : existing.email,
+      visitDate: updatedVisitDate,
+      notes: updates.notes !== undefined ? updates.notes.trim() : existing.notes
+    };
+
+    if (isSupabaseConfigured) {
+      try {
+        const shepherdUuid = getProfileUUID(merged.assignedShepherdId) ?? null;
+        const dbPayload: Record<string, any> = {
+          name: merged.name,
+          phone: merged.phone,
+          email: merged.email || null,
+          visit_date: merged.visitDate,
+          service_attended: merged.serviceAttended,
+          invited_by: merged.invitedBy || null,
+          assigned_shepherd_id: shepherdUuid,
+          assigned_shepherd_name: merged.assignedShepherdName || null,
+          journey_stage: merged.journeyStage,
+          contact_attempts: merged.contactAttempts,
+          notes: merged.notes || null
+        };
+
+        const { error } = await (supabase.from('visitors') as any)
+          .update(dbPayload)
+          .eq('id', visitorId);
+
+        if (error) {
+          console.error('[Supabase updateVisitor] Error:', error);
+          return { success: false, error: mapError(error).message };
+        }
+      } catch (err: any) {
+        console.error('[Supabase updateVisitor] Catch:', err);
+        return { success: false, error: mapError(err).message };
+      }
+    }
+
+    setVisitors((prev) => prev.map((v) => (v.id === visitorId ? merged : v)));
+
+    setAuditLogs((prev) => [
+      {
+        id: `LOG-${Date.now()}`,
+        timestamp: new Date().toISOString().replace('T', ' ').slice(0, 19),
+        actorName: currentUser.name,
+        actorRole: currentUser.role,
+        action: 'UPDATE_VISITOR',
+        entityType: 'Visitor',
+        entityId: visitorId,
+        details: `Updated visitor profile for ${merged.name}`
+      },
+      ...prev
+    ]);
+
+    return { success: true };
+  };
+
+  const deleteVisitor = async (visitorId: string): Promise<{ success: boolean; error?: string }> => {
+    const existing = visitors.find((v) => v.id === visitorId);
+    if (!existing) {
+      return { success: false, error: 'Visitor record not found.' };
+    }
+
+    if (isSupabaseConfigured) {
+      try {
+        const { error } = await (supabase.from('visitors') as any)
+          .delete()
+          .eq('id', visitorId);
+
+        if (error) {
+          console.error('[Supabase deleteVisitor] Error:', error);
+          return { success: false, error: mapError(error).message };
+        }
+      } catch (err: any) {
+        console.error('[Supabase deleteVisitor] Catch:', err);
+        return { success: false, error: mapError(err).message };
+      }
+    }
+
+    setVisitors((prev) => prev.filter((v) => v.id !== visitorId));
+    setVisitorAttendanceRecords((prev) => prev.filter((r) => r.visitorId !== visitorId));
+
+    setAuditLogs((prev) => [
+      {
+        id: `LOG-${Date.now()}`,
+        timestamp: new Date().toISOString().replace('T', ' ').slice(0, 19),
+        actorName: currentUser.name,
+        actorRole: currentUser.role,
+        action: 'DELETE_VISITOR',
+        entityType: 'Visitor',
+        entityId: visitorId,
+        details: `Deleted visitor record for ${existing.name}`
+      },
+      ...prev
+    ]);
+
+    return { success: true };
   };
 
   const recordVisitorAttendance = async (
@@ -2322,6 +2356,8 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         visitors,
         visibleVisitors,
         registerVisitor,
+        updateVisitor,
+        deleteVisitor,
         visitorAttendanceRecords,
         recordVisitorAttendance,
         shepherdReports,

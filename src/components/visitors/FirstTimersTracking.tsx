@@ -12,23 +12,41 @@ import {
   Search,
   Shield,
   MessageSquare,
-  Sparkles
+  Pencil,
+  Trash2,
+  X
 } from 'lucide-react';
 import { useCMS } from '../../context/CMSContext';
-import { VisitorAttendanceRecord, VisitorJourney, VisitorRecord } from '../../types/cms';
+import { VisitorJourney, VisitorRecord } from '../../types/cms';
 import { AddPersonModal } from '../common/AddPersonModal';
 import { DirectOutreachModal } from '../common/DirectOutreachModal';
 import { formatGhanaianPhone, getCleanDialPhone } from '../../utils/phone';
+import { validateEmail, validateName, validatePhone, formatPhone } from '../../utils/validation';
 import { getConsecutiveSundayAttendance, getRecentSunday, isSundayDate } from '../../utils/visitorAttendance';
 
 export const FirstTimersTracking: React.FC = () => {
-  const { visibleVisitors, visitorAttendanceRecords, recordVisitorAttendance } = useCMS();
+  const { visibleVisitors, shepherds, visitorAttendanceRecords, recordVisitorAttendance, updateVisitor, deleteVisitor } = useCMS();
   const [searchTerm, setSearchTerm] = useState('');
   const [filterStage, setFilterStage] = useState('all');
   const [attendanceDate, setAttendanceDate] = useState(getRecentSunday);
   const [savingVisitorId, setSavingVisitorId] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [feedback, setFeedback] = useState<string | null>(null);
+  const [feedback, setFeedback] = useState<{ message: string; isError: boolean } | null>(null);
+  const [editingVisitor, setEditingVisitor] = useState<VisitorRecord | null>(null);
+  const [editForm, setEditForm] = useState({
+    name: '',
+    phone: '',
+    email: '',
+    visitDate: '',
+    serviceAttended: 'Sunday Service',
+    invitedBy: '',
+    assignedShepherdId: '',
+    journeyStage: 'First Visit' as VisitorJourney,
+    notes: ''
+  });
+  const [editError, setEditError] = useState('');
+  const [isSavingEdit, setIsSavingEdit] = useState(false);
+  const [deletingVisitorId, setDeletingVisitorId] = useState('');
   const [outreachGuest, setOutreachGuest] = useState<{
     isOpen: boolean;
     name: string;
@@ -57,29 +75,103 @@ export const FirstTimersTracking: React.FC = () => {
     'Joined/Registered'
   ];
 
-  const handleLogContact = (visitorId: string, name: string) => {
-    setVisitorsList((prev) =>
-      prev.map((v) =>
-        v.id === visitorId ? { ...v, contactAttempts: v.contactAttempts + 1 } : v
-      )
-    );
-    setFeedback(`Logged contact attempt for ${name}.`);
+  const handleLogContact = async (visitor: VisitorRecord) => {
+    const nextAttempts = visitor.contactAttempts + 1;
+    const res = await updateVisitor(visitor.id, { contactAttempts: nextAttempts });
+    if (res.success) {
+      setFeedback({ message: `Logged contact attempt for ${visitor.name}.`, isError: false });
+    } else {
+      setFeedback({ message: res.error || 'Unable to log contact attempt.', isError: true });
+    }
     setTimeout(() => setFeedback(null), 2500);
   };
 
-  const handleAdvanceStage = (visitorId: string, name: string) => {
-    setVisitorsList((prev) =>
-      prev.map((v) => {
-        if (v.id === visitorId) {
-          const currentIndex = journeySteps.indexOf(v.journeyStage);
-          const nextIndex = Math.min(currentIndex + 1, journeySteps.length - 1);
-          return { ...v, journeyStage: journeySteps[nextIndex] };
-        }
-        return v;
-      })
-    );
-    setFeedback(`Advanced journey stage for ${name}.`);
+  const handleAdvanceStage = async (visitor: VisitorRecord) => {
+    const currentIndex = journeySteps.indexOf(visitor.journeyStage);
+    const nextIndex = Math.min(currentIndex + 1, journeySteps.length - 1);
+    const nextStage = journeySteps[nextIndex];
+    const res = await updateVisitor(visitor.id, { journeyStage: nextStage });
+    if (res.success) {
+      setFeedback({ message: `Advanced ${visitor.name} to ${nextStage}.`, isError: false });
+    } else {
+      setFeedback({ message: res.error || 'Unable to advance stage.', isError: true });
+    }
     setTimeout(() => setFeedback(null), 2500);
+  };
+
+  const openEditModal = (visitor: VisitorRecord) => {
+    setEditingVisitor(visitor);
+    setEditForm({
+      name: visitor.name,
+      phone: formatGhanaianPhone(visitor.phone),
+      email: visitor.email || '',
+      visitDate: visitor.visitDate,
+      serviceAttended: visitor.serviceAttended || 'Sunday Service',
+      invitedBy: visitor.invitedBy || '',
+      assignedShepherdId: visitor.assignedShepherdId || '',
+      journeyStage: visitor.journeyStage,
+      notes: visitor.notes || ''
+    });
+    setEditError('');
+  };
+
+  const handleSaveEdit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingVisitor) return;
+
+    const errors: string[] = [];
+    const nameErr = validateName(editForm.name.trim(), 'Full name');
+    if (nameErr) errors.push(nameErr);
+    const phoneErr = validatePhone(editForm.phone);
+    if (phoneErr) errors.push(phoneErr);
+    if (editForm.email.trim()) {
+      const emailErr = validateEmail(editForm.email.trim());
+      if (emailErr) errors.push(emailErr);
+    }
+    if (errors.length > 0) {
+      setEditError(errors.join(' '));
+      return;
+    }
+
+    setIsSavingEdit(true);
+    setEditError('');
+    const selectedShepherd = shepherds.find((s) => s.id === editForm.assignedShepherdId);
+
+    const res = await updateVisitor(editingVisitor.id, {
+      name: editForm.name.trim(),
+      phone: formatPhone(editForm.phone),
+      email: editForm.email.trim(),
+      visitDate: editForm.visitDate,
+      serviceAttended: editForm.serviceAttended.trim() || 'Sunday Service',
+      invitedBy: editForm.invitedBy.trim(),
+      assignedShepherdId: selectedShepherd?.id || undefined,
+      assignedShepherdName: selectedShepherd?.name || undefined,
+      journeyStage: editForm.journeyStage,
+      notes: editForm.notes.trim()
+    });
+
+    setIsSavingEdit(false);
+    if (!res.success) {
+      setEditError(res.error || 'Unable to update visitor details.');
+      return;
+    }
+
+    setEditingVisitor(null);
+    setFeedback({ message: `Updated details for ${editForm.name.trim()}.`, isError: false });
+    setTimeout(() => setFeedback(null), 3000);
+  };
+
+  const handleDeleteVisitor = async (visitor: VisitorRecord) => {
+    if (!window.confirm(`Delete ${visitor.name} from First Timers & Visitors? This cannot be undone.`)) return;
+    setDeletingVisitorId(visitor.id);
+    const res = await deleteVisitor(visitor.id);
+    setDeletingVisitorId('');
+    if (res.success) {
+      setFeedback({ message: `${visitor.name} removed from First Timers & Visitors.`, isError: false });
+    } else {
+      setFeedback({ message: res.error || 'Unable to delete visitor.', isError: true });
+    }
+    setTimeout(() => setFeedback(null), 3000);
   };
 
   const handleVisitorAttendance = async (visitor: VisitorRecord, status: 'Present' | 'Absent') => {
@@ -88,15 +180,18 @@ export const FirstTimersTracking: React.FC = () => {
     const result = await recordVisitorAttendance(visitor.id, attendanceDate, status);
     setSavingVisitorId('');
     if (!result.success) {
-      setFeedback(result.error || 'Unable to save attendance.');
+      setFeedback({ message: result.error || 'Unable to save attendance.', isError: true });
       return;
     }
-    setFeedback(status === 'Present' && getConsecutiveSundayAttendance([
-      ...visitorAttendanceRecords.filter((record) => !(record.visitorId === visitor.id && record.attendanceDate === attendanceDate)),
-      { id: '', visitorId: visitor.id, attendanceDate, status }
-    ], visitor.id) >= 3
-      ? `${visitor.name} has been moved to the church attendance list.`
-      : `${visitor.name} marked ${status.toLowerCase()} for ${attendanceDate}.`);
+    setFeedback({
+      message: status === 'Present' && getConsecutiveSundayAttendance([
+        ...visitorAttendanceRecords.filter((record) => !(record.visitorId === visitor.id && record.attendanceDate === attendanceDate)),
+        { id: '', visitorId: visitor.id, attendanceDate, status }
+      ], visitor.id) >= 3
+        ? `${visitor.name} has been moved to the church attendance list.`
+        : `${visitor.name} marked ${status.toLowerCase()} for ${attendanceDate}.`,
+      isError: false
+    });
   };
 
   const filteredVisitors = visitorsList.filter((v) => {
@@ -132,9 +227,11 @@ export const FirstTimersTracking: React.FC = () => {
       </div>
 
       {feedback && (
-        <div className="p-3.5 bg-emerald-950/40 text-emerald-300 text-xs font-semibold flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-          <span>{feedback}</span>
+        <div className={`p-3.5 text-xs font-semibold flex items-center gap-2 ${
+          feedback.isError ? 'bg-[#38141e] text-[#ff9caf]' : 'bg-emerald-950/40 text-emerald-300'
+        }`}>
+          <CheckCircle2 className={`w-4 h-4 shrink-0 ${feedback.isError ? 'text-[#ff9caf]' : 'text-emerald-400'}`} />
+          <span>{feedback.message}</span>
         </div>
       )}
 
@@ -294,7 +391,26 @@ export const FirstTimersTracking: React.FC = () => {
                 )}
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => openEditModal(v)}
+                  className="px-3 py-1.5 bg-[#16285a] hover:bg-[#203a7a] text-[#00f0ff] text-xs font-semibold cursor-pointer transition-colors flex items-center gap-1"
+                  title="Edit visitor details"
+                >
+                  <Pencil className="w-3.5 h-3.5" />
+                  <span>Edit</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={deletingVisitorId === v.id}
+                  onClick={() => void handleDeleteVisitor(v)}
+                  className="px-3 py-1.5 bg-[#38141e] hover:bg-[#57202e] text-[#ff9caf] text-xs font-semibold cursor-pointer transition-colors flex items-center gap-1 disabled:opacity-50"
+                  title="Delete visitor"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span>{deletingVisitorId === v.id ? 'Deleting...' : 'Delete'}</span>
+                </button>
                 <button
                   type="button"
                   onClick={() =>
@@ -313,14 +429,14 @@ export const FirstTimersTracking: React.FC = () => {
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleLogContact(v.id, v.name)}
+                  onClick={() => void handleLogContact(v)}
                   className="px-3 py-1.5 bg-[#16285a] hover:bg-[#072e54] text-[#00f0ff] text-xs font-medium cursor-pointer transition-colors"
                 >
                   Log Contact ({v.contactAttempts})
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleAdvanceStage(v.id, v.name)}
+                  onClick={() => void handleAdvanceStage(v)}
                   className="px-3 py-1.5 bg-[#00f0ff] hover:bg-[#3bf2ff] text-[#070c1e] text-xs font-semibold shadow-sm cursor-pointer transition-colors flex items-center gap-1"
                 >
                   <span>Advance Stage</span>
@@ -348,6 +464,152 @@ export const FirstTimersTracking: React.FC = () => {
         onClose={() => setIsModalOpen(false)}
         defaultMode="guest"
       />
+
+      {/* Edit Visitor Modal */}
+      {editingVisitor && (
+        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+          <form
+            onSubmit={handleSaveEdit}
+            className="w-full max-w-lg bg-[#111d44] border border-white/10 p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto"
+          >
+            <div className="flex items-center justify-between border-b border-[#16285a] pb-3">
+              <div>
+                <h3 className="text-base font-bold text-white">Edit Visitor Details</h3>
+                <p className="text-[11px] text-[#a6c4eb] mt-0.5">{editingVisitor.id}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setEditingVisitor(null)}
+                className="p-1.5 text-[#a6c4eb] hover:text-white cursor-pointer"
+                aria-label="Close edit dialog"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {editError && (
+              <div className="p-3 bg-[#38141e] text-[#ff9caf] text-xs font-semibold" role="alert">
+                {editError}
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="sm:col-span-2">
+                <label className="block text-[11px] font-semibold text-[#a6c4eb] mb-1">Full Name *</label>
+                <input
+                  type="text"
+                  required
+                  value={editForm.name}
+                  onChange={(e) => setEditForm((f) => ({ ...f, name: e.target.value }))}
+                  className="w-full px-3 py-2 bg-[#070c1e] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#00f0ff]"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold text-[#a6c4eb] mb-1">Telephone *</label>
+                <input
+                  type="tel"
+                  required
+                  value={editForm.phone}
+                  onChange={(e) => setEditForm((f) => ({ ...f, phone: e.target.value }))}
+                  className="w-full px-3 py-2 bg-[#070c1e] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#00f0ff]"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold text-[#a6c4eb] mb-1">Email (optional)</label>
+                <input
+                  type="email"
+                  value={editForm.email}
+                  onChange={(e) => setEditForm((f) => ({ ...f, email: e.target.value }))}
+                  className="w-full px-3 py-2 bg-[#070c1e] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#00f0ff]"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold text-[#a6c4eb] mb-1">Visit Date</label>
+                <input
+                  type="date"
+                  value={editForm.visitDate}
+                  onChange={(e) => setEditForm((f) => ({ ...f, visitDate: e.target.value }))}
+                  className="w-full px-3 py-2 bg-[#070c1e] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#00f0ff]"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold text-[#a6c4eb] mb-1">Service Attended</label>
+                <input
+                  type="text"
+                  value={editForm.serviceAttended}
+                  onChange={(e) => setEditForm((f) => ({ ...f, serviceAttended: e.target.value }))}
+                  className="w-full px-3 py-2 bg-[#070c1e] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#00f0ff]"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold text-[#a6c4eb] mb-1">Assigned Shepherd</label>
+                <select
+                  value={editForm.assignedShepherdId}
+                  onChange={(e) => setEditForm((f) => ({ ...f, assignedShepherdId: e.target.value }))}
+                  className="w-full px-3 py-2 bg-[#070c1e] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#00f0ff]"
+                >
+                  <option value="">Unassigned</option>
+                  {shepherds.map((sh) => (
+                    <option key={sh.id} value={sh.id}>
+                      {sh.name} ({sh.cell})
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold text-[#a6c4eb] mb-1">Follow-Up Stage</label>
+                <select
+                  value={editForm.journeyStage}
+                  onChange={(e) => setEditForm((f) => ({ ...f, journeyStage: e.target.value as VisitorJourney }))}
+                  className="w-full px-3 py-2 bg-[#070c1e] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#00f0ff]"
+                >
+                  {[...journeySteps, 'Closed' as VisitorJourney].map((st) => (
+                    <option key={st} value={st}>
+                      {st}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="sm:col-span-2">
+                <label className="block text-[11px] font-semibold text-[#a6c4eb] mb-1">Invited By / Location</label>
+                <input
+                  type="text"
+                  value={editForm.invitedBy}
+                  onChange={(e) => setEditForm((f) => ({ ...f, invitedBy: e.target.value }))}
+                  className="w-full px-3 py-2 bg-[#070c1e] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#00f0ff]"
+                />
+              </div>
+              <div className="sm:col-span-2">
+                <label className="block text-[11px] font-semibold text-[#a6c4eb] mb-1">Notes</label>
+                <textarea
+                  rows={3}
+                  value={editForm.notes}
+                  onChange={(e) => setEditForm((f) => ({ ...f, notes: e.target.value }))}
+                  className="w-full px-3 py-2 bg-[#070c1e] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#00f0ff] resize-none"
+                />
+              </div>
+            </div>
+
+            <div className="flex justify-end gap-2 pt-2 border-t border-[#16285a]">
+              <button
+                type="button"
+                onClick={() => setEditingVisitor(null)}
+                disabled={isSavingEdit}
+                className="px-4 py-2 bg-[#16285a] text-[#a6c4eb] text-xs font-semibold cursor-pointer disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={isSavingEdit}
+                className="px-4 py-2 bg-[#00f0ff] hover:bg-[#3bf2ff] text-[#070c1e] text-xs font-bold cursor-pointer disabled:opacity-50"
+              >
+                {isSavingEdit ? 'Saving...' : 'Save Changes'}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   );
 };

@@ -128,18 +128,18 @@ export const MemberDirectory: React.FC<{
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
           {activeTab === 'roster' && (
             <>
-              <button type="button" onClick={() => void handleExport('excel')} className="flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-black cursor-pointer">
+              <button type="button" onClick={() => void handleExport('excel')} className="flex w-full items-center justify-center gap-2 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-black sm:w-auto">
                 <FileSpreadsheet className="w-4 h-4" />
                 <span>Excel</span>
               </button>
-              <button type="button" onClick={() => void handleExport('pdf')} className="flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-black cursor-pointer">
+              <button type="button" onClick={() => void handleExport('pdf')} className="flex w-full items-center justify-center gap-2 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-black sm:w-auto">
                 <Download className="w-4 h-4" />
                 <span>PDF</span>
               </button>
-              <button type="button" onClick={() => setIsModalOpen(true)} className="flex items-center gap-2 rounded-lg bg-[#00f0ff] px-3 py-2 text-xs font-bold text-[#070c1e] cursor-pointer">
+              <button type="button" onClick={() => setIsModalOpen(true)} className="col-span-2 flex w-full items-center justify-center gap-2 rounded-lg bg-[#00f0ff] px-3 py-2 text-xs font-bold text-[#070c1e] sm:col-span-1 sm:w-auto">
                 <UserPlus className="w-4 h-4" />
                 <span>Add member</span>
               </button>
@@ -149,11 +149,11 @@ export const MemberDirectory: React.FC<{
       </div>
       {exportError && <p className="rounded-lg border border-red-300 bg-white p-3 text-sm text-black" role="alert">{exportError}</p>}
 
-      <div className="flex flex-wrap gap-2">
+      <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap">
         <button
           type="button"
           onClick={() => setActiveTab('roster')}
-          className={`flex items-center gap-2 rounded-xl border border-white/5 px-4 py-2.5 text-xs font-bold transition-colors ${
+          className={`flex w-full items-center justify-center gap-2 rounded-xl border border-white/5 px-4 py-2.5 text-xs font-bold transition-colors sm:w-auto ${
             activeTab === 'roster'
               ? 'bg-[#00f0ff] text-[#070c1e]'
               : 'bg-[#111d44] text-[#a6c4eb] hover:text-white'
@@ -166,7 +166,7 @@ export const MemberDirectory: React.FC<{
         <button
           type="button"
           onClick={() => setActiveTab('attendance')}
-          className={`flex items-center gap-2 rounded-xl border border-white/5 px-4 py-2.5 text-xs font-bold transition-colors ${
+          className={`flex w-full items-center justify-center gap-2 rounded-xl border border-white/5 px-4 py-2.5 text-xs font-bold transition-colors sm:w-auto ${
             activeTab === 'attendance'
               ? 'bg-[#00f0ff] text-[#070c1e]'
               : 'bg-[#111d44] text-[#a6c4eb] hover:text-white'
@@ -204,7 +204,7 @@ export const MemberDirectory: React.FC<{
             <select
               value={selectedCell}
               onChange={(e) => setSelectedCell(e.target.value)}
-              className="rounded-lg py-2 px-3 bg-[#070c1e] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#00f0ff] cursor-pointer transition-all"
+              className="w-full min-w-0 flex-1 rounded-lg py-2 px-3 bg-[#070c1e] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#00f0ff] cursor-pointer transition-all sm:w-auto"
             >
               <option value="all">All Shepherd Groups</option>
               <option value="Unassigned">Unassigned</option>

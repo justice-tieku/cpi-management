@@ -638,7 +638,55 @@ app.delete('/api/shepherds/:shepherdId', async (req, res) => {
       return res.status(404).json({ success: false, error: 'Shepherd not found.' });
     }
 
-    await supabase.from('audit_logs').insert({
+    if (!process.env.SUPABASE_SECRET_KEY && !process.env.SUPABASE_SERVICE_ROLE_KEY) {
+      return res.status(503).json({
+        success: false,
+        error: 'Shepherd deletion requires a Supabase server admin key. Configure it in the backend environment.'
+      });
+    }
+
+    const { error: authDeleteError } = await supabase.auth.admin.deleteUser(shepherdId);
+    if (authDeleteError) {
+      console.error('[DELETE SHEPHERD AUTH ERROR]', authDeleteError);
+      return res.status(502).json({
+        success: false,
+        error: 'The shepherd login could not be deleted. Check the backend Supabase admin key and try again.'
+      });
+    }
+
+    const { error: membersError } = await supabase.from('members').update({
+      current_shepherd_id: null,
+      current_shepherd_name: null
+    }).eq('current_shepherd_id', shepherdId);
+    if (membersError) {
+      console.error('[DELETE SHEPHERD MEMBERS ERROR]', membersError);
+      return res.status(500).json({
+        success: false,
+        error: 'The login was deleted, but member assignments could not be cleared. Contact an administrator.'
+      });
+    }
+
+    const { error: cellsError } = await supabase.from('care_cells')
+      .update({ shepherd_id: null })
+      .eq('shepherd_id', shepherdId);
+    if (cellsError) {
+      console.error('[DELETE SHEPHERD CELLS ERROR]', cellsError);
+      return res.status(500).json({
+        success: false,
+        error: 'The login was deleted, but the shepherd cell could not be unlinked. Contact an administrator.'
+      });
+    }
+
+    const { error: profileError } = await supabase.from('profiles').delete().eq('id', shepherdId);
+    if (profileError) {
+      console.error('[DELETE SHEPHERD PROFILE ERROR]', profileError);
+      return res.status(500).json({
+        success: false,
+        error: 'The login was deleted, but the shepherd profile could not be removed. Contact an administrator.'
+      });
+    }
+
+    const { error: auditError } = await supabase.from('audit_logs').insert({
       id: `LOG-${Date.now()}`,
       actor_id: authData.user.id,
       actor_name: actorProfile.name,
@@ -648,19 +696,9 @@ app.delete('/api/shepherds/:shepherdId', async (req, res) => {
       entity_id: shepherdId,
       details: `Deleted shepherd ${shepherd.name} (${shepherd.email})`
     });
-
-    await supabase.from('members').update({
-      current_shepherd_id: null,
-      current_shepherd_name: null
-    }).eq('current_shepherd_id', shepherdId);
-
-    await supabase.from('care_cells').update({ shepherd_id: null }).eq('shepherd_id', shepherdId);
-
-    const { error: profileError } = await supabase.from('profiles').delete().eq('id', shepherdId);
-    if (profileError) throw profileError;
-
-    const { error: authDeleteError } = await supabase.auth.admin.deleteUser(shepherdId);
-    if (authDeleteError) throw authDeleteError;
+    if (auditError) {
+      console.error('[DELETE SHEPHERD AUDIT ERROR]', auditError);
+    }
 
     res.json({
       success: true,

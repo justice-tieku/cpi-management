@@ -342,19 +342,22 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
           </p>
         </div>}
 
-        <div className={`flex flex-wrap items-center gap-2 ${embedded ? 'w-full justify-end' : ''}`}>
-          <button type="button" onClick={() => void handleExport('excel')} className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-black flex items-center gap-2 cursor-pointer">
+        <div className={embedded
+          ? 'grid w-full grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-end'
+          : 'flex flex-wrap items-center gap-2'
+        }>
+          <button type="button" onClick={() => void handleExport('excel')} className="flex w-full items-center justify-center gap-2 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-black cursor-pointer sm:w-auto">
             <FileSpreadsheet className="w-3.5 h-3.5" />
             <span>Export Excel</span>
           </button>
-          <button type="button" onClick={() => void handleExport('pdf')} className="rounded-lg bg-white px-3 py-2 text-xs font-semibold text-black flex items-center gap-2 cursor-pointer">
+          <button type="button" onClick={() => void handleExport('pdf')} className="flex w-full items-center justify-center gap-2 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-black cursor-pointer sm:w-auto">
             <Download className="w-3.5 h-3.5" />
             <span>Download PDF</span>
           </button>
           <button
             onClick={handleSave}
             disabled={isSaving || isClearing}
-            className="rounded-lg px-4 py-2 bg-[#00f0ff] hover:bg-[#3bf2ff] text-[#070c1e] text-xs font-semibold flex items-center gap-2 cursor-pointer transition-colors shadow-md shadow-black/40 disabled:opacity-50"
+            className="col-span-2 flex w-full items-center justify-center gap-2 rounded-lg bg-[#00f0ff] px-4 py-2 text-xs font-semibold text-[#070c1e] shadow-md shadow-black/40 transition-colors hover:bg-[#3bf2ff] disabled:opacity-50 cursor-pointer sm:col-span-1 sm:w-auto"
           >
             {isSaving ? (
               <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -368,7 +371,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
               type="button"
               onClick={() => void handleClearSession()}
               disabled={isSaving || isClearing}
-              className="flex items-center gap-2 rounded-lg border border-[#ff6b8b]/30 bg-[#38141e] px-3 py-2 text-xs font-semibold text-[#ff9caf] hover:bg-[#57202e] disabled:cursor-not-allowed disabled:opacity-50"
+              className="col-span-2 flex w-full items-center justify-center gap-2 rounded-lg border border-[#ff6b8b]/30 bg-[#38141e] px-3 py-2 text-xs font-semibold text-[#ff9caf] hover:bg-[#57202e] cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 sm:col-span-1 sm:w-auto"
             >
               <Trash2 className="h-4 w-4" />
               {isClearing ? 'Clearing…' : 'Clear session'}
@@ -387,32 +390,32 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
       )}
 
       {/* Primary Tab Switcher: Service Roster vs Red List vs Critical Absentee List */}
-      <div className="flex flex-wrap gap-2">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
         <button
           type="button"
           onClick={() => setActiveTab('roster')}
-          className={`rounded-lg py-2.5 px-4 text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 ${
+          className={`flex w-full items-center justify-start gap-2 rounded-lg px-4 py-2.5 text-left text-xs font-bold transition-colors cursor-pointer ${
             activeTab === 'roster'
               ? 'bg-[#00f0ff] text-[#070c1e]'
                 : 'bg-[#111d44] text-[#a6c4eb] hover:text-white'
           }`}
         >
           <CalendarCheck className="w-4 h-4" />
-          <span>Sunday Service Roll ({displayedMembers.length})</span>
+          <span className="min-w-0 flex-1">Sunday Service Roll ({displayedMembers.length})</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('red_list')}
-          className={`rounded-lg py-2.5 px-4 text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 ${
+          className={`flex w-full items-center justify-start gap-2 rounded-lg px-4 py-2.5 text-left text-xs font-bold transition-colors cursor-pointer ${
             activeTab === 'red_list'
               ? 'bg-[#ff4069] text-[#070c1e]'
                 : 'bg-[#111d44] text-[#a6c4eb] hover:text-[#ff4069]'
           }`}
         >
           <AlertTriangle className="w-4 h-4 text-[#ff4069]" />
-          <span>Red List — 1-2 Missed Sundays</span>
-          <span className="px-2 py-0.5 text-[10px] font-mono font-black bg-[#ff4069] text-[#070c1e]">
+          <span className="min-w-0 flex-1">Red List — 1-2 Missed Sundays</span>
+          <span className="ml-auto px-2 py-0.5 text-[10px] font-mono font-black bg-[#ff4069] text-[#070c1e]">
             {redListMembers.length}
           </span>
         </button>
@@ -420,15 +423,15 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
         <button
           type="button"
           onClick={() => setActiveTab('critical_absentee')}
-          className={`rounded-lg py-2.5 px-4 text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 ${
+          className={`flex w-full items-center justify-start gap-2 rounded-lg px-4 py-2.5 text-left text-xs font-bold transition-colors cursor-pointer ${
             activeTab === 'critical_absentee'
               ? 'bg-[#ff6b8b] text-[#070c1e]'
                 : 'bg-[#111d44] text-[#a6c4eb] hover:text-[#ff6b8b]'
           }`}
         >
           <UserX className="w-4 h-4 text-[#ff6b8b]" />
-          <span>Critical Absentee — 3+ Missed</span>
-          <span className="px-2 py-0.5 text-[10px] font-mono font-black bg-[#ff6b8b] text-[#070c1e]">
+          <span className="min-w-0 flex-1">Critical Absentee — 3+ Missed</span>
+          <span className="ml-auto px-2 py-0.5 text-[10px] font-mono font-black bg-[#ff6b8b] text-[#070c1e]">
             {criticalAbsenteeMembers.length}
           </span>
         </button>
@@ -444,7 +447,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
       {activeTab === 'roster' && (
         <div className="space-y-6">
           {/* KPI Cards */}
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
             <div className="rounded-xl border border-white/5 bg-[#111d44] p-4">
               <p className="text-[10px] text-[#a6c4eb] uppercase tracking-wider">Total Members</p>
               <p className="text-xl font-bold text-white mt-1">{totalCount}</p>
@@ -461,7 +464,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
               <p className="text-[10px] text-[#00f0ff] uppercase tracking-wider">Attendance Rate</p>
               <p className="text-xl font-bold text-[#00f0ff] mt-1">{rate}%</p>
             </div>
-            <div className="rounded-xl border border-white/5 bg-[#111d44] p-4">
+            <div className="col-span-2 rounded-xl border border-white/5 bg-[#111d44] p-4 md:col-span-1">
               <p className="text-[10px] text-[#a6c4eb] uppercase tracking-wider">Gender (M:F)</p>
               <p className="text-sm font-bold text-white mt-1">{genderSummary.male} : {genderSummary.female} ({genderSummary.maleToFemale})</p>
               <p className="mt-1 text-[10px] text-[#a6c4eb]">Present {presentGender.male}M/{presentGender.female}F · Absent {absentGender.male}M/{absentGender.female}F · {genderSummary.unspecified} unspecified</p>
@@ -469,17 +472,17 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
           </div>
 
           {/* Service Type Switcher */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/5 bg-[#0c152e] p-3 text-xs">
+          <div className="flex flex-col items-stretch gap-3 rounded-xl border border-white/5 bg-[#0c152e] p-3 text-xs sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2">
               <CalendarCheck className="w-4 h-4 text-[#00f0ff]" />
               <span className="font-semibold text-white">Service Track:</span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1 rounded-lg bg-[#070c1e] p-1 text-[11px]">
+            <div className="grid w-full grid-cols-1 gap-1 rounded-lg bg-[#070c1e] p-1 text-[11px] sm:grid-cols-3 sm:w-auto">
               <button
                 type="button"
                 onClick={() => handleCategoryChange('sunday')}
-                className={`rounded-md px-3 py-1.5 font-medium transition-colors cursor-pointer ${
+                className={`w-full rounded-md px-3 py-2 text-left font-medium transition-colors cursor-pointer sm:py-1.5 ${
                   serviceCategory === 'sunday'
                     ? 'bg-[#00f0ff] text-[#070c1e] shadow-sm font-bold'
                     : 'text-[#a6c4eb] hover:text-slate-200'
@@ -490,7 +493,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
               <button
                 type="button"
                 onClick={() => handleCategoryChange('midweek')}
-                className={`rounded-md px-3 py-1.5 font-medium transition-colors cursor-pointer ${
+                className={`w-full rounded-md px-3 py-2 text-left font-medium transition-colors cursor-pointer sm:py-1.5 ${
                   serviceCategory === 'midweek'
                     ? 'bg-[#00f0ff] text-[#070c1e] shadow-sm font-bold'
                     : 'text-[#a6c4eb] hover:text-slate-200'
@@ -501,7 +504,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
               <button
                 type="button"
                 onClick={() => handleCategoryChange('vigil')}
-                className={`rounded-md px-3 py-1.5 font-medium transition-colors cursor-pointer ${
+                className={`w-full rounded-md px-3 py-2 text-left font-medium transition-colors cursor-pointer sm:py-1.5 ${
                   serviceCategory === 'vigil'
                     ? 'bg-[#00f0ff] text-[#070c1e] shadow-sm font-bold'
                     : 'text-[#a6c4eb] hover:text-slate-200'
@@ -513,14 +516,14 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
           </div>
 
           {/* Controls: Date, Service, Search, and optional Cell Filter */}
-          <div className="flex flex-wrap items-center gap-3 rounded-xl border border-white/5 bg-[#0c152e] p-4">
+          <div className="grid grid-cols-1 gap-3 rounded-xl border border-white/5 bg-[#0c152e] p-4 sm:grid-cols-2 lg:grid-cols-4">
             <div>
               <label className="text-[10px] font-semibold text-[#a6c4eb] block mb-1">Service Date</label>
               <input
                 type="date"
                 value={serviceDate}
                 onChange={(e) => setServiceDate(e.target.value)}
-                className="rounded-lg px-3 py-2 bg-[#070c1e] text-xs text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#00f0ff]"
+                className="w-full rounded-lg px-3 py-2 bg-[#070c1e] text-xs text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#00f0ff]"
               />
             </div>
 
@@ -529,7 +532,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
               <select
                 value={serviceName}
                 onChange={(e) => setServiceName(e.target.value)}
-                className="rounded-lg px-3 py-2 bg-[#070c1e] text-xs text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#00f0ff] cursor-pointer"
+                className="w-full rounded-lg px-3 py-2 bg-[#070c1e] text-xs text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#00f0ff] cursor-pointer"
               >
                 <option>Sunday 1st Service — Communion</option>
                 <option>Sunday Service</option>
@@ -545,7 +548,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
                 <select
                   value={cellFilter}
                   onChange={(e) => setCellFilter(e.target.value)}
-                  className="rounded-lg px-3 py-2 bg-[#070c1e] text-xs text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#00f0ff] cursor-pointer"
+                  className="w-full rounded-lg px-3 py-2 bg-[#070c1e] text-xs text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#00f0ff] cursor-pointer"
                 >
                   <option value="all">All Shepherd Groups</option>
                   {uniqueCells.map((c) => (
@@ -557,7 +560,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
               </div>
             )}
 
-            <div className="flex-1 min-w-[200px] ml-auto">
+            <div className="min-w-0 sm:col-span-2 lg:col-span-1">
               <label className="text-[10px] font-semibold text-[#a6c4eb] block mb-1">Search Member</label>
               <div className="relative">
                 <Search className="w-3.5 h-3.5 text-[#7b9dc7] absolute left-3 top-1/2 -translate-y-1/2" />
@@ -570,7 +573,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
                 />
               </div>
             </div>
-            <p className="w-full text-xs text-[#a6c4eb]" role="status">
+            <p className="text-xs text-[#a6c4eb] sm:col-span-2 lg:col-span-4" role="status">
               {selectedSessionRecords.length > 0
                 ? `Editing saved attendance for ${serviceDate} · ${serviceName}. Change the marks and choose Update Attendance.`
                 : `No saved attendance for ${serviceDate} · ${serviceName}.`}

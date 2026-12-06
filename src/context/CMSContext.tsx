@@ -1622,6 +1622,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         return s;
       })
     );
+    return { success: true };
   };
 
   const updateAttendance = (recordId: string, status: AttendanceStatus) => {

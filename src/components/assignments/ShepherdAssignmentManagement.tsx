@@ -53,6 +53,7 @@ export const ShepherdAssignmentManagement: React.FC = () => {
   const [transferReason, setTransferReason] = useState('Relocation');
   const [isTransferring, setIsTransferring] = useState(false);
   const [reassignError, setReassignError] = useState<string | null>(null);
+  const [shepherdActionError, setShepherdActionError] = useState<string | null>(null);
   const [successNotice, setSuccessNotice] = useState('');
   const [isDeletingShepherd, setIsDeletingShepherd] = useState(false);
   const [isUpdatingPpit, setIsUpdatingPpit] = useState(false);
@@ -231,14 +232,20 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
     if (!activeShepherd.id) return;
     if (!window.confirm(`Delete ${activeShepherd.name}? This removes their login and leaves assigned members unassigned. This cannot be undone.`)) return;
     setIsDeletingShepherd(true);
-    setReassignError(null);
-    const result = await deleteShepherd(activeShepherd.id);
-    setIsDeletingShepherd(false);
-    if (result.success) {
-      setSuccessNotice('Shepherd deleted successfully.');
-      setTimeout(() => setSuccessNotice(''), 5000);
-    } else {
-      setReassignError(result.error || 'Unable to delete the shepherd.');
+    setShepherdActionError(null);
+    try {
+      const result = await deleteShepherd(activeShepherd.id);
+      if (result.success) {
+        setSuccessNotice('Shepherd deleted successfully.');
+        setTimeout(() => setSuccessNotice(''), 5000);
+      } else {
+        setShepherdActionError(result.error || 'Unable to delete the shepherd.');
+      }
+    } catch (error) {
+      console.error('[Shepherd deletion] Unexpected error:', error);
+      setShepherdActionError('Unable to delete the shepherd. Please try again.');
+    } finally {
+      setIsDeletingShepherd(false);
     }
   };
 
@@ -351,6 +358,12 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
         <div className="p-4 bg-emerald-950/40 text-emerald-300 text-xs font-semibold flex items-center gap-2 shadow-sm">
           <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           <span>{successNotice}</span>
+        </div>
+      )}
+      {shepherdActionError && (
+        <div className="p-4 bg-[#38141e] text-[#ff6b8b] text-xs font-semibold flex items-center gap-2 shadow-sm" role="alert">
+          <AlertCircle className="w-4 h-4 shrink-0" />
+          <span>{shepherdActionError}</span>
         </div>
       )}
 

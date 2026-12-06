@@ -20,7 +20,7 @@ import { useCMS } from '../../context/CMSContext';
 import { VisitorJourney, VisitorRecord } from '../../types/cms';
 import { AddPersonModal } from '../common/AddPersonModal';
 import { DirectOutreachModal } from '../common/DirectOutreachModal';
-import { formatGhanaianPhone, getCleanDialPhone } from '../../utils/phone';
+import { formatGhanaianPhone } from '../../utils/phone';
 import { validateEmail, validateName, validatePhone, formatPhone } from '../../utils/validation';
 import { getConsecutiveSundayAttendance, getRecentSunday, isSundayDate } from '../../utils/visitorAttendance';
 
@@ -250,28 +250,6 @@ export const FirstTimersTracking: React.FC = () => {
         {!isSundayDate(attendanceDate) && <p className="text-xs text-amber-300">Choose a Sunday to record attendance.</p>}
       </div>
 
-      {/* Visitor Journey Pathway Card */}
-      <div className="p-5 bg-[#111d44] shadow-sm space-y-3">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-[#00f0ff]">
-          Visitor Follow-Up Steps
-        </h3>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
-          {journeySteps.map((step, idx) => (
-            <div
-              key={step}
-              className="p-3 bg-[#0a122e] text-center space-y-1"
-            >
-              <span className="text-[10px] font-mono text-[#00f0ff] block font-bold">
-                Step 0{idx + 1}
-              </span>
-              <p className="text-xs font-semibold text-white leading-tight">
-                {step}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-
       {/* Search and Filters */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 bg-[#111d44]">
         <div className="relative w-full sm:w-80">
@@ -321,32 +299,17 @@ export const FirstTimersTracking: React.FC = () => {
             >
               <div className="space-y-1.5 flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h4 className="font-bold text-white text-sm">{v.name}</h4>
-                  <span className="text-[10px] font-mono text-[#7b9dc7]">{v.id}</span>
+                  <h4 className="font-bold text-white text-sm uppercase">{v.name}</h4>
                   <span className="px-2.5 py-0.5 text-[10px] font-semibold bg-[#072e54] text-[#00f0ff]">
                     {v.journeyStage}
                   </span>
-                  <span className="text-[10px] text-[#a6c4eb]">
-                    Attended: {v.serviceAttended} ({v.visitDate})
-                  </span>
+                  <span className="text-[10px] text-[#a6c4eb]">{v.visitDate}</span>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-4 text-xs text-[#a6c4eb] pt-1">
+                <div className="flex flex-wrap items-center gap-4 text-xs text-[#a6c4eb] pt-0.5">
                   <span className="flex items-center gap-1.5">
                     <Phone className="w-3.5 h-3.5 text-[#7b9dc7]" />
                     <span className="font-mono text-slate-300">{formatGhanaianPhone(v.phone)}</span>
-                    <a
-                      href={`tel:${getCleanDialPhone(v.phone)}`}
-                      className="text-emerald-400 hover:text-emerald-300 ml-1 text-[11px] font-semibold"
-                    >
-                      Call
-                    </a>
-                    <a
-                      href={`sms:${getCleanDialPhone(v.phone)}`}
-                      className="text-[#00f0ff] hover:text-[#00f0ff] ml-1 text-[11px] font-semibold"
-                    >
-                      SMS
-                    </a>
                   </span>
                   {v.email && (
                     <span className="flex items-center gap-1.5">
@@ -356,20 +319,20 @@ export const FirstTimersTracking: React.FC = () => {
                   )}
                   <span className="flex items-center gap-1.5 text-[#00f0ff]">
                     <Shield className="w-3.5 h-3.5" />
-                    Shepherd: {v.assignedShepherdName || 'Unassigned'}
+                    {v.assignedShepherdName || 'Unassigned'}
                   </span>
                 </div>
 
                 <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
-                  <span className="text-[#a6c4eb]">
-                    Sunday attendance: {attendanceMark || 'Not recorded'} · Streak {attendanceStreak}/3
+                  <span className="text-[#a6c4eb] font-mono text-[11px]">
+                    Streak: {attendanceStreak}/3
                   </span>
                   <button
                     type="button"
                     disabled={!isSundayDate(attendanceDate) || savingVisitorId === v.id}
                     onClick={() => void handleVisitorAttendance(v, 'Present')}
                     aria-pressed={attendanceMark === 'Present'}
-                    className={`rounded px-2.5 py-1.5 font-semibold disabled:opacity-40 ${attendanceMark === 'Present' ? 'bg-white text-black' : 'bg-[#16285a] text-white'}`}
+                    className={`rounded px-2.5 py-1 font-semibold disabled:opacity-40 cursor-pointer ${attendanceMark === 'Present' ? 'bg-white text-black' : 'bg-[#16285a] text-white'}`}
                   >
                     <Check className="mr-1 inline h-3.5 w-3.5" /> Present
                   </button>
@@ -378,7 +341,7 @@ export const FirstTimersTracking: React.FC = () => {
                     disabled={!isSundayDate(attendanceDate) || savingVisitorId === v.id}
                     onClick={() => void handleVisitorAttendance(v, 'Absent')}
                     aria-pressed={attendanceMark === 'Absent'}
-                    className={`rounded px-2.5 py-1.5 font-semibold disabled:opacity-40 ${attendanceMark === 'Absent' ? 'bg-white text-black' : 'bg-[#16285a] text-white'}`}
+                    className={`rounded px-2.5 py-1 font-semibold disabled:opacity-40 cursor-pointer ${attendanceMark === 'Absent' ? 'bg-white text-black' : 'bg-[#16285a] text-white'}`}
                   >
                     Absent
                   </button>
@@ -386,7 +349,7 @@ export const FirstTimersTracking: React.FC = () => {
 
                 {v.notes && (
                   <p className="text-[11px] text-slate-300 italic pt-1">
-                    &ldquo;{v.notes}&rdquo;
+                    {v.notes}
                   </p>
                 )}
               </div>
@@ -395,21 +358,21 @@ export const FirstTimersTracking: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => openEditModal(v)}
-                  className="px-3 py-1.5 bg-[#16285a] hover:bg-[#203a7a] text-[#00f0ff] text-xs font-semibold cursor-pointer transition-colors flex items-center gap-1"
+                  className="p-2 bg-[#16285a] hover:bg-[#203a7a] text-[#00f0ff] cursor-pointer transition-colors"
                   title="Edit visitor details"
+                  aria-label={`Edit ${v.name}`}
                 >
                   <Pencil className="w-3.5 h-3.5" />
-                  <span>Edit</span>
                 </button>
                 <button
                   type="button"
                   disabled={deletingVisitorId === v.id}
                   onClick={() => void handleDeleteVisitor(v)}
-                  className="px-3 py-1.5 bg-[#38141e] hover:bg-[#57202e] text-[#ff9caf] text-xs font-semibold cursor-pointer transition-colors flex items-center gap-1 disabled:opacity-50"
+                  className="p-2 bg-[#38141e] hover:bg-[#57202e] text-[#ff9caf] cursor-pointer transition-colors disabled:opacity-50"
                   title="Delete visitor"
+                  aria-label={`Delete ${v.name}`}
                 >
                   <Trash2 className="w-3.5 h-3.5" />
-                  <span>{deletingVisitorId === v.id ? 'Deleting...' : 'Delete'}</span>
                 </button>
                 <button
                   type="button"
@@ -432,14 +395,14 @@ export const FirstTimersTracking: React.FC = () => {
                   onClick={() => void handleLogContact(v)}
                   className="px-3 py-1.5 bg-[#16285a] hover:bg-[#072e54] text-[#00f0ff] text-xs font-medium cursor-pointer transition-colors"
                 >
-                  Log Contact ({v.contactAttempts})
+                  Contacted ({v.contactAttempts})
                 </button>
                 <button
                   type="button"
                   onClick={() => void handleAdvanceStage(v)}
                   className="px-3 py-1.5 bg-[#00f0ff] hover:bg-[#3bf2ff] text-[#070c1e] text-xs font-semibold shadow-sm cursor-pointer transition-colors flex items-center gap-1"
                 >
-                  <span>Advance Stage</span>
+                  <span>Next Stage</span>
                   <ArrowRight className="w-3 h-3" />
                 </button>
               </div>

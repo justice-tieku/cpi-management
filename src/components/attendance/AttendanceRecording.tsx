@@ -447,7 +447,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
       {activeTab === 'roster' && (
         <div className="space-y-6">
           {/* KPI Cards */}
-          <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
             <div className="rounded-xl border border-white/5 bg-[#111d44] p-4">
               <p className="text-[10px] text-[#a6c4eb] uppercase tracking-wider">Total Members</p>
               <p className="text-xl font-bold text-white mt-1">{totalCount}</p>
@@ -464,18 +464,13 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
               <p className="text-[10px] text-[#00f0ff] uppercase tracking-wider">Attendance Rate</p>
               <p className="text-xl font-bold text-[#00f0ff] mt-1">{rate}%</p>
             </div>
-            <div className="col-span-2 rounded-xl border border-white/5 bg-[#111d44] p-4 md:col-span-1">
-              <p className="text-[10px] text-[#a6c4eb] uppercase tracking-wider">Gender (M:F)</p>
-              <p className="text-sm font-bold text-white mt-1">{genderSummary.male} : {genderSummary.female} ({genderSummary.maleToFemale})</p>
-              <p className="mt-1 text-[10px] text-[#a6c4eb]">Present {presentGender.male}M/{presentGender.female}F · Absent {absentGender.male}M/{absentGender.female}F · {genderSummary.unspecified} unspecified</p>
-            </div>
           </div>
 
           {/* Service Type Switcher */}
           <div className="flex flex-col items-stretch gap-3 rounded-xl border border-white/5 bg-[#0c152e] p-3 text-xs sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2">
               <CalendarCheck className="w-4 h-4 text-[#00f0ff]" />
-              <span className="font-semibold text-white">Service Track:</span>
+              <span className="font-semibold text-white">Service:</span>
             </div>
 
             <div className="grid w-full grid-cols-1 gap-1 rounded-lg bg-[#070c1e] p-1 text-[11px] sm:grid-cols-3 sm:w-auto">
@@ -488,7 +483,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
                     : 'text-[#a6c4eb] hover:text-slate-200'
                 }`}
               >
-                Sunday Services (Compares Red List)
+                Sunday Service
               </button>
               <button
                 type="button"
@@ -589,7 +584,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
                     <th className="py-3 px-4">Member Name</th>
                     <th className="py-3 px-4">Telephone</th>
                     {isPastor && <th className="py-3 px-4">Shepherd Group</th>}
-                    <th className="py-3 px-4">Sunday Attendance Risk</th>
+                    <th className="py-3 px-4">Status</th>
                     <th className="py-3 px-4 text-center">
                       <div className="flex items-center justify-center gap-3">
                         <button
@@ -630,7 +625,6 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
                             <p className="text-sm font-semibold text-white tracking-wide uppercase">
                               {member.lastName === '-' ? member.firstName : `${member.firstName} ${member.lastName}`}
                             </p>
-                            <p className="text-[11px] text-[#a6c4eb] font-mono mt-0.5">{member.id}</p>
                           </td>
                           <td className="py-3.5 px-4 text-slate-300 font-mono">
                             <div className="flex items-center gap-2">
@@ -673,25 +667,25 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
                             {redInfo && redInfo.consecutiveMissedSundays === 1 && (
                               <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold bg-[#3b2500] text-[#ffc400]">
                                 <AlertTriangle className="w-3 h-3" />
-                                Red List (1 Missed)
+                                1 Missed
                               </span>
                             )}
                             {redInfo && redInfo.consecutiveMissedSundays === 2 && (
                               <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold bg-[#3f0f1b] text-[#ff4069]">
                                 <AlertTriangle className="w-3 h-3" />
-                                Red List (2 Missed)
+                                2 Missed
                               </span>
                             )}
                             {critInfo && (
                               <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold bg-[#3d0c18] text-[#ff6b8b]">
                                 <UserX className="w-3 h-3" />
-                                Critical Absentee ({critInfo.consecutiveMissedSundays}+ Missed)
+                                {critInfo.consecutiveMissedSundays}+ Missed
                               </span>
                             )}
                             {!redInfo && !critInfo && (
                               <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold bg-[#043621] text-[#00ff9d]">
                                 <Check className="w-3 h-3" />
-                                Regular (0 Missed)
+                                On Track
                               </span>
                             )}
                           </td>

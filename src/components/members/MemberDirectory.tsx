@@ -248,7 +248,7 @@ export const MemberDirectory: React.FC<{
                       onClick={() => setSelectedMember(member)}
                       className="font-bold text-white hover:text-[#00f0ff] transition-colors cursor-pointer text-left uppercase"
                     >
-                      {member.firstName} {member.lastName}
+                      {member.lastName === '-' ? member.firstName : `${member.firstName} ${member.lastName}`}
                     </button>
                   </td>
 

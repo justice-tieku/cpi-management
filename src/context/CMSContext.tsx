@@ -1249,6 +1249,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }, 1032);
       linkedMemberId = `CPI-M-${maxMemberNumber + 1}`;
       const nameParts = visitor.name.split(' ');
+      const assignedShepherd = shepherds.find((s) => s.id === visitor.assignedShepherdId);
       member = {
         id: linkedMemberId,
         firstName: nameParts[0] || '',
@@ -1258,7 +1259,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         city: 'Central District',
         status: 'New Member',
         spiritualStage: 'New Convert',
-        cellGroup: visitor.assignedShepherdName ? `${visitor.assignedShepherdName}'s Group` : 'First-Timers Care',
+        cellGroup: assignedShepherd?.cell || 'Unassigned',
         currentShepherdId: visitor.assignedShepherdId,
         currentShepherdName: visitor.assignedShepherdName,
         registeredAt: visitor.visitDate,

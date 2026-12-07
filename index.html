@@ -4,21 +4,47 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/assets/cpi-logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta id="theme-color-meta" name="theme-color" content="#0F172A" />
     <meta name="color-scheme" content="light dark" />
     <title>Cross Passion International</title>
     <script>
       (function () {
+        var STORAGE_KEY = 'cpi_theme';
+        var html = document.documentElement;
+        var meta = document.getElementById('theme-color-meta');
         var mq = window.matchMedia('(prefers-color-scheme: dark)');
-        function applyTheme(e) {
-          var isDark = e.matches;
-          document.documentElement.classList.toggle('dark', isDark);
-          document.documentElement.classList.toggle('light', !isDark);
+
+        function readStored() {
+          try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            if (raw === 'light' || raw === 'dark' || raw === 'system') return raw;
+          } catch (e) {
+            // localStorage blocked — fall through to system
+          }
+          return 'system';
         }
-        applyTheme(mq);
-        if (mq.addEventListener) {
-          mq.addEventListener('change', applyTheme);
-        } else if (mq.addListener) {
-          mq.addListener(applyTheme);
+
+        function resolveTheme(pref) {
+          if (pref === 'light') return 'light';
+          if (pref === 'dark') return 'dark';
+          return mq.matches ? 'dark' : 'light';
+        }
+
+        function applyTheme(theme) {
+          html.classList.remove('light', 'dark');
+          html.classList.add(theme);
+          if (meta) meta.content = theme === 'dark' ? '#0F172A' : '#F8FAFC';
+        }
+
+        var stored = readStored();
+        applyTheme(resolveTheme(stored));
+        html.classList.add('theme-init');
+
+        if (stored === 'system' && mq.addEventListener) {
+          mq.addEventListener('change', function () {
+            var current = readStored();
+            if (current === 'system') applyTheme(resolveTheme('system'));
+          });
         }
       })();
     </script>
@@ -26,7 +52,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   </head>
-  <body class="bg-[#0F172A] text-[#FFFFFF] antialiased selection:bg-[#2563EB] selection:text-[#FFFFFF]">
+  <body class="antialiased selection:bg-[#2563EB] selection:text-[#FFFFFF]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -128,7 +128,7 @@ const CMSApp: React.FC = () => {
 
   if (!isAuthenticated) {
     return (
-      <div className="w-full min-h-screen bg-[#0F172A]">
+      <div className="w-full min-h-screen bg-page">
         <MinisterialTerminal
           onSuccess={(role, profile) => {
             let newUser: User;
@@ -138,7 +138,7 @@ const CMSApp: React.FC = () => {
                 name: profile.name,
                 email: profile.email,
                 role: 'pastor',
-                branch: 'Main Sanctuary — Central Cathedral'
+                branch: 'Greater Accra Branch - Dodowa'
               };
             } else {
               const registered = recordShepherdLogin(profile.name, profile.assignedCell);
@@ -149,7 +149,7 @@ const CMSApp: React.FC = () => {
                 role: 'shepherd',
                 assignedCell: registered.cell,
                 isPpitShepherd: profile.isPpitShepherd === true,
-                branch: 'Main Sanctuary — Central Cathedral'
+                branch: 'Greater Accra Branch - Dodowa'
               };
             }
 
@@ -234,7 +234,7 @@ const CMSApp: React.FC = () => {
   const currentMeta = screenTitles[activeScreen] || screenTitles.dashboard;
 
   return (
-    <div className="flex h-screen w-full bg-[#0F172A] text-[#FFFFFF]/85 overflow-hidden font-sans">
+    <div className="flex h-screen w-full bg-page text-secondary overflow-hidden font-sans">
       <Sidebar
         activeScreen={activeScreen}
         onNavigate={setActiveScreen}
@@ -252,12 +252,12 @@ const CMSApp: React.FC = () => {
           onToggleMobileMenu={() => setIsMobileNavOpen((prev) => !prev)}
         />
 
-        <main className={`flex-1 bg-[#0F172A] ${
+        <main className={`flex-1 bg-surface ${
           activeScreen === 'messages'
             ? 'min-h-0 overflow-hidden'
             : 'overflow-y-auto pb-12'
         }`}>
-          {activeScreen === 'dashboard' && (isPastor ? <ExecutiveDashboard onNavigate={setActiveScreen} /> : <ShepherdDashboard onNavigate={setActiveScreen} />)}
+          {activeScreen === 'dashboard' && (isPastor ? <ExecutiveDashboard onNavigate={(screen) => setActiveScreen(screen as ActiveScreen)} /> : <ShepherdDashboard onNavigate={(screen) => setActiveScreen(screen as ActiveScreen)} />)}
           {activeScreen === 'members' && <MemberDirectory onRegistered={() => setActiveScreen('first-timers')} />}
           {activeScreen === 'shepherds' && <ShepherdAssignmentManagement />}
           {activeScreen === 'attendance' && <MemberDirectory initialTab="attendance" onRegistered={() => setActiveScreen('first-timers')} />}
@@ -283,7 +283,7 @@ const CMSApp: React.FC = () => {
       />
 
       {showTourPrompt && !activeTourStep && (
-        <aside className="fixed bottom-4 right-4 z-40 w-[calc(100vw-2rem)] max-w-sm rounded-xl border border-[#2563EB]/25 bg-[#0F172A] p-4 shadow-2xl" aria-live="polite">
+        <aside className="fixed bottom-4 right-4 z-40 w-[calc(100vw-2rem)] max-w-sm rounded-xl border border-brand/25 bg-surface p-4 shadow-2xl" aria-live="polite">
           <button
             type="button"
             onClick={() => setShowTourPrompt(false)}
@@ -313,8 +313,8 @@ const CMSApp: React.FC = () => {
       )}
 
       {activeTourStep && tourStepIndex !== null && (
-        <aside className="fixed bottom-4 right-4 z-40 w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-xl border border-[#2563EB]/25 bg-[#0F172A] shadow-2xl" aria-label="Workspace tour">
-          <div className="h-1 bg-[#0F172A]">
+        <aside className="fixed bottom-4 right-4 z-40 w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-xl border border-brand/25 bg-surface shadow-2xl" aria-label="Workspace tour">
+          <div className="h-1 bg-surface">
             <div className="h-full bg-[#2563EB] transition-all" style={{ width: `${((tourStepIndex + 1) / tourSteps.length) * 100}%` }} />
           </div>
           <div className="p-4">

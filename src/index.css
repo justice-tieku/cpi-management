@@ -109,106 +109,182 @@ img {
 
 /* ============================================================================
    AUTOMATIC LIGHT MODE (follows OS/system prefers-color-scheme: light)
+   No toggle — the <html> `light` class is applied/removed by index.html based
+   on the user's system color scheme. All hardcoded dark brand colors below are
+   overridden here so the whole UI flips to light automatically.
    ============================================================================ */
+html.light {
+  color-scheme: light;
+}
 html.light body {
-  background-color: #FFFFFF;
-  color: #0F172A;
-}
-
-html.light [class*="bg-[#0F172A]"] {
   background-color: #FFFFFF !important;
-  color: #0F172A;
+  color: #0F172A !important;
 }
 
-html.light .fixed.inset-0[class*="bg-[#0F172A]"] {
-  background-color: rgba(15, 23, 42, 0.48) !important;
+/* Surface panels */
+html.light [class*="bg-[#0F172A]"],
+html.light [class*="bg-[#111d44]"],
+html.light [class*="bg-[#0c152e]"] {
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+}
+html.light [class*="bg-[#0a122e]"],
+html.light [class*="bg-[#070c1e]"] {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+}
+html.light [class*="bg-[#072e54]"],
+html.light [class*="bg-[#16285a]"],
+html.light [class*="bg-[#1c3066]"] {
+  background-color: #E2E8F0 !important;
+  color: #0F172A !important;
 }
 
-html.light aside,
-html.light header,
-html.light section,
-html.light form,
-html.light [class*="shadow-"] {
-  border-color: rgba(15, 23, 42, 0.14) !important;
-}
-
+/* Text */
 html.light .text-white,
 html.light [class*="text-[#FFFFFF]"] {
   color: #0F172A !important;
 }
-
 html.light [class*="text-[#FFFFFF]/75"],
 html.light [class*="text-[#FFFFFF]/70"],
 html.light [class*="text-[#FFFFFF]/65"],
 html.light [class*="text-[#FFFFFF]/80"],
 html.light [class*="text-[#FFFFFF]/85"] {
-  color: rgba(15, 23, 42, 0.72) !important;
+  color: rgba(15, 23, 42, 0.65) !important;
+}
+html.light .text-[#a6c4eb],
+html.light [class*="text-[#a6c4eb]"] {
+  color: #475569 !important;
+}
+html.light .text-[#cbd5e1],
+html.light [class*="text-[#cbd5e1]"] {
+  color: #64748B !important;
+}
+html.light .text-[#7b9dc7],
+html.light [class*="text-[#7b9dc7]"] {
+  color: #94A3B8 !important;
+}
+html.light .text-slate-300,
+html.light .text-slate-200 {
+  color: #475569 !important;
 }
 
+/* Accents (kept vibrant but legible on light) */
+html.light .text-[#00f0ff],
+html.light [class*="text-[#00f0ff]"] {
+  color: #0891B2 !important;
+}
+html.light [class*="text-[#00ff9d]"] {
+  color: #047857 !important;
+}
+html.light [class*="text-[#ff6b8b]"],
+html.light [class*="text-[#ff9caf]"],
+html.light [class*="text-[#ff8fa5]"] {
+  color: #BE123C !important;
+}
+html.light .text-emerald-300,
+html.light .text-emerald-400 {
+  color: #047857 !important;
+}
+html.light .text-rose-300 {
+  color: #BE123C !important;
+}
+
+/* Borders & divides */
 html.light [class*="border-white"],
+html.light [class*="border-[#00f0ff]/20"],
+html.light [class*="border-white/10"],
+html.light [class*="border-white/5"],
+html.light [class*="divide-white"],
+html.light [class*="divide-[#16285a]"] {
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
 html.light [class*="divide-white"] > :not([hidden]) ~ :not([hidden]) {
-  border-color: rgba(15, 23, 42, 0.12) !important;
+  border-color: rgba(15, 23, 42, 0.14) !important;
 }
 
+/* Inputs & selects */
 html.light input:not([type="checkbox"]):not([type="radio"]),
 html.light select,
 html.light textarea {
   background-color: #FFFFFF !important;
-  border: 1px solid rgba(15, 23, 42, 0.24) !important;
+  border: 1px solid rgba(15, 23, 42, 0.2) !important;
   color: #0F172A !important;
 }
-
 html.light input::placeholder,
 html.light textarea::placeholder {
-  color: rgba(15, 23, 42, 0.45) !important;
+  color: rgba(15, 23, 42, 0.4) !important;
 }
 
+/* Buttons */
 html.light button[class*="bg-white"],
 html.light button[class*="bg-[#FFFFFF]"] {
   border: 1px solid rgba(15, 23, 42, 0.22) !important;
   color: #0F172A !important;
 }
-
-html.light [class*="bg-[#2563EB]"],
-html.light [class*="bg-[#2563EB]"] *,
-html.light button[class*="bg-[#2563EB]"],
-html.light button[class*="bg-[#2563EB]"] * {
+html.light button[class*="bg-[#16285a]"],
+html.light button[class*="bg-[#1c3066]"] {
+  background-color: #CBD5E1 !important;
+  color: #0F172A !important;
+}
+html.light button[class*="bg-[#111d44]"],
+html.light button[class*="bg-[#0c152e]"],
+html.light button[class*="bg-[#0a122e]"],
+html.light button[class*="bg-[#070c1e]"] {
+  background-color: #F1F5F9 !important;
+  color: #0F172A !important;
+}
+html.light [class*="bg-[#00f0ff]"],
+html.light [class*="bg-[#3bf2ff]"] {
+  background-color: #0891B2 !important;
   color: #FFFFFF !important;
 }
 
-html.light [class*="bg-[#2563EB]/15"],
-html.light [class*="bg-[#2563EB]/20"] {
-  background-color: rgba(37, 99, 235, 0.1) !important;
-  color: #0F172A !important;
-}
-
-html.light [class*="bg-[#2563EB]/15"] *,
-html.light [class*="bg-[#2563EB]/20"] * {
-  color: #0F172A !important;
-}
-
-/* Light mode red error & green success banners */
-html.light [class*="bg-red-950"] {
+/* Banners / status */
+html.light [class*="bg-red-950"],
+html.light [class*="bg-[#38141e]"],
+html.light [class*="bg-[#3b0f1a]"],
+html.light [class*="bg-[#3d0c18]"] {
   background-color: #FEF2F2 !important;
   border-color: #EF4444 !important;
   color: #B91C1C !important;
 }
-html.light [class*="bg-red-950"] * {
+html.light [class*="bg-red-950"] *,
+html.light [class*="bg-[#38141e]"] * {
   color: #B91C1C !important;
 }
-
-html.light [class*="bg-emerald-950"] {
+html.light [class*="bg-emerald-950"],
+html.light [class*="bg-[#043621]"],
+html.light [class*="bg-[#0f382a]"],
+html.light [class*="bg-[#072e54]"] {
   background-color: #ECFDF5 !important;
   border-color: #10B981 !important;
   color: #047857 !important;
 }
-html.light [class*="bg-emerald-950"] * {
+html.light [class*="bg-emerald-950"] *,
+html.light [class*="bg-[#043621]"] * {
   color: #047857 !important;
 }
 
+/* Overlays / backdrops */
+html.light .fixed.inset-0[class*="bg-black/75"],
+html.light .fixed.inset-0[class*="bg-black/80"] {
+  background-color: rgba(15, 23, 42, 0.35) !important;
+}
+
+/* Scrollbar */
 html.light ::-webkit-scrollbar-track {
   background: #FFFFFF;
 }
+html.light ::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+}
 html.light ::-webkit-scrollbar-thumb:hover {
-  background: #0F172A;
+  background: #94A3B8;
+}
+
+/* Badges / pills */
+html.light .bg-emerald-950\/60,
+html.light .bg-[#072e54] {
+  background-color: #E2E8F0 !important;
 }

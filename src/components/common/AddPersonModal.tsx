@@ -27,7 +27,7 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
   const [location, setLocation] = useState('');
   const [email, setEmail] = useState('');
   const [selectedShepherdId, setSelectedShepherdId] = useState(
-    currentUser.role === 'shepherd' ? currentUser.id : shepherds[0]?.id || ''
+    currentUser.role === 'shepherd' ? currentUser.id : ''
   );
 
   const [feedback, setFeedback] = useState<{ type: 'error' | 'success'; message: string } | null>(null);
@@ -36,9 +36,10 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
   useEffect(() => {
     if (isOpen) {
       setRegistrationType(defaultMode);
+      setSelectedShepherdId(currentUser.role === 'shepherd' ? currentUser.id : '');
       setFeedback(null);
     }
-  }, [isOpen, defaultMode]);
+  }, [isOpen, defaultMode, currentUser.role, currentUser.id]);
 
   if (!isOpen) return null;
 
@@ -71,7 +72,7 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
     const assignedShepherd =
       currentUser.role === 'shepherd'
         ? { id: currentUser.id, name: currentUser.name, cell: currentUser.assignedCell || 'My Shepherd Group' }
-        : shepherds.find((s) => s.id === selectedShepherdId) || shepherds[0];
+        : shepherds.find((s) => s.id === selectedShepherdId);
 
     try {
       if (registrationType === 'guest') {
@@ -121,7 +122,7 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
           gender: gender || undefined,
           status: 'New Member',
           spiritualStage: 'New Convert',
-          cellGroup: assignedShepherd ? assignedShepherd.cell : 'Central Cathedral',
+          cellGroup: assignedShepherd ? assignedShepherd.cell : 'Unassigned',
           currentShepherdId: assignedShepherd ? assignedShepherd.id : undefined,
           currentShepherdName: assignedShepherd ? assignedShepherd.name : undefined,
           generalNotes: dob ? `Date of Birth: ${dob}` : ''
@@ -230,13 +231,13 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
         {/* Feedback Alert */}
         {feedback && (
           <div
-            className={`mx-4 mt-3 px-4 py-2.5 text-xs font-semibold flex items-center gap-2 ${
+            className={`mx-4 mt-3 rounded-lg border px-4 py-2.5 text-xs font-semibold flex items-center gap-2 ${
               feedback.type === 'success'
-                ? 'bg-[#0F172A] text-[#2563EB]'
-                : 'bg-[#0F172A] text-[#FFFFFF]'
+                ? 'border-emerald-500/60 bg-emerald-950/75 text-emerald-300'
+                : 'border-red-500/60 bg-red-950/75 text-red-300'
             }`}
           >
-            {feedback.type === 'success' && <CheckCircle2 className="w-4 h-4 text-[#FFFFFF] shrink-0" />}
+            {feedback.type === 'success' && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />}
             <span>{feedback.message}</span>
           </div>
         )}
@@ -350,6 +351,7 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
                 onChange={(e) => setSelectedShepherdId(e.target.value)}
                 className="w-full px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 focus:outline-none focus:ring-2 focus:ring-[#2563EB] cursor-pointer"
               >
+                <option value="">Select shepherd to assign</option>
                 {shepherds.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.name} — {s.cell}

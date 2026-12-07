@@ -740,8 +740,8 @@ export const PPITManagement: React.FC = () => {
                     ))}
                   </select>
                 </label>
-                {transferError && <p className="rounded-lg bg-[#0F172A] p-3 text-sm text-[#FFFFFF]" role="alert">{transferError}</p>}
-                {transferSuccess && <p className="rounded-lg bg-[#0F172A] p-3 text-sm text-[#FFFFFF]" role="status">{transferSuccess}</p>}
+                {transferError && <p className="rounded-lg border border-red-500/60 bg-red-950/75 p-3 text-sm font-semibold text-red-300" role="alert">{transferError}</p>}
+                {transferSuccess && <p className="rounded-lg border border-emerald-500/60 bg-emerald-950/75 p-3 text-sm font-semibold text-emerald-300" role="status">{transferSuccess}</p>}
                 {shepherds.length === 0 && <p className="text-sm text-[#FFFFFF]">Create a shepherd account before assigning PPIT responsibility.</p>}
                 <div className="flex justify-end gap-2">
                   <button
@@ -778,9 +778,9 @@ export const PPITManagement: React.FC = () => {
       <p className="rounded-lg border border-[#2563EB]/20 bg-[#0F172A] px-3 py-2 text-sm text-[#FFFFFF]/75">
         <span className="font-semibold text-white">Pastor:</span> {meetingLeader?.name || meetingLeaderName}
       </p>
-      {error && <div className="rounded-lg border border-[#FFFFFF]/30 bg-[#0F172A] p-3 text-sm text-[#FFFFFF]" role="alert">{error}</div>}
+      {error && <div className="rounded-lg border border-red-500/60 bg-red-950/75 p-3 text-sm font-semibold text-red-300" role="alert">{error}</div>}
       {notice && (
-        <div className={`rounded-lg p-3 text-sm ${notice.isError ? 'bg-[#0F172A] text-[#FFFFFF]' : 'bg-[#0F172A] text-[#FFFFFF]'}`} role={notice.isError ? 'alert' : 'status'}>
+        <div className={`rounded-lg border p-3 text-sm font-semibold ${notice.isError ? 'border-red-500/60 bg-red-950/75 text-red-300' : 'border-emerald-500/60 bg-emerald-950/75 text-emerald-300'}`} role={notice.isError ? 'alert' : 'status'}>
           {notice.message}
         </div>
       )}
@@ -1207,7 +1207,7 @@ export const PPITManagement: React.FC = () => {
               <h2 id="ppit-member-modal-title" className="text-base font-bold text-white">{editingMember ? 'Edit PPIT member' : 'Add PPIT member'}</h2>
               <button type="button" onClick={() => setIsCreatingMember(false)} aria-label="Close dialog" className="rounded-lg p-2 text-[#FFFFFF]/75 hover:bg-[#0F172A]"><X className="h-4 w-4" /></button>
             </div>
-            {memberFormError && <div className="rounded-lg border border-[#FFFFFF]/30 bg-[#0F172A] p-3 text-sm text-[#FFFFFF]" role="alert">{memberFormError}</div>}
+            {memberFormError && <div className="rounded-lg border border-red-500/60 bg-red-950/75 p-3 text-sm font-semibold text-red-300" role="alert">{memberFormError}</div>}
             <label className="block text-xs text-[#FFFFFF]/75">
               Full name
               <input required minLength={2} maxLength={120} value={memberForm.name} onChange={(event) => { setMemberForm((form) => ({ ...form, name: event.target.value })); setMemberFormError(''); }} className="mt-1 w-full rounded-lg bg-[#0F172A] px-3 py-2.5 text-sm text-white outline-none focus:ring-2 focus:ring-[#2563EB]" />

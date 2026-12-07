@@ -90,10 +90,10 @@ export const AnnouncementsBoard: React.FC = () => {
   return (
     <div className="p-6 max-w-4xl mx-auto space-y-4">
       {bannerNotice && (
-        <div className={`p-4 text-xs font-semibold flex items-center gap-2 ${
-          bannerNotice.isError ? 'bg-[#0F172A] text-[#FFFFFF]' : 'bg-[#0F172A] text-[#2563EB]'
+        <div className={`rounded-lg border p-4 text-xs font-semibold flex items-center gap-2 ${
+          bannerNotice.isError ? 'border-red-500/60 bg-red-950/75 text-red-300' : 'border-emerald-500/60 bg-emerald-950/75 text-emerald-300'
         }`}>
-          {bannerNotice.isError ? <AlertCircle className="w-4 h-4 shrink-0" /> : <CheckCircle2 className="w-4 h-4 shrink-0" />}
+          {bannerNotice.isError ? <AlertCircle className="w-4 h-4 shrink-0 text-red-400" /> : <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />}
           <span>{bannerNotice.message}</span>
         </div>
       )}

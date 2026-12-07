@@ -288,3 +288,26 @@ html.light .bg-emerald-950\/60,
 html.light .bg-[#072e54] {
   background-color: #E2E8F0 !important;
 }
+
+/* Light mode: slightly bolder text so it doesn't read as too thin/small */
+html.light h1,
+html.light h2,
+html.light h3,
+html.light h4,
+html.light h5,
+html.light h6,
+html.light [class*="font-bold"],
+html.light [class*="font-semibold"],
+html.light [class*="font-extrabold"],
+html.light .text-xs,
+html.light .text-sm,
+html.light .text-base,
+html.light .text-lg,
+html.light .text-xl,
+html.light .text-2xl {
+  font-weight: 600 !important;
+}
+html.light .text-xs,
+html.light .text-sm {
+  font-size: 0.875rem !important;
+}

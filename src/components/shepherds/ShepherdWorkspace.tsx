@@ -420,10 +420,10 @@ export const ShepherdWorkspace: React.FC = () => {
             </div>
 
             {noteNotice && (
-              <div className={`rounded-lg border p-2.5 text-xs font-semibold flex items-center gap-2 ${
-                noteNotice.isError ? 'border-red-500/60 bg-red-950/75 text-red-300' : 'border-emerald-500/60 bg-emerald-950/75 text-emerald-300'
+              <div className={`p-2.5 text-xs flex items-center gap-2 ${
+                noteNotice.isError ? 'bg-[#0F172A] text-[#FFFFFF]' : 'bg-[#0F172A] text-[#2563EB]'
               }`}>
-                {noteNotice.isError ? <AlertCircle className="w-4 h-4 shrink-0 text-red-400" /> : <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />}
+                {noteNotice.isError ? <AlertCircle className="w-4 h-4 shrink-0" /> : <CheckCircle2 className="w-4 h-4 shrink-0" />}
                 <span>{noteNotice.message}</span>
               </div>
             )}

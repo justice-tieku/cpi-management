@@ -161,8 +161,8 @@ export const ShepherdReports: React.FC = () => {
       </div>
 
       {exportError && (
-        <div className="rounded-lg border border-red-500/60 bg-red-950/75 p-3 text-red-300 text-xs font-semibold flex items-center gap-2">
-          <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+        <div className="p-3 bg-[#0F172A] text-[#FFFFFF] text-xs flex items-center gap-2">
+          <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{exportError}</span>
         </div>
       )}
@@ -348,8 +348,8 @@ export const ShepherdReports: React.FC = () => {
             </div>
 
             {submittedNotice && (
-              <div className="rounded-lg border border-emerald-500/60 bg-emerald-950/75 p-3 text-emerald-300 text-xs font-semibold flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
+              <div className="p-3 bg-[#0F172A]/40 text-[#FFFFFF] text-xs flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <span>Report submitted successfully to the pastor.</span>
               </div>
             )}
@@ -375,8 +375,8 @@ export const ShepherdReports: React.FC = () => {
               </div>
 
               {statusError && (
-                <div className="rounded-lg border border-red-500/60 bg-red-950/75 p-3 text-red-300 text-xs font-semibold flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+                <div className="p-3 bg-[#0F172A] text-[#FFFFFF] text-xs flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{statusError}</span>
                 </div>
               )}

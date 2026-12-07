@@ -381,16 +381,16 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
 
               {forgotStatus && (
                 <div
-                  className={`rounded-lg border p-3 text-xs font-semibold flex items-center gap-2 ${
+                  className={`p-3 text-xs flex items-center gap-2 ${
                     forgotStatus.isError
-                      ? 'border-red-500/60 bg-red-950/75 text-red-300'
-                      : 'border-emerald-500/60 bg-emerald-950/75 text-emerald-300'
+                      ? 'bg-[#0F172A] text-[#FFFFFF]'
+                      : 'bg-[#0F172A] text-[#2563EB]'
                   }`}
                 >
                   {forgotStatus.isError ? (
-                    <AlertCircle className="w-4 h-4 flex-shrink-0 text-red-400" />
+                    <AlertCircle className="w-4 h-4 flex-shrink-0" />
                   ) : (
-                    <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-emerald-400" />
+                    <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
                   )}
                   <span>{forgotStatus.message}</span>
                 </div>

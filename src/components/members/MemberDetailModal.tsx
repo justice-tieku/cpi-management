@@ -328,10 +328,10 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
 
         {/* Status feedback alert */}
         {saveNotice && (
-          <div className={`mx-5 mt-4 rounded-lg border p-3 text-xs font-semibold flex items-center gap-2 ${
-            saveNotice.isError ? 'border-red-500/60 bg-red-950/75 text-red-300' : 'border-emerald-500/60 bg-emerald-950/75 text-emerald-300'
+          <div className={`mx-5 mt-4 p-3 text-xs flex items-center gap-2 ${
+            saveNotice.isError ? 'bg-[#0F172A] text-[#FFFFFF]' : 'bg-[#0F172A] text-[#2563EB]'
           }`}>
-            {saveNotice.isError ? <AlertCircle className="w-4 h-4 shrink-0 text-red-400" /> : <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />}
+            {saveNotice.isError ? <AlertCircle className="w-4 h-4 shrink-0" /> : <CheckCircle2 className="w-4 h-4 shrink-0" />}
             <span>{saveNotice.message}</span>
           </div>
         )}

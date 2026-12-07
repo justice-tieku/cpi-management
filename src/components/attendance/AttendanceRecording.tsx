@@ -381,10 +381,10 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
       </div>
 
       {saveNotice && (
-        <div className={`flex items-center gap-2 rounded-lg border px-4 py-3 text-xs font-semibold ${
-          saveNotice.isError ? 'border-red-500/60 bg-red-950/75 text-red-300' : 'border-emerald-500/60 bg-emerald-950/75 text-emerald-300'
+        <div className={`flex items-center gap-2 rounded-lg border px-4 py-3 text-xs ${
+          saveNotice.isError ? 'border-[#FFFFFF]/30 bg-[#0F172A] text-[#FFFFFF]' : 'border-[#2563EB]/20 bg-[#0F172A] text-[#2563EB]'
         }`}>
-          {saveNotice.isError ? <AlertCircle className="w-4 h-4 shrink-0 text-red-400" /> : <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />}
+          {saveNotice.isError ? <AlertCircle className="w-4 h-4 shrink-0" /> : <CheckCircle2 className="w-4 h-4 shrink-0" />}
           <span>{saveNotice.message}</span>
         </div>
       )}

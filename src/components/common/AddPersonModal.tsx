@@ -230,13 +230,13 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
         {/* Feedback Alert */}
         {feedback && (
           <div
-            className={`mx-4 mt-3 rounded-lg border px-4 py-2.5 text-xs font-semibold flex items-center gap-2 ${
+            className={`mx-4 mt-3 px-4 py-2.5 text-xs font-semibold flex items-center gap-2 ${
               feedback.type === 'success'
-                ? 'border-emerald-500/60 bg-emerald-950/75 text-emerald-300'
-                : 'border-red-500/60 bg-red-950/75 text-red-300'
+                ? 'bg-[#0F172A] text-[#2563EB]'
+                : 'bg-[#0F172A] text-[#FFFFFF]'
             }`}
           >
-            {feedback.type === 'success' && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />}
+            {feedback.type === 'success' && <CheckCircle2 className="w-4 h-4 text-[#FFFFFF] shrink-0" />}
             <span>{feedback.message}</span>
           </div>
         )}

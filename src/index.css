@@ -58,6 +58,17 @@ input:not([type="checkbox"]):not([type="radio"]),
 select,
 textarea {
   border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+input[type="date"],
+input[type="month"] {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 input:not([type="checkbox"]):not([type="radio"]):focus,

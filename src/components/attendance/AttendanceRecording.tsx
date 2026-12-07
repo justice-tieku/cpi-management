@@ -342,10 +342,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
           </p>
         </div>}
 
-        <div className={embedded
-          ? 'grid w-full grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-end'
-          : 'flex flex-wrap items-center gap-2'
-        }>
+        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:justify-end">
           <button type="button" onClick={() => void handleExport('excel')} className="flex w-full items-center justify-center gap-2 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-[#0F172A] cursor-pointer sm:w-auto">
             <FileSpreadsheet className="w-3.5 h-3.5" />
             <span>Export Excel</span>
@@ -511,14 +508,14 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
           </div>
 
           {/* Controls: Date, Service, Search, and optional Cell Filter */}
-          <div className="grid grid-cols-1 gap-3 rounded-xl border border-white/5 bg-[#0F172A] p-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div>
+          <div className="grid grid-cols-1 gap-3 rounded-xl border border-white/10 bg-[#0F172A] p-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="min-w-0">
               <label className="text-[10px] font-semibold text-[#FFFFFF]/75 block mb-1">Service Date</label>
               <input
                 type="date"
                 value={serviceDate}
                 onChange={(e) => setServiceDate(e.target.value)}
-                className="w-full rounded-lg px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                className="w-full min-w-0 max-w-full rounded-lg px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
               />
             </div>
 
@@ -575,142 +572,65 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
             </p>
           </div>
 
-          {/* Attendance Table */}
-          <div className="overflow-hidden rounded-xl border border-white/5 bg-[#0F172A]">
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr className="border-b border-white/10 bg-[#0F172A] text-[10px] uppercase tracking-wider text-[#FFFFFF]/75 font-extrabold">
-                    <th className="py-3 px-4">Member Name</th>
-                    <th className="py-3 px-4">Telephone</th>
-                    {isPastor && <th className="py-3 px-4">Shepherd Group</th>}
-                    <th className="py-3 px-4">Status</th>
-                    <th className="py-3 px-4 text-center">
-                      <div className="flex items-center justify-center gap-3">
-                        <button
-                          type="button"
-                          onClick={handleMarkAllPresent}
-                          className="text-[10px] font-bold text-[#2563EB] hover:text-white cursor-pointer"
-                        >
-                          Mark All Present
-                        </button>
-                        <span className="text-[#0F172A]">|</span>
-                        <button
-                          type="button"
-                          onClick={handleMarkAllAbsent}
-                          className="text-[10px] font-bold text-[#FFFFFF] hover:text-white cursor-pointer"
-                        >
-                          Mark All Absent
-                        </button>
-                      </div>
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-white/5">
-                  {displayedMembers.length === 0 ? (
-                    <tr>
-                      <td colSpan={isPastor ? 5 : 4} className="py-8 text-center text-[#FFFFFF]/65">
-                        No data recorded yet
-                      </td>
-                    </tr>
-                  ) : (
-                    displayedMembers.map((member) => {
-                      const isPresent = presentMembers[member.id] === true;
-                      const redInfo = redListMap.get(member.id);
-                      const critInfo = criticalMap.get(member.id);
-
-                      return (
-                        <tr key={member.id} className="text-white hover:bg-[#0F172A]/70 transition-colors">
-                          <td className="py-3.5 px-4 min-w-[200px]">
-                            <p className="text-sm font-semibold text-white tracking-wide uppercase">
-                              {member.lastName === '-' ? member.firstName : `${member.firstName} ${member.lastName}`}
-                            </p>
-                          </td>
-                          <td className="py-3.5 px-4 text-[#FFFFFF]/85 font-mono">
-                            <div className="flex items-center gap-2">
-                              <span>{formatGhanaianPhone(member.phone) || '—'}</span>
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  const red = redListMap.get(member.id);
-                                  const crit = criticalMap.get(member.id);
-                                  const cat = crit
-                                    ? 'critical'
-                                    : red?.consecutiveMissedSundays === 2
-                                    ? 'red_list_2'
-                                    : red?.consecutiveMissedSundays === 1
-                                    ? 'red_list_1'
-                                    : 'custom';
-                                  setOutreachTarget({
-                                    isOpen: true,
-                                    name: `${member.firstName} ${member.lastName}`,
-                                    phone: formatGhanaianPhone(member.phone),
-                                    category: cat,
-                                    consecutiveMissed: crit ? crit.consecutiveMissedSundays : red ? red.consecutiveMissedSundays : 0,
-                                    cellGroup: member.cellGroup
-                                  });
-                                }}
-                                className="p-1 bg-[#0F172A] hover:bg-[#2563EB] text-[#2563EB] hover:text-white transition-colors cursor-pointer"
-                                title="One-click WhatsApp / Outreach"
-                              >
-                                <MessageSquare className="w-3 h-3" />
-                              </button>
-                            </div>
-                          </td>
-                          {isPastor && (
-                            <td className="py-3 px-4">
-                              <p className="text-white">{member.cellGroup}</p>
-                              <p className="text-[10px] text-[#FFFFFF]/75">{member.currentShepherdName}</p>
-                            </td>
-                          )}
-                          <td className="py-3 px-4">
-                            {redInfo && redInfo.consecutiveMissedSundays === 1 && (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold bg-[#0F172A] text-[#FFFFFF]">
-                                <AlertTriangle className="w-3 h-3" />
-                                1 Missed
-                              </span>
-                            )}
-                            {redInfo && redInfo.consecutiveMissedSundays === 2 && (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold bg-[#0F172A] text-[#FFFFFF]">
-                                <AlertTriangle className="w-3 h-3" />
-                                2 Missed
-                              </span>
-                            )}
-                            {critInfo && (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold bg-[#0F172A] text-[#FFFFFF]">
-                                <UserX className="w-3 h-3" />
-                                {critInfo.consecutiveMissedSundays}+ Missed
-                              </span>
-                            )}
-                            {!redInfo && !critInfo && (
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold bg-[#0F172A] text-[#2563EB]">
-                                <Check className="w-3 h-3" />
-                                On Track
-                              </span>
-                            )}
-                          </td>
-                          <td className="py-3 px-4">
-                            <label className="flex items-center justify-center gap-2 cursor-pointer">
-                              <input
-                                type="checkbox"
-                                checked={isPresent}
-                                onChange={(event) => handlePresentChange(member.id, event.target.checked)}
-                                className="h-4 w-4 accent-[#2563EB] cursor-pointer"
-                                aria-label={`Present: ${member.firstName} ${member.lastName}`}
-                              />
-                              <span className={isPresent ? 'font-bold text-[#2563EB]' : 'text-[#FFFFFF]/65'}>
-                                {isPresent ? 'Present' : 'Absent'}
-                              </span>
-                            </label>
-                          </td>
-                        </tr>
-                      );
-                    })
-                  )}
-                </tbody>
-              </table>
+          {/* Clean Attendance Checklist (Names + Checkboxes) */}
+          <section className="space-y-4 rounded-xl border border-white/10 bg-[#0F172A] p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#FFFFFF]/75">
+                Attendance Roll ({displayedMembers.length})
+              </span>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={handleMarkAllPresent}
+                  className="rounded-lg bg-[#2563EB] px-3 py-1.5 text-xs font-semibold text-[#FFFFFF] cursor-pointer"
+                >
+                  Mark All Present
+                </button>
+                <button
+                  type="button"
+                  onClick={handleMarkAllAbsent}
+                  className="rounded-lg border border-white/20 bg-[#0F172A] px-3 py-1.5 text-xs font-semibold text-[#FFFFFF]/80 hover:text-white cursor-pointer"
+                >
+                  Mark All Absent
+                </button>
+              </div>
             </div>
-          </div>
+
+            {displayedMembers.length === 0 ? (
+              <p className="py-8 text-center text-sm text-[#FFFFFF]/65">No data recorded yet</p>
+            ) : (
+              <div className="divide-y divide-white/10">
+                {displayedMembers.map((member) => {
+                  const isPresent = presentMembers[member.id] === true;
+                  const fullName = member.lastName === '-' ? member.firstName : `${member.firstName} ${member.lastName}`;
+                  return (
+                    <div key={member.id} className="flex min-w-0 flex-nowrap items-center justify-between gap-3 py-3">
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-semibold text-white uppercase">{fullName}</p>
+                        <p className="mt-0.5 truncate text-xs text-[#FFFFFF]/65">
+                          {member.cellGroup !== 'Unassigned' ? member.cellGroup : (member.city || 'Unassigned')}
+                        </p>
+                      </div>
+                      <label className={`flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-bold cursor-pointer ${
+                        isPresent
+                          ? 'bg-[#2563EB] text-[#FFFFFF]'
+                          : 'border border-white/20 bg-[#0F172A] text-[#FFFFFF]/75'
+                      }`}>
+                        <input
+                          type="checkbox"
+                          checked={isPresent}
+                          onChange={(event) => handlePresentChange(member.id, event.target.checked)}
+                          className="h-4 w-4 accent-[#2563EB] cursor-pointer"
+                          aria-label={`Present: ${fullName}`}
+                        />
+                        <span>{isPresent ? 'Present' : 'Absent'}</span>
+                      </label>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </section>
         </div>
       )}
 

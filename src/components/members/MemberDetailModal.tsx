@@ -215,44 +215,44 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
     <div className="fixed inset-0 z-50 bg-[#0F172A]/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
       <div className="w-full max-w-2xl bg-[#0F172A] shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
         {/* Modal Header */}
-        <div className="p-5 bg-[#0F172A] flex items-start justify-between gap-4">
-          <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 bg-[#0F172A] flex items-center justify-center text-[#2563EB] font-bold text-base shadow-inner">
-              {initials}
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h3 className="text-base font-bold text-white tracking-tight">
-                  {member.firstName} {member.lastName}
-                </h3>
-                <span
-                  className={`px-2 py-0.5  text-[10px] font-semibold ${
-                    member.status === 'Active'
-                      ? 'bg-[#0F172A]/60 text-[#FFFFFF]  '
-                      : 'bg-[#0F172A] text-[#2563EB]  '
-                  }`}
-                >
-                  {member.status}
-                </span>
+        <div className="p-4 sm:p-5 bg-[#0F172A] border-b border-white/10 space-y-3">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3 min-w-0 flex-1">
+              <div className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-xl bg-[#2563EB]/20 border border-[#2563EB]/40 flex items-center justify-center text-[#FFFFFF] font-bold text-sm">
+                {initials}
               </div>
-              <p className="text-xs text-[#FFFFFF]/75 mt-0.5">
-                {member.cellGroup} • Assigned to{' '}
-                <strong className="text-[#FFFFFF]/85">
-                  {member.currentShepherdName || 'Care Shepherd'}
-                </strong>
-              </p>
+              <div className="min-w-0 flex-1">
+                <h3 className="text-sm sm:text-base font-bold text-white tracking-tight truncate uppercase">
+                  {member.lastName === '-' ? member.firstName : `${member.firstName} ${member.lastName}`}
+                </h3>
+                <p className="text-xs text-[#FFFFFF]/70 mt-0.5 truncate">
+                  {member.cellGroup} • {member.currentShepherdName || 'Unassigned'}
+                </p>
+              </div>
             </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close member profile"
+              className="shrink-0 rounded-lg p-1.5 text-[#FFFFFF]/75 hover:text-white border border-white/15 transition-colors cursor-pointer"
+            >
+              <X className="w-4 h-4" />
+            </button>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="rounded-md border border-[#2563EB]/50 bg-[#2563EB]/15 px-2.5 py-1 text-[11px] font-semibold text-[#FFFFFF]">
+              {member.status}
+            </span>
+
             {!isEditing && (
-              <>
+              <div className="flex items-center gap-2">
                 {(currentUser.role === 'pastor' || currentUser.role === 'shepherd') && (
                   <button
                     type="button"
                     onClick={handleDelete}
                     disabled={isDeleting}
-                    className="px-3 py-1.5 bg-[#0F172A]/50 hover:bg-[#0F172A] text-[#FFFFFF] text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors disabled:opacity-50"
+                    className="rounded-lg border border-red-500/40 bg-red-950/50 px-3 py-1.5 text-red-300 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors disabled:opacity-50"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>{isDeleting ? 'Deleting...' : 'Delete'}</span>
@@ -261,35 +261,28 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsEditing(true)}
-                  className="px-3 py-1.5 bg-[#0F172A] hover:bg-[#2563EB] text-[#2563EB] text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
+                  className="rounded-lg bg-[#2563EB] px-3 py-1.5 text-[#FFFFFF] text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
                   <span>Edit Profile</span>
                 </button>
-              </>
+              </div>
             )}
-            <button
-              type="button"
-              onClick={onClose}
-              className="p-1.5 text-[#FFFFFF]/75 hover:text-white hover:bg-[#0F172A] transition-colors cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
           </div>
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex items-center gap-1 px-5 bg-[#0F172A] text-xs">
+        <div className="flex items-center gap-1 px-4 sm:px-5 border-b border-white/10 bg-[#0F172A] text-xs overflow-x-auto">
           <button
             type="button"
             onClick={() => {
               setActiveTab('profile');
               setIsEditing(false);
             }}
-            className={`py-3 px-3.5 font-medium -2 transition-colors cursor-pointer ${
+            className={`py-3 px-3 whitespace-nowrap font-semibold border-b-2 transition-colors cursor-pointer ${
               activeTab === 'profile'
-                ? ' text-[#2563EB]'
-                : '-transparent text-[#FFFFFF]/75 hover:text-[#FFFFFF]/85'
+                ? 'border-[#2563EB] text-[#2563EB]'
+                : 'border-transparent text-[#FFFFFF]/70 hover:text-white'
             }`}
           >
             Profile &amp; Details
@@ -300,10 +293,10 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
               setActiveTab('attendance');
               setIsEditing(false);
             }}
-            className={`py-3 px-3.5 font-medium -2 transition-colors flex items-center gap-1.5 cursor-pointer ${
+            className={`py-3 px-3 whitespace-nowrap font-semibold border-b-2 transition-colors flex items-center gap-1.5 cursor-pointer ${
               activeTab === 'attendance'
-                ? ' text-[#2563EB]'
-                : '-transparent text-[#FFFFFF]/75 hover:text-[#FFFFFF]/85'
+                ? 'border-[#2563EB] text-[#2563EB]'
+                : 'border-transparent text-[#FFFFFF]/70 hover:text-white'
             }`}
           >
             <CalendarCheck className="w-3.5 h-3.5" />
@@ -315,10 +308,10 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
               setActiveTab('tasks');
               setIsEditing(false);
             }}
-            className={`py-3 px-3.5 font-medium -2 transition-colors flex items-center gap-1.5 cursor-pointer ${
+            className={`py-3 px-3 whitespace-nowrap font-semibold border-b-2 transition-colors flex items-center gap-1.5 cursor-pointer ${
               activeTab === 'tasks'
-                ? ' text-[#2563EB]'
-                : '-transparent text-[#FFFFFF]/75 hover:text-[#FFFFFF]/85'
+                ? 'border-[#2563EB] text-[#2563EB]'
+                : 'border-transparent text-[#FFFFFF]/70 hover:text-white'
             }`}
           >
             <Clock className="w-3.5 h-3.5" />

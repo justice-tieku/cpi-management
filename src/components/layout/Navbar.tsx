@@ -114,7 +114,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Notification Dropdown Menu */}
           {showNotifMenu && (
-            <div className="absolute right-0 top-10 w-80 bg-[#0F172A] shadow-2xl p-4 space-y-3 z-50">
+            <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-10 sm:w-80 rounded-xl border border-white/15 bg-[#0F172A] shadow-2xl p-4 space-y-3 z-50">
               <div className="flex items-center justify-between pb-2">
                 <span className="text-xs font-bold text-white uppercase tracking-wider">
                   Notifications ({unreadCount} new)

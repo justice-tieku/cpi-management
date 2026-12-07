@@ -355,14 +355,14 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
 
       {/* Success Notification Alert */}
       {successNotice && (
-        <div className="p-4 bg-[#0F172A]/40 text-[#FFFFFF] text-xs font-semibold flex items-center gap-2 shadow-sm">
-          <CheckCircle2 className="w-4 h-4 text-[#FFFFFF] shrink-0" />
+        <div className="rounded-lg border border-emerald-500/60 bg-emerald-950/75 p-4 text-emerald-300 text-xs font-semibold flex items-center gap-2 shadow-sm">
+          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
           <span>{successNotice}</span>
         </div>
       )}
       {shepherdActionError && (
-        <div className="p-4 bg-[#0F172A] text-[#FFFFFF] text-xs font-semibold flex items-center gap-2 shadow-sm" role="alert">
-          <AlertCircle className="w-4 h-4 shrink-0" />
+        <div className="rounded-lg border border-red-500/60 bg-red-950/75 p-4 text-red-300 text-xs font-semibold flex items-center gap-2 shadow-sm" role="alert">
+          <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
           <span>{shepherdActionError}</span>
         </div>
       )}

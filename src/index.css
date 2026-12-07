@@ -13,7 +13,7 @@
   input,
   select,
   textarea {
-    border-radius: 0.5rem;
+    border-radius: 0.75rem;
   }
 
   button {
@@ -34,24 +34,58 @@
   select:focus-visible,
   textarea:focus-visible,
   a:focus-visible {
-    outline: 2px solid #2563EB;
+    outline: 2px solid rgba(37, 99, 235, 0.85);
     outline-offset: 2px;
   }
 }
 
-/* Consistent professional radii and 3-color hierarchy (#0F172A, #2563EB, #FFFFFF). */
-[class*="bg-[#0F172A]"] {
+/* Clear surface separation on #0F172A so forms, cards, and alignment are easy to see */
+[class*="bg-[#0F172A]"].shadow-xl,
+[class*="bg-[#0F172A]"].shadow-2xl,
+[class*="bg-[#0F172A]"].shadow-sm,
+[class*="bg-[#0F172A]"].shadow-md,
+section[class*="bg-[#0F172A]"],
+form[class*="bg-[#0F172A]"] {
+  background-color: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0.875rem;
+}
+
+/* Form inputs: visible borders and subtle fill for crisp alignment */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #FFFFFF !important;
   border-radius: 0.75rem;
 }
 
-button {
-  border-radius: 0.625rem;
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus {
+  border-color: rgba(37, 99, 235, 0.85) !important;
+  background-color: rgba(37, 99, 235, 0.08) !important;
 }
 
-input,
-select,
-textarea {
-  border-radius: 0.625rem;
+/* Reduced opacity for #2563EB blue surfaces/buttons */
+[class*="bg-[#2563EB]"] {
+  background-color: rgba(37, 99, 235, 0.78);
+}
+
+button[class*="bg-[#2563EB]"]:hover {
+  background-color: rgba(37, 99, 235, 0.92);
+}
+
+/* Secondary / outline buttons matching clean rounded border style */
+button:not([class*="bg-[#2563EB]"]):not([class*="bg-[#FFFFFF]"]):not([class*="bg-white"]) {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 0.75rem;
+}
+
+button:not([class*="bg-[#2563EB]"]):not([class*="bg-[#FFFFFF]"]):not([class*="bg-white"]):hover:not(:disabled) {
+  border-color: rgba(255, 255, 255, 0.48);
+  background-color: rgba(255, 255, 255, 0.08);
 }
 
 input[type="checkbox"] {
@@ -77,9 +111,9 @@ img {
   background: #0F172A;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2563EB;
+  background: rgba(37, 99, 235, 0.65);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #FFFFFF;
+  background: rgba(255, 255, 255, 0.6);
 }

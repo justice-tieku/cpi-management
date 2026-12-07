@@ -227,10 +227,10 @@ export const FirstTimersTracking: React.FC = () => {
       </div>
 
       {feedback && (
-        <div className={`p-3.5 text-xs font-semibold flex items-center gap-2 ${
-          feedback.isError ? 'bg-[#0F172A] text-[#FFFFFF]' : 'bg-[#0F172A]/40 text-[#FFFFFF]'
+        <div className={`rounded-lg border p-3.5 text-xs font-semibold flex items-center gap-2 ${
+          feedback.isError ? 'border-red-500/60 bg-red-950/75 text-red-300' : 'border-emerald-500/60 bg-emerald-950/75 text-emerald-300'
         }`}>
-          <CheckCircle2 className={`w-4 h-4 shrink-0 ${feedback.isError ? 'text-[#FFFFFF]' : 'text-[#FFFFFF]'}`} />
+          <CheckCircle2 className={`w-4 h-4 shrink-0 ${feedback.isError ? 'text-red-400' : 'text-emerald-400'}`} />
           <span>{feedback.message}</span>
         </div>
       )}
@@ -451,7 +451,7 @@ export const FirstTimersTracking: React.FC = () => {
             </div>
 
             {editError && (
-              <div className="p-3 bg-[#0F172A] text-[#FFFFFF] text-xs font-semibold" role="alert">
+              <div className="rounded-lg border border-red-500/60 bg-red-950/75 p-3 text-red-300 text-xs font-semibold" role="alert">
                 {editError}
               </div>
             )}

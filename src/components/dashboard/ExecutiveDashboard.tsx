@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Users,
   CalendarCheck,
@@ -134,7 +134,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
     totalCount: number;
   }[]>([]);
 
-  useMemo(() => {
+  useEffect(() => {
     if (!isSupabaseConfigured) return;
     const loadPpitSummary = async () => {
       const { data } = await (supabase.from('ppit_summary') as any)
@@ -368,10 +368,27 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
           </p>
         </div>
         <div className="flex items-center gap-2 flex-wrap sm:nowrap">
-          <div className="flex items-center gap-2 px-3 py-2 bg-surface-raised rounded-lg border border-border text-xs font-semibold text-primary">
+          <label className="flex items-center gap-2 px-3 py-2 bg-surface-raised rounded-lg border border-border text-xs font-semibold text-primary">
             <Calendar className="w-3.5 h-3.5 text-brand" />
-            <span>{dateRange.start} to {dateRange.end}</span>
-          </div>
+            <span className="sr-only">Report period</span>
+            <input
+              type="date"
+              aria-label="Report start date"
+              value={dateRange.start}
+              max={dateRange.end}
+              onChange={(event) => setDateRange((range) => ({ ...range, start: event.target.value }))}
+              className="w-[8.5rem] border-0 bg-transparent p-0 text-xs font-semibold text-primary"
+            />
+            <span aria-hidden="true">to</span>
+            <input
+              type="date"
+              aria-label="Report end date"
+              value={dateRange.end}
+              min={dateRange.start}
+              onChange={(event) => setDateRange((range) => ({ ...range, end: event.target.value }))}
+              className="w-[8.5rem] border-0 bg-transparent p-0 text-xs font-semibold text-primary"
+            />
+          </label>
           <button
             type="button"
             onClick={() => void handleExport('excel')}
@@ -398,13 +415,19 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
       )}
 
       {/* KPI Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {kpiData.map((kpi, idx) => {
           const Icon = kpi.icon;
           const changeColor =
             kpi.change.direction === 'up' ? 'text-success' : kpi.change.direction === 'down' ? 'text-danger' : 'text-secondary';
           return (
-            <div key={idx} className="p-5 bg-surface rounded-xl border border-border shadow-sm">
+            <button
+              key={kpi.title}
+              type="button"
+              onClick={() => kpi.href && onNavigate?.(kpi.href)}
+              className="w-full p-5 bg-surface rounded-xl border border-border shadow-sm text-left hover:border-brand/50 hover:shadow-md focus-visible:outline-brand"
+              aria-label={`Open ${kpi.title}`}
+            >
               <div className="flex items-center justify-between mb-3">
                 <span className="text-xs font-semibold text-secondary uppercase tracking-wider">
                   {kpi.title}
@@ -417,13 +440,13 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
                 {kpi.value}
                 <span className="text-lg font-semibold text-secondary">{` ${kpi.unit}`}</span>
               </div>
-              <p className="text-xs font-medium {changeColor} mt-2">
+              <p className={`text-xs font-medium ${changeColor} mt-2`}>
                 {kpi.change.label}
               </p>
               <p className="text-[11px] text-muted mt-2 pt-2 border-t border-border">
                 {kpi.subtext}
               </p>
-            </div>
+            </button>
           );
         })}
       </div>

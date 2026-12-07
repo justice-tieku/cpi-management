@@ -30,8 +30,6 @@ type DashboardPeriod = '2w' | '3w' | 'month' | '3m' | '6m' | '12m';
 export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ ppitSummaries = [] }) => {
   const { members, shepherds, cellMeetings, attendanceRecords, financeRecords, isLoading, cloudError, reload } = useCMS();
 
-  if (cloudError) return <ErrorState title="Unable to load analytics" onRetry={reload} />;
-  if (isLoading) return <SkeletonLoader rows={4} />;
   const [activeTab, setActiveTab] = useState<'attendance' | 'offering' | 'demographics' | 'cells' | 'ppit'>('attendance');
   const [period, setPeriod] = useState<DashboardPeriod>('month');
   const [selectedMonth, setSelectedMonth] = useState(() => {
@@ -271,6 +269,9 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
   ];
 
   const formatCurrency = (amount: number) => `GH₵ ${amount.toLocaleString()}`;
+
+  if (cloudError) return <ErrorState title="Unable to load analytics" onRetry={reload} />;
+  if (isLoading) return <SkeletonLoader rows={4} />;
 
   return (
     <div className="bg-surface rounded-xl border border-border shadow-sm overflow-hidden">

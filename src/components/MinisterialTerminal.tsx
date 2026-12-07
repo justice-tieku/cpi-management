@@ -181,7 +181,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#070c1e] text-white flex flex-col justify-between p-6 sm:p-12 selection:bg-[#00f0ff] selection:text-[#070c1e]">
+    <div className="min-h-screen w-full bg-[#0F172A] text-white flex flex-col justify-between p-6 sm:p-12 selection:bg-[#2563EB] selection:text-[#FFFFFF]">
       <div className="w-full" />
 
       {/* Main Expansive Content Area */}
@@ -202,26 +202,26 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
 
           {/* Right Column: Clean Solid Sign In Card */}
           <div className="lg:col-span-6 w-full max-w-md mx-auto lg:ml-auto">
-            <div className="bg-[#111d44] p-8 sm:p-10 shadow-2xl space-y-6">
+            <div className="bg-[#0F172A] p-8 sm:p-10 shadow-2xl space-y-6">
               {/* Card Title */}
               <div>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
                   Sign In
                 </h2>
-                <p className="text-xs text-[#a6c4eb] mt-1">
+                <p className="text-xs text-[#FFFFFF]/75 mt-1">
                   Access ministerial records, attendance & follow-up care
                 </p>
               </div>
 
               {/* Role Switcher Tabs */}
-              <div className="grid grid-cols-2 gap-2 bg-[#0a122e] p-1.5">
+              <div className="grid grid-cols-2 gap-2 bg-[#0F172A] p-1.5">
                 <button
                   type="button"
                   onClick={() => handleRoleToggle('pastor')}
                   className={`py-2.5 px-4 text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 ${
                     role === 'pastor'
-                      ? 'bg-[#00f0ff] text-[#070c1e] shadow-sm'
-                      : 'bg-transparent text-[#a6c4eb] hover:text-white'
+                      ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm'
+                      : 'bg-transparent text-[#FFFFFF]/75 hover:text-white'
                   }`}
                 >
                   <Church className="w-3.5 h-3.5" />
@@ -232,8 +232,8 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                   onClick={() => handleRoleToggle('shepherd')}
                   className={`py-2.5 px-4 text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 ${
                     role === 'shepherd'
-                      ? 'bg-[#00f0ff] text-[#070c1e] shadow-sm'
-                      : 'bg-transparent text-[#a6c4eb] hover:text-white'
+                      ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm'
+                      : 'bg-transparent text-[#FFFFFF]/75 hover:text-white'
                   }`}
                 >
                   <Users className="w-3.5 h-3.5" />
@@ -245,17 +245,17 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
               <form onSubmit={handleSubmit} className="space-y-4">
                 {/* Email Input */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-[#a6c4eb] block">
+                  <label className="text-xs font-semibold text-[#FFFFFF]/75 block">
                     Email
                   </label>
                   <div className="relative flex items-center">
-                    <Mail className="w-4 h-4 text-[#a6c4eb] absolute left-4 pointer-events-none" />
+                    <Mail className="w-4 h-4 text-[#FFFFFF]/75 absolute left-4 pointer-events-none" />
                     <input
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Enter your email"
-                      className="w-full bg-[#0a122e] text-white text-sm font-medium pl-11 pr-4 py-3.5 outline-none placeholder:text-[#7b9dc7] focus:ring-2 focus:ring-[#00f0ff] transition-all"
+                      className="w-full bg-[#0F172A] text-white text-sm font-medium pl-11 pr-4 py-3.5 outline-none placeholder:text-[#FFFFFF]/65 focus:ring-2 focus:ring-[#2563EB] transition-all"
                     />
                   </div>
                 </div>
@@ -263,7 +263,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                 {/* Password Input */}
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-semibold text-[#a6c4eb]">
+                    <label className="text-xs font-semibold text-[#FFFFFF]/75">
                       Password
                     </label>
                     <button
@@ -273,24 +273,24 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                         setForgotStatus(null);
                         setShowForgotModal(true);
                       }}
-                      className="text-[11px] font-semibold text-[#00f0ff] hover:underline cursor-pointer"
+                      className="text-[11px] font-semibold text-[#2563EB] hover:underline cursor-pointer"
                     >
                       Forgot?
                     </button>
                   </div>
                   <div className="relative flex items-center">
-                    <Lock className="w-4 h-4 text-[#a6c4eb] absolute left-4 pointer-events-none" />
+                    <Lock className="w-4 h-4 text-[#FFFFFF]/75 absolute left-4 pointer-events-none" />
                     <input
                       type={showPassword ? 'text' : 'password'}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Enter your password"
-                      className="w-full bg-[#0a122e] text-white text-sm font-medium pl-11 pr-12 py-3.5 outline-none placeholder:text-[#7b9dc7] focus:ring-2 focus:ring-[#00f0ff] transition-all"
+                      className="w-full bg-[#0F172A] text-white text-sm font-medium pl-11 pr-12 py-3.5 outline-none placeholder:text-[#FFFFFF]/65 focus:ring-2 focus:ring-[#2563EB] transition-all"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-4 text-[#a6c4eb] hover:text-white cursor-pointer transition-colors"
+                      className="absolute right-4 text-[#FFFFFF]/75 hover:text-white cursor-pointer transition-colors"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -304,11 +304,11 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                     id="remember"
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
-                    className="w-4 h-4 bg-[#0a122e] text-[#00f0ff] focus:ring-[#00f0ff] cursor-pointer"
+                    className="w-4 h-4 bg-[#0F172A] text-[#2563EB] focus:ring-[#2563EB] cursor-pointer"
                   />
                   <label
                     htmlFor="remember"
-                    className="text-xs text-[#a6c4eb] cursor-pointer select-none"
+                    className="text-xs text-[#FFFFFF]/75 cursor-pointer select-none"
                   >
                     Keep session active on this workstation
                   </label>
@@ -316,7 +316,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
 
                 {/* Error Banner */}
                 {error && (
-                  <div className="bg-[#38141e] text-[#ff6b8b] text-xs font-semibold p-3 flex items-center gap-2">
+                  <div className="bg-[#0F172A] text-[#FFFFFF] text-xs font-semibold p-3 flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 flex-shrink-0" />
                     <span>{error}</span>
                   </div>
@@ -326,11 +326,11 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-[#00f0ff] hover:bg-[#3bf2ff] active:bg-[#00a8e0] text-[#070c1e] text-sm font-extrabold py-3.5 px-6 shadow-xl flex items-center justify-center gap-2 cursor-pointer transition-colors duration-150 disabled:opacity-60"
+                  className="w-full bg-[#2563EB] hover:bg-[#2563EB] active:bg-[#2563EB] text-[#FFFFFF] text-sm font-extrabold py-3.5 px-6 shadow-xl flex items-center justify-center gap-2 cursor-pointer transition-colors duration-150 disabled:opacity-60"
                 >
                   {isSubmitting ? (
                     <div className="flex items-center gap-2">
-                      <span className="w-4 h-4 border-2 border-[#070c1e] border-t-transparent rounded-full animate-spin" />
+                      <span className="w-4 h-4 border-2 border-[#0F172A] border-t-transparent rounded-full animate-spin" />
                       <span>Signing in...</span>
                     </div>
                   ) : (
@@ -348,34 +348,34 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
 
       {/* Forgot Password Modal */}
       {showForgotModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="w-full max-w-md bg-[#111d44] shadow-2xl overflow-hidden flex flex-col p-6 space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/80 backdrop-blur-sm">
+          <div className="w-full max-w-md bg-[#0F172A] shadow-2xl overflow-hidden flex flex-col p-6 space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Lock className="w-5 h-5 text-[#00f0ff]" />
+                <Lock className="w-5 h-5 text-[#2563EB]" />
                 <h3 className="text-base font-bold text-white">Reset Ministerial Password</h3>
               </div>
               <button
                 onClick={() => setShowForgotModal(false)}
-                className="text-[#a6c4eb] hover:text-white"
+                className="text-[#FFFFFF]/75 hover:text-white"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-xs text-[#a6c4eb]">
+            <p className="text-xs text-[#FFFFFF]/75">
               Enter your registered ministerial or personal email address. We will send you an email with a link to reset your password.
             </p>
 
             <form onSubmit={handleSendReset} className="space-y-3">
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold text-[#a6c4eb]">Email Address</label>
+                <label className="text-[11px] font-semibold text-[#FFFFFF]/75">Email Address</label>
                 <input
                   type="email"
                   value={forgotEmail}
                   onChange={(e) => setForgotEmail(e.target.value)}
                   placeholder="pastor@gmail.com"
-                  className="w-full bg-[#0a122e] text-white text-xs p-3 outline-none focus:ring-1 focus:ring-[#00f0ff]"
+                  className="w-full bg-[#0F172A] text-white text-xs p-3 outline-none focus:ring-1 focus:ring-[#2563EB]"
                 />
               </div>
 
@@ -383,8 +383,8 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                 <div
                   className={`p-3 text-xs flex items-center gap-2 ${
                     forgotStatus.isError
-                      ? 'bg-[#38141e] text-[#ff6b8b]'
-                      : 'bg-[#0f382a] text-[#00ff9d]'
+                      ? 'bg-[#0F172A] text-[#FFFFFF]'
+                      : 'bg-[#0F172A] text-[#2563EB]'
                   }`}
                 >
                   {forgotStatus.isError ? (
@@ -400,14 +400,14 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                 <button
                   type="button"
                   onClick={() => setShowForgotModal(false)}
-                  className="flex-1 py-2.5 px-4 text-xs font-semibold bg-[#16285a] text-[#a6c4eb] hover:text-white cursor-pointer"
+                  className="flex-1 py-2.5 px-4 text-xs font-semibold bg-[#0F172A] text-[#FFFFFF]/75 hover:text-white cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSendingReset}
-                  className="flex-1 py-2.5 px-4 text-xs font-bold bg-[#00f0ff] text-[#070c1e] hover:bg-[#3bf2ff] cursor-pointer disabled:opacity-50"
+                  className="flex-1 py-2.5 px-4 text-xs font-bold bg-[#2563EB] text-[#FFFFFF] hover:bg-[#2563EB] cursor-pointer disabled:opacity-50"
                 >
                   {isSendingReset ? 'Sending...' : 'Send Reset Link'}
                 </button>
@@ -418,7 +418,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
       )}
 
       {/* Footer */}
-      <footer className="w-full max-w-6xl mx-auto text-center text-xs text-[#a6c4eb]/60 py-4 font-mono">
+      <footer className="w-full max-w-6xl mx-auto text-center text-xs text-[#FFFFFF]/75/60 py-4 font-mono">
         © 2026 Cross Passion International. All rights reserved.
       </footer>
     </div>

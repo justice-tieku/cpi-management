@@ -128,7 +128,7 @@ const CMSApp: React.FC = () => {
 
   if (!isAuthenticated) {
     return (
-      <div className="w-full min-h-screen bg-[#070c1e]">
+      <div className="w-full min-h-screen bg-[#0F172A]">
         <MinisterialTerminal
           onSuccess={(role, profile) => {
             let newUser: User;
@@ -234,7 +234,7 @@ const CMSApp: React.FC = () => {
   const currentMeta = screenTitles[activeScreen] || screenTitles.dashboard;
 
   return (
-    <div className="flex h-screen w-full bg-[#070c1e] text-slate-200 overflow-hidden font-sans">
+    <div className="flex h-screen w-full bg-[#0F172A] text-[#FFFFFF]/85 overflow-hidden font-sans">
       <Sidebar
         activeScreen={activeScreen}
         onNavigate={setActiveScreen}
@@ -252,7 +252,7 @@ const CMSApp: React.FC = () => {
           onToggleMobileMenu={() => setIsMobileNavOpen((prev) => !prev)}
         />
 
-        <main className={`flex-1 bg-[#070c1e] ${
+        <main className={`flex-1 bg-[#0F172A] ${
           activeScreen === 'messages'
             ? 'min-h-0 overflow-hidden'
             : 'overflow-y-auto pb-12'
@@ -283,27 +283,27 @@ const CMSApp: React.FC = () => {
       />
 
       {showTourPrompt && !activeTourStep && (
-        <aside className="fixed bottom-4 right-4 z-40 w-[calc(100vw-2rem)] max-w-sm rounded-xl border border-[#00f0ff]/25 bg-[#111d44] p-4 shadow-2xl" aria-live="polite">
+        <aside className="fixed bottom-4 right-4 z-40 w-[calc(100vw-2rem)] max-w-sm rounded-xl border border-[#2563EB]/25 bg-[#0F172A] p-4 shadow-2xl" aria-live="polite">
           <button
             type="button"
             onClick={() => setShowTourPrompt(false)}
             aria-label="Dismiss tour prompt"
-            className="absolute right-3 top-3 rounded-md p-1 text-[#a6c4eb] hover:bg-[#16285a] hover:text-white"
+            className="absolute right-3 top-3 rounded-md p-1 text-[#FFFFFF]/75 hover:bg-[#0F172A] hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
           <div className="flex items-start gap-3 pr-7">
-            <HelpCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#00f0ff]" />
+            <HelpCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#2563EB]" />
             <div>
               <p className="text-sm font-bold text-white">Need help?</p>
-              <p className="mt-1 text-xs text-[#a6c4eb]">Take a quick tour of your workspace.</p>
+              <p className="mt-1 text-xs text-[#FFFFFF]/75">Take a quick tour of your workspace.</p>
               <button
                 type="button"
                 onClick={() => {
                   setShowTourPrompt(false);
                   goToTourStep(0);
                 }}
-                className="mt-3 inline-flex items-center gap-2 rounded-lg bg-[#00f0ff] px-3 py-2 text-xs font-bold text-[#070c1e] hover:bg-[#3bf2ff]"
+                className="mt-3 inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-3 py-2 text-xs font-bold text-[#FFFFFF] hover:bg-[#2563EB]"
               >
                 Take a tour <ArrowRight className="h-3.5 w-3.5" />
               </button>
@@ -313,35 +313,35 @@ const CMSApp: React.FC = () => {
       )}
 
       {activeTourStep && tourStepIndex !== null && (
-        <aside className="fixed bottom-4 right-4 z-40 w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-xl border border-[#00f0ff]/25 bg-[#111d44] shadow-2xl" aria-label="Workspace tour">
-          <div className="h-1 bg-[#16285a]">
-            <div className="h-full bg-[#00f0ff] transition-all" style={{ width: `${((tourStepIndex + 1) / tourSteps.length) * 100}%` }} />
+        <aside className="fixed bottom-4 right-4 z-40 w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-xl border border-[#2563EB]/25 bg-[#0F172A] shadow-2xl" aria-label="Workspace tour">
+          <div className="h-1 bg-[#0F172A]">
+            <div className="h-full bg-[#2563EB] transition-all" style={{ width: `${((tourStepIndex + 1) / tourSteps.length) * 100}%` }} />
           </div>
           <div className="p-4">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#a6c4eb]">
-                <HelpCircle className="h-4 w-4 text-[#00f0ff]" />
-                Quick tour <span className="text-[#7b9dc7]">{tourStepIndex + 1} of {tourSteps.length}</span>
+              <div className="flex items-center gap-2 text-xs font-semibold text-[#FFFFFF]/75">
+                <HelpCircle className="h-4 w-4 text-[#2563EB]" />
+                Quick tour <span className="text-[#FFFFFF]/65">{tourStepIndex + 1} of {tourSteps.length}</span>
               </div>
-              <button type="button" onClick={() => setTourStepIndex(null)} aria-label="End tour" className="rounded-md p-1 text-[#a6c4eb] hover:bg-[#16285a] hover:text-white">
+              <button type="button" onClick={() => setTourStepIndex(null)} aria-label="End tour" className="rounded-md p-1 text-[#FFFFFF]/75 hover:bg-[#0F172A] hover:text-white">
                 <X className="h-4 w-4" />
               </button>
             </div>
             <h2 className="mt-3 text-sm font-bold text-white">{activeTourStep.title}</h2>
-            <p className="mt-1 text-xs text-[#a6c4eb]">{activeTourStep.description}</p>
+            <p className="mt-1 text-xs text-[#FFFFFF]/75">{activeTourStep.description}</p>
             <div className="mt-4 flex items-center justify-between">
               <button
                 type="button"
                 onClick={() => goToTourStep(tourStepIndex - 1)}
                 disabled={tourStepIndex === 0}
-                className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold text-[#a6c4eb] hover:bg-[#16285a] disabled:opacity-40"
+                className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold text-[#FFFFFF]/75 hover:bg-[#0F172A] disabled:opacity-40"
               >
                 <ArrowLeft className="h-3.5 w-3.5" /> Back
               </button>
               <button
                 type="button"
                 onClick={() => tourStepIndex === tourSteps.length - 1 ? setTourStepIndex(null) : goToTourStep(tourStepIndex + 1)}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#00f0ff] px-3 py-2 text-xs font-bold text-[#070c1e] hover:bg-[#3bf2ff]"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-3 py-2 text-xs font-bold text-[#FFFFFF] hover:bg-[#2563EB]"
               >
                 {tourStepIndex === tourSteps.length - 1 ? 'Finish' : 'Next'}
                 {tourStepIndex !== tourSteps.length - 1 && <ArrowRight className="h-3.5 w-3.5" />}

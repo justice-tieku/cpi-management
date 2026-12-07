@@ -4,8 +4,8 @@
 
 @layer base {
   body {
-    background-color: #070c1e;
-    color: #f1f5f9;
+    background-color: #0F172A;
+    color: #FFFFFF;
     font-family: 'Inter', sans-serif;
   }
 
@@ -34,27 +34,14 @@
   select:focus-visible,
   textarea:focus-visible,
   a:focus-visible {
-    outline: 2px solid #00f0ff;
+    outline: 2px solid #2563EB;
     outline-offset: 2px;
   }
 }
 
-/* Consistent professional radii across cards, controls, dialogs and status shapes. */
-[class*="bg-[#111d44]"] {
+/* Consistent professional radii and 3-color hierarchy (#0F172A, #2563EB, #FFFFFF). */
+[class*="bg-[#0F172A]"] {
   border-radius: 0.75rem;
-  border: 1px solid rgba(166, 196, 235, 0.06);
-}
-
-[class*="bg-[#0a122e]"] {
-  border-radius: 0.5rem;
-}
-
-[class*="bg-[#16285a]"] {
-  border-radius: 0.5rem;
-}
-
-[class*="bg-[#072e54]"] {
-  border-radius: 0.625rem;
 }
 
 button {
@@ -69,34 +56,30 @@ textarea {
 
 input[type="checkbox"] {
   border-radius: 0.25rem;
-  accent-color: #00f0ff;
+  accent-color: #2563EB;
 }
 
 input[type="radio"] {
   border-radius: 9999px;
-}
-
-.fixed.inset-0 [class*="bg-[#111d44]"],
-.fixed.inset-0 [class*="bg-[#0c152e]"] {
-  border-radius: 1rem;
+  accent-color: #2563EB;
 }
 
 img {
   border-radius: 0.5rem;
 }
 
-/* Custom scrollbar matching bright midnight navy theme */
+/* Custom scrollbar matching #0F172A / #2563EB / #FFFFFF */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #070c1e;
+  background: #0F172A;
 }
 ::-webkit-scrollbar-thumb {
-  background: #16285a;
+  background: #2563EB;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #00f0ff;
+  background: #FFFFFF;
 }

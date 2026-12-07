@@ -121,7 +121,7 @@ export const MemberDirectory: React.FC<{
           <h2 className="text-xl font-bold text-white tracking-tight">
             {currentUser.role === 'pastor' ? 'Church Membership' : 'My Assigned Flock'}
           </h2>
-          <p className="text-xs text-[#a6c4eb]">
+          <p className="text-xs text-[#FFFFFF]/75">
             {currentUser.role === 'pastor'
               ? `${visibleMembers.length} Members Enrolled Church-Wide`
               : `${visibleMembers.length} Souls assigned to your care`}
@@ -131,15 +131,15 @@ export const MemberDirectory: React.FC<{
         <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
           {activeTab === 'roster' && (
             <>
-              <button type="button" onClick={() => void handleExport('excel')} className="flex w-full items-center justify-center gap-2 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-black sm:w-auto">
+              <button type="button" onClick={() => void handleExport('excel')} className="flex w-full items-center justify-center gap-2 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-[#0F172A] sm:w-auto">
                 <FileSpreadsheet className="w-4 h-4" />
                 <span>Excel</span>
               </button>
-              <button type="button" onClick={() => void handleExport('pdf')} className="flex w-full items-center justify-center gap-2 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-black sm:w-auto">
+              <button type="button" onClick={() => void handleExport('pdf')} className="flex w-full items-center justify-center gap-2 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-[#0F172A] sm:w-auto">
                 <Download className="w-4 h-4" />
                 <span>PDF</span>
               </button>
-              <button type="button" onClick={() => setIsModalOpen(true)} className="col-span-2 flex w-full items-center justify-center gap-2 rounded-lg bg-[#00f0ff] px-3 py-2 text-xs font-bold text-[#070c1e] sm:col-span-1 sm:w-auto">
+              <button type="button" onClick={() => setIsModalOpen(true)} className="col-span-2 flex w-full items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-3 py-2 text-xs font-bold text-[#FFFFFF] sm:col-span-1 sm:w-auto">
                 <UserPlus className="w-4 h-4" />
                 <span>Add member</span>
               </button>
@@ -147,7 +147,7 @@ export const MemberDirectory: React.FC<{
           )}
         </div>
       </div>
-      {exportError && <p className="rounded-lg border border-red-300 bg-white p-3 text-sm text-black" role="alert">{exportError}</p>}
+      {exportError && <p className="rounded-lg border border-[#2563EB] bg-white p-3 text-sm text-[#0F172A]" role="alert">{exportError}</p>}
 
       <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap">
         <button
@@ -155,21 +155,21 @@ export const MemberDirectory: React.FC<{
           onClick={() => setActiveTab('roster')}
           className={`flex w-full items-center justify-center gap-2 rounded-xl border border-white/5 px-4 py-2.5 text-xs font-bold transition-colors sm:w-auto ${
             activeTab === 'roster'
-              ? 'bg-[#00f0ff] text-[#070c1e]'
-              : 'bg-[#111d44] text-[#a6c4eb] hover:text-white'
+              ? 'bg-[#2563EB] text-[#FFFFFF]'
+              : 'bg-[#0F172A] text-[#FFFFFF]/75 hover:text-white'
           }`}
         >
           <Users className="h-4 w-4" />
           Roster
-          <span className="rounded-full bg-black/10 px-2 py-0.5">{visibleMembers.length}</span>
+          <span className="rounded-full bg-[#0F172A]/10 px-2 py-0.5">{visibleMembers.length}</span>
         </button>
         <button
           type="button"
           onClick={() => setActiveTab('attendance')}
           className={`flex w-full items-center justify-center gap-2 rounded-xl border border-white/5 px-4 py-2.5 text-xs font-bold transition-colors sm:w-auto ${
             activeTab === 'attendance'
-              ? 'bg-[#00f0ff] text-[#070c1e]'
-              : 'bg-[#111d44] text-[#a6c4eb] hover:text-white'
+              ? 'bg-[#2563EB] text-[#FFFFFF]'
+              : 'bg-[#0F172A] text-[#FFFFFF]/75 hover:text-white'
           }`}
         >
           <CalendarCheck className="h-4 w-4" />
@@ -181,30 +181,30 @@ export const MemberDirectory: React.FC<{
         <AttendanceRecording embedded />
       ) : (
         <>
-      <div className="rounded-lg border border-white/10 bg-[#111d44] px-4 py-3 text-xs text-[#a6c4eb]">
+      <div className="rounded-lg border border-white/10 bg-[#0F172A] px-4 py-3 text-xs text-[#FFFFFF]/75">
         Gender totals for the current roster filter: {genderSummary.male} male ({genderSummary.maleShare}), {genderSummary.female} female ({genderSummary.femaleShare}), {genderSummary.unspecified} not specified. M:F {genderSummary.maleToFemale}.
       </div>
 
       {/* Search & Filter */}
-      <div className="rounded-xl border border-white/5 bg-[#0c152e] p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div className="rounded-xl border border-white/5 bg-[#0F172A] p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
         <div className="relative w-full sm:w-80">
-          <Search className="w-4 h-4 text-[#a6c4eb] absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#FFFFFF]/75 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search by name, email, or telephone..."
-            className="w-full rounded-lg pl-10 pr-4 py-2.5 bg-[#070c1e] text-xs text-white placeholder-[#7b9dc7] focus:outline-none focus:ring-2 focus:ring-[#00f0ff] transition-all"
+            className="w-full rounded-lg pl-10 pr-4 py-2.5 bg-[#0F172A] text-xs text-white placeholder-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#2563EB] transition-all"
           />
         </div>
 
         {currentUser.role === 'pastor' && (
-          <div className="flex items-center gap-2 text-xs text-[#a6c4eb] w-full sm:w-auto">
-            <Filter className="w-3.5 h-3.5 text-[#00f0ff]" />
+          <div className="flex items-center gap-2 text-xs text-[#FFFFFF]/75 w-full sm:w-auto">
+            <Filter className="w-3.5 h-3.5 text-[#2563EB]" />
             <select
               value={selectedCell}
               onChange={(e) => setSelectedCell(e.target.value)}
-              className="w-full min-w-0 flex-1 rounded-lg py-2 px-3 bg-[#070c1e] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#00f0ff] cursor-pointer transition-all sm:w-auto"
+              className="w-full min-w-0 flex-1 rounded-lg py-2 px-3 bg-[#0F172A] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB] cursor-pointer transition-all sm:w-auto"
             >
               <option value="all">All Shepherd Groups</option>
               <option value="Unassigned">Unassigned</option>
@@ -219,11 +219,11 @@ export const MemberDirectory: React.FC<{
       </div>
 
       {/* Members Table */}
-      <div className="overflow-hidden rounded-xl border border-white/5 bg-[#0c152e]">
+      <div className="overflow-hidden rounded-xl border border-white/5 bg-[#0F172A]">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="border-b border-white/10 bg-[#111d44] text-[11px] uppercase tracking-wider text-[#a6c4eb] font-extrabold">
+              <tr className="border-b border-white/10 bg-[#0F172A] text-[11px] uppercase tracking-wider text-[#FFFFFF]/75 font-extrabold">
                 <th className="py-3 px-4">Name</th>
                 <th className="py-3 px-4">Location</th>
                 <th className="py-3 px-4">Shepherd</th>
@@ -235,58 +235,58 @@ export const MemberDirectory: React.FC<{
             <tbody className="divide-y divide-white/5">
               {filteredMembers.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-12 text-center text-[#a6c4eb] text-sm">
+                  <td colSpan={6} className="py-12 text-center text-[#FFFFFF]/75 text-sm">
                     No data recorded yet
                   </td>
                 </tr>
               ) : (
                 pagedMembers.map((member) => (
-                <tr key={member.id} className="text-white hover:bg-[#111d44]/70 transition-colors">
+                <tr key={member.id} className="text-white hover:bg-[#0F172A]/70 transition-colors">
                   <td className="py-3 px-4">
                     <button
                       type="button"
                       onClick={() => setSelectedMember(member)}
-                      className="font-bold text-white hover:text-[#00f0ff] transition-colors cursor-pointer text-left uppercase"
+                      className="font-bold text-white hover:text-[#2563EB] transition-colors cursor-pointer text-left uppercase"
                     >
                       {member.lastName === '-' ? member.firstName : `${member.firstName} ${member.lastName}`}
                     </button>
                   </td>
 
                   <td className="py-3 px-4">
-                    <span className="font-semibold text-slate-200 uppercase">{member.city || 'Central District'}</span>
+                    <span className="font-semibold text-[#FFFFFF]/85 uppercase">{member.city || 'Central District'}</span>
                   </td>
 
                   <td className="py-3 px-4">
                     {member.currentShepherdName ? (
-                      <p className="text-[11px] text-[#00f0ff] flex items-center gap-1 font-semibold uppercase">
+                      <p className="text-[11px] text-[#2563EB] flex items-center gap-1 font-semibold uppercase">
                         <Shield className="w-3 h-3" />
                         <span>{member.currentShepherdName}</span>
                       </p>
                     ) : (
-                      <span className="text-[#a6c4eb]">Unassigned</span>
+                      <span className="text-[#FFFFFF]/75">Unassigned</span>
                     )}
                   </td>
 
-                  <td className="py-3 px-4 text-[#a6c4eb]">
+                  <td className="py-3 px-4 text-[#FFFFFF]/75">
                     {member.gender || 'Not specified'}
                   </td>
 
                   <td className="py-3 px-4 space-y-1">
                     <div>
-                      <span className="px-2 py-0.5 text-[10px] font-bold bg-[#043621] text-[#00ff9d]">
+                      <span className="px-2 py-0.5 text-[10px] font-bold bg-[#0F172A] text-[#2563EB]">
                         {member.status}
                       </span>
                     </div>
                     {redMap.has(member.id) && (
                       <div>
-                        <span className="px-2 py-0.5 text-[9px] font-extrabold bg-[#3b0f1a] text-[#ff4069]">
+                        <span className="px-2 py-0.5 text-[9px] font-extrabold bg-[#0F172A] text-[#FFFFFF]">
                           Red List ({redMap.get(member.id)?.consecutiveMissedSundays} Missed)
                         </span>
                       </div>
                     )}
                     {critMap.has(member.id) && (
                       <div>
-                        <span className="px-2 py-0.5 text-[9px] font-extrabold bg-[#3d0c18] text-[#ff6b8b]">
+                        <span className="px-2 py-0.5 text-[9px] font-extrabold bg-[#0F172A] text-[#FFFFFF]">
                           Critical ({critMap.get(member.id)?.consecutiveMissedSundays}+ Missed)
                         </span>
                       </div>
@@ -298,7 +298,7 @@ export const MemberDirectory: React.FC<{
                       <button
                         onClick={() => setSelectedMember(member)}
                         title="View & Edit Member Profile"
-                        className="flex items-center gap-1 rounded-lg bg-[#16285a] px-3 py-1.5 text-xs font-bold text-[#00f0ff] hover:bg-[#00f0ff] hover:text-[#070c1e] cursor-pointer transition-colors"
+                        className="flex items-center gap-1 rounded-lg bg-[#0F172A] px-3 py-1.5 text-xs font-bold text-[#2563EB] hover:bg-[#2563EB] hover:text-[#FFFFFF] cursor-pointer transition-colors"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>Profile</span>
@@ -312,7 +312,7 @@ export const MemberDirectory: React.FC<{
         </div>
         {filteredMembers.length > 0 && (
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-white/5 px-4 py-3">
-            <p className="text-[11px] text-[#a6c4eb]">
+            <p className="text-[11px] text-[#FFFFFF]/75">
               Showing {(currentPage - 1) * pageSize + 1}-{Math.min(currentPage * pageSize, filteredMembers.length)} of {filteredMembers.length}
             </p>
             <div className="flex items-center gap-2">
@@ -320,7 +320,7 @@ export const MemberDirectory: React.FC<{
                 type="button"
                 disabled={currentPage <= 1}
                 onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
-                className="rounded-lg px-3 py-1.5 bg-[#111d44] text-xs text-[#a6c4eb] disabled:opacity-40"
+                className="rounded-lg px-3 py-1.5 bg-[#0F172A] text-xs text-[#FFFFFF]/75 disabled:opacity-40"
               >
                 Previous
               </button>
@@ -329,7 +329,7 @@ export const MemberDirectory: React.FC<{
                 type="button"
                 disabled={currentPage >= totalPages}
                 onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))}
-                className="rounded-lg px-3 py-1.5 bg-[#111d44] text-xs text-[#a6c4eb] disabled:opacity-40"
+                className="rounded-lg px-3 py-1.5 bg-[#0F172A] text-xs text-[#FFFFFF]/75 disabled:opacity-40"
               >
                 Next
               </button>

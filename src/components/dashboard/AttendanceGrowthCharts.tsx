@@ -158,7 +158,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
     label,
     amount,
     pct: totalOffering > 0 ? Math.round((amount / totalOffering) * 100) : 0,
-    color: '#f59e0b'
+    color: '#2563EB'
   }));
 
   /* ── Demographics ── */
@@ -169,12 +169,12 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
     return Math.floor((now.getTime() - new Date(dob).getTime()) / (1000 * 60 * 60 * 24 * 365.25));
   };
   const ageRanges = [
-    { label: 'Under 18', min: 0,  max: 17,  color: '#a78bfa' },
-    { label: '18 – 25',  min: 18, max: 25,  color: '#00f0ff' },
-    { label: '26 – 35',  min: 26, max: 35,  color: '#00ff9d' },
-    { label: '36 – 45',  min: 36, max: 45,  color: '#f59e0b' },
-    { label: '46 – 55',  min: 46, max: 55,  color: '#fb923c' },
-    { label: '56+',      min: 56, max: 999, color: '#ff6b8b' },
+    { label: 'Under 18', min: 0,  max: 17,  color: '#FFFFFF' },
+    { label: '18 – 25',  min: 18, max: 25,  color: '#2563EB' },
+    { label: '26 – 35',  min: 26, max: 35,  color: '#2563EB' },
+    { label: '36 – 45',  min: 36, max: 45,  color: '#2563EB' },
+    { label: '46 – 55',  min: 46, max: 55,  color: '#2563EB' },
+    { label: '56+',      min: 56, max: 999, color: '#FFFFFF' },
   ];
   const ageCounts = ageRanges.map(r => ({
     ...r,
@@ -183,12 +183,12 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
   const maxAge = Math.max(...ageCounts.map(a => a.count), 1);
 
   const stages = [
-    { label: 'New Convert',         color: '#a78bfa' },
-    { label: 'Water Baptized',      color: '#00f0ff' },
-    { label: 'Foundation Class',    color: '#00ff9d' },
-    { label: 'Commissioned Worker', color: '#f59e0b' },
-    { label: 'Deacon / Deaconess',  color: '#fb923c' },
-    { label: 'Minister / Elder',    color: '#ff6b8b' },
+    { label: 'New Convert',         color: '#FFFFFF' },
+    { label: 'Water Baptized',      color: '#2563EB' },
+    { label: 'Foundation Class',    color: '#2563EB' },
+    { label: 'Commissioned Worker', color: '#2563EB' },
+    { label: 'Deacon / Deaconess',  color: '#2563EB' },
+    { label: 'Minister / Elder',    color: '#FFFFFF' },
   ];
   const stageCounts = stages.map(s => ({
     ...s,
@@ -268,25 +268,25 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
   ];
 
   return (
-    <div className="bg-[#111d44] shadow-xl overflow-hidden">
+    <div className="bg-[#0F172A] shadow-xl overflow-hidden">
 
       {/* ── Header ── */}
       <div className="px-5 pt-5 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 bg-[#072e54] flex items-center justify-center text-[#00f0ff]">
+          <div className="w-9 h-9 bg-[#0F172A] flex items-center justify-center text-[#2563EB]">
             <TrendingUp className="w-5 h-5" />
           </div>
           <div>
             <h3 className="text-sm font-bold text-white tracking-wide">Church Analytics &amp; Insights</h3>
-            <p className="text-[11px] text-[#a6c4eb]">Live metrics · {periodLabel}</p>
+            <p className="text-[11px] text-[#FFFFFF]/75">Live metrics · {periodLabel}</p>
           </div>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="flex items-center gap-1 px-2.5 py-1 bg-[#0a122e] text-[11px] font-bold text-[#00f0ff]">
+          <span className="flex items-center gap-1 px-2.5 py-1 bg-[#0F172A] text-[11px] font-bold text-[#2563EB]">
             <Users className="w-3 h-3" /> {members.length} Members
           </span>
-          <span className="flex items-center gap-1 px-2.5 py-1 bg-[#0a122e] text-[11px] font-bold text-[#00ff9d]">
-            {sundayGrowth >= 0 ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3 text-rose-400" />}
+          <span className="flex items-center gap-1 px-2.5 py-1 bg-[#0F172A] text-[11px] font-bold text-[#2563EB]">
+            {sundayGrowth >= 0 ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3 text-[#FFFFFF]" />}
             {sundayGrowth >= 0 ? '+' : ''}{sundayGrowth} Sun
           </span>
           {/* Period Dropdown */}
@@ -294,7 +294,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
             aria-label="Analytics period"
             value={period}
             onChange={(e) => setPeriod(e.target.value as DashboardPeriod)}
-            className="bg-[#0a122e] border border-[#16285a] px-2.5 py-1 text-[11px] font-bold text-white outline-none focus:ring-1 focus:ring-[#00f0ff] cursor-pointer"
+            className="bg-[#0F172A] border border-[#0F172A] px-2.5 py-1 text-[11px] font-bold text-white outline-none focus:ring-1 focus:ring-[#2563EB] cursor-pointer"
           >
             <option value="2w">Last 2 Weeks</option>
             <option value="3w">Last 3 Weeks</option>
@@ -309,11 +309,11 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
               aria-label="Select analytics month"
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(e.target.value)}
-              className="bg-[#0a122e] border border-[#16285a] px-2 py-1 text-[11px] font-bold text-white outline-none focus:ring-1 focus:ring-[#00f0ff]"
+              className="bg-[#0F172A] border border-[#0F172A] px-2 py-1 text-[11px] font-bold text-white outline-none focus:ring-1 focus:ring-[#2563EB]"
             />
           )}
           {isCloudConnected && (
-            <span className="px-2.5 py-1 bg-[#043621] text-[11px] font-bold text-[#00ff9d]">
+            <span className="px-2.5 py-1 bg-[#0F172A] text-[11px] font-bold text-[#2563EB]">
               Live synced
             </span>
           )}
@@ -321,7 +321,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
       </div>
 
       {/* ── Tab Nav ── */}
-      <div className="flex border-t border-[#16285a]">
+      <div className="flex border-t border-[#0F172A]">
         {tabs.map(t => {
           const Icon = t.icon;
           return (
@@ -331,8 +331,8 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
               onClick={() => setActiveTab(t.id)}
               className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 text-[11px] font-bold transition-colors cursor-pointer ${
                 activeTab === t.id
-                  ? 'bg-[#00f0ff] text-[#070c1e]'
-                  : 'bg-[#0a122e] text-[#a6c4eb] hover:text-white hover:bg-[#16285a]'
+                  ? 'bg-[#2563EB] text-[#FFFFFF]'
+                  : 'bg-[#0F172A] text-[#FFFFFF]/75 hover:text-white hover:bg-[#0F172A]'
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -343,7 +343,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
       </div>
 
       {members.length === 0 && weeklyTrends.every((week) => week.sunday + week.midweek + week.vigil === 0) ? (
-        <div className="py-16 text-center text-[#a6c4eb] text-sm">
+        <div className="py-16 text-center text-[#FFFFFF]/75 text-sm">
           No data recorded yet
         </div>
       ) : (
@@ -355,9 +355,9 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
             <div className="flex items-center gap-4 flex-wrap">
               {[
-                { label: 'Sunday Service', color: '#00f0ff' },
-                { label: 'Midweek',        color: '#3b82f6' },
-                { label: 'Night Vigil',    color: '#a78bfa' },
+                { label: 'Sunday Service', color: '#2563EB' },
+                { label: 'Midweek',        color: '#2563EB' },
+                { label: 'Night Vigil',    color: '#FFFFFF' },
               ].map(l => (
                 <span key={l.label} className="flex items-center gap-1.5 font-bold" style={{ color: l.color }}>
                   <span className="w-3 h-3" style={{ backgroundColor: l.color }} /> {l.label}
@@ -365,7 +365,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
               ))}
             </div>
             <span className={`flex items-center gap-1 font-extrabold font-mono ${
-              sundayGrowthPct === null ? 'text-[#a6c4eb]' : sundayGrowthPct >= 0 ? 'text-[#00ff9d]' : 'text-[#ff6b8b]'
+              sundayGrowthPct === null ? 'text-[#FFFFFF]/75' : sundayGrowthPct >= 0 ? 'text-[#2563EB]' : 'text-[#FFFFFF]'
             }`}>
               {sundayGrowthPct === null
                 ? `${periodLabel} Overview`
@@ -374,12 +374,12 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
           </div>
 
           {/* Grouped Bar Chart */}
-          <div className="bg-[#0a122e] px-4 pt-6 pb-3 relative">
+          <div className="bg-[#0F172A] px-4 pt-6 pb-3 relative">
             {/* Horizontal grid lines */}
             {[25, 50, 75, 100].map(pct => (
               <div
                 key={pct}
-                className="absolute left-4 right-4 border-t border-[#16285a]/50"
+                className="absolute left-4 right-4 border-t border-[#0F172A]/50"
                 style={{ bottom: `${10 + pct * 0.9}%` }}
               />
             ))}
@@ -392,9 +392,9 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
                   <div key={idx} className="flex-1 flex flex-col items-center gap-1 group">
                     <div className="flex items-end gap-0.5 sm:gap-1 h-32 w-full justify-center">
                       {[
-                        { h: sunH,  color: '#00f0ff', hover: '#3bf2ff', val: w.sunday,  textColor: '#00f0ff' },
-                        { h: midH,  color: '#3b82f6', hover: '#60a5fa', val: w.midweek, textColor: '#60a5fa' },
-                        { h: vigH,  color: '#a78bfa', hover: '#c4b5fd', val: w.vigil,   textColor: '#c4b5fd' },
+                        { h: sunH,  color: '#2563EB', hover: '#2563EB', val: w.sunday,  textColor: '#2563EB' },
+                        { h: midH,  color: '#2563EB', hover: '#2563EB', val: w.midweek, textColor: '#2563EB' },
+                        { h: vigH,  color: '#FFFFFF', hover: '#FFFFFF', val: w.vigil,   textColor: '#FFFFFF' },
                       ].map((bar, bi) => (
                         <div
                           key={bi}
@@ -403,7 +403,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
                           title={String(bar.val)}
                         >
                           <div
-                            className="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity text-[9px] px-1 py-0.5 whitespace-nowrap z-20 font-mono font-bold bg-[#111d44]"
+                            className="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity text-[9px] px-1 py-0.5 whitespace-nowrap z-20 font-mono font-bold bg-[#0F172A]"
                             style={{ color: bar.textColor }}
                           >
                             {bar.val}
@@ -411,7 +411,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
                         </div>
                       ))}
                     </div>
-                    <span className="text-[9px] sm:text-[10px] text-[#a6c4eb] font-mono text-center">
+                    <span className="text-[9px] sm:text-[10px] text-[#FFFFFF]/75 font-mono text-center">
                       {w.label}
                     </span>
                   </div>
@@ -423,46 +423,46 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
           {/* Summary row */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {[
-              { label: 'Avg Church (Sun)', val: Math.round(weeklyTrends.reduce((s,w)=>s+w.sunday,0)/Math.max(1, weeklyTrends.length)),  color: '#00f0ff' },
-              { label: 'Avg Midweek',      val: Math.round(weeklyTrends.reduce((s,w)=>s+w.midweek,0)/Math.max(1, weeklyTrends.length)), color: '#3b82f6' },
-              { label: 'Avg Vigil',        val: Math.round(weeklyTrends.reduce((s,w)=>s+w.vigil,0)/Math.max(1, weeklyTrends.length)),   color: '#a78bfa' },
-              { label: 'Avg Cells',        val: Math.round(weeklyTrends.reduce((s,w)=>s+w.cellsAttendance,0)/Math.max(1, weeklyTrends.length)), color: '#00ff9d' },
+              { label: 'Avg Church (Sun)', val: Math.round(weeklyTrends.reduce((s,w)=>s+w.sunday,0)/Math.max(1, weeklyTrends.length)),  color: '#2563EB' },
+              { label: 'Avg Midweek',      val: Math.round(weeklyTrends.reduce((s,w)=>s+w.midweek,0)/Math.max(1, weeklyTrends.length)), color: '#2563EB' },
+              { label: 'Avg Vigil',        val: Math.round(weeklyTrends.reduce((s,w)=>s+w.vigil,0)/Math.max(1, weeklyTrends.length)),   color: '#FFFFFF' },
+              { label: 'Avg Cells',        val: Math.round(weeklyTrends.reduce((s,w)=>s+w.cellsAttendance,0)/Math.max(1, weeklyTrends.length)), color: '#2563EB' },
             ].map(s => (
-              <div key={s.label} className="p-3 bg-[#0a122e] text-center">
+              <div key={s.label} className="p-3 bg-[#0F172A] text-center">
                 <div className="text-xl font-extrabold font-mono" style={{ color: s.color }}>{s.val}</div>
-                <div className="text-[10px] text-[#a6c4eb] mt-0.5">{s.label}</div>
+                <div className="text-[10px] text-[#FFFFFF]/75 mt-0.5">{s.label}</div>
               </div>
             ))}
           </div>
 
           {/* Week-by-Week Breakdown Table (Week 1 / Date) */}
-          <div className="bg-[#0a122e] p-3 overflow-x-auto">
-            <p className="text-[11px] font-bold text-[#00f0ff] uppercase tracking-wider mb-2.5">
+          <div className="bg-[#0F172A] p-3 overflow-x-auto">
+            <p className="text-[11px] font-bold text-[#2563EB] uppercase tracking-wider mb-2.5">
               Period Breakdown — {periodLabel}
             </p>
             <table className="w-full min-w-[460px] text-left text-xs">
               <thead>
-                <tr className="border-b border-[#16285a] text-[10px] uppercase text-[#a6c4eb]">
+                <tr className="border-b border-[#0F172A] text-[10px] uppercase text-[#FFFFFF]/75">
                   <th className="py-2 pr-3">Week / Date</th>
-                  <th className="py-2 px-2 text-[#00f0ff]">Church (Sun)</th>
-                  <th className="py-2 px-2 text-[#60a5fa]">Midweek</th>
-                  <th className="py-2 px-2 text-[#c4b5fd]">Vigil</th>
-                  <th className="py-2 px-2 text-[#00ff9d]">Cells</th>
-                  <th className="py-2 pl-2 text-amber-300">PPIT</th>
+                  <th className="py-2 px-2 text-[#2563EB]">Church (Sun)</th>
+                  <th className="py-2 px-2 text-[#2563EB]">Midweek</th>
+                  <th className="py-2 px-2 text-[#FFFFFF]">Vigil</th>
+                  <th className="py-2 px-2 text-[#2563EB]">Cells</th>
+                  <th className="py-2 pl-2 text-[#FFFFFF]">PPIT</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#16285a]/60">
+              <tbody className="divide-y divide-[#0F172A]/60">
                 {weeklyTrends.map((w) => (
                   <tr key={w.weekNumber} className="text-white">
                     <td className="py-2 pr-3 font-semibold whitespace-nowrap">{w.weekDateLabel}</td>
-                    <td className="py-2 px-2 font-mono font-bold text-[#00f0ff]">{w.sunday}</td>
-                    <td className="py-2 px-2 font-mono font-bold text-[#60a5fa]">{w.midweek}</td>
-                    <td className="py-2 px-2 font-mono font-bold text-[#c4b5fd]">{w.vigil}</td>
-                    <td className="py-2 px-2 font-mono font-bold text-[#00ff9d]">
+                    <td className="py-2 px-2 font-mono font-bold text-[#2563EB]">{w.sunday}</td>
+                    <td className="py-2 px-2 font-mono font-bold text-[#2563EB]">{w.midweek}</td>
+                    <td className="py-2 px-2 font-mono font-bold text-[#FFFFFF]">{w.vigil}</td>
+                    <td className="py-2 px-2 font-mono font-bold text-[#2563EB]">
                       {w.cellsAttendance}
-                      {w.cellsCount > 0 && <span className="text-[10px] text-[#a6c4eb] font-normal ml-1">({w.cellsCount}m)</span>}
+                      {w.cellsCount > 0 && <span className="text-[10px] text-[#FFFFFF]/75 font-normal ml-1">({w.cellsCount}m)</span>}
                     </td>
-                    <td className="py-2 pl-2 font-mono font-bold text-amber-300">
+                    <td className="py-2 pl-2 font-mono font-bold text-[#FFFFFF]">
                       {w.ppitTotal > 0 ? `${w.ppitPresent}/${w.ppitTotal}` : '—'}
                     </td>
                   </tr>
@@ -478,13 +478,13 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
         <div className="p-5 space-y-5">
           <div className="flex items-center justify-between text-xs flex-wrap gap-2">
             <span className="font-bold text-white">Weekly Collection Trend</span>
-            <span className="font-extrabold font-mono text-amber-300">
+            <span className="font-extrabold font-mono text-[#FFFFFF]">
               {offerGrowth >= 0 ? '+' : ''}GH₵{offerGrowth.toLocaleString()} vs last week
             </span>
           </div>
 
           {/* Offering Bar Chart */}
-          <div className="bg-[#0a122e] px-4 pt-5 pb-3">
+          <div className="bg-[#0F172A] px-4 pt-5 pb-3">
             <div className="flex items-end gap-2 sm:gap-4 h-32 justify-between">
               {weeklyTrends.map((w, idx) => {
                 const h         = Math.round((w.offerings / maxOffering) * 112);
@@ -494,14 +494,14 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
                     <div className="flex items-end h-28 w-full justify-center">
                       <div
                         style={{ height: `${h}px` }}
-                        className={`w-full max-w-[36px] relative transition-opacity ${isLatest ? 'bg-[#f59e0b]' : 'bg-[#f59e0b]/50 group-hover:bg-[#f59e0b]/80'}`}
+                        className={`w-full max-w-[36px] relative transition-opacity ${isLatest ? 'bg-[#2563EB]' : 'bg-[#2563EB]/50 group-hover:bg-[#2563EB]/80'}`}
                       >
-                        <div className="absolute -top-7 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-[#111d44] text-amber-300 text-[9px] px-1.5 py-0.5 whitespace-nowrap z-20 font-mono font-bold">
+                        <div className="absolute -top-7 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-[#0F172A] text-[#FFFFFF] text-[9px] px-1.5 py-0.5 whitespace-nowrap z-20 font-mono font-bold">
                           GH₵{w.offerings.toLocaleString()}
                         </div>
                       </div>
                     </div>
-                    <span className={`text-[9px] font-mono text-center ${isLatest ? 'text-amber-300 font-bold' : 'text-[#a6c4eb]'}`}>
+                    <span className={`text-[9px] font-mono text-center ${isLatest ? 'text-[#FFFFFF] font-bold' : 'text-[#FFFFFF]/75'}`}>
                       {w.label}
                     </span>
                   </div>
@@ -512,7 +512,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
 
           {/* Category Breakdown */}
           <div>
-            <p className="text-[11px] font-bold text-[#00f0ff] uppercase tracking-wider mb-3">
+            <p className="text-[11px] font-bold text-[#2563EB] uppercase tracking-wider mb-3">
               Category Breakdown — GH₵{totalOffering.toLocaleString()} MTD
             </p>
             <div className="space-y-2.5">
@@ -521,10 +521,10 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
                   <div className="flex items-center justify-between text-xs mb-1">
                     <span className="font-semibold text-white">{cat.label}</span>
                     <span className="font-mono font-bold" style={{ color: cat.color }}>
-                      GH₵{cat.amount.toLocaleString()} <span className="text-[#a6c4eb]">({cat.pct}%)</span>
+                      GH₵{cat.amount.toLocaleString()} <span className="text-[#FFFFFF]/75">({cat.pct}%)</span>
                     </span>
                   </div>
-                  <div className="h-3 bg-[#0a122e] w-full">
+                  <div className="h-3 bg-[#0F172A] w-full">
                     <div style={{ width: `${cat.pct}%`, backgroundColor: cat.color }} className="h-full" />
                   </div>
                 </div>
@@ -533,15 +533,15 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
           </div>
 
           {/* Year-to-Date Card */}
-          <div className="p-4 bg-[#111d44] space-y-2 rounded-lg border border-white/5">
-            <span className="text-[11px] font-semibold text-amber-400 uppercase tracking-wider">Year to Date</span>
-            <p className="text-xl font-bold text-amber-300 font-mono">
+          <div className="p-4 bg-[#0F172A] space-y-2 rounded-lg border border-white/5">
+            <span className="text-[11px] font-semibold text-[#FFFFFF] uppercase tracking-wider">Year to Date</span>
+            <p className="text-xl font-bold text-[#FFFFFF] font-mono">
               GH₵ {financeRecords
                 .filter((r) => r.date.startsWith(new Date().getFullYear().toString()))
                 .reduce((sum, r) => sum + r.amount, 0)
                 .toLocaleString()}
             </p>
-            <p className="text-[11px] text-[#a6c4eb]">Total giving recorded in {new Date().getFullYear()}</p>
+            <p className="text-[11px] text-[#FFFFFF]/75">Total giving recorded in {new Date().getFullYear()}</p>
           </div>
         </div>
       )}
@@ -552,13 +552,13 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
 
           {/* Member status */}
           <div>
-            <p className="text-[11px] font-bold text-[#00f0ff] uppercase tracking-wider mb-3">Membership Status</p>
+            <p className="text-[11px] font-bold text-[#2563EB] uppercase tracking-wider mb-3">Membership Status</p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {['Pending Verification', 'New Member', 'Active', 'Inactive', 'Transferred', 'Deceased'].map((status) => {
                 const count = members.filter((member) => member.status === status).length;
                 return (
-                  <div key={status} className="p-3 bg-[#0a122e]">
-                    <p className="text-[9px] text-[#a6c4eb] truncate">{status}</p>
+                  <div key={status} className="p-3 bg-[#0F172A]">
+                    <p className="text-[9px] text-[#FFFFFF]/75 truncate">{status}</p>
                     <p className="text-lg font-bold text-white font-mono mt-1">{count}</p>
                   </div>
                 );
@@ -568,20 +568,20 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
 
           {/* Age Ranges */}
           <div>
-            <p className="text-[11px] font-bold text-[#00f0ff] uppercase tracking-wider mb-3">Age Distribution</p>
+            <p className="text-[11px] font-bold text-[#2563EB] uppercase tracking-wider mb-3">Age Distribution</p>
             <div className="space-y-2">
               {ageCounts.map(a => {
                 const widthPct = Math.round((a.count / maxAge) * 100);
                 return (
                   <div key={a.label} className="flex items-center gap-3">
-                    <span className="text-[10px] text-[#a6c4eb] w-16 shrink-0">{a.label}</span>
-                    <div className="flex-1 h-5 bg-[#0a122e] relative">
+                    <span className="text-[10px] text-[#FFFFFF]/75 w-16 shrink-0">{a.label}</span>
+                    <div className="flex-1 h-5 bg-[#0F172A] relative">
                       <div
                         style={{ width: `${widthPct}%`, backgroundColor: a.color }}
                         className="h-full transition-all"
                       />
                       {a.count === 0 && (
-                        <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[9px] text-[#a6c4eb]">0</span>
+                        <span className="absolute left-2 top-1/2 -translate-y-1/2 text-[9px] text-[#FFFFFF]/75">0</span>
                       )}
                     </div>
                     <span className="text-[10px] font-mono font-bold w-5 text-right shrink-0" style={{ color: a.color }}>
@@ -595,13 +595,13 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
 
           {/* Spiritual Stage */}
           <div>
-            <p className="text-[11px] font-bold text-[#00f0ff] uppercase tracking-wider mb-3">Spiritual Growth Stage</p>
+            <p className="text-[11px] font-bold text-[#2563EB] uppercase tracking-wider mb-3">Spiritual Growth Stage</p>
             <div className="grid grid-cols-2 gap-2">
               {stageCounts.map(s => (
-                <div key={s.label} className="p-2.5 bg-[#0a122e] flex items-center justify-between gap-2">
+                <div key={s.label} className="p-2.5 bg-[#0F172A] flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
                     <span className="w-2 h-2 shrink-0" style={{ backgroundColor: s.color }} />
-                    <span className="text-[10px] text-[#a6c4eb] truncate">{s.label}</span>
+                    <span className="text-[10px] text-[#FFFFFF]/75 truncate">{s.label}</span>
                   </div>
                   <span className="text-xs font-extrabold font-mono shrink-0" style={{ color: s.color }}>{s.count}</span>
                 </div>
@@ -616,26 +616,26 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
         <div className="p-5 space-y-5">
           <div className="flex items-center justify-between text-xs flex-wrap gap-2">
             <span className="font-bold text-white">Shepherd Group Performance — {periodLabel}</span>
-            <span className="text-[#00f0ff] font-bold font-mono">{shepherds.length} Active Groups</span>
+            <span className="text-[#2563EB] font-bold font-mono">{shepherds.length} Active Groups</span>
           </div>
 
           <div className="space-y-3">
             {cellStats.map((c, i) => (
-              <div key={i} className="p-3.5 bg-[#0a122e] space-y-2.5">
+              <div key={i} className="p-3.5 bg-[#0F172A] space-y-2.5">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <div>
                     <p className="font-bold text-white text-xs">{c.name}</p>
-                    <p className="text-[10px] text-[#a6c4eb]">Shepherd: {c.shepherd}</p>
+                    <p className="text-[10px] text-[#FFFFFF]/75">Shepherd: {c.shepherd}</p>
                   </div>
                   <div className="flex items-center gap-4 text-right">
                     {[
                       { label: 'Flock',    val: `${c.flock}/${c.max}`, color: 'text-white' },
-                      { label: 'Meetings', val: String(c.meetings),    color: 'text-[#00f0ff]' },
-                      { label: 'Avg Att',  val: String(c.avgAtt),      color: 'text-[#00ff9d]' },
-                      { label: 'Offering', val: `GH₵${c.totalOff}`,    color: 'text-amber-300' },
+                      { label: 'Meetings', val: String(c.meetings),    color: 'text-[#2563EB]' },
+                      { label: 'Avg Att',  val: String(c.avgAtt),      color: 'text-[#2563EB]' },
+                      { label: 'Offering', val: `GH₵${c.totalOff}`,    color: 'text-[#FFFFFF]' },
                     ].map(d => (
                       <div key={d.label}>
-                        <p className="text-[10px] text-[#a6c4eb]">{d.label}</p>
+                        <p className="text-[10px] text-[#FFFFFF]/75">{d.label}</p>
                         <p className={`text-sm font-extrabold font-mono ${d.color}`}>{d.val}</p>
                       </div>
                     ))}
@@ -644,19 +644,19 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
                 {/* Capacity Bar */}
                 <div>
                   <div className="flex items-center justify-between text-[10px] mb-1">
-                    <span className="text-[#a6c4eb]">Capacity</span>
+                    <span className="text-[#FFFFFF]/75">Capacity</span>
                     <span
                       className="font-extrabold font-mono"
-                      style={{ color: c.capPct >= 90 ? '#ff4d6d' : c.capPct >= 70 ? '#f59e0b' : '#00ff9d' }}
+                      style={{ color: c.capPct >= 90 ? '#FFFFFF' : c.capPct >= 70 ? '#2563EB' : '#2563EB' }}
                     >
                       {c.capPct}%
                     </span>
                   </div>
-                  <div className="h-2.5 bg-[#16285a] w-full">
+                  <div className="h-2.5 bg-[#0F172A] w-full">
                     <div
                       style={{
                         width: `${c.capPct}%`,
-                        backgroundColor: c.capPct >= 90 ? '#ff4d6d' : c.capPct >= 70 ? '#f59e0b' : '#00ff9d',
+                        backgroundColor: c.capPct >= 90 ? '#FFFFFF' : c.capPct >= 70 ? '#2563EB' : '#2563EB',
                       }}
                       className="h-full"
                     />
@@ -667,26 +667,26 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
           </div>
 
           {/* Week-by-Week Cell Meetings Breakdown */}
-          <div className="bg-[#0a122e] p-3 overflow-x-auto">
-            <p className="text-[11px] font-bold text-[#00f0ff] uppercase tracking-wider mb-2.5">
+          <div className="bg-[#0F172A] p-3 overflow-x-auto">
+            <p className="text-[11px] font-bold text-[#2563EB] uppercase tracking-wider mb-2.5">
               Weekly Cell Attendance — {periodLabel}
             </p>
             <table className="w-full min-w-[380px] text-left text-xs">
               <thead>
-                <tr className="border-b border-[#16285a] text-[10px] uppercase text-[#a6c4eb]">
+                <tr className="border-b border-[#0F172A] text-[10px] uppercase text-[#FFFFFF]/75">
                   <th className="py-2 pr-3">Week / Date</th>
                   <th className="py-2 px-2">Meetings Held</th>
-                  <th className="py-2 px-2 text-[#00ff9d]">Total Attendance</th>
-                  <th className="py-2 pl-2 text-amber-300">Cell Offering</th>
+                  <th className="py-2 px-2 text-[#2563EB]">Total Attendance</th>
+                  <th className="py-2 pl-2 text-[#FFFFFF]">Cell Offering</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#16285a]/60">
+              <tbody className="divide-y divide-[#0F172A]/60">
                 {weeklyTrends.map((w) => (
                   <tr key={w.weekNumber} className="text-white">
                     <td className="py-2 pr-3 font-semibold whitespace-nowrap">{w.weekDateLabel}</td>
                     <td className="py-2 px-2 font-mono">{w.cellsCount}</td>
-                    <td className="py-2 px-2 font-mono font-bold text-[#00ff9d]">{w.cellsAttendance}</td>
-                    <td className="py-2 pl-2 font-mono font-bold text-amber-300">GH₵ {w.cellsOffering.toLocaleString()}</td>
+                    <td className="py-2 px-2 font-mono font-bold text-[#2563EB]">{w.cellsAttendance}</td>
+                    <td className="py-2 pl-2 font-mono font-bold text-[#FFFFFF]">GH₵ {w.cellsOffering.toLocaleString()}</td>
                   </tr>
                 ))}
               </tbody>
@@ -695,19 +695,19 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
 
           {/* Totals */}
           <div className="grid grid-cols-3 gap-3">
-            <div className="p-3 bg-[#0a122e] text-center">
-              <div className="text-xl font-extrabold text-[#00f0ff] font-mono">{members.length}</div>
-              <div className="text-[10px] text-[#a6c4eb]">Total Flock</div>
+            <div className="p-3 bg-[#0F172A] text-center">
+              <div className="text-xl font-extrabold text-[#2563EB] font-mono">{members.length}</div>
+              <div className="text-[10px] text-[#FFFFFF]/75">Total Flock</div>
             </div>
-            <div className="p-3 bg-[#0a122e] text-center">
-              <div className="text-xl font-extrabold text-[#00ff9d] font-mono">{periodCellMeetings.length}</div>
-              <div className="text-[10px] text-[#a6c4eb]">Meetings ({periodLabel})</div>
+            <div className="p-3 bg-[#0F172A] text-center">
+              <div className="text-xl font-extrabold text-[#2563EB] font-mono">{periodCellMeetings.length}</div>
+              <div className="text-[10px] text-[#FFFFFF]/75">Meetings ({periodLabel})</div>
             </div>
-            <div className="p-3 bg-[#0a122e] text-center">
-              <div className="text-xl font-extrabold text-amber-300 font-mono">
+            <div className="p-3 bg-[#0F172A] text-center">
+              <div className="text-xl font-extrabold text-[#FFFFFF] font-mono">
                 GH₵{cellStats.reduce((s, c) => s + c.totalOff, 0).toLocaleString()}
               </div>
-              <div className="text-[10px] text-[#a6c4eb]">Offering ({periodLabel})</div>
+              <div className="text-[10px] text-[#FFFFFF]/75">Offering ({periodLabel})</div>
             </div>
           </div>
         </div>
@@ -718,67 +718,67 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
         <div className="p-5 space-y-5">
           <div className="flex items-center justify-between text-xs flex-wrap gap-2">
             <span className="font-bold text-white">PPIT Attendance Analysis — {periodLabel}</span>
-            <span className="text-[#00f0ff] font-bold font-mono">{periodPpitSessions.length} Sessions</span>
+            <span className="text-[#2563EB] font-bold font-mono">{periodPpitSessions.length} Sessions</span>
           </div>
 
           {periodPpitSessions.length === 0 ? (
-            <div className="py-12 text-center bg-[#0a122e] text-[#a6c4eb] text-xs">
+            <div className="py-12 text-center bg-[#0F172A] text-[#FFFFFF]/75 text-xs">
               No PPIT sessions recorded for {periodLabel}.
             </div>
           ) : (
             <>
               <div className="grid grid-cols-3 gap-3">
-                <div className="p-3 bg-[#0a122e] text-center">
-                  <div className="text-xl font-extrabold text-[#00f0ff] font-mono">{periodPpitSessions.length}</div>
-                  <div className="text-[10px] text-[#a6c4eb] mt-0.5">Sessions Held</div>
+                <div className="p-3 bg-[#0F172A] text-center">
+                  <div className="text-xl font-extrabold text-[#2563EB] font-mono">{periodPpitSessions.length}</div>
+                  <div className="text-[10px] text-[#FFFFFF]/75 mt-0.5">Sessions Held</div>
                 </div>
-                <div className="p-3 bg-[#0a122e] text-center">
+                <div className="p-3 bg-[#0F172A] text-center">
                   <div className={`text-xl font-extrabold font-mono ${
-                    ppitPeriodAvgPct !== null && ppitPeriodAvgPct >= 75 ? 'text-[#00ff9d]' : 'text-amber-300'
+                    ppitPeriodAvgPct !== null && ppitPeriodAvgPct >= 75 ? 'text-[#2563EB]' : 'text-[#FFFFFF]'
                   }`}>
                     {ppitPeriodAvgPct !== null ? `${ppitPeriodAvgPct}%` : '—'}
                   </div>
-                  <div className="text-[10px] text-[#a6c4eb] mt-0.5">Avg Attendance</div>
+                  <div className="text-[10px] text-[#FFFFFF]/75 mt-0.5">Avg Attendance</div>
                 </div>
-                <div className="p-3 bg-[#0a122e] text-center">
+                <div className="p-3 bg-[#0F172A] text-center">
                   <div className="text-xl font-extrabold text-white font-mono">
                     {Math.max(...periodPpitSessions.map((p) => p.presentCount))}
                   </div>
-                  <div className="text-[10px] text-[#a6c4eb] mt-0.5">Peak Present</div>
+                  <div className="text-[10px] text-[#FFFFFF]/75 mt-0.5">Peak Present</div>
                 </div>
               </div>
 
-              <div className="bg-[#0a122e] p-3 overflow-x-auto">
+              <div className="bg-[#0F172A] p-3 overflow-x-auto">
                 <table className="w-full min-w-[400px] text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#16285a] text-[10px] uppercase text-[#a6c4eb]">
+                    <tr className="border-b border-[#0F172A] text-[10px] uppercase text-[#FFFFFF]/75">
                       <th className="py-2 pr-3">Week / Date</th>
-                      <th className="py-2 px-2 text-[#00ff9d]">Present</th>
-                      <th className="py-2 px-2 text-[#ff9caf]">Absent</th>
+                      <th className="py-2 px-2 text-[#2563EB]">Present</th>
+                      <th className="py-2 px-2 text-[#FFFFFF]">Absent</th>
                       <th className="py-2 px-2">Rate</th>
                       <th className="py-2 pl-2">Change</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#16285a]/60">
+                  <tbody className="divide-y divide-[#0F172A]/60">
                     {periodPpitSessions.map((s) => (
                       <tr key={s.sessionDate} className="text-white">
                         <td className="py-2.5 pr-3 font-semibold whitespace-nowrap">{s.displayLabel}</td>
-                        <td className="py-2.5 px-2 font-mono font-bold text-[#00ff9d]">{s.presentCount}</td>
-                        <td className="py-2.5 px-2 font-mono font-bold text-[#ff9caf]">{s.absentCount}</td>
+                        <td className="py-2.5 px-2 font-mono font-bold text-[#2563EB]">{s.presentCount}</td>
+                        <td className="py-2.5 px-2 font-mono font-bold text-[#FFFFFF]">{s.absentCount}</td>
                         <td className="py-2.5 px-2 font-mono font-bold">
-                          <span className={s.pct >= 75 ? 'text-[#00ff9d]' : s.pct >= 50 ? 'text-amber-300' : 'text-[#ff9caf]'}>
+                          <span className={s.pct >= 75 ? 'text-[#2563EB]' : s.pct >= 50 ? 'text-[#FFFFFF]' : 'text-[#FFFFFF]'}>
                             {s.pct}%
                           </span>
                         </td>
                         <td className="py-2.5 pl-2 font-mono">
                           {s.delta === null ? (
-                            <span className="text-[#a6c4eb]">Baseline</span>
+                            <span className="text-[#FFFFFF]/75">Baseline</span>
                           ) : s.delta > 0 ? (
-                            <span className="text-[#00ff9d] font-bold">+{s.delta}%</span>
+                            <span className="text-[#2563EB] font-bold">+{s.delta}%</span>
                           ) : s.delta < 0 ? (
-                            <span className="text-[#ff9caf] font-bold">{s.delta}%</span>
+                            <span className="text-[#FFFFFF] font-bold">{s.delta}%</span>
                           ) : (
-                            <span className="text-[#a6c4eb]">0%</span>
+                            <span className="text-[#FFFFFF]/75">0%</span>
                           )}
                         </td>
                       </tr>

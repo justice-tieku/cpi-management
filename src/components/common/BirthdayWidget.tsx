@@ -92,34 +92,34 @@ export const BirthdayWidget: React.FC<BirthdayWidgetProps> = ({
   const todayCount = birthdayList.filter((b) => b.isToday).length;
 
   return (
-    <div className="p-6 bg-[#111d44] shadow-xl space-y-4">
+    <div className="p-6 bg-[#0F172A] shadow-xl space-y-4">
       {/* Widget Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 bg-[#072e54] flex items-center justify-center text-[#00f0ff]">
+          <div className="w-9 h-9 bg-[#0F172A] flex items-center justify-center text-[#2563EB]">
             <Cake className="w-5 h-5" />
           </div>
           <div>
             <div className="flex items-center gap-2">
               <h3 className="text-sm font-bold text-white tracking-wide">{title}</h3>
               {todayCount > 0 && (
-                <span className="px-2 py-0.5 bg-[#ff4d6d] text-white text-[10px] font-extrabold animate-pulse flex items-center gap-1">
+                <span className="px-2 py-0.5 bg-[#FFFFFF] text-white text-[10px] font-extrabold animate-pulse flex items-center gap-1">
                   <Sparkles className="w-2.5 h-2.5" />
                   {todayCount} Today!
                 </span>
               )}
             </div>
-            <p className="text-xs text-[#a6c4eb]">{subtitle}</p>
+            <p className="text-xs text-[#FFFFFF]/75">{subtitle}</p>
           </div>
         </div>
 
         {/* Tab Filters */}
-        <div className="flex items-center bg-[#0a122e] p-1 text-xs">
+        <div className="flex items-center bg-[#0F172A] p-1 text-xs">
           <button
             type="button"
             onClick={() => setActiveTab('week')}
             className={`px-3 py-1.5  transition-colors font-bold cursor-pointer ${
-              activeTab === 'week' ? 'bg-[#00f0ff] text-[#070c1e] shadow-sm' : 'text-[#a6c4eb] hover:text-white'
+              activeTab === 'week' ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm' : 'text-[#FFFFFF]/75 hover:text-white'
             }`}
           >
             Next 7 Days
@@ -128,7 +128,7 @@ export const BirthdayWidget: React.FC<BirthdayWidgetProps> = ({
             type="button"
             onClick={() => setActiveTab('month')}
             className={`px-3 py-1.5  transition-colors font-bold cursor-pointer ${
-              activeTab === 'month' ? 'bg-[#00f0ff] text-[#070c1e] shadow-sm' : 'text-[#a6c4eb] hover:text-white'
+              activeTab === 'month' ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm' : 'text-[#FFFFFF]/75 hover:text-white'
             }`}
           >
             This Month
@@ -137,7 +137,7 @@ export const BirthdayWidget: React.FC<BirthdayWidgetProps> = ({
             type="button"
             onClick={() => setActiveTab('all')}
             className={`px-3 py-1.5  transition-colors font-bold cursor-pointer ${
-              activeTab === 'all' ? 'bg-[#00f0ff] text-[#070c1e] shadow-sm' : 'text-[#a6c4eb] hover:text-white'
+              activeTab === 'all' ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm' : 'text-[#FFFFFF]/75 hover:text-white'
             }`}
           >
             All ({birthdayList.length})
@@ -147,8 +147,8 @@ export const BirthdayWidget: React.FC<BirthdayWidgetProps> = ({
 
       {/* Birthday Cards List */}
       {filteredList.length === 0 ? (
-        <div className="py-8 text-center text-[#a6c4eb] text-xs">
-          <Cake className="w-8 h-8 mx-auto mb-2 text-[#a6c4eb] opacity-50" />
+        <div className="py-8 text-center text-[#FFFFFF]/75 text-xs">
+          <Cake className="w-8 h-8 mx-auto mb-2 text-[#FFFFFF]/75 opacity-50" />
           No data recorded yet
         </div>
       ) : (
@@ -158,16 +158,16 @@ export const BirthdayWidget: React.FC<BirthdayWidgetProps> = ({
               key={member.id}
               className={`p-3.5  transition-all flex items-center justify-between gap-3 text-xs ${
                 isToday
-                  ? 'bg-[#1b2b5a] shadow-sm'
-                  : 'bg-[#0a122e] hover:bg-[#16285a]'
+                  ? 'bg-[#0F172A] shadow-sm'
+                  : 'bg-[#0F172A] hover:bg-[#0F172A]'
               }`}
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div
                   className={`w-9 h-9  flex items-center justify-center font-bold text-xs shrink-0 ${
                     isToday
-                      ? 'bg-[#ff4d6d] text-white shadow-md'
-                      : 'bg-[#16285a] text-[#00f0ff]'
+                      ? 'bg-[#FFFFFF] text-white shadow-md'
+                      : 'bg-[#0F172A] text-[#2563EB]'
                   }`}
                 >
                   {isToday ? '🎂' : formattedDate.slice(0, 3)}
@@ -179,20 +179,20 @@ export const BirthdayWidget: React.FC<BirthdayWidgetProps> = ({
                       {member.firstName} {member.lastName}
                     </p>
                     {isToday ? (
-                      <span className="px-2 py-0.5 bg-[#ff4d6d] text-white text-[9px] font-extrabold uppercase tracking-wider">
+                      <span className="px-2 py-0.5 bg-[#FFFFFF] text-white text-[9px] font-extrabold uppercase tracking-wider">
                         Today!
                       </span>
                     ) : daysUntil === 1 ? (
-                      <span className="px-1.5 py-0.5 text-amber-300 bg-[#3b2b10] text-[10px] font-bold">
+                      <span className="px-1.5 py-0.5 text-[#FFFFFF] bg-[#0F172A] text-[10px] font-bold">
                         Tomorrow
                       </span>
                     ) : (
-                      <span className="text-[10px] text-[#a6c4eb]">
+                      <span className="text-[10px] text-[#FFFFFF]/75">
                         In {daysUntil} days
                       </span>
                     )}
                   </div>
-                  <p className="text-[10px] text-[#a6c4eb] truncate mt-0.5">
+                  <p className="text-[10px] text-[#FFFFFF]/75 truncate mt-0.5">
                     {member.cellGroup} {member.currentShepherdName ? `• ${member.currentShepherdName}` : ''}
                   </p>
                 </div>
@@ -200,13 +200,13 @@ export const BirthdayWidget: React.FC<BirthdayWidgetProps> = ({
 
               {/* Action Buttons */}
               <div className="flex items-center gap-1.5 shrink-0">
-                <span className="text-[10px] font-mono text-[#00f0ff] font-bold bg-[#111d44] px-2.5 py-1 hidden sm:inline-block">
+                <span className="text-[10px] font-mono text-[#2563EB] font-bold bg-[#0F172A] px-2.5 py-1 hidden sm:inline-block">
                   {formattedDate} {age ? `(${age} yrs)` : ''}
                 </span>
 
                 <a
                   href={`tel:${getCleanDialPhone(member.phone)}`}
-                  className="p-2 bg-[#16285a] hover:bg-[#00ff9d] text-[#cbd5e1] hover:text-[#070c1e] transition-colors cursor-pointer"
+                  className="p-2 bg-[#0F172A] hover:bg-[#2563EB] text-[#FFFFFF]/85 hover:text-[#0F172A] transition-colors cursor-pointer"
                   title={`Call ${member.firstName}`}
                 >
                   <Phone className="w-3.5 h-3.5" />
@@ -214,7 +214,7 @@ export const BirthdayWidget: React.FC<BirthdayWidgetProps> = ({
 
                 <a
                   href={`sms:${getCleanDialPhone(member.phone)}?body=Happy Birthday ${member.firstName}! May God bless you abundantly from Cross Passion International!`}
-                  className="p-2 bg-[#16285a] hover:bg-[#00f0ff] text-[#cbd5e1] hover:text-[#070c1e] transition-colors cursor-pointer"
+                  className="p-2 bg-[#0F172A] hover:bg-[#2563EB] text-[#FFFFFF]/85 hover:text-[#FFFFFF] transition-colors cursor-pointer"
                   title={`Send Birthday SMS to ${member.firstName}`}
                 >
                   <MessageSquare className="w-3.5 h-3.5" />

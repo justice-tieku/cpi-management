@@ -120,10 +120,10 @@ export const MessagingCenter: React.FC = () => {
           type="button"
           aria-label="Close conversation list"
           onClick={() => setShowConversationList(false)}
-          className="fixed inset-0 z-40 bg-black/60 md:hidden"
+          className="fixed inset-0 z-40 bg-[#0F172A]/60 md:hidden"
         />
       )}
-      <div className={`${showConversationList ? 'fixed inset-y-16 left-0 z-50 flex' : 'hidden'} md:relative md:inset-auto md:z-auto md:flex w-[85vw] md:w-72 shrink-0 bg-[#0a122e] flex-col border-r border-[#16285a]`}>
+      <div className={`${showConversationList ? 'fixed inset-y-16 left-0 z-50 flex' : 'hidden'} md:relative md:inset-auto md:z-auto md:flex w-[85vw] md:w-72 shrink-0 bg-[#0F172A] flex-col border-r border-[#0F172A]`}>
         {/* Header */}
         <div className="p-4">
           <div className="flex items-center justify-between">
@@ -131,7 +131,7 @@ export const MessagingCenter: React.FC = () => {
               <h2 className="text-sm font-bold text-white">
                 {isPastor ? 'Shepherd Messages' : 'My Messages'}
               </h2>
-              <p className="text-xs text-[#7b9dc7] mt-0.5">
+              <p className="text-xs text-[#FFFFFF]/65 mt-0.5">
                 {isPastor
                   ? 'Direct shepherd messages'
                   : 'Direct messages with the Senior Pastor'}
@@ -140,7 +140,7 @@ export const MessagingCenter: React.FC = () => {
             <button
               type="button"
               onClick={() => setShowConversationList(false)}
-              className="md:hidden p-2 text-[#a6c4eb]"
+              className="md:hidden p-2 text-[#FFFFFF]/75"
               aria-label="Close conversations"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -152,13 +152,13 @@ export const MessagingCenter: React.FC = () => {
         {isPastor && (
           <div className="p-3">
             <div className="relative">
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#7b9dc7]" />
+              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#FFFFFF]/65" />
               <input
                 type="text"
                 placeholder="Search shepherds..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-8 pr-3 py-2 bg-[#111d44] text-xs text-slate-200 placeholder-slate-500 outline-none focus:ring-2 focus:ring-[#00f0ff]"
+                className="w-full pl-8 pr-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 placeholder-slate-500 outline-none focus:ring-2 focus:ring-[#2563EB]"
               />
             </div>
           </div>
@@ -187,33 +187,33 @@ export const MessagingCenter: React.FC = () => {
                 }}
                 className={`w-full text-left px-4 py-3   transition-colors ${
                   isSelected
-                    ? 'bg-[#072e54]'
-                    : 'hover:bg-[#111d44]'
+                    ? 'bg-[#0F172A]'
+                    : 'hover:bg-[#0F172A]'
                 }`}
               >
                 {/* Avatar + Name row */}
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 bg-[#072e54] flex items-center justify-center shrink-0">
-                    <span className="text-xs font-bold text-[#00f0ff]">
+                  <div className="w-9 h-9 bg-[#0F172A] flex items-center justify-center shrink-0">
+                    <span className="text-xs font-bold text-[#2563EB]">
                       {conv.name.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase()}
                     </span>
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
-                      <span className={`text-xs font-semibold truncate ${isSelected ? 'text-white' : 'text-slate-200'}`}>
+                      <span className={`text-xs font-semibold truncate ${isSelected ? 'text-white' : 'text-[#FFFFFF]/85'}`}>
                         {conv.name}
                       </span>
                       {unread > 0 && (
-                        <span className="ml-2 shrink-0 w-4 h-4 bg-[#00f0ff] text-[#070c1e] text-[9px] font-bold flex items-center justify-center">
+                        <span className="ml-2 shrink-0 w-4 h-4 bg-[#2563EB] text-[#FFFFFF] text-[9px] font-bold flex items-center justify-center">
                           {unread}
                         </span>
                       )}
                     </div>
-                    <p className="text-[10px] text-[#7b9dc7] truncate mt-0.5">
+                    <p className="text-[10px] text-[#FFFFFF]/65 truncate mt-0.5">
                       {conv.cell || conv.role}
                     </p>
                     {lastMsg && (
-                      <p className="text-[10px] text-slate-600 truncate mt-0.5 italic">
+                      <p className="text-[10px] text-[#FFFFFF]/65 truncate mt-0.5 italic">
                         {lastMsg.content.slice(0, 40)}
                         {lastMsg.content.length > 40 ? '…' : ''}
                       </p>
@@ -227,31 +227,31 @@ export const MessagingCenter: React.FC = () => {
       </div>
 
       {/* ======== RIGHT PANEL — Chat Thread ======== */}
-      <div className={`${showConversationList ? 'hidden md:flex' : 'flex'} flex-1 flex-col bg-[#070c1e] min-w-0 h-full`}>
+      <div className={`${showConversationList ? 'hidden md:flex' : 'flex'} flex-1 flex-col bg-[#0F172A] min-w-0 h-full`}>
         {selectedConv ? (
           <>
             {/* Thread Header */}
-            <div className="px-3 sm:px-6 py-3 sm:py-4 flex items-center gap-3 bg-[#0a122e] shrink-0">
+            <div className="px-3 sm:px-6 py-3 sm:py-4 flex items-center gap-3 bg-[#0F172A] shrink-0">
               <button
                 type="button"
                 onClick={() => setShowConversationList(true)}
-                className="md:hidden p-2 text-[#a6c4eb]"
+                className="md:hidden p-2 text-[#FFFFFF]/75"
                 aria-label="Open conversations"
               >
                 <Menu className="w-5 h-5" />
               </button>
-              <div className="w-9 h-9 bg-[#072e54] flex items-center justify-center shrink-0">
-                <span className="text-xs font-bold text-[#00f0ff]">
+              <div className="w-9 h-9 bg-[#0F172A] flex items-center justify-center shrink-0">
+                <span className="text-xs font-bold text-[#2563EB]">
                   {selectedConv.name.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase()}
                 </span>
               </div>
               <div>
                 <p className="text-sm font-bold text-white">{selectedConv.name}</p>
-                <p className="text-xs text-[#7b9dc7]">{selectedConv.cell || selectedConv.role}</p>
+                <p className="text-xs text-[#FFFFFF]/65">{selectedConv.cell || selectedConv.role}</p>
               </div>
               <div className="ml-auto flex items-center gap-1.5">
-                <div className="w-2 h-2 bg-emerald-400" />
-                <span className="text-xs text-[#7b9dc7]">Private channel</span>
+                <div className="w-2 h-2 bg-[#2563EB]" />
+                <span className="text-xs text-[#FFFFFF]/65">Private channel</span>
               </div>
             </div>
 
@@ -259,8 +259,8 @@ export const MessagingCenter: React.FC = () => {
             <div className="flex-1 min-h-0 overflow-y-auto px-3 sm:px-6 py-3 sm:py-4 space-y-4">
               {threadMessages.length === 0 ? (
                 <div className="flex flex-col items-center justify-center h-full text-center">
-                  <MessageSquare className="w-10 h-10 text-slate-700 mb-3" />
-                  <p className="text-[#7b9dc7] text-sm font-medium">No data recorded yet</p>
+                  <MessageSquare className="w-10 h-10 text-[#FFFFFF]/65 mb-3" />
+                  <p className="text-[#FFFFFF]/65 text-sm font-medium">No data recorded yet</p>
                 </div>
               ) : (
                 threadMessages.map((msg) => {
@@ -273,8 +273,8 @@ export const MessagingCenter: React.FC = () => {
                       {/* Avatar */}
                       <div className={`w-8 h-8  flex items-center justify-center shrink-0 text-[10px] font-bold  ${
                         isOwn
-                          ? 'bg-[#072e54]  text-[#00f0ff]'
-                          : 'bg-[#16285a]  text-[#a6c4eb]'
+                          ? 'bg-[#0F172A]  text-[#2563EB]'
+                          : 'bg-[#0F172A]  text-[#FFFFFF]/75'
                       }`}>
                         {msg.senderName.split(' ').map((n) => n[0]).join('').slice(0, 2).toUpperCase()}
                       </div>
@@ -283,15 +283,15 @@ export const MessagingCenter: React.FC = () => {
                       <div className={`max-w-[82%] sm:max-w-[70%] ${isOwn ? 'items-end' : 'items-start'} flex flex-col gap-1`}>
                         <div className={`px-4 py-2.5  text-xs leading-relaxed ${
                           isOwn
-                            ? 'bg-[#00f0ff] text-[#070c1e] font-medium '
-                            : 'bg-[#111d44]   text-slate-200 '
+                            ? 'bg-[#2563EB] text-[#FFFFFF] font-medium '
+                            : 'bg-[#0F172A]   text-[#FFFFFF]/85 '
                         }`}>
                           {msg.content}
                         </div>
                         <div className={`flex items-center gap-1.5 ${isOwn ? 'flex-row-reverse' : ''}`}>
-                          <Clock className="w-2.5 h-2.5 text-slate-600" />
-                          <span className="text-[10px] text-slate-600">{msg.timestamp}</span>
-                          {isOwn && msg.read && <CheckCheck className="w-3 h-3 text-[#00f0ff]" />}
+                          <Clock className="w-2.5 h-2.5 text-[#FFFFFF]/65" />
+                          <span className="text-[10px] text-[#FFFFFF]/65">{msg.timestamp}</span>
+                          {isOwn && msg.read && <CheckCheck className="w-3 h-3 text-[#2563EB]" />}
                         </div>
                       </div>
                     </div>
@@ -302,9 +302,9 @@ export const MessagingCenter: React.FC = () => {
             </div>
 
             {/* Message Input */}
-            <div className="px-3 sm:px-6 py-3 sm:py-4 bg-[#0a122e] shrink-0 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+            <div className="px-3 sm:px-6 py-3 sm:py-4 bg-[#0F172A] shrink-0 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
               {sendNotice && (
-                <div className="mb-2 p-2.5 bg-[#38141e] text-[#ff6b8b] text-xs flex items-center gap-2">
+                <div className="mb-2 p-2.5 bg-[#0F172A] text-[#FFFFFF] text-xs flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{sendNotice.message}</span>
                 </div>
@@ -320,17 +320,17 @@ export const MessagingCenter: React.FC = () => {
                       ? `Message ${selectedConv.name}…`
                       : 'Send a message to the Senior Pastor…'
                   }
-                  className="min-h-12 max-h-32 flex-1 resize-none bg-[#111d44] px-3 sm:px-4 py-3 text-sm sm:text-xs text-slate-200 placeholder-slate-500 outline-none focus:ring-2 focus:ring-[#00f0ff] leading-relaxed"
+                  className="min-h-12 max-h-32 flex-1 resize-none bg-[#0F172A] px-3 sm:px-4 py-3 text-sm sm:text-xs text-[#FFFFFF]/85 placeholder-slate-500 outline-none focus:ring-2 focus:ring-[#2563EB] leading-relaxed"
                 />
                 <button
                   onClick={handleSend}
                   disabled={!draftText.trim() || isSending}
-                  className="shrink-0 w-10 h-10 bg-[#00f0ff] hover:bg-[#3bf2ff] disabled:opacity-30 disabled:cursor-not-allowed transition-colors flex items-center justify-center cursor-pointer"
+                  className="shrink-0 w-10 h-10 bg-[#2563EB] hover:bg-[#2563EB] disabled:opacity-30 disabled:cursor-not-allowed transition-colors flex items-center justify-center cursor-pointer"
                 >
                   <Send className="w-4 h-4 text-white" />
                 </button>
               </div>
-              <p className="text-[10px] text-slate-600 mt-2">
+              <p className="text-[10px] text-[#FFFFFF]/65 mt-2">
                 Press Enter to send · Shift+Enter for new line ·{' '}
                 {isPastor
                   ? 'Only you and this shepherd see this conversation'
@@ -341,8 +341,8 @@ export const MessagingCenter: React.FC = () => {
         ) : (
           <div className="flex-1 flex items-center justify-center">
             <div className="text-center">
-              <MessageSquare className="w-12 h-12 text-slate-700 mx-auto mb-3" />
-              <p className="text-[#7b9dc7] text-sm">Select a conversation</p>
+              <MessageSquare className="w-12 h-12 text-[#FFFFFF]/65 mx-auto mb-3" />
+              <p className="text-[#FFFFFF]/65 text-sm">Select a conversation</p>
             </div>
           </div>
         )}

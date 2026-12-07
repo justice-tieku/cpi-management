@@ -212,12 +212,12 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
-      <div className="w-full max-w-2xl bg-[#111d44] shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
+    <div className="fixed inset-0 z-50 bg-[#0F172A]/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+      <div className="w-full max-w-2xl bg-[#0F172A] shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
         {/* Modal Header */}
-        <div className="p-5 bg-[#0c152e] flex items-start justify-between gap-4">
+        <div className="p-5 bg-[#0F172A] flex items-start justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 bg-[#072e54] flex items-center justify-center text-[#00f0ff] font-bold text-base shadow-inner">
+            <div className="w-12 h-12 bg-[#0F172A] flex items-center justify-center text-[#2563EB] font-bold text-base shadow-inner">
               {initials}
             </div>
             <div>
@@ -228,16 +228,16 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                 <span
                   className={`px-2 py-0.5  text-[10px] font-semibold ${
                     member.status === 'Active'
-                      ? 'bg-emerald-950/60 text-emerald-300  '
-                      : 'bg-[#072e54] text-[#00f0ff]  '
+                      ? 'bg-[#0F172A]/60 text-[#FFFFFF]  '
+                      : 'bg-[#0F172A] text-[#2563EB]  '
                   }`}
                 >
                   {member.status}
                 </span>
               </div>
-              <p className="text-xs text-[#a6c4eb] mt-0.5">
+              <p className="text-xs text-[#FFFFFF]/75 mt-0.5">
                 {member.cellGroup} • Assigned to{' '}
-                <strong className="text-slate-200">
+                <strong className="text-[#FFFFFF]/85">
                   {member.currentShepherdName || 'Care Shepherd'}
                 </strong>
               </p>
@@ -252,7 +252,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                     type="button"
                     onClick={handleDelete}
                     disabled={isDeleting}
-                    className="px-3 py-1.5 bg-rose-950/50 hover:bg-rose-900 text-rose-300 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors disabled:opacity-50"
+                    className="px-3 py-1.5 bg-[#0F172A]/50 hover:bg-[#0F172A] text-[#FFFFFF] text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors disabled:opacity-50"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                     <span>{isDeleting ? 'Deleting...' : 'Delete'}</span>
@@ -261,7 +261,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsEditing(true)}
-                  className="px-3 py-1.5 bg-[#16285a] hover:bg-[#00f0ff] text-[#00f0ff] text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
+                  className="px-3 py-1.5 bg-[#0F172A] hover:bg-[#2563EB] text-[#2563EB] text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
                   <span>Edit Profile</span>
@@ -271,7 +271,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 text-[#a6c4eb] hover:text-white hover:bg-[#16285a] transition-colors cursor-pointer"
+              className="p-1.5 text-[#FFFFFF]/75 hover:text-white hover:bg-[#0F172A] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -279,7 +279,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex items-center gap-1 px-5 bg-[#0a122e] text-xs">
+        <div className="flex items-center gap-1 px-5 bg-[#0F172A] text-xs">
           <button
             type="button"
             onClick={() => {
@@ -288,8 +288,8 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
             }}
             className={`py-3 px-3.5 font-medium -2 transition-colors cursor-pointer ${
               activeTab === 'profile'
-                ? ' text-[#00f0ff]'
-                : '-transparent text-[#a6c4eb] hover:text-slate-200'
+                ? ' text-[#2563EB]'
+                : '-transparent text-[#FFFFFF]/75 hover:text-[#FFFFFF]/85'
             }`}
           >
             Profile &amp; Details
@@ -302,8 +302,8 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
             }}
             className={`py-3 px-3.5 font-medium -2 transition-colors flex items-center gap-1.5 cursor-pointer ${
               activeTab === 'attendance'
-                ? ' text-[#00f0ff]'
-                : '-transparent text-[#a6c4eb] hover:text-slate-200'
+                ? ' text-[#2563EB]'
+                : '-transparent text-[#FFFFFF]/75 hover:text-[#FFFFFF]/85'
             }`}
           >
             <CalendarCheck className="w-3.5 h-3.5" />
@@ -317,8 +317,8 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
             }}
             className={`py-3 px-3.5 font-medium -2 transition-colors flex items-center gap-1.5 cursor-pointer ${
               activeTab === 'tasks'
-                ? ' text-[#00f0ff]'
-                : '-transparent text-[#a6c4eb] hover:text-slate-200'
+                ? ' text-[#2563EB]'
+                : '-transparent text-[#FFFFFF]/75 hover:text-[#FFFFFF]/85'
             }`}
           >
             <Clock className="w-3.5 h-3.5" />
@@ -329,7 +329,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
         {/* Status feedback alert */}
         {saveNotice && (
           <div className={`mx-5 mt-4 p-3 text-xs flex items-center gap-2 ${
-            saveNotice.isError ? 'bg-[#38141e] text-[#ff6b8b]' : 'bg-[#0f382a] text-[#00ff9d]'
+            saveNotice.isError ? 'bg-[#0F172A] text-[#FFFFFF]' : 'bg-[#0F172A] text-[#2563EB]'
           }`}>
             {saveNotice.isError ? <AlertCircle className="w-4 h-4 shrink-0" /> : <CheckCircle2 className="w-4 h-4 shrink-0" />}
             <span>{saveNotice.message}</span>
@@ -342,13 +342,13 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
           {activeTab === 'profile' && !isEditing && (
             <div className="space-y-5">
               {/* Quick Contact Bar */}
-              <div className="p-4 bg-[#0a122e] flex flex-wrap items-center justify-between gap-3">
+              <div className="p-4 bg-[#0F172A] flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 bg-emerald-950/50 flex items-center justify-center text-emerald-400">
+                  <div className="w-9 h-9 bg-[#0F172A]/50 flex items-center justify-center text-[#FFFFFF]">
                     <Phone className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-[10px] text-[#a6c4eb] block font-mono">Telephone</span>
+                    <span className="text-[10px] text-[#FFFFFF]/75 block font-mono">Telephone</span>
                     <span className="font-bold text-white text-sm font-mono">{formatGhanaianPhone(member.phone)}</span>
                   </div>
                 </div>
@@ -356,14 +356,14 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                 <div className="flex items-center gap-2">
                   <a
                     href={`tel:${getCleanDialPhone(member.phone)}`}
-                    className="px-3 py-1.5 bg-emerald-900/40 hover:bg-emerald-800/60 text-emerald-300 font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="px-3 py-1.5 bg-[#0F172A]/40 hover:bg-[#0F172A]/60 text-[#FFFFFF] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <Phone className="w-3.5 h-3.5" />
                     <span>Call</span>
                   </a>
                   <a
                     href={`sms:${getCleanDialPhone(member.phone)}`}
-                    className="px-3 py-1.5 bg-[#16285a] hover:bg-[#00f0ff] hover:text-[#070c1e] text-[#00f0ff] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="px-3 py-1.5 bg-[#0F172A] hover:bg-[#2563EB] hover:text-[#FFFFFF] text-[#2563EB] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />
                     <span>SMS</span>
@@ -373,9 +373,9 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
 
               {/* Information Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-3.5 bg-[#0a122e] space-y-1">
-                  <span className="text-[10px] uppercase tracking-wider text-[#a6c4eb] font-semibold flex items-center gap-1.5">
-                    <Mail className="w-3 h-3 text-[#00f0ff]" />
+                <div className="p-3.5 bg-[#0F172A] space-y-1">
+                  <span className="text-[10px] uppercase tracking-wider text-[#FFFFFF]/75 font-semibold flex items-center gap-1.5">
+                    <Mail className="w-3 h-3 text-[#2563EB]" />
                     Email Address
                   </span>
                   <p className="font-semibold text-white truncate">
@@ -383,17 +383,17 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                   </p>
                 </div>
 
-                <div className="p-3.5 bg-[#0a122e] space-y-1">
-                  <span className="text-[10px] uppercase tracking-wider text-[#a6c4eb] font-semibold flex items-center gap-1.5">
-                    <MapPin className="w-3 h-3 text-[#00f0ff]" />
+                <div className="p-3.5 bg-[#0F172A] space-y-1">
+                  <span className="text-[10px] uppercase tracking-wider text-[#FFFFFF]/75 font-semibold flex items-center gap-1.5">
+                    <MapPin className="w-3 h-3 text-[#2563EB]" />
                     Residential Area / City
                   </span>
                   <p className="font-semibold text-white">{member.city || 'Central District'}</p>
                 </div>
 
-                <div className="p-3.5 bg-[#0a122e] space-y-1">
-                  <span className="text-[10px] uppercase tracking-wider text-[#a6c4eb] font-semibold flex items-center gap-1.5">
-                    <Cake className="w-3 h-3 text-pink-400" />
+                <div className="p-3.5 bg-[#0F172A] space-y-1">
+                  <span className="text-[10px] uppercase tracking-wider text-[#FFFFFF]/75 font-semibold flex items-center gap-1.5">
+                    <Cake className="w-3 h-3 text-[#FFFFFF]" />
                     Date of Birth &amp; Age
                   </span>
                   <p className="font-semibold text-white font-mono">
@@ -401,7 +401,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                       <>
                         {member.dateOfBirth}
                         {calculateAge(member.dateOfBirth) !== null && (
-                          <span className="text-pink-400 ml-1.5 font-sans">
+                          <span className="text-[#FFFFFF] ml-1.5 font-sans">
                             ({calculateAge(member.dateOfBirth)} years old)
                           </span>
                         )}
@@ -412,38 +412,38 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                   </p>
                 </div>
 
-                <div className="p-3.5 bg-[#0a122e] space-y-1">
-                  <span className="text-[10px] uppercase tracking-wider text-[#a6c4eb] font-semibold flex items-center gap-1.5">
-                    <Shield className="w-3 h-3 text-indigo-400" />
+                <div className="p-3.5 bg-[#0F172A] space-y-1">
+                  <span className="text-[10px] uppercase tracking-wider text-[#FFFFFF]/75 font-semibold flex items-center gap-1.5">
+                    <Shield className="w-3 h-3 text-[#FFFFFF]" />
                     Spiritual Stage
                   </span>
-                  <p className="font-bold text-[#00f0ff]">{member.spiritualStage}</p>
+                  <p className="font-bold text-[#2563EB]">{member.spiritualStage}</p>
                 </div>
               </div>
 
               {/* Enrolled metadata */}
-              <div className="p-3.5 bg-[#0a122e] flex items-center justify-between text-[#a6c4eb]">
+              <div className="p-3.5 bg-[#0F172A] flex items-center justify-between text-[#FFFFFF]/75">
                 <span>Member ID: <strong className="text-white font-mono">{member.id}</strong></span>
                 <span>Enrolled on {member.registeredAt} by {member.registeredBy}</span>
               </div>
 
               {/* Assign to Shepherd (Pastor only) */}
               {currentUser.role === 'pastor' && (
-                <div className="p-4 bg-[#0a122e] space-y-3">
+                <div className="p-4 bg-[#0F172A] space-y-3">
                   <div className="flex items-center gap-2">
-                    <Shield className="w-4 h-4 text-[#00f0ff]" />
+                    <Shield className="w-4 h-4 text-[#2563EB]" />
                     <span className="text-[11px] font-bold text-white uppercase tracking-wider">
                       Assign to Shepherd
                     </span>
                   </div>
                   <div>
-                    <label className="block text-[10px] font-semibold text-[#a6c4eb] mb-1">
+                    <label className="block text-[10px] font-semibold text-[#FFFFFF]/75 mb-1">
                       Shepherd Group
                     </label>
                     <select
                       value={assignShepherdId}
                       onChange={(e) => setAssignShepherdId(e.target.value)}
-                      className="w-full px-3 py-2 bg-[#111d44] text-white focus:outline-none cursor-pointer"
+                      className="w-full px-3 py-2 bg-[#0F172A] text-white focus:outline-none cursor-pointer"
                     >
                       <option value="">Select a shepherd</option>
                       {shepherds.map((s) => (
@@ -454,7 +454,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                     </select>
                   </div>
                   <div>
-                    <label className="block text-[10px] font-semibold text-[#a6c4eb] mb-1">
+                    <label className="block text-[10px] font-semibold text-[#FFFFFF]/75 mb-1">
                       Reason
                     </label>
                     <input
@@ -462,7 +462,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                       value={assignReason}
                       onChange={(e) => setAssignReason(e.target.value)}
                       placeholder="e.g. Geographic relocation / Care balancing"
-                      className="w-full px-3 py-2 bg-[#111d44] text-white focus:outline-none"
+                      className="w-full px-3 py-2 bg-[#0F172A] text-white focus:outline-none"
                     />
                   </div>
                   <div className="flex justify-end">
@@ -470,7 +470,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                       type="button"
                       onClick={() => void handleAssign()}
                       disabled={isAssigning}
-                      className="px-4 py-2 bg-[#00f0ff] hover:bg-[#3bf2ff] text-[#070c1e] font-semibold flex items-center gap-1.5 cursor-pointer transition-colors shadow-md disabled:opacity-50"
+                      className="px-4 py-2 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] font-semibold flex items-center gap-1.5 cursor-pointer transition-colors shadow-md disabled:opacity-50"
                     >
                       <Save className="w-3.5 h-3.5" />
                       <span>{isAssigning ? 'Assigning...' : 'Assign Member'}</span>
@@ -484,7 +484,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                 <span className="text-[11px] font-bold text-white uppercase tracking-wider">
                   Pastoral Care Notes
                 </span>
-                <div className="p-3.5 bg-[#0a122e] text-slate-300 leading-relaxed min-h-[60px]">
+                <div className="p-3.5 bg-[#0F172A] text-[#FFFFFF]/85 leading-relaxed min-h-[60px]">
                   {member.generalNotes || 'No notes entered for this member yet.'}
                 </div>
               </div>
@@ -496,7 +496,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
             <form onSubmit={handleSave} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                  <label className="block text-[11px] font-semibold text-[#FFFFFF]/85 mb-1">
                     First Name *
                   </label>
                   <input
@@ -504,12 +504,12 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                     required
                     value={form.firstName}
                     onChange={(e) => setForm({ ...form, firstName: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#0a122e] text-white focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#0F172A] text-white focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                  <label className="block text-[11px] font-semibold text-[#FFFFFF]/85 mb-1">
                     Last Name *
                   </label>
                   <input
@@ -517,12 +517,12 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                     required
                     value={form.lastName}
                     onChange={(e) => setForm({ ...form, lastName: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#0a122e] text-white focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#0F172A] text-white focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                  <label className="block text-[11px] font-semibold text-[#FFFFFF]/85 mb-1">
                     Contact Phone *
                   </label>
                   <input
@@ -531,52 +531,52 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
                     placeholder="+233 24 000 0000"
-                    className="w-full px-3 py-2 bg-[#0a122e] text-white focus:outline-none font-mono"
+                    className="w-full px-3 py-2 bg-[#0F172A] text-white focus:outline-none font-mono"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                  <label className="block text-[11px] font-semibold text-[#FFFFFF]/85 mb-1">
                     Email Address
                   </label>
                   <input
                     type="email"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#0a122e] text-white focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#0F172A] text-white focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                  <label className="block text-[11px] font-semibold text-[#FFFFFF]/85 mb-1">
                     Residential Area / City
                   </label>
                   <input
                     type="text"
                     value={form.city}
                     onChange={(e) => setForm({ ...form, city: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#0a122e] text-white focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#0F172A] text-white focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                  <label className="block text-[11px] font-semibold text-[#FFFFFF]/85 mb-1">
                     Date of Birth
                   </label>
                   <input
                     type="date"
                     value={form.dateOfBirth}
                     onChange={(e) => setForm({ ...form, dateOfBirth: e.target.value })}
-                    className="w-full px-3 py-2 bg-[#0a122e] text-white focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#0F172A] text-white focus:outline-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-300 mb-1">Gender (optional)</label>
+                  <label className="block text-[11px] font-semibold text-[#FFFFFF]/85 mb-1">Gender (optional)</label>
                   <select
                     value={form.gender}
                     onChange={(e) => setForm({ ...form, gender: e.target.value as '' | 'Male' | 'Female' })}
-                    className="w-full px-3 py-2 bg-[#0a122e] text-white focus:outline-none"
+                    className="w-full px-3 py-2 bg-[#0F172A] text-white focus:outline-none"
                   >
                     <option value="">Not specified</option>
                     <option value="Male">Male</option>
@@ -585,7 +585,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                  <label className="block text-[11px] font-semibold text-[#FFFFFF]/85 mb-1">
                     Spiritual Stage
                   </label>
                   <select
@@ -593,7 +593,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                     onChange={(e) =>
                       setForm({ ...form, spiritualStage: e.target.value as SpiritualStage })
                     }
-                    className="w-full px-3 py-2 bg-[#0a122e] text-white focus:outline-none cursor-pointer"
+                    className="w-full px-3 py-2 bg-[#0F172A] text-white focus:outline-none cursor-pointer"
                   >
                     {spiritualStages.map((stg) => (
                       <option key={stg} value={stg}>
@@ -604,7 +604,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                  <label className="block text-[11px] font-semibold text-[#FFFFFF]/85 mb-1">
                     Membership Status
                   </label>
                   <select
@@ -612,7 +612,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                     onChange={(e) =>
                       setForm({ ...form, status: e.target.value as MemberStatus })
                     }
-                    className="w-full px-3 py-2 bg-[#0a122e] text-white focus:outline-none cursor-pointer"
+                    className="w-full px-3 py-2 bg-[#0F172A] text-white focus:outline-none cursor-pointer"
                   >
                     {memberStatuses.map((st) => (
                       <option key={st} value={st}>
@@ -624,14 +624,14 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
               </div>
 
               <div>
-                <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                <label className="block text-[11px] font-semibold text-[#FFFFFF]/85 mb-1">
                   Pastoral Notes
                 </label>
                 <textarea
                   rows={3}
                   value={form.generalNotes}
                   onChange={(e) => setForm({ ...form, generalNotes: e.target.value })}
-                  className="w-full px-3 py-2 bg-[#0a122e] text-white focus:outline-none leading-relaxed resize-none"
+                  className="w-full px-3 py-2 bg-[#0F172A] text-white focus:outline-none leading-relaxed resize-none"
                   placeholder="Record pastoral care notes, prayer points, or observations..."
                 />
               </div>
@@ -640,14 +640,14 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsEditing(false)}
-                  className="px-4 py-2 bg-[#16285a] hover:bg-[#1c3066] text-[#cbd5e1] font-semibold cursor-pointer transition-colors"
+                  className="px-4 py-2 bg-[#0F172A] hover:bg-[#0F172A] text-[#FFFFFF]/85 font-semibold cursor-pointer transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSaving}
-                  className="px-4 py-2 bg-[#00f0ff] hover:bg-[#3bf2ff] text-[#070c1e] font-semibold flex items-center gap-1.5 cursor-pointer transition-colors shadow-md disabled:opacity-50"
+                  className="px-4 py-2 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] font-semibold flex items-center gap-1.5 cursor-pointer transition-colors shadow-md disabled:opacity-50"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>{isSaving ? 'Saving...' : 'Save Profile'}</span>
@@ -659,17 +659,17 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
           {/* TAB 2: Attendance History */}
           {activeTab === 'attendance' && (
             <div className="space-y-4">
-              <div className="flex items-center justify-between p-3.5 bg-[#0a122e]">
+              <div className="flex items-center justify-between p-3.5 bg-[#0F172A]">
                 <div>
-                  <span className="text-[10px] uppercase text-[#a6c4eb] block font-semibold">
+                  <span className="text-[10px] uppercase text-[#FFFFFF]/75 block font-semibold">
                     Attendance Rate
                   </span>
-                  <span className="text-lg font-bold text-[#00f0ff] font-mono">
+                  <span className="text-lg font-bold text-[#2563EB] font-mono">
                     {attendanceRate}%
                   </span>
                 </div>
                 <div className="text-right">
-                  <span className="text-[10px] uppercase text-[#a6c4eb] block font-semibold">
+                  <span className="text-[10px] uppercase text-[#FFFFFF]/75 block font-semibold">
                     Services Recorded
                   </span>
                   <span className="text-sm font-bold text-white font-mono">
@@ -679,19 +679,19 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
               </div>
 
               {memberAttendance.length === 0 ? (
-                <div className="py-8 text-center text-[#7b9dc7]">
+                <div className="py-8 text-center text-[#FFFFFF]/65">
                   No attendance entries recorded for this member yet.
                 </div>
               ) : (
-                <div className="divide-y divide-[#16285a] bg-[#0a122e] overflow-hidden">
+                <div className="divide-y divide-[#0F172A] bg-[#0F172A] overflow-hidden">
                   {memberAttendance.map((rec) => (
                     <div
                       key={rec.id}
-                      className="p-3 flex items-center justify-between gap-3 hover:bg-[#16285a] transition-colors"
+                      className="p-3 flex items-center justify-between gap-3 hover:bg-[#0F172A] transition-colors"
                     >
                       <div>
                         <p className="font-semibold text-white">{rec.serviceName}</p>
-                        <p className="text-[10px] text-[#7b9dc7] font-mono mt-0.5">
+                        <p className="text-[10px] text-[#FFFFFF]/65 font-mono mt-0.5">
                           {rec.serviceDate} • Recorded by {rec.recordedBy}
                         </p>
                       </div>
@@ -699,8 +699,8 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                       <span
                         className={`px-2.5 py-1  text-[10px] font-semibold ${
                           rec.status === 'Present'
-                            ? 'bg-[#043621] text-[#00ff9d]'
-                            : 'bg-[#38141e] text-[#ff6b8b]'
+                            ? 'bg-[#0F172A] text-[#2563EB]'
+                            : 'bg-[#0F172A] text-[#FFFFFF]'
                         }`}
                       >
                         {rec.status}
@@ -716,7 +716,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
           {activeTab === 'tasks' && (
             <div className="space-y-3">
               {memberTasks.length === 0 ? (
-                <div className="py-8 text-center text-[#7b9dc7]">
+                <div className="py-8 text-center text-[#FFFFFF]/65">
                   No pastoral follow-up tasks currently assigned for this member.
                 </div>
               ) : (
@@ -724,22 +724,22 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                   {memberTasks.map((t) => (
                     <div
                       key={t.id}
-                      className="p-3.5 bg-[#0a122e] space-y-1.5"
+                      className="p-3.5 bg-[#0F172A] space-y-1.5"
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-semibold text-white">{t.taskType}</span>
                         <span
                           className={`px-2 py-0.5  text-[10px] font-semibold ${
                             t.status === 'Completed'
-                              ? 'bg-[#043621] text-[#00ff9d]'
-                              : 'bg-[#3b2b10] text-amber-300'
+                              ? 'bg-[#0F172A] text-[#2563EB]'
+                              : 'bg-[#0F172A] text-[#FFFFFF]'
                           }`}
                         >
                           {t.status}
                         </span>
                       </div>
-                      <p className="text-slate-300 text-[11px]">{t.notes}</p>
-                      <div className="flex items-center justify-between text-[10px] text-[#7b9dc7] pt-1">
+                      <p className="text-[#FFFFFF]/85 text-[11px]">{t.notes}</p>
+                      <div className="flex items-center justify-between text-[10px] text-[#FFFFFF]/65 pt-1">
                         <span>Action: {t.nextAction || 'Phone / Visit'}</span>
                         <span className="font-mono">Due: {t.dueDate}</span>
                       </div>
@@ -752,14 +752,14 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
         </div>
 
         {/* Modal Footer */}
-        <div className="p-4 bg-[#0c152e] flex items-center justify-between">
-          <span className="text-[10px] text-[#7b9dc7]">
+        <div className="p-4 bg-[#0F172A] flex items-center justify-between">
+          <span className="text-[10px] text-[#FFFFFF]/65">
             Cross Passion International • Ministerial Registry
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 bg-[#16285a] hover:bg-[#1c3066] text-white font-semibold cursor-pointer transition-colors"
+            className="px-4 py-2 bg-[#0F172A] hover:bg-[#0F172A] text-white font-semibold cursor-pointer transition-colors"
           >
             Close
           </button>

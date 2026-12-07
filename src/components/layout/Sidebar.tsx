@@ -158,7 +158,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           {isMobileView && onMobileClose && (
             <button
               onClick={onMobileClose}
-              className="p-1 text-[#a6c4eb] hover:text-white hover:bg-[#16285a] transition-colors cursor-pointer"
+              className="p-1 text-[#FFFFFF]/75 hover:text-white hover:bg-[#0F172A] transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -166,19 +166,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         {/* Current User Badge in Sidebar */}
-        <div className="mx-3 mt-3 px-3 py-2 bg-[#111d44] shadow-sm">
-          <p className="text-[10px] uppercase font-bold text-[#00f0ff] tracking-wider">
+        <div className="mx-3 mt-3 px-3 py-2 bg-[#0F172A] shadow-sm">
+          <p className="text-[10px] uppercase font-bold text-[#2563EB] tracking-wider">
             {isPastor ? 'Pastor' : 'Shepherd'}
           </p>
           <p className="text-xs font-bold text-white truncate mt-0.5">{currentUser.name}</p>
           {!isPastor && currentUser.assignedCell && (
-            <p className="text-[11px] text-[#a6c4eb] truncate mt-0.5">{currentUser.assignedCell}</p>
+            <p className="text-[11px] text-[#FFFFFF]/75 truncate mt-0.5">{currentUser.assignedCell}</p>
           )}
         </div>
 
         {/* Navigation List */}
         <nav className="p-3 space-y-1">
-          <div className="px-3 py-1.5 text-[10px] font-bold text-[#a6c4eb] uppercase tracking-wider">
+          <div className="px-3 py-1.5 text-[10px] font-bold text-[#FFFFFF]/75 uppercase tracking-wider">
             Menu
           </div>
           {filteredItems.map((item) => {
@@ -192,14 +192,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 onClick={() => handleItemClick(item.id)}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5  text-xs font-semibold transition-colors cursor-pointer ${
                   isActive
-                    ? 'bg-[#00f0ff] text-[#070c1e] shadow-md'
-                    : 'text-[#a6c4eb] hover:text-white hover:bg-[#111d44]'
+                    ? 'bg-[#2563EB] text-[#FFFFFF] shadow-md'
+                    : 'text-[#FFFFFF]/75 hover:text-white hover:bg-[#0F172A]'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
                   <Icon
                     className={`w-4 h-4 ${
-                      isActive ? 'text-[#070c1e]' : 'text-[#a6c4eb]'
+                      isActive ? 'text-[#0F172A]' : 'text-[#FFFFFF]/75'
                     }`}
                   />
                   <span>{item.label}</span>
@@ -208,8 +208,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <span
                     className={`text-[10px] px-2 py-0.5  font-bold ${
                       isActive
-                        ? 'bg-[#070c1e] text-[#00f0ff]'
-                        : 'bg-[#16285a] text-[#00f0ff]'
+                        ? 'bg-[#0F172A] text-[#2563EB]'
+                        : 'bg-[#0F172A] text-[#2563EB]'
                     }`}
                   >
                     {item.badge}
@@ -228,7 +228,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             if (onMobileClose) onMobileClose();
             onLogout();
           }}
-          className="w-full flex items-center justify-center gap-2 py-2 px-3 text-xs font-medium text-[#a6c4eb] hover:text-[#ff6b8b] hover:bg-[#38141e] transition-colors cursor-pointer"
+          className="w-full flex items-center justify-center gap-2 py-2 px-3 text-xs font-medium text-[#FFFFFF]/75 hover:text-[#FFFFFF] hover:bg-[#0F172A] transition-colors cursor-pointer"
         >
           <LogOut className="w-3.5 h-3.5" />
           <span>Sign Out</span>
@@ -240,7 +240,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   return (
     <>
       {/* Desktop Sidebar (hidden on mobile, flex on md and above) */}
-      <aside className="hidden md:flex w-64 bg-[#0c152e] flex-col justify-between shrink-0 select-none h-full">
+      <aside className="hidden md:flex w-64 bg-[#0F172A] flex-col justify-between shrink-0 select-none h-full">
         {renderSidebarContent(false)}
       </aside>
 
@@ -249,12 +249,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="fixed inset-0 z-50 md:hidden flex">
           {/* Backdrop overlay */}
           <div
-            className="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 bg-[#0F172A]/75 backdrop-blur-sm transition-opacity"
             onClick={onMobileClose}
           />
 
           {/* Drawer Panel */}
-          <div className="relative w-72 max-w-[80vw] bg-[#0c152e] z-10 flex flex-col justify-between select-none shadow-2xl h-full animate-in slide-in-from-left duration-200">
+          <div className="relative w-72 max-w-[80vw] bg-[#0F172A] z-10 flex flex-col justify-between select-none shadow-2xl h-full animate-in slide-in-from-left duration-200">
             {renderSidebarContent(true)}
           </div>
         </div>

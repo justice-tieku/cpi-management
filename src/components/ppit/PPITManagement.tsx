@@ -582,7 +582,7 @@ export const PPITManagement: React.FC = () => {
 
   if (!canView && !isLockedShepherd) {
     return (
-      <div className="p-6 text-sm text-[#ff6b8b]" role="alert">
+      <div className="p-6 text-sm text-[#FFFFFF]" role="alert">
         PPIT records are available only to the Pastor and designated PPIT shepherd.
       </div>
     );
@@ -591,20 +591,20 @@ export const PPITManagement: React.FC = () => {
   if (isLockedShepherd) {
     return (
       <section className="mx-auto max-w-2xl p-6 sm:p-10">
-        <div className="rounded-2xl border border-[#00f0ff]/20 bg-gradient-to-br from-[#111d44] to-[#0c152e] p-8 text-center shadow-xl">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#00f0ff]/10 text-[#00f0ff]">
+        <div className="rounded-2xl border border-[#2563EB]/20 bg-gradient-to-br from-[#0F172A] to-[#0F172A] p-8 text-center shadow-xl">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#2563EB]/10 text-[#2563EB]">
             <Lock className="h-7 w-7" aria-hidden="true" />
           </div>
           <h1 className="mt-5 text-xl font-bold text-white">PPIT access is restricted</h1>
-          <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#a6c4eb]">
+          <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-[#FFFFFF]/75">
             {error
               ? 'We could not verify your PPIT access. Please try again or contact the Pastor.'
               : permissionVerified
               ? 'Your account has not been granted permission to manage PPIT. Ask the Pastor to grant access before using this page.'
               : 'Checking your PPIT access…'}
           </p>
-          {error && <p className="mt-4 rounded-lg bg-[#38141e] p-3 text-left text-sm text-[#ff9caf]" role="alert">{error}</p>}
-          <div className="mt-6 inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#070c1e]/60 px-4 py-2 text-xs font-semibold text-slate-400">
+          {error && <p className="mt-4 rounded-lg bg-[#0F172A] p-3 text-left text-sm text-[#FFFFFF]" role="alert">{error}</p>}
+          <div className="mt-6 inline-flex items-center gap-2 rounded-lg border border-white/10 bg-[#0F172A]/60 px-4 py-2 text-xs font-semibold text-[#FFFFFF]/65">
             <Shield className="h-4 w-4" />
             PPIT roster and attendance are hidden until access is granted
           </div>
@@ -652,12 +652,12 @@ export const PPITManagement: React.FC = () => {
         type="button"
         onClick={() => setActiveTab(tab)}
         className={`flex items-center gap-2 px-4 py-2.5 text-xs font-bold transition-colors ${
-          activeTab === tab ? 'bg-[#00f0ff] text-[#070c1e]' : 'bg-[#111d44] text-[#a6c4eb] hover:text-white'
+          activeTab === tab ? 'bg-[#2563EB] text-[#FFFFFF]' : 'bg-[#0F172A] text-[#FFFFFF]/75 hover:text-white'
         }`}
       >
         <Icon className="h-4 w-4" />
         {label}
-        {count !== undefined && <span className="rounded-full bg-black/10 px-2 py-0.5">{count}</span>}
+        {count !== undefined && <span className="rounded-full bg-[#0F172A]/10 px-2 py-0.5">{count}</span>}
       </button>
     );
   };
@@ -667,15 +667,15 @@ export const PPITManagement: React.FC = () => {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold text-white">PPIT Full Membership</h1>
-          <p className="mt-1 text-xs text-[#a6c4eb]">
+          <p className="mt-1 text-xs text-[#FFFFFF]/75">
             {isPastor ? 'Pastor view — review records and assign the PPIT shepherd.' : 'Manage the PPIT roster and record attendance.'}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={() => void handleExport('excel')} className="flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-black">
+          <button type="button" onClick={() => void handleExport('excel')} className="flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-[#0F172A]">
             <FileSpreadsheet className="h-4 w-4" /> Excel
           </button>
-          <button type="button" onClick={() => void handleExport('pdf')} className="flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-black">
+          <button type="button" onClick={() => void handleExport('pdf')} className="flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-[#0F172A]">
             <Download className="h-4 w-4" /> PDF
           </button>
           {isPastor && (
@@ -683,26 +683,26 @@ export const PPITManagement: React.FC = () => {
               type="button"
               onClick={handleOpenTransfer}
               disabled={shepherds.length === 0}
-              className="flex items-center gap-2 rounded-lg border border-[#00f0ff]/30 bg-[#111d44] px-3 py-2 text-xs font-semibold text-[#a6c4eb] transition hover:border-[#00f0ff] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex items-center gap-2 rounded-lg border border-[#2563EB]/30 bg-[#0F172A] px-3 py-2 text-xs font-semibold text-[#FFFFFF]/75 transition hover:border-[#2563EB] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
             >
-              <Shield className="h-4 w-4 text-[#00f0ff]" />
+              <Shield className="h-4 w-4 text-[#2563EB]" />
               Assign / transfer PPIT
               <ChevronRight className="h-3.5 w-3.5" />
             </button>
           )}
           {canManage && activeTab === 'roster' && (
-            <button type="button" onClick={openNewMember} className="flex items-center gap-2 rounded-lg bg-[#00f0ff] px-3 py-2 text-xs font-bold text-[#070c1e]">
+            <button type="button" onClick={openNewMember} className="flex items-center gap-2 rounded-lg bg-[#2563EB] px-3 py-2 text-xs font-bold text-[#FFFFFF]">
               <Plus className="h-4 w-4" /> Add member
             </button>
           )}
           {showTransferModal && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4">
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/75 p-4">
               <form
                 onSubmit={(event) => {
                   event.preventDefault();
                   void handleConfirmTransfer();
                 }}
-                className="w-full max-w-md space-y-5 rounded-2xl border border-white/10 bg-[#111d44] p-6 shadow-2xl"
+                className="w-full max-w-md space-y-5 rounded-2xl border border-white/10 bg-[#0F172A] p-6 shadow-2xl"
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="ppit-transfer-title"
@@ -710,19 +710,19 @@ export const PPITManagement: React.FC = () => {
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <h2 id="ppit-transfer-title" className="text-lg font-bold text-white">Assign PPIT responsibility</h2>
-                    <p className="mt-1 text-sm text-[#a6c4eb]">Choose the shepherd who will manage the PPIT roster and attendance.</p>
+                    <p className="mt-1 text-sm text-[#FFFFFF]/75">Choose the shepherd who will manage the PPIT roster and attendance.</p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setShowTransferModal(false)}
                     disabled={isTransferring}
                     aria-label="Close dialog"
-                    className="rounded-lg p-2 text-[#a6c4eb] hover:bg-[#16285a] disabled:opacity-50"
+                    className="rounded-lg p-2 text-[#FFFFFF]/75 hover:bg-[#0F172A] disabled:opacity-50"
                   >
                     <X className="h-4 w-4" />
                   </button>
                 </div>
-                <label htmlFor="ppit-transfer-shepherd" className="block text-xs font-semibold text-[#a6c4eb]">
+                <label htmlFor="ppit-transfer-shepherd" className="block text-xs font-semibold text-[#FFFFFF]/75">
                   Shepherd
                   <select
                     id="ppit-transfer-shepherd"
@@ -730,7 +730,7 @@ export const PPITManagement: React.FC = () => {
                     value={transferTargetId}
                     onChange={(event) => setTransferTargetId(event.target.value)}
                     disabled={isTransferring || shepherds.length === 0}
-                    className="mt-2 w-full rounded-lg bg-[#070c1e] px-3 py-3 text-sm text-white disabled:opacity-50"
+                    className="mt-2 w-full rounded-lg bg-[#0F172A] px-3 py-3 text-sm text-white disabled:opacity-50"
                   >
                     <option value="">Select a shepherd</option>
                     {shepherds.map((shepherd) => (
@@ -740,22 +740,22 @@ export const PPITManagement: React.FC = () => {
                     ))}
                   </select>
                 </label>
-                {transferError && <p className="rounded-lg bg-[#38141e] p-3 text-sm text-[#ff9caf]" role="alert">{transferError}</p>}
-                {transferSuccess && <p className="rounded-lg bg-[#0f382a] p-3 text-sm text-[#8fffc1]" role="status">{transferSuccess}</p>}
-                {shepherds.length === 0 && <p className="text-sm text-amber-300">Create a shepherd account before assigning PPIT responsibility.</p>}
+                {transferError && <p className="rounded-lg bg-[#0F172A] p-3 text-sm text-[#FFFFFF]" role="alert">{transferError}</p>}
+                {transferSuccess && <p className="rounded-lg bg-[#0F172A] p-3 text-sm text-[#FFFFFF]" role="status">{transferSuccess}</p>}
+                {shepherds.length === 0 && <p className="text-sm text-[#FFFFFF]">Create a shepherd account before assigning PPIT responsibility.</p>}
                 <div className="flex justify-end gap-2">
                   <button
                     type="button"
                     onClick={() => setShowTransferModal(false)}
                     disabled={isTransferring}
-                    className="rounded-lg bg-[#16285a] px-4 py-2.5 text-xs font-semibold text-[#a6c4eb] disabled:opacity-50"
+                    className="rounded-lg bg-[#0F172A] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF]/75 disabled:opacity-50"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isTransferring || !transferTargetId || shepherds.length === 0}
-                    className="rounded-lg bg-[#00f0ff] px-4 py-2.5 text-xs font-bold text-[#070c1e] disabled:cursor-not-allowed disabled:opacity-50"
+                    className="rounded-lg bg-[#2563EB] px-4 py-2.5 text-xs font-bold text-[#FFFFFF] disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {isTransferring ? 'Updating…' : 'Confirm assignment'}
                   </button>
@@ -763,45 +763,45 @@ export const PPITManagement: React.FC = () => {
               </form>
             </div>
           )}
-          <button type="button" onClick={() => void loadData()} disabled={isLoading} className="flex items-center gap-2 rounded-lg bg-[#111d44] px-3 py-2 text-xs font-semibold text-[#a6c4eb] disabled:opacity-50">
+          <button type="button" onClick={() => void loadData()} disabled={isLoading} className="flex items-center gap-2 rounded-lg bg-[#0F172A] px-3 py-2 text-xs font-semibold text-[#FFFFFF]/75 disabled:opacity-50">
             <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} /> Refresh
           </button>
         </div>
       </div>
 
       {isPastor && (
-        <div className="flex items-start gap-2 rounded-lg border border-[#00f0ff]/20 bg-[#111d44] p-3 text-xs text-[#a6c4eb]">
-          <ShieldCheck className="h-4 w-4 shrink-0 text-[#00f0ff]" />
+        <div className="flex items-start gap-2 rounded-lg border border-[#2563EB]/20 bg-[#0F172A] p-3 text-xs text-[#FFFFFF]/75">
+          <ShieldCheck className="h-4 w-4 shrink-0 text-[#2563EB]" />
           You can view PPIT records and assign the shepherd responsible for managing this page.
         </div>
       )}
-      <p className="rounded-lg border border-[#00f0ff]/20 bg-[#111d44] px-3 py-2 text-sm text-[#a6c4eb]">
+      <p className="rounded-lg border border-[#2563EB]/20 bg-[#0F172A] px-3 py-2 text-sm text-[#FFFFFF]/75">
         <span className="font-semibold text-white">Pastor:</span> {meetingLeader?.name || meetingLeaderName}
       </p>
-      {error && <div className="rounded-lg border border-[#ff6b8b]/30 bg-[#38141e] p-3 text-sm text-[#ff9caf]" role="alert">{error}</div>}
+      {error && <div className="rounded-lg border border-[#FFFFFF]/30 bg-[#0F172A] p-3 text-sm text-[#FFFFFF]" role="alert">{error}</div>}
       {notice && (
-        <div className={`rounded-lg p-3 text-sm ${notice.isError ? 'bg-[#38141e] text-[#ff9caf]' : 'bg-[#0f382a] text-[#8fffc1]'}`} role={notice.isError ? 'alert' : 'status'}>
+        <div className={`rounded-lg p-3 text-sm ${notice.isError ? 'bg-[#0F172A] text-[#FFFFFF]' : 'bg-[#0F172A] text-[#FFFFFF]'}`} role={notice.isError ? 'alert' : 'status'}>
           {notice.message}
         </div>
       )}
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-white/5 bg-[#111d44] p-4">
-          <div className="flex items-center gap-2 text-xs text-[#a6c4eb]"><Users className="h-4 w-4 text-[#00f0ff]" /> Roster</div>
+        <div className="rounded-xl border border-white/5 bg-[#0F172A] p-4">
+          <div className="flex items-center gap-2 text-xs text-[#FFFFFF]/75"><Users className="h-4 w-4 text-[#2563EB]" /> Roster</div>
           <p className="mt-2 text-2xl font-bold text-white">{rosterMembers.length}</p>
         </div>
-        <div className="rounded-xl border border-white/5 bg-[#111d44] p-4">
-          <div className="flex items-center gap-2 text-xs text-[#a6c4eb]"><AlertTriangle className="h-4 w-4 text-amber-400" /> Red List</div>
-          <p className="mt-2 text-2xl font-bold text-amber-300">{redList.length}</p>
+        <div className="rounded-xl border border-white/5 bg-[#0F172A] p-4">
+          <div className="flex items-center gap-2 text-xs text-[#FFFFFF]/75"><AlertTriangle className="h-4 w-4 text-[#FFFFFF]" /> Red List</div>
+          <p className="mt-2 text-2xl font-bold text-[#FFFFFF]">{redList.length}</p>
         </div>
-        <div className="rounded-xl border border-white/5 bg-[#111d44] p-4">
-          <div className="flex items-center gap-2 text-xs text-[#a6c4eb]"><AlertTriangle className="h-4 w-4 text-[#ff6b8b]" /> Critical (3+ missed)</div>
-          <p className="mt-2 text-2xl font-bold text-[#ff8fa5]">{criticalAbsentees.length}</p>
+        <div className="rounded-xl border border-white/5 bg-[#0F172A] p-4">
+          <div className="flex items-center gap-2 text-xs text-[#FFFFFF]/75"><AlertTriangle className="h-4 w-4 text-[#FFFFFF]" /> Critical (3+ missed)</div>
+          <p className="mt-2 text-2xl font-bold text-[#FFFFFF]">{criticalAbsentees.length}</p>
         </div>
-        <div className="rounded-xl border border-white/5 bg-[#111d44] p-4">
-          <div className="text-xs text-[#a6c4eb]">Gender breakdown</div>
+        <div className="rounded-xl border border-white/5 bg-[#0F172A] p-4">
+          <div className="text-xs text-[#FFFFFF]/75">Gender breakdown</div>
           <p className="mt-2 text-sm font-bold text-white">{genderSummary.male} male · {genderSummary.female} female</p>
-          <p className="mt-1 text-xs text-[#a6c4eb]">M:F {genderSummary.maleToFemale} · {genderSummary.maleShare}/{genderSummary.femaleShare} · {genderSummary.unspecified} not specified</p>
+          <p className="mt-1 text-xs text-[#FFFFFF]/75">M:F {genderSummary.maleToFemale} · {genderSummary.maleShare}/{genderSummary.femaleShare} · {genderSummary.unspecified} not specified</p>
         </div>
       </div>
 
@@ -813,24 +813,24 @@ export const PPITManagement: React.FC = () => {
       </div>
 
       {isLoading ? (
-        <div className="rounded-xl bg-[#111d44] p-8 text-center text-sm text-[#a6c4eb]">Loading PPIT records…</div>
+        <div className="rounded-xl bg-[#0F172A] p-8 text-center text-sm text-[#FFFFFF]/75">Loading PPIT records…</div>
       ) : activeTab === 'roster' ? (
-        <section className="space-y-3 rounded-xl border border-white/5 bg-[#0c152e] p-4 sm:p-5">
+        <section className="space-y-3 rounded-xl border border-white/5 bg-[#0F172A] p-4 sm:p-5">
           <div className="flex flex-wrap gap-3">
             <input
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search name or contact"
               aria-label="Search PPIT roster"
-              className="min-w-[220px] flex-1 rounded-lg bg-[#070c1e] px-3 py-2 text-sm text-white outline-none focus:ring-2 focus:ring-[#00f0ff]"
+              className="min-w-[220px] flex-1 rounded-lg bg-[#0F172A] px-3 py-2 text-sm text-white outline-none focus:ring-2 focus:ring-[#2563EB]"
             />
-            <select value={branchFilter} onChange={(event) => setBranchFilter(event.target.value)} aria-label="Filter by branch" className="rounded-lg bg-[#070c1e] px-3 py-2 text-sm text-white">
+            <select value={branchFilter} onChange={(event) => setBranchFilter(event.target.value)} aria-label="Filter by branch" className="rounded-lg bg-[#0F172A] px-3 py-2 text-sm text-white">
               <option value="all">All branches</option>
               {branches.map((branch) => <option key={branch}>{branch}</option>)}
             </select>
           </div>
           {filteredMembers.length === 0 ? (
-            <p className="py-8 text-center text-sm text-[#a6c4eb]">
+            <p className="py-8 text-center text-sm text-[#FFFFFF]/75">
               {rosterMembers.length
                 ? 'No matching PPIT members.'
                 : members.length
@@ -840,7 +840,7 @@ export const PPITManagement: React.FC = () => {
           ) : (
             <div className="overflow-x-auto rounded-lg">
               <table className="w-full min-w-[420px] text-left text-sm">
-                <thead className="border-b border-white/10 bg-[#111d44] text-xs uppercase text-[#a6c4eb]">
+                <thead className="border-b border-white/10 bg-[#0F172A] text-xs uppercase text-[#FFFFFF]/75">
                   <tr>
                     <th scope="col" className="px-3 py-3">Name</th>
                     <th scope="col" className="px-3 py-3">Contact</th>
@@ -853,15 +853,15 @@ export const PPITManagement: React.FC = () => {
                   {filteredMembers.map((member) => (
                     <tr key={member.id} className="text-white">
                       <td className="max-w-[220px] px-3 py-3 font-semibold">{member.name}</td>
-                      <td className="whitespace-nowrap px-3 py-3 text-[#a6c4eb]">{member.contact || '—'}</td>
-                      <td className="whitespace-nowrap px-3 py-3 text-[#a6c4eb]">{member.branch}</td>
-                      <td className="whitespace-nowrap px-3 py-3 text-[#a6c4eb]">{member.gender || 'Not specified'}</td>
+                      <td className="whitespace-nowrap px-3 py-3 text-[#FFFFFF]/75">{member.contact || '—'}</td>
+                      <td className="whitespace-nowrap px-3 py-3 text-[#FFFFFF]/75">{member.branch}</td>
+                      <td className="whitespace-nowrap px-3 py-3 text-[#FFFFFF]/75">{member.gender || 'Not specified'}</td>
                       {canManage && (
                         <td className="whitespace-nowrap px-3 py-3 text-right">
-                          <button type="button" onClick={() => openEditMember(member)} aria-label={`Edit ${member.name}`} className="mr-2 rounded-lg bg-[#16285a] p-2 text-[#00f0ff] hover:bg-[#203a7a]">
+                          <button type="button" onClick={() => openEditMember(member)} aria-label={`Edit ${member.name}`} className="mr-2 rounded-lg bg-[#0F172A] p-2 text-[#2563EB] hover:bg-[#0F172A]">
                             <Pencil className="h-4 w-4" />
                           </button>
-                          <button type="button" onClick={() => void handleDeleteMember(member)} disabled={isSavingMember} aria-label={`Delete ${member.name}`} className="rounded-lg bg-[#38141e] p-2 text-[#ff9caf] hover:bg-[#57202e] disabled:opacity-50">
+                          <button type="button" onClick={() => void handleDeleteMember(member)} disabled={isSavingMember} aria-label={`Delete ${member.name}`} className="rounded-lg bg-[#0F172A] p-2 text-[#FFFFFF] hover:bg-[#0F172A] disabled:opacity-50">
                             <Trash2 className="h-4 w-4" />
                           </button>
                         </td>
@@ -874,20 +874,20 @@ export const PPITManagement: React.FC = () => {
           )}
         </section>
       ) : activeTab === 'attendance' ? (
-        <section className="space-y-4 rounded-xl border border-white/5 bg-[#0c152e] p-4 sm:p-5">
+        <section className="space-y-4 rounded-xl border border-white/5 bg-[#0F172A] p-4 sm:p-5">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <label htmlFor="ppit-session-date" className="mb-1 block text-xs font-semibold text-[#a6c4eb]">PPIT session date</label>
-              <input id="ppit-session-date" type="date" value={sessionDate} onChange={(event) => handleSessionDateChange(event.target.value)} className="rounded-lg bg-[#070c1e] px-3 py-2 text-sm text-white" />
+              <label htmlFor="ppit-session-date" className="mb-1 block text-xs font-semibold text-[#FFFFFF]/75">PPIT session date</label>
+              <input id="ppit-session-date" type="date" value={sessionDate} onChange={(event) => handleSessionDateChange(event.target.value)} className="rounded-lg bg-[#0F172A] px-3 py-2 text-sm text-white" />
             </div>
             {canManage && (
               <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={() => markAll('Present')} className="rounded-lg bg-[#0f382a] px-3 py-2 text-xs font-semibold text-[#8fffc1]">Mark all present</button>
-                <button type="button" onClick={() => markAll('Absent')} className="rounded-lg bg-[#38141e] px-3 py-2 text-xs font-semibold text-[#ff9caf]">Mark all absent</button>
+                <button type="button" onClick={() => markAll('Present')} className="rounded-lg bg-[#0F172A] px-3 py-2 text-xs font-semibold text-[#FFFFFF]">Mark all present</button>
+                <button type="button" onClick={() => markAll('Absent')} className="rounded-lg bg-[#0F172A] px-3 py-2 text-xs font-semibold text-[#FFFFFF]">Mark all absent</button>
               </div>
             )}
           </div>
-          {isFutureDate(sessionDate) && <p className="text-xs text-amber-300">Choose today or an earlier date to record attendance.</p>}
+          {isFutureDate(sessionDate) && <p className="text-xs text-[#FFFFFF]">Choose today or an earlier date to record attendance.</p>}
           <div className="divide-y divide-white/5">
             {rosterMembers.map((member) => {
               const isPresent = draftMarks[member.id] === 'Present';
@@ -895,11 +895,11 @@ export const PPITManagement: React.FC = () => {
                 <div key={member.id} className="flex min-w-0 flex-nowrap items-center gap-3 py-3">
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold text-white">{member.name}</p>
-                    <p className="mt-1 text-xs text-[#a6c4eb]">{member.branch}</p>
+                    <p className="mt-1 text-xs text-[#FFFFFF]/75">{member.branch}</p>
                   </div>
                   <label className={`flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-bold ${
                     canManage ? 'cursor-pointer' : 'cursor-default'
-                  } ${isPresent ? 'bg-[#0f382a] text-[#8fffc1]' : 'bg-[#111d44] text-[#a6c4eb]'}`}>
+                  } ${isPresent ? 'bg-[#0F172A] text-[#FFFFFF]' : 'bg-[#0F172A] text-[#FFFFFF]/75'}`}>
                     <input
                       type="checkbox"
                       checked={isPresent}
@@ -911,7 +911,7 @@ export const PPITManagement: React.FC = () => {
                         }));
                         setHasUnsavedAttendance(true);
                       }}
-                      className="h-4 w-4 accent-[#00f0ff] cursor-pointer disabled:cursor-default"
+                      className="h-4 w-4 accent-[#2563EB] cursor-pointer disabled:cursor-default"
                       aria-label={`Present: ${member.name}`}
                     />
                     <span>{isPresent ? 'Present' : 'Absent'}</span>
@@ -920,28 +920,28 @@ export const PPITManagement: React.FC = () => {
               );
             })}
           </div>
-          {rosterMembers.length === 0 && <p className="py-6 text-center text-sm text-[#a6c4eb]">The PPIT roster is empty.</p>}
+          {rosterMembers.length === 0 && <p className="py-6 text-center text-sm text-[#FFFFFF]/75">The PPIT roster is empty.</p>}
           {canManage && (
             <div className="flex items-center justify-between border-t border-white/5 pt-4">
-              {hasUnsavedAttendance && <span className="text-xs text-[#a6c4eb]">Unsaved attendance changes</span>}
-              <button type="button" onClick={() => void handleSaveAttendance()} disabled={isSaving || isFutureDate(sessionDate) || rosterMembers.length === 0} className="flex items-center gap-2 rounded-lg bg-[#00f0ff] px-4 py-2.5 text-xs font-bold text-[#070c1e] disabled:opacity-50">
+              {hasUnsavedAttendance && <span className="text-xs text-[#FFFFFF]/75">Unsaved attendance changes</span>}
+              <button type="button" onClick={() => void handleSaveAttendance()} disabled={isSaving || isFutureDate(sessionDate) || rosterMembers.length === 0} className="flex items-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2.5 text-xs font-bold text-[#FFFFFF] disabled:opacity-50">
                 <Save className="h-4 w-4" /> {isSaving ? 'Saving…' : 'Save attendance'}
               </button>
             </div>
           )}
         </section>
       ) : activeTab === 'history' ? (
-        <section className="space-y-5 rounded-xl border border-white/5 bg-[#0c152e] p-4 sm:p-5">
+        <section className="space-y-5 rounded-xl border border-white/5 bg-[#0F172A] p-4 sm:p-5">
           {/* Controls */}
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div className="flex flex-wrap items-end gap-3">
               <div>
-                <label htmlFor="ppit-history-period" className="mb-1 block text-xs font-semibold text-[#a6c4eb]">Report Period</label>
+                <label htmlFor="ppit-history-period" className="mb-1 block text-xs font-semibold text-[#FFFFFF]/75">Report Period</label>
                 <select
                   id="ppit-history-period"
                   value={historyPeriod}
                   onChange={(e) => setHistoryPeriod(e.target.value as HistoryPeriod)}
-                  className="rounded-lg bg-[#070c1e] px-3 py-2 text-sm font-semibold text-white outline-none focus:ring-2 focus:ring-[#00f0ff]"
+                  className="rounded-lg bg-[#0F172A] px-3 py-2 text-sm font-semibold text-white outline-none focus:ring-2 focus:ring-[#2563EB]"
                 >
                   <option value="2w">Last 2 Weeks</option>
                   <option value="3w">Last 3 Weeks</option>
@@ -950,25 +950,25 @@ export const PPITManagement: React.FC = () => {
               </div>
               {historyPeriod === 'month' && (
                 <div>
-                  <label htmlFor="history-month" className="mb-1 block text-xs font-semibold text-[#a6c4eb]">Select Month</label>
+                  <label htmlFor="history-month" className="mb-1 block text-xs font-semibold text-[#FFFFFF]/75">Select Month</label>
                   <input
                     id="history-month"
                     type="month"
                     value={historyMonth}
                     onChange={(e) => setHistoryMonth(e.target.value)}
-                    className="rounded-lg bg-[#070c1e] px-3 py-2 text-sm text-white outline-none focus:ring-2 focus:ring-[#00f0ff]"
+                    className="rounded-lg bg-[#0F172A] px-3 py-2 text-sm text-white outline-none focus:ring-2 focus:ring-[#2563EB]"
                   />
                 </div>
               )}
             </div>
             {(canManage || isPastor) && (
               <div className="flex items-center gap-2">
-                {exportError && <span className="text-xs text-[#ff9caf]">{exportError}</span>}
+                {exportError && <span className="text-xs text-[#FFFFFF]">{exportError}</span>}
                 <button
                   type="button"
                   onClick={() => void handleHistoryExport('excel')}
                   disabled={isExporting || historyData.totalSessions === 0}
-                  className="flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-[#070c1e] disabled:opacity-50"
+                  className="flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-xs font-semibold text-[#0F172A] disabled:opacity-50"
                 >
                   <FileSpreadsheet className="h-4 w-4" /> Export Excel
                 </button>
@@ -976,7 +976,7 @@ export const PPITManagement: React.FC = () => {
                   type="button"
                   onClick={() => void handleHistoryExport('pdf')}
                   disabled={isExporting || historyData.totalSessions === 0}
-                  className="flex items-center gap-2 rounded-lg bg-[#111d44] px-3 py-2 text-xs font-semibold text-[#a6c4eb] border border-white/10 disabled:opacity-50"
+                  className="flex items-center gap-2 rounded-lg bg-[#0F172A] px-3 py-2 text-xs font-semibold text-[#FFFFFF]/75 border border-white/10 disabled:opacity-50"
                 >
                   <Download className="h-4 w-4" /> Download PDF
                 </button>
@@ -985,69 +985,69 @@ export const PPITManagement: React.FC = () => {
           </div>
 
           {historyData.totalSessions === 0 ? (
-            <p className="py-8 text-center text-sm text-[#a6c4eb]">
+            <p className="py-8 text-center text-sm text-[#FFFFFF]/75">
               No PPIT sessions recorded for {historyData.periodLabel}.
             </p>
           ) : (
             <>
               {/* Period Analysis Summary Cards */}
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-xl border border-white/5 bg-[#111d44] p-4">
-                  <div className="flex items-center gap-2 text-xs text-[#a6c4eb]">
-                    <Calendar className="h-4 w-4 text-[#00f0ff]" /> Sessions Held
+                <div className="rounded-xl border border-white/5 bg-[#0F172A] p-4">
+                  <div className="flex items-center gap-2 text-xs text-[#FFFFFF]/75">
+                    <Calendar className="h-4 w-4 text-[#2563EB]" /> Sessions Held
                   </div>
                   <p className="mt-2 text-2xl font-bold text-white font-mono">{historyData.totalSessions}</p>
-                  <p className="text-[11px] text-[#a6c4eb] mt-1">{historyData.periodLabel}</p>
+                  <p className="text-[11px] text-[#FFFFFF]/75 mt-1">{historyData.periodLabel}</p>
                 </div>
-                <div className="rounded-xl border border-white/5 bg-[#111d44] p-4">
-                  <div className="flex items-center gap-2 text-xs text-[#a6c4eb]">
-                    <Users className="h-4 w-4 text-[#00f0ff]" /> Avg Attendance
+                <div className="rounded-xl border border-white/5 bg-[#0F172A] p-4">
+                  <div className="flex items-center gap-2 text-xs text-[#FFFFFF]/75">
+                    <Users className="h-4 w-4 text-[#2563EB]" /> Avg Attendance
                   </div>
                   <div className="mt-2 flex items-baseline gap-2">
                     <p className={`text-2xl font-bold font-mono ${
-                      historyData.avgPct !== null && historyData.avgPct >= 75 ? 'text-[#00ff9d]' : historyData.avgPct !== null && historyData.avgPct >= 50 ? 'text-amber-300' : 'text-[#ff9caf]'
+                      historyData.avgPct !== null && historyData.avgPct >= 75 ? 'text-[#2563EB]' : historyData.avgPct !== null && historyData.avgPct >= 50 ? 'text-[#FFFFFF]' : 'text-[#FFFFFF]'
                     }`}>
                       {historyData.avgPct !== null ? `${historyData.avgPct}%` : '—'}
                     </p>
                     {historyData.trendDelta !== null && (
                       <span className={`text-[11px] font-bold font-mono ${
-                        historyData.trendDelta > 0 ? 'text-[#00ff9d]' : historyData.trendDelta < 0 ? 'text-[#ff9caf]' : 'text-[#a6c4eb]'
+                        historyData.trendDelta > 0 ? 'text-[#2563EB]' : historyData.trendDelta < 0 ? 'text-[#FFFFFF]' : 'text-[#FFFFFF]/75'
                       }`}>
                         {historyData.trendDelta > 0 ? `+${historyData.trendDelta}%` : historyData.trendDelta < 0 ? `${historyData.trendDelta}%` : '0%'} trend
                       </span>
                     )}
                   </div>
-                  <p className="text-[11px] text-[#a6c4eb] mt-1">Across {historyData.totalSessions} session{historyData.totalSessions === 1 ? '' : 's'}</p>
+                  <p className="text-[11px] text-[#FFFFFF]/75 mt-1">Across {historyData.totalSessions} session{historyData.totalSessions === 1 ? '' : 's'}</p>
                 </div>
-                <div className="rounded-xl border border-white/5 bg-[#111d44] p-4">
-                  <div className="flex items-center gap-2 text-xs text-[#a6c4eb]">
-                    <ShieldCheck className="h-4 w-4 text-[#00ff9d]" /> Peak vs Lowest
+                <div className="rounded-xl border border-white/5 bg-[#0F172A] p-4">
+                  <div className="flex items-center gap-2 text-xs text-[#FFFFFF]/75">
+                    <ShieldCheck className="h-4 w-4 text-[#2563EB]" /> Peak vs Lowest
                   </div>
                   <p className="mt-2 text-sm font-bold text-white font-mono">
                     {historyData.bestSession ? `${historyData.bestSession.weekLabel} (${historyData.bestSession.pct}%)` : '—'}
                   </p>
-                  <p className="text-[11px] text-[#a6c4eb] mt-1">
+                  <p className="text-[11px] text-[#FFFFFF]/75 mt-1">
                     {historyData.lowestSession && historyData.totalSessions > 1
                       ? `Lowest: ${historyData.lowestSession.weekLabel} (${historyData.lowestSession.pct}%)`
                       : 'Single session recorded'}
                   </p>
                 </div>
-                <div className="rounded-xl border border-white/5 bg-[#111d44] p-4">
-                  <div className="flex items-center gap-2 text-xs text-[#a6c4eb]">
-                    <AlertTriangle className="h-4 w-4 text-amber-400" /> Member Consistency
+                <div className="rounded-xl border border-white/5 bg-[#0F172A] p-4">
+                  <div className="flex items-center gap-2 text-xs text-[#FFFFFF]/75">
+                    <AlertTriangle className="h-4 w-4 text-[#FFFFFF]" /> Member Consistency
                   </div>
-                  <p className="mt-2 text-sm font-bold text-[#00ff9d] font-mono">
-                    {historyData.consistentCount} Consistent <span className="text-xs font-normal text-[#a6c4eb]">(≥75%)</span>
+                  <p className="mt-2 text-sm font-bold text-[#2563EB] font-mono">
+                    {historyData.consistentCount} Consistent <span className="text-xs font-normal text-[#FFFFFF]/75">(≥75%)</span>
                   </p>
-                  <p className="text-[11px] text-[#ff9caf] mt-1">
+                  <p className="text-[11px] text-[#FFFFFF] mt-1">
                     {historyData.atRiskCount} needing follow-up (&lt;50%) · {historyData.perfectCount} at 100%
                   </p>
                 </div>
               </div>
 
               {/* Plain-English Period Analysis */}
-              <div className="rounded-xl border border-[#00f0ff]/20 bg-[#111d44] p-4 text-xs leading-relaxed text-[#a6c4eb]">
-                <span className="font-bold text-[#00f0ff] uppercase tracking-wider mr-2">Period Analysis:</span>
+              <div className="rounded-xl border border-[#2563EB]/20 bg-[#0F172A] p-4 text-xs leading-relaxed text-[#FFFFFF]/75">
+                <span className="font-bold text-[#2563EB] uppercase tracking-wider mr-2">Period Analysis:</span>
                 Over <strong className="text-white">{historyData.periodLabel}</strong>, PPIT held{' '}
                 <strong className="text-white">{historyData.totalSessions}</strong> session{historyData.totalSessions === 1 ? '' : 's'} with an average attendance of{' '}
                 <strong className="text-white">{historyData.avgPct ?? 0}%</strong>.{' '}
@@ -1058,20 +1058,20 @@ export const PPITManagement: React.FC = () => {
                     <strong className="text-white">{historyData.sessionSummaries[historyData.sessionSummaries.length - 1].weekLabel}</strong>.{' '}
                   </>
                 )}
-                <strong className="text-[#00ff9d]">{historyData.consistentCount}</strong> member{historyData.consistentCount === 1 ? '' : 's'} maintained ≥75% attendance
+                <strong className="text-[#2563EB]">{historyData.consistentCount}</strong> member{historyData.consistentCount === 1 ? '' : 's'} maintained ≥75% attendance
                 {historyData.atRiskCount > 0 ? `, while ${historyData.atRiskCount} member${historyData.atRiskCount === 1 ? '' : 's'} fell below 50% and may need pastoral follow-up.` : '.'}
               </div>
 
               {/* Session Breakdown */}
               <div>
-                <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-[#a6c4eb]">Session Breakdown — {historyData.periodLabel}</h3>
+                <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-[#FFFFFF]/75">Session Breakdown — {historyData.periodLabel}</h3>
                 <div className="overflow-x-auto rounded-lg">
                   <table className="w-full min-w-[460px] text-left text-sm">
-                    <thead className="border-b border-white/10 bg-[#111d44] text-xs uppercase text-[#a6c4eb]">
+                    <thead className="border-b border-white/10 bg-[#0F172A] text-xs uppercase text-[#FFFFFF]/75">
                       <tr>
                         <th className="px-3 py-3">Week / Date</th>
-                        <th className="px-3 py-3 text-[#00ff9d]">Present</th>
-                        <th className="px-3 py-3 text-[#ff9caf]">Absent</th>
+                        <th className="px-3 py-3 text-[#2563EB]">Present</th>
+                        <th className="px-3 py-3 text-[#FFFFFF]">Absent</th>
                         <th className="px-3 py-3">Attendance %</th>
                         <th className="px-3 py-3">Change</th>
                       </tr>
@@ -1080,19 +1080,19 @@ export const PPITManagement: React.FC = () => {
                       {historyData.sessionSummaries.map((s) => (
                         <tr key={s.date} className="text-white">
                           <td className="px-3 py-3 font-semibold whitespace-nowrap">{s.displayLabel}</td>
-                          <td className="px-3 py-3 font-mono text-[#00ff9d] font-bold">{s.present}</td>
-                          <td className="px-3 py-3 font-mono text-[#ff9caf] font-bold">{s.absent}</td>
+                          <td className="px-3 py-3 font-mono text-[#2563EB] font-bold">{s.present}</td>
+                          <td className="px-3 py-3 font-mono text-[#FFFFFF] font-bold">{s.absent}</td>
                           <td className="px-3 py-3">
                             <div className="flex items-center gap-2.5">
                               <span className={`font-bold font-mono w-10 ${
-                                s.pct >= 75 ? 'text-[#00ff9d]' : s.pct >= 50 ? 'text-amber-300' : 'text-[#ff9caf]'
+                                s.pct >= 75 ? 'text-[#2563EB]' : s.pct >= 50 ? 'text-[#FFFFFF]' : 'text-[#FFFFFF]'
                               }`}>{s.pct}%</span>
-                              <div className="h-2 w-24 rounded-full bg-[#111d44] overflow-hidden hidden sm:block">
+                              <div className="h-2 w-24 rounded-full bg-[#0F172A] overflow-hidden hidden sm:block">
                                 <div
                                   className="h-full"
                                   style={{
                                     width: `${s.pct}%`,
-                                    backgroundColor: s.pct >= 75 ? '#00ff9d' : s.pct >= 50 ? '#f59e0b' : '#ff6b8b',
+                                    backgroundColor: s.pct >= 75 ? '#2563EB' : s.pct >= 50 ? '#2563EB' : '#FFFFFF',
                                   }}
                                 />
                               </div>
@@ -1100,13 +1100,13 @@ export const PPITManagement: React.FC = () => {
                           </td>
                           <td className="px-3 py-3 text-xs font-mono">
                             {s.delta === null ? (
-                              <span className="text-[#a6c4eb]">Baseline</span>
+                              <span className="text-[#FFFFFF]/75">Baseline</span>
                             ) : s.delta > 0 ? (
-                              <span className="text-[#00ff9d] font-bold">+{s.delta}%</span>
+                              <span className="text-[#2563EB] font-bold">+{s.delta}%</span>
                             ) : s.delta < 0 ? (
-                              <span className="text-[#ff9caf] font-bold">{s.delta}%</span>
+                              <span className="text-[#FFFFFF] font-bold">{s.delta}%</span>
                             ) : (
-                              <span className="text-[#a6c4eb]">0%</span>
+                              <span className="text-[#FFFFFF]/75">0%</span>
                             )}
                           </td>
                         </tr>
@@ -1118,17 +1118,17 @@ export const PPITManagement: React.FC = () => {
 
               {/* Member Breakdown */}
               <div>
-                <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-[#a6c4eb]">
+                <h3 className="mb-3 text-xs font-bold uppercase tracking-wider text-[#FFFFFF]/75">
                   Member Attendance — {historyData.periodLabel}
                 </h3>
                 <div className="overflow-x-auto rounded-lg">
                   <table className="w-full min-w-[480px] text-left text-sm">
-                    <thead className="border-b border-white/10 bg-[#111d44] text-xs uppercase text-[#a6c4eb]">
+                    <thead className="border-b border-white/10 bg-[#0F172A] text-xs uppercase text-[#FFFFFF]/75">
                       <tr>
                         <th className="px-3 py-3">Member</th>
                         <th className="px-3 py-3">Branch</th>
-                        <th className="px-3 py-3 text-[#00ff9d]">Present</th>
-                        <th className="px-3 py-3 text-[#ff9caf]">Absent</th>
+                        <th className="px-3 py-3 text-[#2563EB]">Present</th>
+                        <th className="px-3 py-3 text-[#FFFFFF]">Absent</th>
                         <th className="px-3 py-3">Attendance %</th>
                         <th className="px-3 py-3">Status</th>
                       </tr>
@@ -1137,27 +1137,27 @@ export const PPITManagement: React.FC = () => {
                       {historyData.memberSummaries.map(({ member, present, absent, pct }) => (
                         <tr key={member.id} className="text-white">
                           <td className="px-3 py-3 font-semibold">{member.name}</td>
-                          <td className="px-3 py-3 text-[#a6c4eb] text-xs">{member.branch}</td>
-                          <td className="px-3 py-3 font-mono text-[#00ff9d] font-bold">{present}</td>
-                          <td className="px-3 py-3 font-mono text-[#ff9caf] font-bold">{absent}</td>
+                          <td className="px-3 py-3 text-[#FFFFFF]/75 text-xs">{member.branch}</td>
+                          <td className="px-3 py-3 font-mono text-[#2563EB] font-bold">{present}</td>
+                          <td className="px-3 py-3 font-mono text-[#FFFFFF] font-bold">{absent}</td>
                           <td className="px-3 py-3">
                             {pct !== null ? (
                               <span className={`font-bold font-mono ${
-                                pct >= 75 ? 'text-[#00ff9d]' : pct >= 50 ? 'text-amber-300' : 'text-[#ff9caf]'
+                                pct >= 75 ? 'text-[#2563EB]' : pct >= 50 ? 'text-[#FFFFFF]' : 'text-[#FFFFFF]'
                               }`}>{pct}%</span>
                             ) : (
-                              <span className="text-[#a6c4eb] text-xs">Not recorded</span>
+                              <span className="text-[#FFFFFF]/75 text-xs">Not recorded</span>
                             )}
                           </td>
                           <td className="px-3 py-3 text-xs">
                             {pct === null ? (
-                              <span className="rounded px-2 py-0.5 bg-[#111d44] text-[#a6c4eb]">No data</span>
+                              <span className="rounded px-2 py-0.5 bg-[#0F172A] text-[#FFFFFF]/75">No data</span>
                             ) : pct >= 75 ? (
-                              <span className="rounded px-2 py-0.5 bg-[#0f382a] text-[#8fffc1] font-semibold">Consistent</span>
+                              <span className="rounded px-2 py-0.5 bg-[#0F172A] text-[#FFFFFF] font-semibold">Consistent</span>
                             ) : pct >= 50 ? (
-                              <span className="rounded px-2 py-0.5 bg-amber-950/60 text-amber-300 font-semibold">Irregular</span>
+                              <span className="rounded px-2 py-0.5 bg-[#0F172A]/60 text-[#FFFFFF] font-semibold">Irregular</span>
                             ) : (
-                              <span className="rounded px-2 py-0.5 bg-[#38141e] text-[#ff9caf] font-semibold">Needs Follow-up</span>
+                              <span className="rounded px-2 py-0.5 bg-[#0F172A] text-[#FFFFFF] font-semibold">Needs Follow-up</span>
                             )}
                           </td>
                         </tr>
@@ -1170,28 +1170,28 @@ export const PPITManagement: React.FC = () => {
           )}
         </section>
       ) : (
-        <section className="space-y-5 rounded-xl border border-white/5 bg-[#0c152e] p-4 sm:p-5">
+        <section className="space-y-5 rounded-xl border border-white/5 bg-[#0F172A] p-4 sm:p-5">
           <div>
-            <h2 className="text-sm font-bold text-amber-300">Red List — 1–2 consecutive PPIT sessions missed</h2>
-            {redList.length === 0 ? <p className="mt-3 text-sm text-[#a6c4eb]">No PPIT members are currently on the Red List.</p> : (
+            <h2 className="text-sm font-bold text-[#FFFFFF]">Red List — 1–2 consecutive PPIT sessions missed</h2>
+            {redList.length === 0 ? <p className="mt-3 text-sm text-[#FFFFFF]/75">No PPIT members are currently on the Red List.</p> : (
               <div className="mt-3 divide-y divide-white/5">
                 {redList.map(({ member, streak }) => (
                   <div key={member.id} className="flex flex-wrap justify-between gap-2 py-3">
-                    <div><p className="text-sm font-semibold text-white">{member.name}</p><p className="mt-1 text-xs text-[#a6c4eb]">{member.branch}</p></div>
-                    <p className="text-xs text-amber-300">{streak?.count} missed: {streak?.missedDates.join(', ')}</p>
+                    <div><p className="text-sm font-semibold text-white">{member.name}</p><p className="mt-1 text-xs text-[#FFFFFF]/75">{member.branch}</p></div>
+                    <p className="text-xs text-[#FFFFFF]">{streak?.count} missed: {streak?.missedDates.join(', ')}</p>
                   </div>
                 ))}
               </div>
             )}
           </div>
           <div className="border-t border-white/5 pt-4">
-            <h2 className="text-sm font-bold text-[#ff8fa5]">Critical Absentees — 3+ consecutive PPIT sessions missed</h2>
-            {criticalAbsentees.length === 0 ? <p className="mt-3 text-sm text-[#a6c4eb]">No PPIT members are currently critical absentees.</p> : (
+            <h2 className="text-sm font-bold text-[#FFFFFF]">Critical Absentees — 3+ consecutive PPIT sessions missed</h2>
+            {criticalAbsentees.length === 0 ? <p className="mt-3 text-sm text-[#FFFFFF]/75">No PPIT members are currently critical absentees.</p> : (
               <div className="mt-3 divide-y divide-white/5">
                 {criticalAbsentees.map(({ member, streak }) => (
                   <div key={member.id} className="flex flex-wrap justify-between gap-2 py-3">
-                    <div><p className="text-sm font-semibold text-white">{member.name}</p><p className="mt-1 text-xs text-[#a6c4eb]">{member.branch}</p></div>
-                    <p className="text-xs text-[#ff8fa5]">{streak?.count} missed: {streak?.missedDates.join(', ')}</p>
+                    <div><p className="text-sm font-semibold text-white">{member.name}</p><p className="mt-1 text-xs text-[#FFFFFF]/75">{member.branch}</p></div>
+                    <p className="text-xs text-[#FFFFFF]">{streak?.count} missed: {streak?.missedDates.join(', ')}</p>
                   </div>
                 ))}
               </div>
@@ -1201,36 +1201,36 @@ export const PPITManagement: React.FC = () => {
       )}
 
       {isCreatingMember && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4" role="presentation">
-          <form onSubmit={handleSaveMember} className="w-full max-w-md space-y-4 rounded-xl border border-white/10 bg-[#111d44] p-5 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="ppit-member-modal-title">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/75 p-4" role="presentation">
+          <form onSubmit={handleSaveMember} className="w-full max-w-md space-y-4 rounded-xl border border-white/10 bg-[#0F172A] p-5 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="ppit-member-modal-title">
             <div className="flex items-center justify-between">
               <h2 id="ppit-member-modal-title" className="text-base font-bold text-white">{editingMember ? 'Edit PPIT member' : 'Add PPIT member'}</h2>
-              <button type="button" onClick={() => setIsCreatingMember(false)} aria-label="Close dialog" className="rounded-lg p-2 text-[#a6c4eb] hover:bg-[#16285a]"><X className="h-4 w-4" /></button>
+              <button type="button" onClick={() => setIsCreatingMember(false)} aria-label="Close dialog" className="rounded-lg p-2 text-[#FFFFFF]/75 hover:bg-[#0F172A]"><X className="h-4 w-4" /></button>
             </div>
-            {memberFormError && <div className="rounded-lg border border-[#ff6b8b]/30 bg-[#38141e] p-3 text-sm text-[#ff9caf]" role="alert">{memberFormError}</div>}
-            <label className="block text-xs text-[#a6c4eb]">
+            {memberFormError && <div className="rounded-lg border border-[#FFFFFF]/30 bg-[#0F172A] p-3 text-sm text-[#FFFFFF]" role="alert">{memberFormError}</div>}
+            <label className="block text-xs text-[#FFFFFF]/75">
               Full name
-              <input required minLength={2} maxLength={120} value={memberForm.name} onChange={(event) => { setMemberForm((form) => ({ ...form, name: event.target.value })); setMemberFormError(''); }} className="mt-1 w-full rounded-lg bg-[#070c1e] px-3 py-2.5 text-sm text-white outline-none focus:ring-2 focus:ring-[#00f0ff]" />
+              <input required minLength={2} maxLength={120} value={memberForm.name} onChange={(event) => { setMemberForm((form) => ({ ...form, name: event.target.value })); setMemberFormError(''); }} className="mt-1 w-full rounded-lg bg-[#0F172A] px-3 py-2.5 text-sm text-white outline-none focus:ring-2 focus:ring-[#2563EB]" />
             </label>
-            <label className="block text-xs text-[#a6c4eb]">
+            <label className="block text-xs text-[#FFFFFF]/75">
               Branch
-              <input required minLength={2} maxLength={120} value={memberForm.branch} onChange={(event) => { setMemberForm((form) => ({ ...form, branch: event.target.value })); setMemberFormError(''); }} className="mt-1 w-full rounded-lg bg-[#070c1e] px-3 py-2.5 text-sm text-white outline-none focus:ring-2 focus:ring-[#00f0ff]" />
+              <input required minLength={2} maxLength={120} value={memberForm.branch} onChange={(event) => { setMemberForm((form) => ({ ...form, branch: event.target.value })); setMemberFormError(''); }} className="mt-1 w-full rounded-lg bg-[#0F172A] px-3 py-2.5 text-sm text-white outline-none focus:ring-2 focus:ring-[#2563EB]" />
             </label>
-            <label className="block text-xs text-[#a6c4eb]">
+            <label className="block text-xs text-[#FFFFFF]/75">
               Mobile number (optional)
-              <input type="tel" inputMode="tel" maxLength={18} value={memberForm.contact} onChange={(event) => { setMemberForm((form) => ({ ...form, contact: event.target.value })); setMemberFormError(''); }} placeholder="e.g. 024 123 4567" className="mt-1 w-full rounded-lg bg-[#070c1e] px-3 py-2.5 text-sm text-white outline-none focus:ring-2 focus:ring-[#00f0ff]" />
+              <input type="tel" inputMode="tel" maxLength={18} value={memberForm.contact} onChange={(event) => { setMemberForm((form) => ({ ...form, contact: event.target.value })); setMemberFormError(''); }} placeholder="e.g. 024 123 4567" className="mt-1 w-full rounded-lg bg-[#0F172A] px-3 py-2.5 text-sm text-white outline-none focus:ring-2 focus:ring-[#2563EB]" />
             </label>
-            <label className="block text-xs text-[#a6c4eb]">
+            <label className="block text-xs text-[#FFFFFF]/75">
               Gender (optional)
-              <select value={memberForm.gender} onChange={(event) => setMemberForm((form) => ({ ...form, gender: event.target.value as '' | 'Male' | 'Female' }))} className="mt-1 w-full rounded-lg bg-[#070c1e] px-3 py-2.5 text-sm text-white">
+              <select value={memberForm.gender} onChange={(event) => setMemberForm((form) => ({ ...form, gender: event.target.value as '' | 'Male' | 'Female' }))} className="mt-1 w-full rounded-lg bg-[#0F172A] px-3 py-2.5 text-sm text-white">
                 <option value="">Not specified</option>
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
               </select>
             </label>
             <div className="flex justify-end gap-2 pt-2">
-              <button type="button" onClick={() => setIsCreatingMember(false)} className="rounded-lg bg-[#16285a] px-4 py-2.5 text-xs font-semibold text-[#a6c4eb]">Cancel</button>
-              <button type="submit" disabled={isSavingMember} className="rounded-lg bg-[#00f0ff] px-4 py-2.5 text-xs font-bold text-[#070c1e] disabled:opacity-50">{isSavingMember ? 'Saving…' : 'Save member'}</button>
+              <button type="button" onClick={() => setIsCreatingMember(false)} className="rounded-lg bg-[#0F172A] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF]/75">Cancel</button>
+              <button type="submit" disabled={isSavingMember} className="rounded-lg bg-[#2563EB] px-4 py-2.5 text-xs font-bold text-[#FFFFFF] disabled:opacity-50">{isSavingMember ? 'Saving…' : 'Save member'}</button>
             </div>
           </form>
         </div>

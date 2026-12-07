@@ -17,8 +17,8 @@ import { useCMS } from '../../context/CMSContext';
 import { validateText, validateAmount, validateCount, validateDateNotFuture } from '../../utils/validation';
 
 const inputCls =
-  'w-full bg-[#070c1e]    px-3 py-2 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#00f0ff] transition-colors';
-const labelCls = 'block text-xs text-[#a6c4eb] mb-1 font-medium';
+  'w-full bg-[#0F172A]    px-3 py-2 text-sm text-[#FFFFFF]/85 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#2563EB] transition-colors';
+const labelCls = 'block text-xs text-[#FFFFFF]/75 mb-1 font-medium';
 
 export const CellMeetingsView: React.FC = () => {
   const { currentUser, visibleCellMeetings, recordCellMeeting, updateCellMeeting, deleteCellMeeting } = useCMS();
@@ -116,7 +116,7 @@ export const CellMeetingsView: React.FC = () => {
           <h2 className="text-lg font-bold text-white">
             {isPastor ? 'All Shepherd Meetings' : 'My Shepherd Meetings'}
           </h2>
-          <p className="text-xs text-[#a6c4eb] mt-0.5">
+          <p className="text-xs text-[#FFFFFF]/75 mt-0.5">
             {isPastor
               ? 'Weekly shepherd fellowship logs & offerings'
               : `${currentUser.assignedCell} meetings & offerings`}
@@ -130,7 +130,7 @@ export const CellMeetingsView: React.FC = () => {
               setShowForm(true);
               setSubmitted(false);
             }}
-            className="flex items-center gap-2 bg-[#00f0ff] hover:bg-[#3bf2ff] text-[#070c1e] text-xs font-semibold px-4 py-2 transition-colors"
+            className="flex items-center gap-2 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-semibold px-4 py-2 transition-colors"
           >
             <Plus className="w-4 h-4" />
             Record Meeting
@@ -140,7 +140,7 @@ export const CellMeetingsView: React.FC = () => {
 
       {/* Success banner */}
       {submitted && (
-        <div className="flex items-center gap-2 bg-emerald-900/30 text-emerald-300 px-4 py-3 text-sm">
+        <div className="flex items-center gap-2 bg-[#0F172A]/30 text-[#FFFFFF] px-4 py-3 text-sm">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           Cell meeting recorded and offering submitted to the finance ledger.
         </div>
@@ -176,21 +176,21 @@ export const CellMeetingsView: React.FC = () => {
         ].map((kpi) => {
           const Icon = kpi.icon;
           const colorMap: Record<string, string> = {
-            purple: 'bg-[#072e54]  text-[#00f0ff]',
-            amber: 'bg-amber-900/20  text-amber-400',
-            indigo: 'bg-indigo-900/20  text-indigo-400',
-            emerald: 'bg-emerald-900/20  text-emerald-400'
+            purple: 'bg-[#0F172A]  text-[#2563EB]',
+            amber: 'bg-[#0F172A]/20  text-[#FFFFFF]',
+            indigo: 'bg-[#0F172A]/20  text-[#FFFFFF]',
+            emerald: 'bg-[#0F172A]/20  text-[#FFFFFF]'
           };
           return (
             <div
               key={kpi.label}
-              className="bg-[#0a122e] p-4 flex items-center gap-3"
+              className="bg-[#0F172A] p-4 flex items-center gap-3"
             >
               <div className={`w-10 h-10  flex items-center justify-center  ${colorMap[kpi.color]}`}>
                 <Icon className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-[10px] text-[#a6c4eb] uppercase tracking-wider">{kpi.label}</p>
+                <p className="text-[10px] text-[#FFFFFF]/75 uppercase tracking-wider">{kpi.label}</p>
                 <p className="text-lg font-bold text-white mt-0.5">{kpi.value}</p>
               </div>
             </div>
@@ -199,31 +199,31 @@ export const CellMeetingsView: React.FC = () => {
       </div>
 
       {/* Meeting log */}
-      <div className="bg-[#0a122e] overflow-hidden">
+      <div className="bg-[#0F172A] overflow-hidden">
         <div className="px-5 py-3 flex items-center gap-2">
-          <BookOpen className="w-4 h-4 text-[#00f0ff]" />
+          <BookOpen className="w-4 h-4 text-[#2563EB]" />
           <span className="text-sm font-semibold text-white">Meeting Log</span>
-          <span className="ml-auto text-xs text-[#7b9dc7]">{visibleCellMeetings.length} records</span>
+          <span className="ml-auto text-xs text-[#FFFFFF]/65">{visibleCellMeetings.length} records</span>
         </div>
 
         {visibleCellMeetings.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-16 text-[#7b9dc7]">
+          <div className="flex flex-col items-center justify-center py-16 text-[#FFFFFF]/65">
             <BookOpen className="w-8 h-8 mb-2 opacity-40" />
             <p className="text-sm">No data recorded yet</p>
           </div>
         ) : (
-          <div className="divide-y divide-[#16285a]">
+          <div className="divide-y divide-[#0F172A]">
             {visibleCellMeetings.map((mtg) => (
-              <div key={mtg.id} className="px-5 py-4 flex items-start gap-4 hover:bg-[#111d44] transition-colors">
+              <div key={mtg.id} className="px-5 py-4 flex items-start gap-4 hover:bg-[#0F172A] transition-colors">
                 {/* Date column */}
                 <div className="shrink-0 w-16 text-center">
-                  <div className="text-xs font-bold text-[#00f0ff] uppercase">
+                  <div className="text-xs font-bold text-[#2563EB] uppercase">
                     {new Date(mtg.date).toLocaleDateString('en-GB', { month: 'short' })}
                   </div>
                   <div className="text-xl font-bold text-white leading-tight">
                     {new Date(mtg.date).getDate()}
                   </div>
-                  <div className="text-[10px] text-[#7b9dc7]">
+                  <div className="text-[10px] text-[#FFFFFF]/65">
                     {new Date(mtg.date).getFullYear()}
                   </div>
                 </div>
@@ -233,26 +233,26 @@ export const CellMeetingsView: React.FC = () => {
                   <div className="flex items-start justify-between gap-2 flex-wrap">
                     <p className="text-sm font-semibold text-white">{mtg.topic}</p>
                     {isPastor && (
-                      <span className="text-[10px] bg-slate-800 text-[#a6c4eb] px-2 py-0.5 shrink-0">
+                      <span className="text-[10px] bg-[#0F172A] text-[#FFFFFF]/75 px-2 py-0.5 shrink-0">
                         {mtg.cellName}
                       </span>
                     )}
                   </div>
                   {mtg.notes && (
-                    <p className="text-xs text-[#a6c4eb] mt-1 line-clamp-2">{mtg.notes}</p>
+                    <p className="text-xs text-[#FFFFFF]/75 mt-1 line-clamp-2">{mtg.notes}</p>
                   )}
                   <div className="flex items-center gap-4 mt-2 flex-wrap">
-                    <span className="flex items-center gap-1 text-xs text-[#a6c4eb]">
-                      <Users className="w-3 h-3 text-indigo-400" />
+                    <span className="flex items-center gap-1 text-xs text-[#FFFFFF]/75">
+                      <Users className="w-3 h-3 text-[#FFFFFF]" />
                       {mtg.attendeesCount} attendees
                     </span>
-                    <span className="flex items-center gap-1 text-xs text-[#a6c4eb]">
-                      <CircleDollarSign className="w-3 h-3 text-amber-400" />
+                    <span className="flex items-center gap-1 text-xs text-[#FFFFFF]/75">
+                      <CircleDollarSign className="w-3 h-3 text-[#FFFFFF]" />
                       GH₵ {(mtg.offeringAmount || 0).toFixed(2)} offering
                     </span>
                     {isPastor && (
-                      <span className="flex items-center gap-1 text-xs text-[#a6c4eb]">
-                        <FileText className="w-3 h-3 text-[#7b9dc7]" />
+                      <span className="flex items-center gap-1 text-xs text-[#FFFFFF]/75">
+                        <FileText className="w-3 h-3 text-[#FFFFFF]/65" />
                         {mtg.shepherdName}
                       </span>
                     )}
@@ -274,7 +274,7 @@ export const CellMeetingsView: React.FC = () => {
                         });
                         setShowForm(true);
                       }}
-                      className="p-1.5 text-[#a6c4eb] hover:text-[#00f0ff] hover:bg-[#0a122e]"
+                      className="p-1.5 text-[#FFFFFF]/75 hover:text-[#2563EB] hover:bg-[#0F172A]"
                     >
                       <Edit3 className="w-3.5 h-3.5" />
                     </button>
@@ -283,7 +283,7 @@ export const CellMeetingsView: React.FC = () => {
                       title="Delete meeting"
                       disabled={deletingId === mtg.id}
                       onClick={() => handleDeleteMeeting(mtg.id, mtg.topic)}
-                      className="p-1.5 text-rose-300 hover:text-rose-100 hover:bg-rose-950/40 disabled:opacity-50"
+                      className="p-1.5 text-[#FFFFFF] hover:text-[#FFFFFF] hover:bg-[#0F172A]/40 disabled:opacity-50"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -297,17 +297,17 @@ export const CellMeetingsView: React.FC = () => {
 
       {/* Record Meeting Modal */}
       {showForm && !isPastor && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-          <div className="bg-[#0a122e] w-full max-w-md shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/70 backdrop-blur-sm">
+          <div className="bg-[#0F172A] w-full max-w-md shadow-2xl">
             {/* Modal header */}
             <div className="flex items-center justify-between px-5 py-4">
               <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-[#00f0ff]" />
+                <Clock className="w-4 h-4 text-[#2563EB]" />
                 <h3 className="text-sm font-bold text-white">{editingId ? 'Edit Cell Meeting' : 'Record Cell Meeting'}</h3>
               </div>
               <button
                 onClick={() => { setShowForm(false); setEditingId(null); setError(''); }}
-                className="text-[#a6c4eb] hover:text-white transition-colors"
+                className="text-[#FFFFFF]/75 hover:text-white transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -318,7 +318,7 @@ export const CellMeetingsView: React.FC = () => {
               {/* Cell name (read-only) */}
               <div>
                 <label className={labelCls}>Shepherd Group</label>
-                <div className="bg-[#070c1e] px-3 py-2 text-sm text-[#a6c4eb]">
+                <div className="bg-[#0F172A] px-3 py-2 text-sm text-[#FFFFFF]/75">
                   {currentUser.assignedCell}
                 </div>
               </div>
@@ -386,7 +386,7 @@ export const CellMeetingsView: React.FC = () => {
               </div>
 
               {error && (
-                <p className="text-xs text-red-400 bg-red-950/30 -red-800/30 px-3 py-2">
+                <p className="text-xs text-[#FFFFFF] bg-[#0F172A]/30 -red-800/30 px-3 py-2">
                   {error}
                 </p>
               )}
@@ -396,14 +396,14 @@ export const CellMeetingsView: React.FC = () => {
             <div className="flex items-center justify-end gap-3 px-5 py-4">
               <button
                 onClick={() => { setShowForm(false); setError(''); }}
-                className="text-xs font-medium text-[#a6c4eb] hover:text-white px-4 py-2 hover:bg-slate-800 transition-colors"
+                className="text-xs font-medium text-[#FFFFFF]/75 hover:text-white px-4 py-2 hover:bg-[#0F172A] transition-colors"
               >
                 Cancel
               </button>
               <button
                 onClick={handleSubmit}
                 disabled={isSubmitting}
-                className="flex items-center gap-2 bg-[#00f0ff] hover:bg-[#3bf2ff] text-[#070c1e] text-xs font-semibold px-5 py-2 transition-colors disabled:opacity-50"
+                className="flex items-center gap-2 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-semibold px-5 py-2 transition-colors disabled:opacity-50"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>{isSubmitting ? 'Saving...' : editingId ? 'Save Changes' : 'Save Meeting Record'}</span>

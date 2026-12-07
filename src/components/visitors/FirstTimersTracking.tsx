@@ -212,14 +212,14 @@ export const FirstTimersTracking: React.FC = () => {
           <h2 className="text-xl font-bold text-white tracking-tight">
             First Timers &amp; Visitors
           </h2>
-          <p className="text-xs text-[#a6c4eb] mt-0.5">
+          <p className="text-xs text-[#FFFFFF]/75 mt-0.5">
             Record visitors and follow up with them
           </p>
         </div>
 
         <button
           onClick={() => setIsModalOpen(true)}
-          className="px-4 py-2 bg-[#00f0ff] hover:bg-[#3bf2ff] text-[#070c1e] text-xs font-semibold shadow-sm flex items-center gap-2 cursor-pointer transition-colors"
+          className="px-4 py-2 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-semibold shadow-sm flex items-center gap-2 cursor-pointer transition-colors"
         >
           <UserPlus className="w-3.5 h-3.5" />
           <span>Add Visitor</span>
@@ -228,47 +228,47 @@ export const FirstTimersTracking: React.FC = () => {
 
       {feedback && (
         <div className={`p-3.5 text-xs font-semibold flex items-center gap-2 ${
-          feedback.isError ? 'bg-[#38141e] text-[#ff9caf]' : 'bg-emerald-950/40 text-emerald-300'
+          feedback.isError ? 'bg-[#0F172A] text-[#FFFFFF]' : 'bg-[#0F172A]/40 text-[#FFFFFF]'
         }`}>
-          <CheckCircle2 className={`w-4 h-4 shrink-0 ${feedback.isError ? 'text-[#ff9caf]' : 'text-emerald-400'}`} />
+          <CheckCircle2 className={`w-4 h-4 shrink-0 ${feedback.isError ? 'text-[#FFFFFF]' : 'text-[#FFFFFF]'}`} />
           <span>{feedback.message}</span>
         </div>
       )}
 
-      <div className="flex flex-wrap items-end justify-between gap-3 rounded-xl border border-white/10 bg-[#111d44] p-4">
+      <div className="flex flex-wrap items-end justify-between gap-3 rounded-xl border border-white/10 bg-[#0F172A] p-4">
         <div>
-          <label htmlFor="visitor-attendance-date" className="mb-1 block text-xs font-semibold text-[#a6c4eb]">Sunday attendance date</label>
+          <label htmlFor="visitor-attendance-date" className="mb-1 block text-xs font-semibold text-[#FFFFFF]/75">Sunday attendance date</label>
           <input
             id="visitor-attendance-date"
             type="date"
             value={attendanceDate}
             max={new Date().toISOString().slice(0, 10)}
             onChange={(event) => setAttendanceDate(event.target.value)}
-            className="rounded-lg bg-[#070c1e] px-3 py-2 text-sm text-white"
+            className="rounded-lg bg-[#0F172A] px-3 py-2 text-sm text-white"
           />
         </div>
-        {!isSundayDate(attendanceDate) && <p className="text-xs text-amber-300">Choose a Sunday to record attendance.</p>}
+        {!isSundayDate(attendanceDate) && <p className="text-xs text-[#FFFFFF]">Choose a Sunday to record attendance.</p>}
       </div>
 
       {/* Search and Filters */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 bg-[#111d44]">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 bg-[#0F172A]">
         <div className="relative w-full sm:w-80">
-          <Search className="w-4 h-4 text-[#7b9dc7] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#FFFFFF]/65 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Search by name, email, or telephone..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 bg-[#070c1e] text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#00f0ff]"
+            className="w-full pl-9 pr-3 py-1.5 bg-[#0F172A] text-xs text-[#FFFFFF]/85 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
           />
         </div>
 
         <div className="flex items-center gap-2 w-full sm:w-auto">
-          <Filter className="w-4 h-4 text-[#00f0ff] shrink-0" />
+          <Filter className="w-4 h-4 text-[#2563EB] shrink-0" />
           <select
             value={filterStage}
             onChange={(e) => setFilterStage(e.target.value)}
-            className="w-full sm:w-auto py-1.5 px-3 bg-[#070c1e] text-xs text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#00f0ff] cursor-pointer"
+            className="w-full sm:w-auto py-1.5 px-3 bg-[#0F172A] text-xs text-[#FFFFFF]/85 focus:outline-none focus:ring-2 focus:ring-[#2563EB] cursor-pointer"
           >
             <option value="all">All Follow-Up Stages</option>
             {journeySteps.map((s) => (
@@ -283,7 +283,7 @@ export const FirstTimersTracking: React.FC = () => {
       {/* Visitors List */}
       <div className="space-y-3">
         {filteredVisitors.length === 0 ? (
-          <div className="p-8 text-center text-[#7b9dc7] text-xs bg-[#111d44]">
+          <div className="p-8 text-center text-[#FFFFFF]/65 text-xs bg-[#0F172A]">
             No data recorded yet
           </div>
         ) : (
@@ -295,36 +295,36 @@ export const FirstTimersTracking: React.FC = () => {
             return (
             <div
               key={v.id}
-              className="p-4 bg-[#111d44] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-all"
+              className="p-4 bg-[#0F172A] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-all"
             >
               <div className="space-y-1.5 flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
                   <h4 className="font-bold text-white text-sm uppercase">{v.name}</h4>
-                  <span className="px-2.5 py-0.5 text-[10px] font-semibold bg-[#072e54] text-[#00f0ff]">
+                  <span className="px-2.5 py-0.5 text-[10px] font-semibold bg-[#0F172A] text-[#2563EB]">
                     {v.journeyStage}
                   </span>
-                  <span className="text-[10px] text-[#a6c4eb]">{v.visitDate}</span>
+                  <span className="text-[10px] text-[#FFFFFF]/75">{v.visitDate}</span>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-4 text-xs text-[#a6c4eb] pt-0.5">
+                <div className="flex flex-wrap items-center gap-4 text-xs text-[#FFFFFF]/75 pt-0.5">
                   <span className="flex items-center gap-1.5">
-                    <Phone className="w-3.5 h-3.5 text-[#7b9dc7]" />
-                    <span className="font-mono text-slate-300">{formatGhanaianPhone(v.phone)}</span>
+                    <Phone className="w-3.5 h-3.5 text-[#FFFFFF]/65" />
+                    <span className="font-mono text-[#FFFFFF]/85">{formatGhanaianPhone(v.phone)}</span>
                   </span>
                   {v.email && (
                     <span className="flex items-center gap-1.5">
-                      <Mail className="w-3.5 h-3.5 text-[#7b9dc7]" />
+                      <Mail className="w-3.5 h-3.5 text-[#FFFFFF]/65" />
                       {v.email}
                     </span>
                   )}
-                  <span className="flex items-center gap-1.5 text-[#00f0ff]">
+                  <span className="flex items-center gap-1.5 text-[#2563EB]">
                     <Shield className="w-3.5 h-3.5" />
                     {v.assignedShepherdName || 'Unassigned'}
                   </span>
                 </div>
 
                 <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
-                  <span className="text-[#a6c4eb] font-mono text-[11px]">
+                  <span className="text-[#FFFFFF]/75 font-mono text-[11px]">
                     Streak: {attendanceStreak}/3
                   </span>
                   <button
@@ -332,7 +332,7 @@ export const FirstTimersTracking: React.FC = () => {
                     disabled={!isSundayDate(attendanceDate) || savingVisitorId === v.id}
                     onClick={() => void handleVisitorAttendance(v, 'Present')}
                     aria-pressed={attendanceMark === 'Present'}
-                    className={`rounded px-2.5 py-1 font-semibold disabled:opacity-40 cursor-pointer ${attendanceMark === 'Present' ? 'bg-white text-black' : 'bg-[#16285a] text-white'}`}
+                    className={`rounded px-2.5 py-1 font-semibold disabled:opacity-40 cursor-pointer ${attendanceMark === 'Present' ? 'bg-white text-[#0F172A]' : 'bg-[#0F172A] text-white'}`}
                   >
                     <Check className="mr-1 inline h-3.5 w-3.5" /> Present
                   </button>
@@ -341,14 +341,14 @@ export const FirstTimersTracking: React.FC = () => {
                     disabled={!isSundayDate(attendanceDate) || savingVisitorId === v.id}
                     onClick={() => void handleVisitorAttendance(v, 'Absent')}
                     aria-pressed={attendanceMark === 'Absent'}
-                    className={`rounded px-2.5 py-1 font-semibold disabled:opacity-40 cursor-pointer ${attendanceMark === 'Absent' ? 'bg-white text-black' : 'bg-[#16285a] text-white'}`}
+                    className={`rounded px-2.5 py-1 font-semibold disabled:opacity-40 cursor-pointer ${attendanceMark === 'Absent' ? 'bg-white text-[#0F172A]' : 'bg-[#0F172A] text-white'}`}
                   >
                     Absent
                   </button>
                 </div>
 
                 {v.notes && (
-                  <p className="text-[11px] text-slate-300 italic pt-1">
+                  <p className="text-[11px] text-[#FFFFFF]/85 italic pt-1">
                     {v.notes}
                   </p>
                 )}
@@ -358,7 +358,7 @@ export const FirstTimersTracking: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => openEditModal(v)}
-                  className="p-2 bg-[#16285a] hover:bg-[#203a7a] text-[#00f0ff] cursor-pointer transition-colors"
+                  className="p-2 bg-[#0F172A] hover:bg-[#0F172A] text-[#2563EB] cursor-pointer transition-colors"
                   title="Edit visitor details"
                   aria-label={`Edit ${v.name}`}
                 >
@@ -368,7 +368,7 @@ export const FirstTimersTracking: React.FC = () => {
                   type="button"
                   disabled={deletingVisitorId === v.id}
                   onClick={() => void handleDeleteVisitor(v)}
-                  className="p-2 bg-[#38141e] hover:bg-[#57202e] text-[#ff9caf] cursor-pointer transition-colors disabled:opacity-50"
+                  className="p-2 bg-[#0F172A] hover:bg-[#0F172A] text-[#FFFFFF] cursor-pointer transition-colors disabled:opacity-50"
                   title="Delete visitor"
                   aria-label={`Delete ${v.name}`}
                 >
@@ -384,7 +384,7 @@ export const FirstTimersTracking: React.FC = () => {
                       shepherd: v.assignedShepherdName
                     })
                   }
-                  className="px-3 py-1.5 bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-bold cursor-pointer transition-colors flex items-center gap-1 shadow-sm"
+                  className="px-3 py-1.5 bg-[#2563EB] hover:bg-[#2563EB] text-white text-xs font-bold cursor-pointer transition-colors flex items-center gap-1 shadow-sm"
                   title="Send WhatsApp welcome message"
                 >
                   <MessageSquare className="w-3.5 h-3.5" />
@@ -393,14 +393,14 @@ export const FirstTimersTracking: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => void handleLogContact(v)}
-                  className="px-3 py-1.5 bg-[#16285a] hover:bg-[#072e54] text-[#00f0ff] text-xs font-medium cursor-pointer transition-colors"
+                  className="px-3 py-1.5 bg-[#0F172A] hover:bg-[#0F172A] text-[#2563EB] text-xs font-medium cursor-pointer transition-colors"
                 >
                   Contacted ({v.contactAttempts})
                 </button>
                 <button
                   type="button"
                   onClick={() => void handleAdvanceStage(v)}
-                  className="px-3 py-1.5 bg-[#00f0ff] hover:bg-[#3bf2ff] text-[#070c1e] text-xs font-semibold shadow-sm cursor-pointer transition-colors flex items-center gap-1"
+                  className="px-3 py-1.5 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-semibold shadow-sm cursor-pointer transition-colors flex items-center gap-1"
                 >
                   <span>Next Stage</span>
                   <ArrowRight className="w-3 h-3" />
@@ -430,20 +430,20 @@ export const FirstTimersTracking: React.FC = () => {
 
       {/* Edit Visitor Modal */}
       {editingVisitor && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#0F172A]/75 backdrop-blur-sm flex items-center justify-center p-4">
           <form
             onSubmit={handleSaveEdit}
-            className="w-full max-w-lg bg-[#111d44] border border-white/10 p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-lg bg-[#0F172A] border border-white/10 p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto"
           >
-            <div className="flex items-center justify-between border-b border-[#16285a] pb-3">
+            <div className="flex items-center justify-between border-b border-[#0F172A] pb-3">
               <div>
                 <h3 className="text-base font-bold text-white">Edit Visitor Details</h3>
-                <p className="text-[11px] text-[#a6c4eb] mt-0.5">{editingVisitor.id}</p>
+                <p className="text-[11px] text-[#FFFFFF]/75 mt-0.5">{editingVisitor.id}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setEditingVisitor(null)}
-                className="p-1.5 text-[#a6c4eb] hover:text-white cursor-pointer"
+                className="p-1.5 text-[#FFFFFF]/75 hover:text-white cursor-pointer"
                 aria-label="Close edit dialog"
               >
                 <X className="w-4 h-4" />
@@ -451,65 +451,65 @@ export const FirstTimersTracking: React.FC = () => {
             </div>
 
             {editError && (
-              <div className="p-3 bg-[#38141e] text-[#ff9caf] text-xs font-semibold" role="alert">
+              <div className="p-3 bg-[#0F172A] text-[#FFFFFF] text-xs font-semibold" role="alert">
                 {editError}
               </div>
             )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="sm:col-span-2">
-                <label className="block text-[11px] font-semibold text-[#a6c4eb] mb-1">Full Name *</label>
+                <label className="block text-[11px] font-semibold text-[#FFFFFF]/75 mb-1">Full Name *</label>
                 <input
                   type="text"
                   required
                   value={editForm.name}
                   onChange={(e) => setEditForm((f) => ({ ...f, name: e.target.value }))}
-                  className="w-full px-3 py-2 bg-[#070c1e] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#00f0ff]"
+                  className="w-full px-3 py-2 bg-[#0F172A] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-semibold text-[#a6c4eb] mb-1">Telephone *</label>
+                <label className="block text-[11px] font-semibold text-[#FFFFFF]/75 mb-1">Telephone *</label>
                 <input
                   type="tel"
                   required
                   value={editForm.phone}
                   onChange={(e) => setEditForm((f) => ({ ...f, phone: e.target.value }))}
-                  className="w-full px-3 py-2 bg-[#070c1e] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#00f0ff]"
+                  className="w-full px-3 py-2 bg-[#0F172A] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-semibold text-[#a6c4eb] mb-1">Email (optional)</label>
+                <label className="block text-[11px] font-semibold text-[#FFFFFF]/75 mb-1">Email (optional)</label>
                 <input
                   type="email"
                   value={editForm.email}
                   onChange={(e) => setEditForm((f) => ({ ...f, email: e.target.value }))}
-                  className="w-full px-3 py-2 bg-[#070c1e] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#00f0ff]"
+                  className="w-full px-3 py-2 bg-[#0F172A] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-semibold text-[#a6c4eb] mb-1">Visit Date</label>
+                <label className="block text-[11px] font-semibold text-[#FFFFFF]/75 mb-1">Visit Date</label>
                 <input
                   type="date"
                   value={editForm.visitDate}
                   onChange={(e) => setEditForm((f) => ({ ...f, visitDate: e.target.value }))}
-                  className="w-full px-3 py-2 bg-[#070c1e] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#00f0ff]"
+                  className="w-full px-3 py-2 bg-[#0F172A] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-semibold text-[#a6c4eb] mb-1">Service Attended</label>
+                <label className="block text-[11px] font-semibold text-[#FFFFFF]/75 mb-1">Service Attended</label>
                 <input
                   type="text"
                   value={editForm.serviceAttended}
                   onChange={(e) => setEditForm((f) => ({ ...f, serviceAttended: e.target.value }))}
-                  className="w-full px-3 py-2 bg-[#070c1e] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#00f0ff]"
+                  className="w-full px-3 py-2 bg-[#0F172A] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-semibold text-[#a6c4eb] mb-1">Assigned Shepherd</label>
+                <label className="block text-[11px] font-semibold text-[#FFFFFF]/75 mb-1">Assigned Shepherd</label>
                 <select
                   value={editForm.assignedShepherdId}
                   onChange={(e) => setEditForm((f) => ({ ...f, assignedShepherdId: e.target.value }))}
-                  className="w-full px-3 py-2 bg-[#070c1e] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#00f0ff]"
+                  className="w-full px-3 py-2 bg-[#0F172A] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
                 >
                   <option value="">Unassigned</option>
                   {shepherds.map((sh) => (
@@ -520,11 +520,11 @@ export const FirstTimersTracking: React.FC = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-[11px] font-semibold text-[#a6c4eb] mb-1">Follow-Up Stage</label>
+                <label className="block text-[11px] font-semibold text-[#FFFFFF]/75 mb-1">Follow-Up Stage</label>
                 <select
                   value={editForm.journeyStage}
                   onChange={(e) => setEditForm((f) => ({ ...f, journeyStage: e.target.value as VisitorJourney }))}
-                  className="w-full px-3 py-2 bg-[#070c1e] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#00f0ff]"
+                  className="w-full px-3 py-2 bg-[#0F172A] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
                 >
                   {[...journeySteps, 'Closed' as VisitorJourney].map((st) => (
                     <option key={st} value={st}>
@@ -534,38 +534,38 @@ export const FirstTimersTracking: React.FC = () => {
                 </select>
               </div>
               <div className="sm:col-span-2">
-                <label className="block text-[11px] font-semibold text-[#a6c4eb] mb-1">Invited By / Location</label>
+                <label className="block text-[11px] font-semibold text-[#FFFFFF]/75 mb-1">Invited By / Location</label>
                 <input
                   type="text"
                   value={editForm.invitedBy}
                   onChange={(e) => setEditForm((f) => ({ ...f, invitedBy: e.target.value }))}
-                  className="w-full px-3 py-2 bg-[#070c1e] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#00f0ff]"
+                  className="w-full px-3 py-2 bg-[#0F172A] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
                 />
               </div>
               <div className="sm:col-span-2">
-                <label className="block text-[11px] font-semibold text-[#a6c4eb] mb-1">Notes</label>
+                <label className="block text-[11px] font-semibold text-[#FFFFFF]/75 mb-1">Notes</label>
                 <textarea
                   rows={3}
                   value={editForm.notes}
                   onChange={(e) => setEditForm((f) => ({ ...f, notes: e.target.value }))}
-                  className="w-full px-3 py-2 bg-[#070c1e] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#00f0ff] resize-none"
+                  className="w-full px-3 py-2 bg-[#0F172A] text-xs text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB] resize-none"
                 />
               </div>
             </div>
 
-            <div className="flex justify-end gap-2 pt-2 border-t border-[#16285a]">
+            <div className="flex justify-end gap-2 pt-2 border-t border-[#0F172A]">
               <button
                 type="button"
                 onClick={() => setEditingVisitor(null)}
                 disabled={isSavingEdit}
-                className="px-4 py-2 bg-[#16285a] text-[#a6c4eb] text-xs font-semibold cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 bg-[#0F172A] text-[#FFFFFF]/75 text-xs font-semibold cursor-pointer disabled:opacity-50"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={isSavingEdit}
-                className="px-4 py-2 bg-[#00f0ff] hover:bg-[#3bf2ff] text-[#070c1e] text-xs font-bold cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold cursor-pointer disabled:opacity-50"
               >
                 {isSavingEdit ? 'Saving...' : 'Save Changes'}
               </button>

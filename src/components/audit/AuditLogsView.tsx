@@ -40,47 +40,47 @@ export const AuditLogsView: React.FC = () => {
           <h2 className="text-2xl font-bold text-white font-serif tracking-tight">
             Append-Only Ecclesial Audit Logs
           </h2>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#FFFFFF]/65">
             Immutable system trails: User logins, member registrations, attendance corrections, and pastoral assignments.
           </p>
         </div>
 
         <button
           onClick={handleExport}
-          className="px-3.5 py-2 bg-[#111d44] hover:bg-[#16285a] text-xs text-slate-300 flex items-center gap-2 cursor-pointer transition-colors"
+          className="px-3.5 py-2 bg-[#0F172A] hover:bg-[#0F172A] text-xs text-[#FFFFFF]/85 flex items-center gap-2 cursor-pointer transition-colors"
         >
-          <Download className="w-3.5 h-3.5 text-[#00f0ff]" />
+          <Download className="w-3.5 h-3.5 text-[#2563EB]" />
           <span>Export Audit Trail (JSON)</span>
         </button>
       </div>
 
       {/* Security Disclaimer Banner */}
-      <div className="p-4 bg-[#111d44] flex items-center justify-between text-xs">
-        <div className="flex items-center gap-2.5 text-[#00f0ff]">
-          <ShieldCheck className="w-4 h-4 text-[#00f0ff]" />
+      <div className="p-4 bg-[#0F172A] flex items-center justify-between text-xs">
+        <div className="flex items-center gap-2.5 text-[#2563EB]">
+          <ShieldCheck className="w-4 h-4 text-[#2563EB]" />
           <span>RBAC Integrity Enforced: Logs cannot be cleared or modified by non-root administrators.</span>
         </div>
-        <span className="text-[10px] font-mono text-slate-500">SHA-256 Verified</span>
+        <span className="text-[10px] font-mono text-[#FFFFFF]/65">SHA-256 Verified</span>
       </div>
 
       {/* Search */}
       <div className="relative w-full md:w-96">
-        <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+        <Search className="w-4 h-4 text-[#FFFFFF]/65 absolute left-3.5 top-1/2 -translate-y-1/2" />
         <input
           type="text"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           placeholder="Search by actor, action type, or record ID..."
-          className="w-full pl-10 pr-3 py-2 bg-[#0a122e] text-xs text-slate-200 placeholder-slate-500 focus:outline-none"
+          className="w-full pl-10 pr-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 placeholder-slate-500 focus:outline-none"
         />
       </div>
 
       {/* Logs Table */}
-      <div className="bg-[#111d44] shadow-lg overflow-hidden">
+      <div className="bg-[#0F172A] shadow-lg overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold bg-[#0a122e]">
+              <tr className="text-[11px] uppercase tracking-wider text-[#FFFFFF]/65 font-semibold bg-[#0F172A]">
                 <th className="py-3 px-4">Timestamp</th>
                 <th className="py-3 px-4">Actor</th>
                 <th className="py-3 px-4">Action Event</th>
@@ -91,31 +91,31 @@ export const AuditLogsView: React.FC = () => {
             <tbody className="divide-y divide-slate-800/60 text-xs">
               {filteredLogs.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-12 text-center text-[#7b9dc7] text-xs">
+                  <td colSpan={5} className="py-12 text-center text-[#FFFFFF]/65 text-xs">
                     {searchTerm ? 'No matching audit events found.' : 'No audit events recorded yet.'}
                   </td>
                 </tr>
               ) : (
                 filteredLogs.map((log) => (
-                  <tr key={log.id} className="hover:bg-[#16285a]/40 transition-colors font-mono">
-                    <td className="py-3 px-4 text-slate-400 text-[11px]">
+                  <tr key={log.id} className="hover:bg-[#0F172A]/40 transition-colors font-mono">
+                    <td className="py-3 px-4 text-[#FFFFFF]/65 text-[11px]">
                       {log.timestamp}
                     </td>
                     <td className="py-3 px-4 font-sans font-semibold text-white">
                       {log.actorName}
-                      <span className="block text-[10px] font-mono text-[#00f0ff] font-normal">
+                      <span className="block text-[10px] font-mono text-[#2563EB] font-normal">
                         {log.actorRole}
                       </span>
                     </td>
                     <td className="py-3 px-4">
-                      <span className="px-2 py-0.5 bg-[#072e54] text-[#00f0ff] text-[10px] font-semibold">
+                      <span className="px-2 py-0.5 bg-[#0F172A] text-[#2563EB] text-[10px] font-semibold">
                         {log.action}
                       </span>
                     </td>
-                    <td className="py-3 px-4 text-slate-300 text-[11px]">
+                    <td className="py-3 px-4 text-[#FFFFFF]/85 text-[11px]">
                       {log.entityType} ({log.entityId})
                     </td>
-                    <td className="py-3 px-4 font-sans text-slate-300 text-xs">
+                    <td className="py-3 px-4 font-sans text-[#FFFFFF]/85 text-xs">
                       {log.details}
                     </td>
                   </tr>

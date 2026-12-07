@@ -300,15 +300,15 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
   return (
     <div className="p-6 md:p-8 space-y-6 max-w-7xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-5 bg-[#111d44]">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-5 bg-[#0F172A]">
         <div>
-          <span className="text-[11px] font-semibold text-[#00f0ff] uppercase tracking-wider block">
+          <span className="text-[11px] font-semibold text-[#2563EB] uppercase tracking-wider block">
             Pastoral Administration
           </span>
           <h2 className="text-xl font-bold text-white tracking-tight mt-0.5">
             Shepherds Management
           </h2>
-          <p className="text-xs text-[#a6c4eb] mt-0.5">
+          <p className="text-xs text-[#FFFFFF]/75 mt-0.5">
             Shepherd Assignment & Sheep Allocation
           </p>
         </div>
@@ -322,19 +322,19 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
               setShepherdPhoneError('');
               setShowInviteModal(true);
             }}
-            className="px-3.5 py-1.5 bg-[#00ff9d] hover:bg-[#3bf2ff] text-[#070c1e] text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5 shadow-sm"
+            className="px-3.5 py-1.5 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5 shadow-sm"
           >
             <UserPlus className="w-3.5 h-3.5" />
             <span>+ Add New Shepherd</span>
           </button>
 
-          <div className="flex items-center gap-2 bg-[#0a122e] p-1">
+          <div className="flex items-center gap-2 bg-[#0F172A] p-1">
             <button
               onClick={() => setViewMode('categories')}
               className={`px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                 viewMode === 'categories'
-                  ? 'bg-[#00f0ff] text-[#070c1e] shadow-sm'
-                  : 'text-[#a6c4eb] hover:text-white'
+                  ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm'
+                  : 'text-[#FFFFFF]/75 hover:text-white'
               }`}
             >
               All Cells
@@ -343,8 +343,8 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
               onClick={() => setViewMode('deep-dive')}
               className={`px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                 viewMode === 'deep-dive'
-                  ? 'bg-[#00f0ff] text-[#070c1e] shadow-sm'
-                  : 'text-[#a6c4eb] hover:text-white'
+                  ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm'
+                  : 'text-[#FFFFFF]/75 hover:text-white'
               }`}
             >
               Individual Shepherd
@@ -355,13 +355,13 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
 
       {/* Success Notification Alert */}
       {successNotice && (
-        <div className="p-4 bg-emerald-950/40 text-emerald-300 text-xs font-semibold flex items-center gap-2 shadow-sm">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+        <div className="p-4 bg-[#0F172A]/40 text-[#FFFFFF] text-xs font-semibold flex items-center gap-2 shadow-sm">
+          <CheckCircle2 className="w-4 h-4 text-[#FFFFFF] shrink-0" />
           <span>{successNotice}</span>
         </div>
       )}
       {shepherdActionError && (
-        <div className="p-4 bg-[#38141e] text-[#ff6b8b] text-xs font-semibold flex items-center gap-2 shadow-sm" role="alert">
+        <div className="p-4 bg-[#0F172A] text-[#FFFFFF] text-xs font-semibold flex items-center gap-2 shadow-sm" role="alert">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{shepherdActionError}</span>
         </div>
@@ -373,85 +373,85 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
           {/* Category Metric Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Category A: Sunday Attendance */}
-            <div className="p-4 bg-[#111d44] space-y-2">
+            <div className="p-4 bg-[#0F172A] space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold text-indigo-400 uppercase tracking-wider">
+                <span className="text-[11px] font-semibold text-[#FFFFFF] uppercase tracking-wider">
                   Category: Attendance
                 </span>
-                <CalendarCheck className="w-4 h-4 text-indigo-400" />
+                <CalendarCheck className="w-4 h-4 text-[#FFFFFF]" />
               </div>
               <p className="text-xl font-bold text-white font-mono">
                 {Math.round(cellStats.reduce((sum, s) => sum + s.sundayRate, 0) / cellStats.length)}% Avg
               </p>
-              <p className="text-[11px] text-[#a6c4eb]">
+              <p className="text-[11px] text-[#FFFFFF]/75">
                 Joint Sunday communion attendance rate across all 5 cells
               </p>
             </div>
 
             {/* Category B: Cell Offerings */}
-            <div className="p-4 bg-[#111d44] space-y-2">
+            <div className="p-4 bg-[#0F172A] space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold text-amber-400 uppercase tracking-wider">
+                <span className="text-[11px] font-semibold text-[#FFFFFF] uppercase tracking-wider">
                   Category: Cell Offerings
                 </span>
-                <CircleDollarSign className="w-4 h-4 text-amber-400" />
+                <CircleDollarSign className="w-4 h-4 text-[#FFFFFF]" />
               </div>
-              <p className="text-xl font-bold text-amber-300 font-mono">
+              <p className="text-xl font-bold text-[#FFFFFF] font-mono">
                 GH₵ {cellStats.reduce((sum, s) => sum + s.totalOffering, 0).toFixed(2)}
               </p>
-              <p className="text-[11px] text-[#a6c4eb]">
+              <p className="text-[11px] text-[#FFFFFF]/75">
                 Total fellowship offerings collected from cell meetings
               </p>
             </div>
 
             {/* Category C: Growth & Capacity */}
-            <div className="p-4 bg-[#111d44] space-y-2">
+            <div className="p-4 bg-[#0F172A] space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold text-[#00f0ff] uppercase tracking-wider">
+                <span className="text-[11px] font-semibold text-[#2563EB] uppercase tracking-wider">
                   Category: Growth &amp; Capacity
                 </span>
-                <Users className="w-4 h-4 text-[#00f0ff]" />
+                <Users className="w-4 h-4 text-[#2563EB]" />
               </div>
               <p className="text-xl font-bold text-white font-mono">
                 {members.length} Souls Enrolled
               </p>
-              <p className="text-[11px] text-[#a6c4eb]">
+              <p className="text-[11px] text-[#FFFFFF]/75">
                 Across 5 shepherd groups • {Math.round((members.length / 150) * 100)}% capacity utilized
               </p>
             </div>
 
             {/* Category D: Cell Meetings */}
-            <div className="p-4 bg-[#111d44] space-y-2">
+            <div className="p-4 bg-[#0F172A] space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold text-emerald-400 uppercase tracking-wider">
+                <span className="text-[11px] font-semibold text-[#FFFFFF] uppercase tracking-wider">
                   Category: Cell Meetings
                 </span>
-                <BookOpen className="w-4 h-4 text-emerald-400" />
+                <BookOpen className="w-4 h-4 text-[#FFFFFF]" />
               </div>
-              <p className="text-xl font-bold text-emerald-300 font-mono">
+              <p className="text-xl font-bold text-[#FFFFFF] font-mono">
                 {cellMeetings.length} Meetings Held
               </p>
-              <p className="text-[11px] text-[#a6c4eb]">
+              <p className="text-[11px] text-[#FFFFFF]/75">
                 Weekly fellowship sessions reported by shepherds
               </p>
             </div>
           </div>
 
           {/* Collated Category Table of All Cells */}
-          <div className="p-5 bg-[#111d44] shadow-sm space-y-4">
+          <div className="p-5 bg-[#0F172A] shadow-sm space-y-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div>
                 <h3 className="text-sm font-bold text-white uppercase tracking-wider">
                   All Shepherd Groups — Category Breakdown
                 </h3>
-                <p className="text-xs text-[#a6c4eb] mt-0.5">
+                <p className="text-xs text-[#FFFFFF]/75 mt-0.5">
                   Click any shepherd group to view members
                 </p>
               </div>
 
               <button
                 onClick={() => handleOpenTransfer()}
-                className="px-3.5 py-1.5 bg-[#00f0ff] hover:bg-[#3bf2ff] text-[#070c1e] text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors shadow-sm"
+                className="px-3.5 py-1.5 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors shadow-sm"
               >
                 <RefreshCw className="w-3.5 h-3.5" />
                 <span>Reassign / Transfer Member</span>
@@ -461,7 +461,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="text-[10px] uppercase tracking-wider text-[#a6c4eb] font-semibold bg-[#0a122e]">
+                  <tr className="text-[10px] uppercase tracking-wider text-[#FFFFFF]/75 font-semibold bg-[#0F172A]">
                     <th className="py-3 px-3">Shepherd &amp; Group</th>
                     <th className="py-3 px-3 font-mono">Flock / Capacity</th>
                     <th className="py-3 px-3">Sunday Attendance</th>
@@ -471,7 +471,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                     <th className="py-3 px-3 text-right">Deep Dive</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#16285a]">
+                <tbody className="divide-y divide-[#0F172A]">
                   {cellStats.map((cs) => (
                     <tr
                       key={cs.id}
@@ -479,34 +479,34 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                         setSelectedShepherdId(cs.id);
                         setViewMode('deep-dive');
                       }}
-                      className="hover:bg-[#16285a] transition-colors cursor-pointer"
+                      className="hover:bg-[#0F172A] transition-colors cursor-pointer"
                     >
                       <td className="py-3 px-3">
                         <p className="font-semibold text-white">{cs.name}</p>
-                        <p className="text-[11px] text-[#00f0ff] font-medium">{cs.cell}</p>
+                        <p className="text-[11px] text-[#2563EB] font-medium">{cs.cell}</p>
                       </td>
                       <td className="py-3 px-3 font-mono">
                         <span className="font-bold text-white">{cs.actualCount}</span> / {cs.maxCapacity} Souls
                       </td>
                       <td className="py-3 px-3">
-                        <span className="font-bold text-indigo-300 font-mono">{cs.sundayRate}%</span>
-                        <span className="text-[#a6c4eb] text-[10px] ml-1.5">({cs.presentCount} present)</span>
+                        <span className="font-bold text-[#FFFFFF] font-mono">{cs.sundayRate}%</span>
+                        <span className="text-[#FFFFFF]/75 text-[10px] ml-1.5">({cs.presentCount} present)</span>
                       </td>
                       <td className="py-3 px-3">
                         <span className="font-semibold text-white">{cs.totalMeetings} meetings</span>
-                        <span className="text-[#a6c4eb] text-[10px] ml-1">avg {cs.avgMeetingAttendees}</span>
+                        <span className="text-[#FFFFFF]/75 text-[10px] ml-1">avg {cs.avgMeetingAttendees}</span>
                       </td>
-                      <td className="py-3 px-3 font-mono text-amber-300 font-bold">
+                      <td className="py-3 px-3 font-mono text-[#FFFFFF] font-bold">
                         GH₵ {cs.totalOffering.toFixed(2)}
                       </td>
                       <td className="py-3 px-3">
                         <span
                           className={`px-2 py-0.5  text-[10px] font-semibold ${
                             cs.loadPercent >= 100
-                              ? 'bg-rose-950/40 text-rose-300  '
+                              ? 'bg-[#0F172A]/40 text-[#FFFFFF]  '
                               : cs.loadPercent >= 85
-                              ? 'bg-amber-950/40 text-amber-300  '
-                              : 'bg-emerald-950/40 text-emerald-300  '
+                              ? 'bg-[#0F172A]/40 text-[#FFFFFF]  '
+                              : 'bg-[#0F172A]/40 text-[#FFFFFF]  '
                           }`}
                         >
                           {cs.loadPercent >= 100
@@ -517,7 +517,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                         </span>
                       </td>
                       <td className="py-3 px-3 text-right">
-                        <span className="inline-flex items-center gap-1 text-[#00f0ff] hover:text-[#00f0ff] font-semibold text-xs">
+                        <span className="inline-flex items-center gap-1 text-[#2563EB] hover:text-[#2563EB] font-semibold text-xs">
                           <span>Inspect</span>
                           <ChevronRight className="w-3.5 h-3.5" />
                         </span>
@@ -542,8 +542,8 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                 onClick={() => setSelectedShepherdId(sh.id)}
                 className={`px-3.5 py-2  text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   selectedShepherdId === sh.id
-                    ? 'bg-[#00f0ff] text-[#070c1e] shadow-sm'
-                    : 'bg-[#111d44] text-[#a6c4eb] hover:text-white  '
+                    ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm'
+                    : 'bg-[#0F172A] text-[#FFFFFF]/75 hover:text-white  '
                 }`}
               >
                 {sh.name} ({sh.cell.split(' ')[0]})
@@ -552,22 +552,22 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
           </div>
 
           {/* Deep Dive Dossier Card */}
-          <div className="p-6 bg-[#111d44] space-y-6">
+          <div className="p-6 bg-[#0F172A] space-y-6">
             {/* Top Shepherd Identity Row */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-5">
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
                   <h3 className="text-lg font-bold text-white">{activeShepherd.name}</h3>
-                  <span className="text-[10px] font-mono text-[#00f0ff] bg-[#072e54] px-2 py-0.5">
+                  <span className="text-[10px] font-mono text-[#2563EB] bg-[#0F172A] px-2 py-0.5">
                     {activeShepherd.id}
                   </span>
                   {activeShepherd.isPpitShepherd && (
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#070c1e] bg-[#00ff9d] px-2 py-0.5">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#0F172A] bg-[#2563EB] px-2 py-0.5">
                       PPIT Permitted
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-slate-300 mt-0.5">
+                <p className="text-xs text-[#FFFFFF]/85 mt-0.5">
                   Shepherd Group: <strong className="text-white">{activeShepherd.cell}</strong>
                 </p>
               </div>
@@ -579,8 +579,8 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                   disabled={isUpdatingPpit || !activeShepherd.id}
                   className={`px-3.5 py-2 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors disabled:opacity-50 ${
                     activeShepherd.isPpitShepherd
-                      ? 'bg-[#0f382a] hover:bg-[#154d3a] text-[#00ff9d]'
-                      : 'bg-[#0a122e] hover:bg-[#16285a] text-[#a6c4eb] border border-[#00f0ff]/30'
+                      ? 'bg-[#0F172A] hover:bg-[#0F172A] text-[#2563EB]'
+                      : 'bg-[#0F172A] hover:bg-[#0F172A] text-[#FFFFFF]/75 border border-[#2563EB]/30'
                   }`}
                 >
                   <Shield className="w-3.5 h-3.5" />
@@ -596,14 +596,14 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                   type="button"
                   onClick={handleDeleteShepherd}
                   disabled={isDeletingShepherd}
-                  className="px-3.5 py-2 bg-[#38141e] hover:bg-[#641e2d] text-[#ff6b8b] text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors disabled:opacity-50"
+                  className="px-3.5 py-2 bg-[#0F172A] hover:bg-[#0F172A] text-[#FFFFFF] text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors disabled:opacity-50"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>{isDeletingShepherd ? 'Deleting...' : 'Delete Shepherd'}</span>
                 </button>
                 <button
                   onClick={() => handleOpenTransfer()}
-                  className="px-3.5 py-2 bg-[#00f0ff] hover:bg-[#3bf2ff] text-[#070c1e] text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors shadow-sm"
+                  className="px-3.5 py-2 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors shadow-sm"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   <span>Assign / Transfer Soul</span>
@@ -613,27 +613,27 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
 
             {/* Quick Stats Grid for this Shepherd */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              <div className="p-3.5 bg-[#0a122e]">
-                <span className="text-[10px] uppercase text-[#a6c4eb] block font-medium">Assigned Flock</span>
+              <div className="p-3.5 bg-[#0F172A]">
+                <span className="text-[10px] uppercase text-[#FFFFFF]/75 block font-medium">Assigned Flock</span>
                 <span className="text-lg font-bold text-white font-mono mt-0.5 block">
                   {activeMembers.length} / {activeShepherd.maxCapacity} Souls
                 </span>
               </div>
-              <div className="p-3.5 bg-[#0a122e]">
-                <span className="text-[10px] uppercase text-indigo-400 block font-medium">Sunday Attendance</span>
-                <span className="text-lg font-bold text-indigo-300 font-mono mt-0.5 block">
+              <div className="p-3.5 bg-[#0F172A]">
+                <span className="text-[10px] uppercase text-[#FFFFFF] block font-medium">Sunday Attendance</span>
+                <span className="text-lg font-bold text-[#FFFFFF] font-mono mt-0.5 block">
                   {activeAttendance.filter((a) => a.status === 'Present').length} Present
                 </span>
               </div>
-              <div className="p-3.5 bg-[#0a122e]">
-                <span className="text-[10px] uppercase text-emerald-400 block font-medium">Cell Meetings</span>
-                <span className="text-lg font-bold text-emerald-300 font-mono mt-0.5 block">
+              <div className="p-3.5 bg-[#0F172A]">
+                <span className="text-[10px] uppercase text-[#FFFFFF] block font-medium">Cell Meetings</span>
+                <span className="text-lg font-bold text-[#FFFFFF] font-mono mt-0.5 block">
                   {activeMeetings.length} Held
                 </span>
               </div>
-              <div className="p-3.5 bg-[#0a122e]">
-                <span className="text-[10px] uppercase text-amber-400 block font-medium">Cell Offering Remitted</span>
-                <span className="text-lg font-bold text-amber-300 font-mono mt-0.5 block">
+              <div className="p-3.5 bg-[#0F172A]">
+                <span className="text-[10px] uppercase text-[#FFFFFF] block font-medium">Cell Offering Remitted</span>
+                <span className="text-lg font-bold text-[#FFFFFF] font-mono mt-0.5 block">
                   GH₵ {activeMeetings.reduce((sum, m) => sum + (m.offeringAmount || 0), 0).toFixed(2)}
                 </span>
               </div>
@@ -643,50 +643,50 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
             <div className="space-y-3 pt-2">
               <div className="flex items-center justify-between">
                 <h4 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                  <Users className="w-4 h-4 text-[#00f0ff]" />
+                  <Users className="w-4 h-4 text-[#2563EB]" />
                   <span>Members Assigned to {activeShepherd.cell} ({activeMembers.length})</span>
                 </h4>
-                <span className="text-xs text-[#a6c4eb]">
+                <span className="text-xs text-[#FFFFFF]/75">
                   Pastor can reassign any member to another shepherd
                 </span>
               </div>
 
-              <div className="overflow-x-auto bg-[#0a122e]">
+              <div className="overflow-x-auto bg-[#0F172A]">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="text-[10px] uppercase tracking-wider text-[#a6c4eb] font-semibold bg-[#0a122e]">
+                    <tr className="text-[10px] uppercase tracking-wider text-[#FFFFFF]/75 font-semibold bg-[#0F172A]">
                       <th className="py-2.5 px-3">Member Name</th>
                       <th className="py-2.5 px-3">Telephone</th>
                       <th className="py-2.5 px-3">Enrolled Date</th>
                       <th className="py-2.5 px-3 text-right">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#16285a]">
+                  <tbody className="divide-y divide-[#0F172A]">
                     {activeMembers.length === 0 ? (
                       <tr>
-                        <td colSpan={5} className="py-6 text-center text-[#7b9dc7]">
+                        <td colSpan={5} className="py-6 text-center text-[#FFFFFF]/65">
                           No data recorded yet
                         </td>
                       </tr>
                     ) : (
                       activeMembers.map((m) => (
-                        <tr key={m.id} className="hover:bg-[#16285a]/40 transition-colors">
+                        <tr key={m.id} className="hover:bg-[#0F172A]/40 transition-colors">
                           <td className="py-2.5 px-3 font-semibold text-white">
                             {m.firstName} {m.lastName}
                           </td>
-                          <td className="py-2.5 px-3 text-slate-300 font-mono">{formatGhanaianPhone(m.phone)}</td>
+                          <td className="py-2.5 px-3 text-[#FFFFFF]/85 font-mono">{formatGhanaianPhone(m.phone)}</td>
                           <td className="py-2.5 px-3">
-                            <span className="px-2 py-0.5 text-[10px] bg-slate-800 text-slate-300">
+                            <span className="px-2 py-0.5 text-[10px] bg-[#0F172A] text-[#FFFFFF]/85">
                               {m.spiritualStage}
                             </span>
                           </td>
-                          <td className="py-2.5 px-3 text-[#a6c4eb] font-mono text-[11px]">
+                          <td className="py-2.5 px-3 text-[#FFFFFF]/75 font-mono text-[11px]">
                             {m.registeredAt}
                           </td>
                           <td className="py-2.5 px-3 text-right">
                             <button
                               onClick={() => handleOpenTransfer(m.id)}
-                              className="px-2.5 py-1 bg-[#16285a] hover:bg-[#00f0ff] text-slate-300 hover:text-[#070c1e] text-xs font-medium cursor-pointer transition-colors"
+                              className="px-2.5 py-1 bg-[#0F172A] hover:bg-[#2563EB] text-[#FFFFFF]/85 hover:text-[#FFFFFF] text-xs font-medium cursor-pointer transition-colors"
                             >
                               Transfer Out
                             </button>
@@ -702,13 +702,13 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
             {/* Section 2: Cell Fellowship Meetings Log */}
             <div className="space-y-3 pt-2">
               <h4 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-2">
-                <BookOpen className="w-4 h-4 text-emerald-400" />
+                <BookOpen className="w-4 h-4 text-[#FFFFFF]" />
                 <span>Cell Meetings Log for {activeShepherd.cell}</span>
               </h4>
 
-              <div className="overflow-x-auto bg-[#0a122e] divide-y divide-[#16285a]">
+              <div className="overflow-x-auto bg-[#0F172A] divide-y divide-[#0F172A]">
                 {activeMeetings.length === 0 ? (
-                  <p className="p-5 text-center text-[#7b9dc7] text-xs">
+                  <p className="p-5 text-center text-[#FFFFFF]/65 text-xs">
                     No data recorded yet
                   </p>
                 ) : (
@@ -716,17 +716,17 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                     <div key={cm.id} className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                       <div>
                         <p className="font-semibold text-white">{cm.topic}</p>
-                        <p className="text-[#a6c4eb] text-[11px] mt-0.5">{cm.notes}</p>
-                        <p className="text-[10px] text-[#7b9dc7] mt-1 font-mono">Date: {cm.date}</p>
+                        <p className="text-[#FFFFFF]/75 text-[11px] mt-0.5">{cm.notes}</p>
+                        <p className="text-[10px] text-[#FFFFFF]/65 mt-1 font-mono">Date: {cm.date}</p>
                       </div>
                       <div className="flex items-center gap-4 shrink-0 text-left sm:text-right">
                         <div>
-                          <span className="text-[10px] text-[#a6c4eb] uppercase block">Attendees</span>
+                          <span className="text-[10px] text-[#FFFFFF]/75 uppercase block">Attendees</span>
                           <span className="font-bold text-white font-mono">{cm.attendeesCount} Souls</span>
                         </div>
                         <div>
-                          <span className="text-[10px] text-[#a6c4eb] uppercase block">Offering</span>
-                          <span className="font-bold text-amber-300 font-mono">GH₵ {(cm.offeringAmount || 0).toFixed(2)}</span>
+                          <span className="text-[10px] text-[#FFFFFF]/75 uppercase block">Offering</span>
+                          <span className="font-bold text-[#FFFFFF] font-mono">GH₵ {(cm.offeringAmount || 0).toFixed(2)}</span>
                         </div>
                       </div>
                     </div>
@@ -739,15 +739,15 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
       )}
 
       {viewMode === 'categories' && assignmentsHistory.length > 0 && (
-        <div className="p-5 bg-[#111d44] shadow-sm space-y-4">
+        <div className="p-5 bg-[#0F172A] shadow-sm space-y-4">
           <div>
             <h3 className="text-sm font-bold text-white uppercase tracking-wider">Recent Assignment History</h3>
-            <p className="text-xs text-[#a6c4eb] mt-0.5">Pastor review of recent member transfers</p>
+            <p className="text-xs text-[#FFFFFF]/75 mt-0.5">Pastor review of recent member transfers</p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="text-[10px] uppercase tracking-wider text-[#a6c4eb] font-semibold bg-[#0a122e]">
+                <tr className="text-[10px] uppercase tracking-wider text-[#FFFFFF]/75 font-semibold bg-[#0F172A]">
                   <th className="py-2.5 px-3">Member</th>
                   <th className="py-2.5 px-3">Assigned Shepherd</th>
                   <th className="py-2.5 px-3">Cell</th>
@@ -755,14 +755,14 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                   <th className="py-2.5 px-3">Reason</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#16285a]">
+              <tbody className="divide-y divide-[#0F172A]">
                 {assignmentsHistory.slice(0, 10).map((assignment) => (
                   <tr key={assignment.id}>
                     <td className="py-2.5 px-3 font-semibold text-white">{assignment.memberName}</td>
-                    <td className="py-2.5 px-3 text-slate-300">{assignment.shepherdName}</td>
-                    <td className="py-2.5 px-3 text-[#00f0ff]">{assignment.cellGroup}</td>
-                    <td className="py-2.5 px-3 text-[#a6c4eb]">{assignment.startDate}</td>
-                    <td className="py-2.5 px-3 text-[#a6c4eb]">{assignment.reason || '—'}</td>
+                    <td className="py-2.5 px-3 text-[#FFFFFF]/85">{assignment.shepherdName}</td>
+                    <td className="py-2.5 px-3 text-[#2563EB]">{assignment.cellGroup}</td>
+                    <td className="py-2.5 px-3 text-[#FFFFFF]/75">{assignment.startDate}</td>
+                    <td className="py-2.5 px-3 text-[#FFFFFF]/75">{assignment.reason || '—'}</td>
                   </tr>
                 ))}
               </tbody>
@@ -773,18 +773,18 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
 
       {/* REASSIGNMENT / TRANSFER MODAL */}
       {showReassignModal && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-md bg-[#111d44] shadow-2xl overflow-hidden">
+        <div className="fixed inset-0 z-50 bg-[#0F172A]/75 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-md bg-[#0F172A] shadow-2xl overflow-hidden">
             <div className="px-5 py-4 flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <RefreshCw className="w-4 h-4 text-[#00f0ff]" />
+                <RefreshCw className="w-4 h-4 text-[#2563EB]" />
                 <h3 className="text-sm font-bold text-white">
                   Assign / Reassign Member
                 </h3>
               </div>
               <button
                 onClick={() => setShowReassignModal(false)}
-                className="text-[#a6c4eb] hover:text-white"
+                className="text-[#FFFFFF]/75 hover:text-white"
               >
                 ✕
               </button>
@@ -792,13 +792,13 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
 
             <form onSubmit={handleExecuteTransfer} className="p-5 space-y-4 text-xs">
               <div>
-                <label className="text-[11px] font-semibold text-slate-300 block mb-1">
+                <label className="text-[11px] font-semibold text-[#FFFFFF]/85 block mb-1">
                   Select Member to Reassign
                 </label>
                 <select
                   value={reassignMemberId}
                   onChange={(e) => setReassignMemberId(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#0a122e] text-xs text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#00f0ff] cursor-pointer"
+                  className="w-full px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 focus:outline-none focus:ring-2 focus:ring-[#2563EB] cursor-pointer"
                 >
                   {members.map((m) => (
                     <option key={m.id} value={m.id}>
@@ -809,13 +809,13 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
               </div>
 
               <div>
-                <label className="text-[11px] font-semibold text-slate-300 block mb-1">
+                <label className="text-[11px] font-semibold text-[#FFFFFF]/85 block mb-1">
                   Assign to Target Shepherd &amp; Cell
                 </label>
                 <select
                   value={targetShepherdId}
                   onChange={(e) => setTargetShepherdId(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#0a122e] text-xs text-slate-200 focus:outline-none focus:ring-2 focus:ring-[#00f0ff] cursor-pointer"
+                  className="w-full px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 focus:outline-none focus:ring-2 focus:ring-[#2563EB] cursor-pointer"
                 >
                   {shepherds.map((s) => (
                     <option key={s.id} value={s.id}>
@@ -826,7 +826,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
               </div>
 
               <div>
-                <label className="text-[11px] font-semibold text-slate-300 block mb-1">
+                <label className="text-[11px] font-semibold text-[#FFFFFF]/85 block mb-1">
                   Transfer Reason
                 </label>
                 <input
@@ -834,12 +834,12 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                   value={transferReason}
                   onChange={(e) => setTransferReason(e.target.value)}
                   placeholder="e.g. Geographic relocation / Workload balance"
-                  className="w-full px-3 py-2 bg-[#0a122e] text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#00f0ff]"
+                  className="w-full px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
                 />
               </div>
 
               {reassignError && (
-                <div className="p-3 bg-[#38141e] text-[#ff6b8b] text-xs flex items-center gap-2">
+                <div className="p-3 bg-[#0F172A] text-[#FFFFFF] text-xs flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{reassignError}</span>
                 </div>
@@ -849,14 +849,14 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                 <button
                   type="button"
                   onClick={() => { setShowReassignModal(false); setReassignError(null); }}
-                  className="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer transition-colors"
+                  className="px-3.5 py-2 bg-[#0F172A] hover:bg-[#0F172A] text-[#FFFFFF]/85 text-xs font-semibold cursor-pointer transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isTransferring}
-                  className="px-4 py-2 bg-[#00f0ff] hover:bg-[#3bf2ff] text-[#070c1e] text-xs font-semibold shadow-md cursor-pointer transition-colors disabled:opacity-50"
+                  className="px-4 py-2 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-semibold shadow-md cursor-pointer transition-colors disabled:opacity-50"
                 >
                   {isTransferring ? 'Transferring...' : 'Confirm Assignment'}
                 </button>
@@ -867,19 +867,19 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
       )}
       {/* Invite / Add Shepherd Modal */}
       {showInviteModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-          <div className="w-full max-w-lg bg-[#111d44] shadow-2xl overflow-hidden flex flex-col p-6 space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-[#16285a]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/80 backdrop-blur-sm">
+          <div className="w-full max-w-lg bg-[#0F172A] shadow-2xl overflow-hidden flex flex-col p-6 space-y-5">
+            <div className="flex items-center justify-between pb-3 border-b border-[#0F172A]">
               <div className="flex items-center gap-2">
-                <UserPlus className="w-5 h-5 text-[#00ff9d]" />
+                <UserPlus className="w-5 h-5 text-[#2563EB]" />
                 <div>
                   <h3 className="text-base font-bold text-white">Add New Shepherd</h3>
-                  <p className="text-[11px] text-[#a6c4eb]">Provide private credentials and assign a flock</p>
+                  <p className="text-[11px] text-[#FFFFFF]/75">Provide private credentials and assign a flock</p>
                 </div>
               </div>
               <button
                 onClick={() => setShowInviteModal(false)}
-                className="text-[#a6c4eb] hover:text-white"
+                className="text-[#FFFFFF]/75 hover:text-white"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -887,28 +887,28 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
 
             {createdCredentials ? (
               <div className="space-y-4 py-2">
-                <div className="p-4 bg-[#0f382a] text-[#00ff9d] flex items-center gap-2">
+                <div className="p-4 bg-[#0F172A] text-[#2563EB] flex items-center gap-2">
                   <CheckCircle2 className="w-5 h-5 shrink-0" />
                   <span className="text-xs font-bold">
                   Account successfully created for {createdCredentials.name}.
                   </span>
                 </div>
 
-                <div className="bg-[#0a122e] p-4 space-y-2.5 font-mono text-xs text-white">
+                <div className="bg-[#0F172A] p-4 space-y-2.5 font-mono text-xs text-white">
                   <div>
-                    <span className="text-[#a6c4eb] block text-[10px] uppercase font-sans">Name</span>
+                    <span className="text-[#FFFFFF]/75 block text-[10px] uppercase font-sans">Name</span>
                     <span className="font-bold">{createdCredentials.name}</span>
                   </div>
                   <div>
-                    <span className="text-[#a6c4eb] block text-[10px] uppercase font-sans">Email</span>
-                    <span className="text-[#00f0ff]">{createdCredentials.email}</span>
+                    <span className="text-[#FFFFFF]/75 block text-[10px] uppercase font-sans">Email</span>
+                    <span className="text-[#2563EB]">{createdCredentials.email}</span>
                   </div>
                   <div>
-                    <span className="text-[#a6c4eb] block text-[10px] uppercase font-sans">Temporary Password</span>
-                    <span className="text-[#00ff9d]">{createdCredentials.password}</span>
+                    <span className="text-[#FFFFFF]/75 block text-[10px] uppercase font-sans">Temporary Password</span>
+                    <span className="text-[#2563EB]">{createdCredentials.password}</span>
                   </div>
                   <div>
-                    <span className="text-[#a6c4eb] block text-[10px] uppercase font-sans">Assigned Cell</span>
+                    <span className="text-[#FFFFFF]/75 block text-[10px] uppercase font-sans">Assigned Cell</span>
                     <span>{createdCredentials.cell}</span>
                   </div>
                 </div>
@@ -916,7 +916,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                 <div className="flex items-center gap-3 pt-2">
                   <button
                     onClick={copyCredentialsForShare}
-                    className="flex-1 py-3 px-4 bg-[#00f0ff] hover:bg-[#3bf2ff] text-[#070c1e] text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                    className="flex-1 py-3 px-4 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer transition-colors"
                   >
                     {copiedNotice ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                     <span>{copiedNotice ? 'Copied to Clipboard!' : 'Copy Credentials for WhatsApp / SMS'}</span>
@@ -926,7 +926,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                       setShowInviteModal(false);
                       setCreatedCredentials(null);
                     }}
-                    className="py-3 px-4 bg-[#16285a] hover:bg-[#203a7a] text-white text-xs font-bold cursor-pointer"
+                    className="py-3 px-4 bg-[#0F172A] hover:bg-[#0F172A] text-white text-xs font-bold cursor-pointer"
                   >
                     Done
                   </button>
@@ -935,7 +935,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
             ) : (
               <form onSubmit={handleCreateShepherd} className="space-y-3.5">
                 <div>
-                  <label className="text-[11px] font-semibold text-[#a6c4eb] block mb-1">
+                  <label className="text-[11px] font-semibold text-[#FFFFFF]/75 block mb-1">
                     Shepherd Full Name *
                   </label>
                   <input
@@ -944,12 +944,12 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                     value={newShepherdName}
                     onChange={(e) => setNewShepherdName(e.target.value)}
                     placeholder="e.g. Sister Chloe Mensah"
-                    className="w-full px-3 py-2 bg-[#0a122e] text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#00f0ff]"
+                    className="w-full px-3 py-2 bg-[#0F172A] text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
                   />
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-semibold text-[#a6c4eb] block mb-1">
+                  <label className="text-[11px] font-semibold text-[#FFFFFF]/75 block mb-1">
                     Personal Email Address *
                   </label>
                   <input
@@ -958,13 +958,13 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                     value={newShepherdEmail}
                     onChange={(e) => setNewShepherdEmail(e.target.value)}
                     placeholder="e.g. chloe.mensah@gmail.com"
-                    className="w-full px-3 py-2 bg-[#0a122e] text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#00f0ff]"
+                    className="w-full px-3 py-2 bg-[#0F172A] text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-[11px] font-semibold text-[#a6c4eb] block mb-1">
+                    <label className="text-[11px] font-semibold text-[#FFFFFF]/75 block mb-1">
                       Phone Number (optional)
                     </label>
                     <input
@@ -978,12 +978,12 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                       aria-invalid={!!shepherdPhoneError}
                       aria-describedby={shepherdPhoneError ? 'shepherd-phone-error' : undefined}
                       placeholder="+233 54 000 0000"
-                      className={`w-full px-3 py-2 bg-[#0a122e] text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#00f0ff] ${shepherdPhoneError ? 'ring-1 ring-[#ff6b8b]' : ''}`}
+                      className={`w-full px-3 py-2 bg-[#0F172A] text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#2563EB] ${shepherdPhoneError ? 'ring-1 ring-[#FFFFFF]' : ''}`}
                     />
-                    {shepherdPhoneError && <p id="shepherd-phone-error" className="mt-1 text-[10px] text-[#ff9caf]" role="alert">{shepherdPhoneError}</p>}
+                    {shepherdPhoneError && <p id="shepherd-phone-error" className="mt-1 text-[10px] text-[#FFFFFF]" role="alert">{shepherdPhoneError}</p>}
                   </div>
                   <div>
-                    <label className="text-[11px] font-semibold text-[#a6c4eb] block mb-1">
+                    <label className="text-[11px] font-semibold text-[#FFFFFF]/75 block mb-1">
                       Shepherd Group Name *
                     </label>
                     <input
@@ -992,13 +992,13 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                       value={newShepherdCell}
                       onChange={(e) => setNewShepherdCell(e.target.value)}
                       placeholder="e.g. Mount Zion Cell (West)"
-                      className="w-full px-3 py-2 bg-[#0a122e] text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#00f0ff]"
+                      className="w-full px-3 py-2 bg-[#0F172A] text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-semibold text-[#a6c4eb] block mb-1">
+                  <label className="text-[11px] font-semibold text-[#FFFFFF]/75 block mb-1">
                     Initial Private Password
                   </label>
                   <input
@@ -1007,47 +1007,47 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                     value={newShepherdPassword}
                     onChange={(e) => setNewShepherdPassword(e.target.value)}
                     placeholder="Enter a private password"
-                    className="w-full px-3 py-2 bg-[#0a122e] text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#00f0ff]"
+                    className="w-full px-3 py-2 bg-[#0F172A] text-xs text-white focus:outline-none focus:ring-1 focus:ring-[#2563EB]"
                   />
-                  <p className="text-[10px] text-[#7b9dc7] mt-1">
+                  <p className="text-[10px] text-[#FFFFFF]/65 mt-1">
                     The shepherd will use this password to sign in. They can change it anytime in their profile.
                   </p>
                 </div>
 
-                <label className="flex items-start gap-3 p-3 bg-[#0a122e] cursor-pointer">
+                <label className="flex items-start gap-3 p-3 bg-[#0F172A] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={isPpitShepherd}
                     onChange={(event) => setIsPpitShepherd(event.target.checked)}
-                    className="mt-0.5 h-4 w-4 accent-[#00f0ff]"
+                    className="mt-0.5 h-4 w-4 accent-[#2563EB]"
                   />
                   <span>
                     <span className="block text-xs font-bold text-white">PPIT Shepherd</span>
-                    <span className="block text-[10px] text-[#a6c4eb] mt-0.5">
+                    <span className="block text-[10px] text-[#FFFFFF]/75 mt-0.5">
                       Assign PPIT attendance responsibility to this shepherd only.
                     </span>
                   </span>
                 </label>
 
                 {inviteError && (
-                  <div className="p-3 bg-[#38141e] text-[#ff6b8b] text-xs flex items-center gap-2">
+                  <div className="p-3 bg-[#0F172A] text-[#FFFFFF] text-xs flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{inviteError}</span>
                   </div>
                 )}
 
-                <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#16285a]">
+                <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#0F172A]">
                   <button
                     type="button"
                     onClick={() => setShowInviteModal(false)}
-                    className="px-4 py-2 bg-[#16285a] hover:bg-[#203a7a] text-[#a6c4eb] text-xs font-semibold cursor-pointer"
+                    className="px-4 py-2 bg-[#0F172A] hover:bg-[#0F172A] text-[#FFFFFF]/75 text-xs font-semibold cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isCreatingShepherd}
-                    className="px-5 py-2 bg-[#00ff9d] hover:bg-[#3bf2ff] text-[#070c1e] text-xs font-bold cursor-pointer disabled:opacity-50"
+                    className="px-5 py-2 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold cursor-pointer disabled:opacity-50"
                   >
                     {isCreatingShepherd ? 'Creating Account...' : 'Create Shepherd Account'}
                   </button>

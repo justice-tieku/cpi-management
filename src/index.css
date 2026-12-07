@@ -106,3 +106,109 @@ img {
 ::-webkit-scrollbar-thumb:hover {
   background: #FFFFFF;
 }
+
+/* ============================================================================
+   AUTOMATIC LIGHT MODE (follows OS/system prefers-color-scheme: light)
+   ============================================================================ */
+html.light body {
+  background-color: #FFFFFF;
+  color: #0F172A;
+}
+
+html.light [class*="bg-[#0F172A]"] {
+  background-color: #FFFFFF !important;
+  color: #0F172A;
+}
+
+html.light .fixed.inset-0[class*="bg-[#0F172A]"] {
+  background-color: rgba(15, 23, 42, 0.48) !important;
+}
+
+html.light aside,
+html.light header,
+html.light section,
+html.light form,
+html.light [class*="shadow-"] {
+  border-color: rgba(15, 23, 42, 0.14) !important;
+}
+
+html.light .text-white,
+html.light [class*="text-[#FFFFFF]"] {
+  color: #0F172A !important;
+}
+
+html.light [class*="text-[#FFFFFF]/75"],
+html.light [class*="text-[#FFFFFF]/70"],
+html.light [class*="text-[#FFFFFF]/65"],
+html.light [class*="text-[#FFFFFF]/80"],
+html.light [class*="text-[#FFFFFF]/85"] {
+  color: rgba(15, 23, 42, 0.72) !important;
+}
+
+html.light [class*="border-white"],
+html.light [class*="divide-white"] > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+html.light input:not([type="checkbox"]):not([type="radio"]),
+html.light select,
+html.light textarea {
+  background-color: #FFFFFF !important;
+  border: 1px solid rgba(15, 23, 42, 0.24) !important;
+  color: #0F172A !important;
+}
+
+html.light input::placeholder,
+html.light textarea::placeholder {
+  color: rgba(15, 23, 42, 0.45) !important;
+}
+
+html.light button[class*="bg-white"],
+html.light button[class*="bg-[#FFFFFF]"] {
+  border: 1px solid rgba(15, 23, 42, 0.22) !important;
+  color: #0F172A !important;
+}
+
+html.light [class*="bg-[#2563EB]"],
+html.light [class*="bg-[#2563EB]"] *,
+html.light button[class*="bg-[#2563EB]"],
+html.light button[class*="bg-[#2563EB]"] * {
+  color: #FFFFFF !important;
+}
+
+html.light [class*="bg-[#2563EB]/15"],
+html.light [class*="bg-[#2563EB]/20"] {
+  background-color: rgba(37, 99, 235, 0.1) !important;
+  color: #0F172A !important;
+}
+
+html.light [class*="bg-[#2563EB]/15"] *,
+html.light [class*="bg-[#2563EB]/20"] * {
+  color: #0F172A !important;
+}
+
+/* Light mode red error & green success banners */
+html.light [class*="bg-red-950"] {
+  background-color: #FEF2F2 !important;
+  border-color: #EF4444 !important;
+  color: #B91C1C !important;
+}
+html.light [class*="bg-red-950"] * {
+  color: #B91C1C !important;
+}
+
+html.light [class*="bg-emerald-950"] {
+  background-color: #ECFDF5 !important;
+  border-color: #10B981 !important;
+  color: #047857 !important;
+}
+html.light [class*="bg-emerald-950"] * {
+  color: #047857 !important;
+}
+
+html.light ::-webkit-scrollbar-track {
+  background: #FFFFFF;
+}
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #0F172A;
+}

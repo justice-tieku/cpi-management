@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect } from 'react';
 import {
   User,
   Member,
@@ -43,9 +43,6 @@ interface CMSContextType {
   currentUser: User;
   setCurrentUser: (user: User) => void;
   isCloudConnected: boolean;
-  isLoading: boolean;
-  cloudError: string | null;
-  reload: () => Promise<void>;
   members: Member[];
   visibleMembers: Member[];
   registerMember: (member: Omit<Member, 'id' | 'registeredAt' | 'registeredBy'>) => Promise<{ success: boolean; error?: string; member?: Member }>;
@@ -207,25 +204,13 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // LIVE SUPABASE CLOUD BACKEND SYNCHRONIZATION
   // =========================================================================
   const [isCloudConnected, setIsCloudConnected] = useState(isSupabaseConfigured);
-  const [isLoading, setIsLoading] = useState(true);
-  const [cloudError, setCloudError] = useState<string | null>(null);
-  const syncRef = useRef<(() => void) | null>(null);
-
-  const reload = useCallback(async () => {
-    await syncRef.current?.();
-  }, []);
 
   useEffect(() => {
-    if (!isSupabaseConfigured) {
-      setIsLoading(false);
-      return;
-    }
+    if (!isSupabaseConfigured) return;
 
     let isMounted = true;
 
     const syncFromCloud = async () => {
-      setIsLoading(true);
-      setCloudError(null);
       try {
         // 1. Members
         const { data: dbMembers, error: mErr } = await supabase.from('members').select('*');
@@ -509,13 +494,10 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
         if (isMounted) setIsCloudConnected(true);
       } catch (err) {
-        if (isMounted) setCloudError(err instanceof Error ? err.message : 'Unable to load church data.');
-      } finally {
-        if (isMounted) setIsLoading(false);
+        console.warn('[CPI Cloud Sync] Running with cached data:', err);
       }
     };
 
-    syncRef.current = syncFromCloud;
     syncFromCloud();
 
     const realtimeChannel = supabase
@@ -2343,9 +2325,6 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         currentUser,
         setCurrentUser,
         isCloudConnected,
-        isLoading,
-        cloudError,
-        reload,
         members,
         visibleMembers,
         registerMember,

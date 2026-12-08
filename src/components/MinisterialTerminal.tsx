@@ -14,7 +14,6 @@ import {
 import { ServiceRole } from '../types/auth';
 import cpiLogo from '../assets/cpi-logo.png';
 import { supabase } from '../../backend/client';
-import { ThemeToggle } from './layout/ThemeToggle';
 
 interface UserProfile {
   id?: string;
@@ -187,7 +186,6 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
 
       {/* Main Expansive Content Area */}
       <main className="w-full max-w-6xl mx-auto my-auto py-8">
-        <ThemeToggle className="flex justify-end" />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
           {/* Left Column: CPI Logo and Slogan */}
           <div className="lg:col-span-6 flex flex-col space-y-6">

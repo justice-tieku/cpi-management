@@ -166,7 +166,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         {/* Current User Badge in Sidebar */}
-        <div className="mx-3 mt-3 px-3 py-2 bg-surface shadow-sm">
+        <div className="mx-3 mt-3 px-3 py-2 bg-[#0F172A] shadow-sm">
           <p className="text-[10px] uppercase font-bold text-[#2563EB] tracking-wider">
             {isPastor ? 'Pastor' : 'Shepherd'}
           </p>
@@ -240,7 +240,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   return (
     <>
       {/* Desktop Sidebar (hidden on mobile, flex on md and above) */}
-      <aside className="hidden md:flex w-64 bg-surface flex-col justify-between shrink-0 select-none h-full">
+      <aside className="hidden md:flex w-64 bg-[#0F172A] flex-col justify-between shrink-0 select-none h-full">
         {renderSidebarContent(false)}
       </aside>
 

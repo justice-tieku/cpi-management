@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Bell, UserPlus, Check, X, Shield, User, Menu, Key, Lock, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useCMS } from '../../context/CMSContext';
 import { supabase } from '../../../backend/client';
-import { ThemeToggle } from './ThemeToggle';
 
 interface NavbarProps {
   title: string;
@@ -63,25 +62,25 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className="h-16 px-4 sm:px-6 bg-surface flex items-center justify-between shrink-0 relative z-30">
+    <header className="h-16 px-4 sm:px-6 bg-[#0F172A] flex items-center justify-between shrink-0 relative z-30">
       {/* Mobile Hamburger & Title */}
       <div className="flex items-center gap-3 min-w-0">
         {onToggleMobileMenu && (
           <button
             type="button"
             onClick={onToggleMobileMenu}
-            className="md:hidden p-2 bg-surface hover:bg-surface text-secondary hover:text-primary transition-colors cursor-pointer shrink-0"
+            className="md:hidden p-2 bg-[#0F172A] hover:bg-[#0F172A] text-[#FFFFFF]/75 hover:text-white transition-colors cursor-pointer shrink-0"
             title="Open navigation menu"
           >
             <Menu className="w-5 h-5" />
           </button>
         )}
         <div className="min-w-0">
-          <h2 className="text-base font-bold text-primary tracking-tight truncate">
+          <h2 className="text-base font-bold text-white tracking-tight truncate">
             {title}
           </h2>
           {subtitle && (
-            <p className="text-xs text-secondary mt-0.5 truncate hidden sm:block">{subtitle}</p>
+            <p className="text-xs text-[#FFFFFF]/75 mt-0.5 truncate hidden sm:block">{subtitle}</p>
           )}
         </div>
       </div>
@@ -91,7 +90,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         {showAddPerson && (
           <button
             onClick={onOpenAddPerson}
-            className="flex items-center gap-2 px-3.5 py-1.5 bg-brand hover:bg-brand text-primary text-xs font-bold shadow-md transition-colors cursor-pointer"
+            className="flex items-center gap-2 px-3.5 py-1.5 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold shadow-md transition-colors cursor-pointer"
           >
             <UserPlus className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Add New Person</span>
@@ -102,7 +101,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="relative">
           <button
             onClick={() => setShowNotifMenu(!showNotifMenu)}
-            className="relative w-8 h-8 bg-surface hover:bg-surface flex items-center justify-center text-secondary hover:text-primary transition-colors cursor-pointer"
+            className="relative w-8 h-8 bg-[#0F172A] hover:bg-[#0F172A] flex items-center justify-center text-[#FFFFFF]/75 hover:text-white transition-colors cursor-pointer"
             title="Notifications"
           >
             <Bell className="w-4 h-4" />
@@ -115,7 +114,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Notification Dropdown Menu */}
           {showNotifMenu && (
-              <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-10 sm:w-80 rounded-xl border border-white/15 bg-surface shadow-2xl p-4 space-y-3 z-50">
+            <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-10 sm:w-80 rounded-xl border border-white/15 bg-[#0F172A] shadow-2xl p-4 space-y-3 z-50">
               <div className="flex items-center justify-between pb-2">
                 <span className="text-xs font-bold text-white uppercase tracking-wider">
                   Notifications ({unreadCount} new)
@@ -138,15 +137,15 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <div
                       key={n.id}
                       onClick={() => markNotificationRead(n.id)}
-                      className={`pt-2 text-xs cursor-pointer p-2.5 transition-colors ${
-                        !n.read ? 'bg-surface text-brand' : 'hover:bg-surface text-secondary'
+                      className={`pt-2 text-xs cursor-pointer  p-2.5 transition-colors ${
+                        !n.read ? 'bg-[#0F172A] text-[#2563EB]' : 'hover:bg-[#0F172A] text-[#FFFFFF]/85'
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-semibold text-primary">{n.title}</span>
+                        <span className="font-semibold text-white">{n.title}</span>
                         <span className="text-[10px] text-[#FFFFFF]/75">{n.timestamp}</span>
                       </div>
-                      <p className="text-secondary text-[11px] mt-1 leading-relaxed">
+                      <p className="text-[#FFFFFF]/75 text-[11px] mt-1 leading-relaxed">
                         {n.message}
                       </p>
                     </div>
@@ -157,9 +156,6 @@ export const Navbar: React.FC<NavbarProps> = ({
           )}
         </div>
 
-        {/* Theme Toggle */}
-        <ThemeToggle className="hidden sm:flex" />
-
         {/* User Pill & Change Password */}
         <div className="flex items-center gap-2 pl-2">
           <button
@@ -169,20 +165,20 @@ export const Navbar: React.FC<NavbarProps> = ({
               setConfirmPassword('');
               setShowPasswordModal(true);
             }}
-            className="p-2 bg-surface hover:bg-surface text-brand hover:text-primary transition-colors cursor-pointer"
+            className="p-2 bg-[#0F172A] hover:bg-[#0F172A] text-[#2563EB] hover:text-white transition-colors cursor-pointer"
             title="Change My Password"
           >
             <Key className="w-3.5 h-3.5" />
           </button>
 
-          <div className="w-8 h-8 bg-surface text-brand flex items-center justify-center font-bold text-xs">
+          <div className="w-8 h-8 bg-[#0F172A] text-[#2563EB] flex items-center justify-center font-bold text-xs">
             {currentUser.name.split(' ').map((n) => n[0]).join('').slice(0, 2)}
           </div>
           <div className="hidden sm:block text-left">
-            <p className="text-xs font-bold text-primary leading-none">
+            <p className="text-xs font-bold text-white leading-none">
               {currentUser.name}
             </p>
-            <p className="text-[10px] text-secondary leading-none mt-1">
+            <p className="text-[10px] text-[#FFFFFF]/75 leading-none mt-1">
               {currentUser.role === 'pastor' ? 'Pastor' : currentUser.assignedCell || 'Shepherd'}
             </p>
           </div>

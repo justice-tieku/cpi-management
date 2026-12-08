@@ -1,9 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Send, MessageSquare, Search, Check, CheckCheck, Clock, AlertCircle, CheckCircle2, Menu, ArrowLeft } from 'lucide-react';
+import { Send, MessageSquare, Search, Check, CheckCheck, Clock, Menu, ArrowLeft, Pencil, Trash2, Save, X } from 'lucide-react';
 import { useCMS } from '../../context/CMSContext';
 
 export const MessagingCenter: React.FC = () => {
-  const { currentUser, shepherds, visibleMessages, sendMessage, markMessageRead } = useCMS();
+  const { currentUser, shepherds, visibleMessages, sendMessage, updateMessage, deleteMessage, markMessageRead } = useCMS();
   const isPastor = currentUser.role === 'pastor';
 
   // For pastor: list of all shepherd conversations. For shepherd: only Pastor conversation.
@@ -17,7 +17,8 @@ export const MessagingCenter: React.FC = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [isSending, setIsSending] = useState(false);
   const [showConversationList, setShowConversationList] = useState(false);
-  const [sendNotice, setSendNotice] = useState<{ message: string; isError: boolean } | null>(null);
+  const [editingMessageId, setEditingMessageId] = useState<string | null>(null);
+  const [editingText, setEditingText] = useState('');
   const chatEndRef = useRef<HTMLDivElement>(null);
 
   // Auto-select the first conversation once shepherds/conversations load.
@@ -65,34 +66,40 @@ export const MessagingCenter: React.FC = () => {
 
   const handleSend = async () => {
     const text = draftText.trim();
-    if (!selectedConvId) {
-      setSendNotice({ message: 'Select a recipient from the list before sending.', isError: true });
-      return;
-    }
-    if (!text) {
-      setSendNotice({ message: 'Message is empty. Type what you want to send.', isError: true });
-      return;
-    }
-    if (text.length > 5000) {
-      setSendNotice({ message: 'Message is too long. Keep it under 5000 characters.', isError: true });
-      return;
-    }
+    if (!selectedConvId || !text || text.length > 5000) return;
 
-    setSendNotice(null);
     setIsSending(true);
 
     try {
       const res = await sendMessage(selectedConvId, text);
       if (res.success) {
         setDraftText('');
-        setSendNotice({ message: 'Message sent successfully.', isError: false });
-      } else {
-        setSendNotice({ message: res.error || 'Unable to save the record. Please try again.', isError: true });
-      }
-    } catch (err: any) {
-      setSendNotice({ message: 'Unable to save the record. Please try again.', isError: true });
+      } else console.error('[MessagingCenter] Message was not sent:', res.error);
+    } catch (err) {
+      console.error('[MessagingCenter] Message was not sent:', err);
     } finally {
       setIsSending(false);
+    }
+  };
+
+  const handleSaveEdit = async (messageId: string) => {
+    try {
+      const result = await updateMessage(messageId, editingText);
+      if (result.success) setEditingMessageId(null);
+      else console.error('[MessagingCenter] Message edit failed:', result.error);
+    } catch (error) {
+      console.error('[MessagingCenter] Message edit failed:', error);
+    }
+  };
+
+  const handleDelete = async (messageId: string) => {
+    if (!window.confirm('Delete this message for everyone in the conversation?')) return;
+    try {
+      const result = await deleteMessage(messageId);
+      if (result.success) setEditingMessageId(null);
+      else console.error('[MessagingCenter] Message deletion failed:', result.error);
+    } catch (error) {
+      console.error('[MessagingCenter] Message deletion failed:', error);
     }
   };
 
@@ -282,13 +289,44 @@ export const MessagingCenter: React.FC = () => {
 
                       {/* Bubble */}
                       <div className={`max-w-[82%] sm:max-w-[70%] ${isOwn ? 'items-end' : 'items-start'} flex flex-col gap-1`}>
-                        <div className={`px-4 py-2.5  text-xs leading-relaxed ${
-                          isOwn
-                            ? 'bg-[#2563EB] text-[#FFFFFF] font-medium '
-                            : 'bg-[#0F172A]   text-[#FFFFFF]/85 '
-                        }`}>
-                          {msg.content}
-                        </div>
+                        {editingMessageId === msg.id ? (
+                          <div className="w-full space-y-2">
+                            <textarea
+                              autoFocus
+                              maxLength={5000}
+                              value={editingText}
+                              onChange={(event) => setEditingText(event.target.value)}
+                              aria-label="Edit message"
+                              className="w-full resize-y rounded-xl border border-white/20 bg-[#111D35] px-3 py-2 text-xs leading-relaxed text-white focus:border-[#2563EB] focus:outline-none"
+                            />
+                            <div className="flex justify-end gap-2">
+                              <button type="button" onClick={() => setEditingMessageId(null)} className="flex items-center gap-1 rounded-lg border border-white/10 px-2.5 py-1.5 text-[10px] text-[#FFFFFF]/75 hover:text-white">
+                                <X className="h-3 w-3" /> Cancel
+                              </button>
+                              <button type="button" onClick={() => void handleSaveEdit(msg.id)} disabled={!editingText.trim()} className="flex items-center gap-1 rounded-lg border border-[#2563EB] bg-[#2563EB] px-2.5 py-1.5 text-[10px] font-semibold text-white disabled:opacity-50">
+                                <Save className="h-3 w-3" /> Save
+                              </button>
+                            </div>
+                          </div>
+                        ) : (
+                          <div className={`px-4 py-2.5 text-xs leading-relaxed ${
+                            isOwn
+                              ? 'bg-[#2563EB] text-[#FFFFFF] font-medium'
+                              : 'bg-[#0F172A] text-[#FFFFFF]/85'
+                          }`}>
+                            {msg.content}
+                          </div>
+                        )}
+                        {isOwn && editingMessageId !== msg.id && (
+                          <div className="flex items-center gap-1">
+                            <button type="button" onClick={() => { setEditingMessageId(msg.id); setEditingText(msg.content); }} aria-label="Edit message" title="Edit message" className="rounded-md border border-white/10 p-1 text-[#FFFFFF]/60 hover:text-white">
+                              <Pencil className="h-3 w-3" />
+                            </button>
+                            <button type="button" onClick={() => void handleDelete(msg.id)} aria-label="Delete message" title="Delete message" className="rounded-md border border-white/10 p-1 text-[#FFFFFF]/60 hover:border-red-500/50 hover:text-red-300">
+                              <Trash2 className="h-3 w-3" />
+                            </button>
+                          </div>
+                        )}
                         <div className={`flex items-center gap-1.5 ${isOwn ? 'flex-row-reverse' : ''}`}>
                           <Clock className="w-2.5 h-2.5 text-[#FFFFFF]/65" />
                           <span className="text-[10px] text-[#FFFFFF]/65">{msg.timestamp}</span>
@@ -306,20 +344,10 @@ export const MessagingCenter: React.FC = () => {
 
             {/* Message Input */}
             <div className="px-3 sm:px-6 py-3 sm:py-4 bg-[#0F172A] shrink-0 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-              {sendNotice && (
-                <div className={`mb-2 rounded-lg border p-2.5 text-xs font-semibold flex items-center gap-2 ${sendNotice.isError
-                  ? 'border-red-500/50 bg-red-950/40 text-red-300'
-                  : 'border-emerald-500/40 bg-emerald-950/30 text-emerald-300'
-                }`} role={sendNotice.isError ? 'alert' : 'status'}>
-                  {sendNotice.isError
-                    ? <AlertCircle className="w-4 h-4 shrink-0" />
-                    : <CheckCircle2 className="w-4 h-4 shrink-0" />}
-                  <span>{sendNotice.message}</span>
-                </div>
-              )}
               <div className="flex items-end gap-2 sm:gap-3">
                 <textarea
                   rows={2}
+                  maxLength={5000}
                   value={draftText}
                   onChange={(e) => setDraftText(e.target.value)}
                   onKeyDown={handleKeyDown}

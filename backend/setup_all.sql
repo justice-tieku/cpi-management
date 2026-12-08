@@ -267,10 +267,13 @@ CREATE TABLE IF NOT EXISTS public.finance_records (
     method TEXT NOT NULL DEFAULT 'Cash / Envelope',
     amount NUMERIC(12, 2) NOT NULL,
     cell_group TEXT,
+    source_meeting_id TEXT REFERENCES public.cell_meetings(id) ON DELETE CASCADE,
     status TEXT NOT NULL DEFAULT 'Submitted',
     recorded_by TEXT NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc', now())
 );
+ALTER TABLE public.finance_records
+    ADD COLUMN IF NOT EXISTS source_meeting_id TEXT REFERENCES public.cell_meetings(id) ON DELETE CASCADE;
 
 -- Private Messages (Shepherd <-> Pastor)
 CREATE TABLE IF NOT EXISTS public.chat_messages (
@@ -565,6 +568,15 @@ USING (
     shepherd_id = auth.uid()
 );
 
+DROP POLICY IF EXISTS "Cell meetings deletable by pastor or cell shepherd" ON public.cell_meetings;
+CREATE POLICY "Cell meetings deletable by pastor or cell shepherd"
+ON public.cell_meetings FOR DELETE TO authenticated
+USING (
+    public.is_pastor() OR
+    shepherd_id = auth.uid()
+);
+GRANT DELETE ON public.cell_meetings TO authenticated;
+
 -- Follow-Up Tasks Policies
 DROP POLICY IF EXISTS "Tasks viewable by pastor or assigned shepherd" ON public.follow_up_tasks;
 CREATE POLICY "Tasks viewable by pastor or assigned shepherd"
@@ -674,6 +686,18 @@ DROP POLICY IF EXISTS "Messages updatable by recipient (mark read)" ON public.ch
 CREATE POLICY "Messages updatable by recipient (mark read)"
 ON public.chat_messages FOR UPDATE TO anon, authenticated
 USING (recipient_id = auth.uid());
+
+DROP POLICY IF EXISTS "Messages editable by sender" ON public.chat_messages;
+CREATE POLICY "Messages editable by sender"
+ON public.chat_messages FOR UPDATE TO authenticated
+USING (sender_id = auth.uid())
+WITH CHECK (sender_id = auth.uid());
+
+DROP POLICY IF EXISTS "Messages deletable by sender" ON public.chat_messages;
+CREATE POLICY "Messages deletable by sender"
+ON public.chat_messages FOR DELETE TO authenticated
+USING (sender_id = auth.uid());
+GRANT UPDATE, DELETE ON public.chat_messages TO authenticated;
 
 -- Announcements Policies (Pastor writes, all authenticated read)
 DROP POLICY IF EXISTS "Announcements viewable by all authenticated users" ON public.announcements;

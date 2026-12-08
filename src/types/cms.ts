@@ -213,6 +213,7 @@ export interface FinanceRecord {
   method: PaymentMethod;
   amount: number;
   cellGroup?: string;
+  sourceMeetingId?: string;
   status: 'Draft' | 'Submitted' | 'Approved' | 'Paid/Posted' | 'Reversed';
   recordedBy: string;
 }

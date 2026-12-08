@@ -91,6 +91,8 @@ interface CMSContextType {
   messages: ChatMessage[];
   visibleMessages: ChatMessage[];
   sendMessage: (recipientId: string, content: string) => Promise<{ success: boolean; error?: string }>;
+  updateMessage: (messageId: string, content: string) => Promise<{ success: boolean; error?: string }>;
+  deleteMessage: (messageId: string) => Promise<{ success: boolean; error?: string }>;
   markMessageRead: (messageId: string) => void;
   announcements: ChurchAnnouncement[];
   visibleAnnouncements: ChurchAnnouncement[];
@@ -327,6 +329,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               method: f.method,
               amount: Number(f.amount) || 0,
               cellGroup: f.cell_group || undefined,
+              sourceMeetingId: f.source_meeting_id || undefined,
               status: f.status,
               recordedBy: f.recorded_by
             }))
@@ -680,6 +683,48 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
 
     setMessages((prev) => [...prev, newMsg]);
+    return { success: true };
+  };
+
+  const updateMessage = async (messageId: string, content: string): Promise<{ success: boolean; error?: string }> => {
+    const trimmedContent = content.trim();
+    if (!trimmedContent || trimmedContent.length > 5000) {
+      return { success: false, error: 'Message must contain 1 to 5000 characters.' };
+    }
+    const message = messages.find((item) => item.id === messageId);
+    if (!message || message.senderId !== currentUser.id) {
+      return { success: false, error: 'You can only edit messages you sent.' };
+    }
+
+    if (isSupabaseConfigured) {
+      const { data, error } = await (supabase.from('chat_messages') as any)
+        .update({ content: trimmedContent })
+        .eq('id', messageId)
+        .select('id');
+      if (error) return { success: false, error: mapError(error).message };
+      if (!data?.length) return { success: false, error: 'Message not found or you do not have permission to edit it.' };
+    }
+
+    setMessages((prev) => prev.map((item) => item.id === messageId ? { ...item, content: trimmedContent } : item));
+    return { success: true };
+  };
+
+  const deleteMessage = async (messageId: string): Promise<{ success: boolean; error?: string }> => {
+    const message = messages.find((item) => item.id === messageId);
+    if (!message || message.senderId !== currentUser.id) {
+      return { success: false, error: 'You can only delete messages you sent.' };
+    }
+
+    if (isSupabaseConfigured) {
+      const { data, error } = await (supabase.from('chat_messages') as any)
+        .delete()
+        .eq('id', messageId)
+        .select('id');
+      if (error) return { success: false, error: mapError(error).message };
+      if (!data?.length) return { success: false, error: 'Message not found or you do not have permission to delete it.' };
+    }
+
+    setMessages((prev) => prev.filter((item) => item.id !== messageId));
     return { success: true };
   };
 
@@ -2104,6 +2149,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             method: 'Cash / Envelope',
             amount: meeting.offeringAmount,
             cell_group: newMeeting.cellName,
+            source_meeting_id: newMeeting.id,
             status: 'Submitted',
             recorded_by: currentUser.name
           });
@@ -2127,6 +2173,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         method: 'Cash / Envelope',
         amount: meeting.offeringAmount,
         cellGroup: newMeeting.cellName,
+        sourceMeetingId: newMeeting.id,
         status: 'Submitted',
         recordedBy: currentUser.name
       };
@@ -2156,8 +2203,12 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (!meetingId) return { success: false, error: 'Invalid meeting.' };
     const target = cellMeetings.find((meeting) => meeting.id === meetingId);
     if (isSupabaseConfigured) {
-      const { error } = await supabase.from('cell_meetings').delete().eq('id', meetingId);
+      const { data, error } = await (supabase.from('cell_meetings') as any)
+        .delete()
+        .eq('id', meetingId)
+        .select('id');
       if (error) return { success: false, error: mapError(error).message };
+      if (!data?.length) return { success: false, error: 'Meeting was not deleted. Check that you have permission, then refresh and try again.' };
       await (supabase.from('audit_logs') as any).insert({
         id: `LOG-${Date.now()}`,
         actor_id: (await supabase.auth.getUser()).data.user?.id || null,
@@ -2170,6 +2221,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       });
     }
     setCellMeetings((prev) => prev.filter((item) => item.id !== meetingId));
+    setFinanceRecords((prev) => prev.filter((record) => record.sourceMeetingId !== meetingId));
     return { success: true };
   };
 
@@ -2361,6 +2413,8 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         messages,
         visibleMessages,
         sendMessage,
+        updateMessage,
+        deleteMessage,
         markMessageRead,
         announcements,
         visibleAnnouncements,

@@ -497,6 +497,7 @@ export interface Database {
           method: string;
           amount: number;
           cell_group: string | null;
+          source_meeting_id: string | null;
           status: string;
           recorded_by: string;
           created_at: string;
@@ -510,6 +511,7 @@ export interface Database {
           method?: string;
           amount: number;
           cell_group?: string | null;
+          source_meeting_id?: string | null;
           status?: string;
           recorded_by: string;
           created_at?: string;

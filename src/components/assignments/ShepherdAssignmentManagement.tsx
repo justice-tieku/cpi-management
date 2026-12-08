@@ -298,18 +298,18 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
   };
 
   return (
-    <div className="p-6 md:p-8 space-y-6 max-w-7xl mx-auto">
+    <div className="p-5 md:p-8 space-y-6 max-w-[1600px] mx-auto">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-5 bg-[#0F172A]">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 rounded-2xl border border-white/10 bg-[#111D35] p-6 shadow-xl">
         <div>
-          <span className="text-[11px] font-semibold text-[#2563EB] uppercase tracking-wider block">
-            Pastoral Administration
+          <span className="text-xs font-bold text-[#2563EB] uppercase tracking-wider block">
+            Pastor Console · Cross Passion International
           </span>
-          <h2 className="text-xl font-bold text-white tracking-tight mt-0.5">
+          <h2 className="text-2xl md:text-3xl font-bold text-white tracking-tight mt-1">
             Shepherds Management
           </h2>
-          <p className="text-xs text-[#FFFFFF]/75 mt-0.5">
-            Shepherd Assignment & Sheep Allocation
+          <p className="text-xs text-[#FFFFFF]/75">
+            Manage shepherd groups, assignments, and flock activity
           </p>
         </div>
 
@@ -322,18 +322,18 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
               setShepherdPhoneError('');
               setShowInviteModal(true);
             }}
-            className="px-3.5 py-1.5 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5 shadow-sm"
+            className="rounded-lg px-3.5 py-2 bg-[#2563EB] hover:bg-blue-500 text-white text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5 shadow-sm"
           >
             <UserPlus className="w-3.5 h-3.5" />
             <span>+ Add New Shepherd</span>
           </button>
 
-          <div className="flex items-center gap-2 bg-[#0F172A] p-1">
+          <div className="flex items-center gap-2 rounded-lg border border-white/10 bg-[#0F172A] p-1">
             <button
               onClick={() => setViewMode('categories')}
               className={`px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                 viewMode === 'categories'
-                  ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm'
+                  ? 'rounded-md bg-[#2563EB] text-white shadow-sm'
                   : 'text-[#FFFFFF]/75 hover:text-white'
               }`}
             >
@@ -343,7 +343,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
               onClick={() => setViewMode('deep-dive')}
               className={`px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
                 viewMode === 'deep-dive'
-                  ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm'
+                  ? 'rounded-md bg-[#2563EB] text-white shadow-sm'
                   : 'text-[#FFFFFF]/75 hover:text-white'
               }`}
             >
@@ -373,7 +373,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
           {/* Category Metric Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Category A: Sunday Attendance */}
-            <div className="p-4 bg-[#0F172A] space-y-2">
+            <div className="rounded-2xl border border-white/10 bg-[#111D35] p-5 shadow-lg space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-semibold text-[#FFFFFF] uppercase tracking-wider">
                   Category: Attendance
@@ -389,7 +389,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
             </div>
 
             {/* Category B: Cell Offerings */}
-            <div className="p-4 bg-[#0F172A] space-y-2">
+            <div className="rounded-2xl border border-white/10 bg-[#111D35] p-5 shadow-lg space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-semibold text-[#FFFFFF] uppercase tracking-wider">
                   Category: Cell Offerings
@@ -405,7 +405,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
             </div>
 
             {/* Category C: Growth & Capacity */}
-            <div className="p-4 bg-[#0F172A] space-y-2">
+            <div className="rounded-2xl border border-white/10 bg-[#111D35] p-5 shadow-lg space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-semibold text-[#2563EB] uppercase tracking-wider">
                   Category: Growth &amp; Capacity
@@ -421,7 +421,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
             </div>
 
             {/* Category D: Cell Meetings */}
-            <div className="p-4 bg-[#0F172A] space-y-2">
+            <div className="rounded-2xl border border-white/10 bg-[#111D35] p-5 shadow-lg space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-semibold text-[#FFFFFF] uppercase tracking-wider">
                   Category: Cell Meetings
@@ -438,7 +438,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
           </div>
 
           {/* Collated Category Table of All Cells */}
-          <div className="p-5 bg-[#0F172A] shadow-sm space-y-4">
+          <div className="rounded-2xl border border-white/10 bg-[#111D35] p-5 shadow-lg space-y-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div>
                 <h3 className="text-sm font-bold text-white uppercase tracking-wider">
@@ -739,7 +739,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
       )}
 
       {viewMode === 'categories' && assignmentsHistory.length > 0 && (
-        <div className="p-5 bg-[#0F172A] shadow-sm space-y-4">
+        <div className="rounded-2xl border border-white/10 bg-[#111D35] p-5 shadow-lg space-y-4">
           <div>
             <h3 className="text-sm font-bold text-white uppercase tracking-wider">Recent Assignment History</h3>
             <p className="text-xs text-[#FFFFFF]/75 mt-0.5">Pastor review of recent member transfers</p>

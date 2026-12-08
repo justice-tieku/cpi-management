@@ -202,7 +202,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
 
           {/* Right Column: Clean Solid Sign In Card */}
           <div className="lg:col-span-6 w-full max-w-md mx-auto lg:ml-auto">
-            <div className="bg-[#0F172A] p-8 sm:p-10 shadow-2xl space-y-6">
+            <div className="rounded-2xl border border-white/10 bg-[#111D35] p-8 sm:p-10 shadow-2xl space-y-6">
               {/* Card Title */}
               <div>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
@@ -214,14 +214,14 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
               </div>
 
               {/* Role Switcher Tabs */}
-              <div className="grid grid-cols-2 gap-2 bg-[#0F172A] p-1.5">
+              <div className="grid grid-cols-2 gap-2 rounded-xl border border-white/10 bg-[#0F172A] p-1.5">
                 <button
                   type="button"
                   onClick={() => handleRoleToggle('pastor')}
                   className={`py-2.5 px-4 text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 ${
                     role === 'pastor'
-                      ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm'
-                      : 'bg-transparent text-[#FFFFFF]/75 hover:text-white'
+                      ? 'border-[#2563EB] bg-[#2563EB] text-[#FFFFFF] shadow-sm'
+                      : 'border-transparent bg-transparent text-[#FFFFFF]/75 hover:border-white/10 hover:text-white'
                   }`}
                 >
                   <Church className="w-3.5 h-3.5" />
@@ -232,8 +232,8 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                   onClick={() => handleRoleToggle('shepherd')}
                   className={`py-2.5 px-4 text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 ${
                     role === 'shepherd'
-                      ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm'
-                      : 'bg-transparent text-[#FFFFFF]/75 hover:text-white'
+                      ? 'border-[#2563EB] bg-[#2563EB] text-[#FFFFFF] shadow-sm'
+                      : 'border-transparent bg-transparent text-[#FFFFFF]/75 hover:border-white/10 hover:text-white'
                   }`}
                 >
                   <Users className="w-3.5 h-3.5" />
@@ -349,7 +349,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
       {/* Forgot Password Modal */}
       {showForgotModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/80 backdrop-blur-sm">
-          <div className="w-full max-w-md bg-[#0F172A] shadow-2xl overflow-hidden flex flex-col p-6 space-y-4">
+          <div className="w-full max-w-md rounded-2xl border border-white/10 bg-[#111D35] shadow-2xl overflow-hidden flex flex-col p-6 space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Lock className="w-5 h-5 text-[#2563EB]" />

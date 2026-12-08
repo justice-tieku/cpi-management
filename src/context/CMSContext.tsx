@@ -651,19 +651,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       try {
         let recipientUuid = getProfileUUID(recipientId);
         if (!isPastor) {
-          const { data: pastorProfile, error: pastorLookupError } = await (supabase as any)
-            .from('profiles')
-            .select('id,name')
-            .eq('role', 'pastor')
-            .limit(1)
-            .maybeSingle();
-        if (pastorLookupError) {
-          return { success: false, error: mapError(pastorLookupError).message };
-        }
-        if (!pastorProfile) {
-          return { success: false, error: 'The pastor profile is not available. Refresh the page and try again.' };
-        }
-        recipientUuid = pastorProfile.id;
+          recipientUuid = getProfileUUID('USR-PASTOR-01', true);
         }
         if (!recipientUuid) {
           return { success: false, error: 'The selected recipient profile is not valid. Refresh the page and try again.' };
@@ -672,7 +660,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         const { error } = await (supabase.from('chat_messages') as any)
           .insert({
             id: newMsg.id,
-            sender_id: (await supabase.auth.getUser()).data.user?.id || getProfileUUID(currentUser.id),
+            sender_id: getProfileUUID(currentUser.id),
             sender_name: currentUser.name,
             sender_role: currentUser.role,
             recipient_id: recipientUuid,

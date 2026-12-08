@@ -316,8 +316,8 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
 
                 {/* Error Banner */}
                 {error && (
-                  <div className="bg-[#0F172A] text-[#FFFFFF] text-xs font-semibold p-3 flex items-center gap-2">
-                    <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                  <div className="rounded-lg border border-red-500/50 bg-red-950/40 text-red-300 text-xs font-semibold p-3 flex items-center gap-2" role="alert">
+                    <AlertCircle className="w-4 h-4 flex-shrink-0 text-red-400" />
                     <span>{error}</span>
                   </div>
                 )}

@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Send, MessageSquare, Search, CheckCheck, Clock, AlertCircle, Menu, ArrowLeft } from 'lucide-react';
+import { Send, MessageSquare, Search, Check, CheckCheck, Clock, AlertCircle, CheckCircle2, Menu, ArrowLeft } from 'lucide-react';
 import { useCMS } from '../../context/CMSContext';
 
 export const MessagingCenter: React.FC = () => {
@@ -85,6 +85,7 @@ export const MessagingCenter: React.FC = () => {
       const res = await sendMessage(selectedConvId, text);
       if (res.success) {
         setDraftText('');
+        setSendNotice({ message: 'Message sent successfully.', isError: false });
       } else {
         setSendNotice({ message: res.error || 'Unable to save the record. Please try again.', isError: true });
       }
@@ -291,7 +292,9 @@ export const MessagingCenter: React.FC = () => {
                         <div className={`flex items-center gap-1.5 ${isOwn ? 'flex-row-reverse' : ''}`}>
                           <Clock className="w-2.5 h-2.5 text-[#FFFFFF]/65" />
                           <span className="text-[10px] text-[#FFFFFF]/65">{msg.timestamp}</span>
-                          {isOwn && msg.read && <CheckCheck className="w-3 h-3 text-[#2563EB]" />}
+                          {isOwn && (msg.read
+                            ? <CheckCheck aria-label="Read" className="w-3 h-3 text-[#2563EB]" />
+                            : <Check aria-label="Sent" className="w-3 h-3 text-emerald-400" />)}
                         </div>
                       </div>
                     </div>
@@ -304,8 +307,13 @@ export const MessagingCenter: React.FC = () => {
             {/* Message Input */}
             <div className="px-3 sm:px-6 py-3 sm:py-4 bg-[#0F172A] shrink-0 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
               {sendNotice && (
-                <div className="mb-2 p-2.5 bg-[#0F172A] text-[#FFFFFF] text-xs flex items-center gap-2">
-                  <AlertCircle className="w-4 h-4 shrink-0" />
+                <div className={`mb-2 rounded-lg border p-2.5 text-xs font-semibold flex items-center gap-2 ${sendNotice.isError
+                  ? 'border-red-500/50 bg-red-950/40 text-red-300'
+                  : 'border-emerald-500/40 bg-emerald-950/30 text-emerald-300'
+                }`} role={sendNotice.isError ? 'alert' : 'status'}>
+                  {sendNotice.isError
+                    ? <AlertCircle className="w-4 h-4 shrink-0" />
+                    : <CheckCircle2 className="w-4 h-4 shrink-0" />}
                   <span>{sendNotice.message}</span>
                 </div>
               )}

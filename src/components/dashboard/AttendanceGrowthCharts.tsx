@@ -57,7 +57,9 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
       const year = Number(yearStr);
       const monthIdx = Number(monthStr) - 1;
       const monthStart = new Date(year, monthIdx, 1);
-      const monthEnd = new Date(year, monthIdx + 1, 0, 23, 59, 59, 999);
+      const calendarMonthEnd = new Date(year, monthIdx + 1, 0, 23, 59, 59, 999);
+      const monthEnd = new Date(Math.min(calendarMonthEnd.getTime(), todayDate.getTime()));
+      if (monthEnd < monthStart) return { weeklyTrends: [], periodStartStr: '', periodEndStr: '' };
       let cursor = new Date(monthStart);
       while (cursor <= monthEnd) {
         const bStart = new Date(cursor);
@@ -248,8 +250,21 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
   }, [periodPpitSessions]);
 
   /* ── Chart helpers (safe for empty data — never crash) ── */
-  const maxSunday   = Math.max(1, ...weeklyTrends.map(w => w.sunday));
   const maxOffering = Math.max(1, ...weeklyTrends.map(w => w.offerings));
+  const maxAttendance = Math.max(1, ...weeklyTrends.flatMap((week) => [week.sunday, week.midweek, week.vigil]));
+  const chartMax = Math.ceil(maxAttendance / 4) * 4 || 4;
+  const chartPoints = (values: number[]) => values.map((value, index) => ({
+    x: 44 + (index / Math.max(weeklyTrends.length - 1, 1)) * 660,
+    y: 220 - (value / chartMax) * 190,
+  }));
+  const chartPath = (values: number[]) => chartPoints(values)
+    .map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x} ${point.y}`)
+    .join(' ');
+  const sundayPoints = chartPoints(weeklyTrends.map((week) => week.sunday));
+  const sundayArea = sundayPoints.length
+    ? `${chartPath(weeklyTrends.map((week) => week.sunday))} L ${sundayPoints[sundayPoints.length - 1].x} 222 L ${sundayPoints[0].x} 222 Z`
+    : '';
+  const chartTickIndexes = Array.from(new Set([0, Math.floor((weeklyTrends.length - 1) / 3), Math.floor(2 * (weeklyTrends.length - 1) / 3), weeklyTrends.length - 1]));
   const firstWeek   = weeklyTrends[0] || { label: '', sunday: 0, midweek: 0, vigil: 0, offerings: 0 };
   const latestWeek  = weeklyTrends[weeklyTrends.length - 1] || { label: '', sunday: 0, midweek: 0, vigil: 0, offerings: 0 };
   const prevWeek    = weeklyTrends[weeklyTrends.length - 2] || latestWeek;
@@ -268,7 +283,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
   ];
 
   return (
-    <div className="bg-[#0F172A] shadow-xl overflow-hidden">
+    <div className="rounded-2xl border border-white/10 bg-[#111D35] shadow-xl overflow-hidden">
 
       {/* ── Header ── */}
       <div className="px-5 pt-5 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -321,7 +336,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
       </div>
 
       {/* ── Tab Nav ── */}
-      <div className="flex border-t border-[#0F172A]">
+      <div className="flex gap-1 border-t border-white/10 px-3 pt-3">
         {tabs.map(t => {
           const Icon = t.icon;
           return (
@@ -329,7 +344,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
               key={t.id}
               type="button"
               onClick={() => setActiveTab(t.id)}
-              className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 text-[11px] font-bold transition-colors cursor-pointer ${
+              className={`flex-1 rounded-lg flex items-center justify-center gap-1.5 py-2.5 text-[11px] font-bold transition-colors cursor-pointer ${
                 activeTab === t.id
                   ? 'bg-[#2563EB] text-[#FFFFFF]'
                   : 'bg-[#0F172A] text-[#FFFFFF]/75 hover:text-white hover:bg-[#0F172A]'
@@ -342,9 +357,9 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
         })}
       </div>
 
-      {members.length === 0 && weeklyTrends.every((week) => week.sunday + week.midweek + week.vigil === 0) ? (
-        <div className="py-16 text-center text-[#FFFFFF]/75 text-sm">
-          No data recorded yet
+      {activeTab === 'attendance' && weeklyTrends.every((week) => week.sunday + week.midweek + week.vigil === 0) ? (
+        <div className="m-5 rounded-xl border border-white/10 bg-[#0F172A] py-14 text-center text-sm text-[#FFFFFF]/75">
+          No attendance recorded for {periodLabel}. Choose another period or record a service to see the trend.
         </div>
       ) : (
         <>
@@ -356,11 +371,11 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
             <div className="flex items-center gap-4 flex-wrap">
               {[
                 { label: 'Sunday Service', color: '#2563EB' },
-                { label: 'Midweek',        color: '#2563EB' },
+                { label: 'Midweek',        color: '#78A7FF' },
                 { label: 'Night Vigil',    color: '#FFFFFF' },
               ].map(l => (
-                <span key={l.label} className="flex items-center gap-1.5 font-bold" style={{ color: l.color }}>
-                  <span className="w-3 h-3" style={{ backgroundColor: l.color }} /> {l.label}
+                <span key={l.label} className="flex items-center gap-1.5 font-semibold text-[#FFFFFF]/80">
+                  <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: l.color }} /> {l.label}
                 </span>
               ))}
             </div>
@@ -373,51 +388,46 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
             </span>
           </div>
 
-          {/* Grouped Bar Chart */}
-          <div className="bg-[#0F172A] px-4 pt-6 pb-3 relative">
-            {/* Horizontal grid lines */}
-            {[25, 50, 75, 100].map(pct => (
-              <div
-                key={pct}
-                className="absolute left-4 right-4 border-t border-[#0F172A]/50"
-                style={{ bottom: `${10 + pct * 0.9}%` }}
-              />
-            ))}
-            <div className="flex items-end gap-2 sm:gap-3 h-40 justify-between relative z-10">
-              {weeklyTrends.map((w, idx) => {
-                const sunH = Math.round((w.sunday  / maxSunday) * 130);
-                const midH = Math.round((w.midweek / maxSunday) * 130);
-                const vigH = Math.round((w.vigil   / maxSunday) * 130);
+          {/* Attendance trend */}
+          <div className="rounded-xl border border-white/10 bg-[#0F172A] px-3 pt-4 pb-2 sm:px-5">
+            <svg viewBox="0 0 720 260" className="h-56 w-full sm:h-64" role="img" aria-label={`Weekly attendance trend for ${periodLabel}`}>
+              <defs>
+                <linearGradient id="sunday-area" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stopColor="#2563EB" stopOpacity="0.28" />
+                  <stop offset="100%" stopColor="#2563EB" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+              {[0, 1, 2, 3, 4].map((tick) => {
+                const y = 30 + tick * 47.5;
+                const value = Math.round(chartMax * (4 - tick) / 4);
                 return (
-                  <div key={idx} className="flex-1 flex flex-col items-center gap-1 group">
-                    <div className="flex items-end gap-0.5 sm:gap-1 h-32 w-full justify-center">
-                      {[
-                        { h: sunH,  color: '#2563EB', hover: '#2563EB', val: w.sunday,  textColor: '#2563EB' },
-                        { h: midH,  color: '#2563EB', hover: '#2563EB', val: w.midweek, textColor: '#2563EB' },
-                        { h: vigH,  color: '#FFFFFF', hover: '#FFFFFF', val: w.vigil,   textColor: '#FFFFFF' },
-                      ].map((bar, bi) => (
-                        <div
-                          key={bi}
-                          style={{ height: `${bar.h}px`, backgroundColor: bar.color }}
-                          className="flex-1 max-w-[13px] transition-opacity hover:opacity-80 relative"
-                          title={String(bar.val)}
-                        >
-                          <div
-                            className="absolute -top-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity text-[9px] px-1 py-0.5 whitespace-nowrap z-20 font-mono font-bold bg-[#0F172A]"
-                            style={{ color: bar.textColor }}
-                          >
-                            {bar.val}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                    <span className="text-[9px] sm:text-[10px] text-[#FFFFFF]/75 font-mono text-center">
-                      {w.label}
-                    </span>
-                  </div>
+                  <g key={tick}>
+                    <line x1="42" x2="706" y1={y} y2={y} stroke="rgba(255,255,255,.1)" strokeDasharray="4 6" />
+                    <text x="34" y={y + 4} textAnchor="end" fill="rgba(255,255,255,.6)" fontSize="10">{value}</text>
+                  </g>
                 );
               })}
-            </div>
+              <path d={sundayArea} fill="url(#sunday-area)" />
+              {[
+                { key: 'Sunday Service', values: weeklyTrends.map((week) => week.sunday), color: '#2563EB' },
+                { key: 'Midweek', values: weeklyTrends.map((week) => week.midweek), color: '#78A7FF' },
+                { key: 'Night Vigil', values: weeklyTrends.map((week) => week.vigil), color: '#FFFFFF' },
+              ].map((series) => (
+                <g key={series.key}>
+                  <path d={chartPath(series.values)} fill="none" stroke={series.color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                  {chartPoints(series.values).map((point, index) => (
+                    <circle key={`${series.key}-${index}`} cx={point.x} cy={point.y} r="3" fill={series.color}>
+                      <title>{`${series.key}: ${series.values[index]} · ${weeklyTrends[index].weekDateLabel}`}</title>
+                    </circle>
+                  ))}
+                </g>
+              ))}
+              {chartTickIndexes.map((index) => (
+                <text key={index} x={44 + (index / Math.max(weeklyTrends.length - 1, 1)) * 660} y="250" textAnchor="middle" fill="rgba(255,255,255,.6)" fontSize="10">
+                  {weeklyTrends[index]?.label}
+                </text>
+              ))}
+            </svg>
           </div>
 
           {/* Summary row */}

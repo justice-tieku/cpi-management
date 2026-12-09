@@ -4,6 +4,8 @@ import {
   Eye,
   EyeOff,
   ArrowRight,
+  Church,
+  Users,
   X,
   CheckCircle2,
   AlertCircle
@@ -227,6 +229,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                       : 'border-transparent bg-transparent text-[#FFFFFF]/75 hover:border-white/10 hover:text-white'
                   }`}
                 >
+                  <Church className="w-3.5 h-3.5" />
                   <span>Pastor</span>
                 </button>
                 <button
@@ -238,6 +241,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                       : 'border-transparent bg-transparent text-[#FFFFFF]/75 hover:border-white/10 hover:text-white'
                   }`}
                 >
+                  <Users className="w-3.5 h-3.5" />
                   <span>Shepherd</span>
                 </button>
               </div>

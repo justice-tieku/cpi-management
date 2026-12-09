@@ -211,8 +211,25 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (!isSupabaseConfigured) return;
 
     let isMounted = true;
+    let isSyncing = false;
+    let syncQueued = false;
+    let realtimeRefreshTimer: number | undefined;
+
+    const scheduleSync = () => {
+      if (realtimeRefreshTimer !== undefined) window.clearTimeout(realtimeRefreshTimer);
+      realtimeRefreshTimer = window.setTimeout(() => {
+        realtimeRefreshTimer = undefined;
+        void syncFromCloud();
+      }, 250);
+    };
 
     const syncFromCloud = async () => {
+      if (!isMounted) return;
+      if (isSyncing) {
+        syncQueued = true;
+        return;
+      }
+      isSyncing = true;
       try {
         // 1. Members
         const { data: dbMembers, error: mErr } = await supabase.from('members').select('*');
@@ -498,31 +515,58 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (isMounted) setIsCloudConnected(true);
       } catch (err) {
         console.warn('[CPI Cloud Sync] Running with cached data:', err);
+        if (isMounted) setIsCloudConnected(false);
+      } finally {
+        isSyncing = false;
+        if (isMounted && syncQueued) {
+          syncQueued = false;
+          void syncFromCloud();
+        }
       }
     };
 
-    syncFromCloud();
+    void syncFromCloud();
+
+    const refreshWhenVisible = () => {
+      if (document.visibilityState === 'visible') void syncFromCloud();
+    };
+    const refreshInterval = window.setInterval(() => {
+      if (document.visibilityState === 'visible') void syncFromCloud();
+    }, 60_000);
+    document.addEventListener('visibilitychange', refreshWhenVisible);
+    window.addEventListener('online', refreshWhenVisible);
 
     const realtimeChannel = supabase
       .channel('cpi-live-dashboard')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'attendance_records' }, () => syncFromCloud())
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'members' }, () => syncFromCloud())
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'cell_meetings' }, () => syncFromCloud())
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'visitors' }, () => syncFromCloud())
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'finance_records' }, () => syncFromCloud())
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, () => syncFromCloud())
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'church_events' }, () => syncFromCloud())
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'announcements' }, () => syncFromCloud())
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'audit_logs' }, () => syncFromCloud())
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'follow_up_tasks' }, () => syncFromCloud())
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'chat_messages' }, () => syncFromCloud())
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'notifications' }, () => syncFromCloud())
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'shepherd_assignments' }, () => syncFromCloud())
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'shepherd_reports' }, () => syncFromCloud())
-      .subscribe();
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'attendance_records' }, scheduleSync)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'members' }, scheduleSync)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'cell_meetings' }, scheduleSync)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'visitors' }, scheduleSync)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'finance_records' }, scheduleSync)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'profiles' }, scheduleSync)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'church_events' }, scheduleSync)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'announcements' }, scheduleSync)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'audit_logs' }, scheduleSync)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'follow_up_tasks' }, scheduleSync)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'chat_messages' }, scheduleSync)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'notifications' }, scheduleSync)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'shepherd_assignments' }, scheduleSync)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'shepherd_reports' }, scheduleSync)
+      .subscribe((status) => {
+        if (!isMounted) return;
+        if (status === 'SUBSCRIBED') setIsCloudConnected(true);
+        if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
+          setIsCloudConnected(false);
+          scheduleSync();
+        }
+      });
 
     return () => {
       isMounted = false;
+      window.clearInterval(refreshInterval);
+      if (realtimeRefreshTimer !== undefined) window.clearTimeout(realtimeRefreshTimer);
+      document.removeEventListener('visibilitychange', refreshWhenVisible);
+      window.removeEventListener('online', refreshWhenVisible);
       supabase.removeChannel(realtimeChannel);
     };
   }, []);

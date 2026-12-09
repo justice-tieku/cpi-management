@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { AlertCircle, CheckCircle2 } from 'lucide-react';
 import { supabase } from '../../backend/client';
+import { ThemeToggle } from './common/ThemeToggle';
 
 interface PasswordRecoveryProps {
   onComplete: () => void;
@@ -45,7 +46,8 @@ export const PasswordRecovery: React.FC<PasswordRecoveryProps> = ({ onComplete }
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#0F172A] px-4 py-10 text-white">
+    <main className="relative flex min-h-screen items-center justify-center bg-[#0F172A] px-4 py-10 text-white">
+      <div className="fixed right-4 top-4 z-50"><ThemeToggle /></div>
       <section className="w-full max-w-md rounded-2xl border border-white/10 bg-[#111D35] p-6 shadow-2xl sm:p-8">
         <div className="mb-6">
           <p className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">Cross Passion International</p>

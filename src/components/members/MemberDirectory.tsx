@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Shield } from 'lucide-react';
+import { Shield, UserPlus, FileSpreadsheet, Download, Users, CalendarCheck, Eye } from 'lucide-react';
 import { Member } from '../../types/cms';
 import { useCMS } from '../../context/CMSContext';
 import { AddPersonModal } from '../common/AddPersonModal';
@@ -117,12 +117,15 @@ export const MemberDirectory: React.FC<{
           {activeTab === 'roster' && (
             <>
               <button type="button" onClick={() => void handleExport('excel')} className="flex min-h-11 w-full items-center justify-center rounded-lg bg-white px-4 py-2.5 text-xs font-semibold text-[#0F172A] sm:w-auto">
+                <FileSpreadsheet className="mr-2 h-4 w-4" />
                 Excel
               </button>
               <button type="button" onClick={() => void handleExport('pdf')} className="flex min-h-11 w-full items-center justify-center rounded-lg bg-white px-4 py-2.5 text-xs font-semibold text-[#0F172A] sm:w-auto">
+                <Download className="mr-2 h-4 w-4" />
                 PDF
               </button>
               <button type="button" onClick={() => setIsModalOpen(true)} className="col-span-2 flex min-h-11 w-full items-center justify-center rounded-lg bg-[#2563EB] px-4 py-2.5 text-xs font-bold text-white sm:col-span-1 sm:w-auto">
+                <UserPlus className="mr-2 h-4 w-4" />
                 Add member
               </button>
             </>
@@ -141,6 +144,7 @@ export const MemberDirectory: React.FC<{
               : 'bg-[#0F172A] text-[#FFFFFF]/75 hover:text-white'
           }`}
         >
+          <Users className="h-4 w-4" />
           Roster
           <span className="rounded-full bg-[#0F172A]/10 px-2 py-0.5">{visibleMembers.length}</span>
         </button>
@@ -153,6 +157,7 @@ export const MemberDirectory: React.FC<{
               : 'bg-[#0F172A] text-[#FFFFFF]/75 hover:text-white'
           }`}
         >
+          <CalendarCheck className="h-4 w-4" />
           Attendance
         </button>
       </div>
@@ -300,6 +305,7 @@ export const MemberDirectory: React.FC<{
                         title="View & Edit Member Profile"
                         className="flex items-center gap-1 rounded-lg bg-[#0F172A] px-3 py-1.5 text-xs font-bold text-[#2563EB] hover:bg-[#2563EB] hover:text-[#FFFFFF] cursor-pointer transition-colors"
                       >
+                        <Eye className="h-3.5 w-3.5" />
                         <span>View profile</span>
                       </button>
                     </div>

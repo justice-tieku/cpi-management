@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Bell, UserPlus, Check, X, Shield, User, Menu, Key, Lock, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useCMS } from '../../context/CMSContext';
 import { supabase } from '../../../backend/client';
+import { ThemeToggle } from '../common/ThemeToggle';
 
 interface NavbarProps {
   title: string;
@@ -85,7 +86,8 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 sm:gap-3">
+        <ThemeToggle />
         {/* '+ Add Person' Button only visible on relevant pages */}
         {showAddPerson && (
           <button

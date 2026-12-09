@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, UserPlus, CheckCircle2, UserCheck, Sparkles } from 'lucide-react';
+import { X, UserPlus, CheckCircle2, UserCheck, Sparkles, Calendar } from 'lucide-react';
 import { useCMS } from '../../context/CMSContext';
 import { validateName, validatePhone, validateEmail, validateDob, formatPhone } from '../../utils/validation';
 
@@ -294,11 +294,12 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
               {isGuest ? 'Visit Date' : 'Date of Birth'}
             </label>
             <div className="relative">
+              <Calendar className="w-3.5 h-3.5 text-[#FFFFFF]/65 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="date"
                 value={dob}
                 onChange={(e) => setDob(e.target.value)}
-                className="w-full px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                className="w-full pl-9 pr-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
               />
             </div>
           </div>

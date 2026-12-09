@@ -9,6 +9,7 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { ServiceRole } from '../types/auth';
+import { ThemeToggle } from './common/ThemeToggle';
 import cpiLogo from '../assets/cpi-logo.png';
 import { supabase } from '../../backend/client';
 
@@ -182,7 +183,9 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
 
   return (
     <div className="min-h-screen w-full bg-[#0F172A] text-white flex flex-col justify-between p-6 sm:p-12 selection:bg-[#2563EB] selection:text-[#FFFFFF]">
-      <div className="w-full" />
+      <div className="flex w-full justify-end">
+        <ThemeToggle />
+      </div>
 
       {/* Main Expansive Content Area */}
       <main className="w-full max-w-6xl mx-auto my-auto py-8">

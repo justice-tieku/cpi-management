@@ -261,7 +261,7 @@ const CMSApp: React.FC = () => {
   const currentMeta = screenTitles[activeScreen] || screenTitles.dashboard;
 
   return (
-    <div className="flex h-screen w-full bg-[#0F172A] text-[#FFFFFF]/85 overflow-hidden font-sans">
+    <div className="flex h-[100dvh] min-h-0 w-full bg-[#0F172A] text-[#FFFFFF]/85 overflow-hidden font-sans">
       <Sidebar
         activeScreen={activeScreen}
         onNavigate={setActiveScreen}
@@ -270,7 +270,7 @@ const CMSApp: React.FC = () => {
         onMobileClose={() => setIsMobileNavOpen(false)}
       />
 
-      <div className="flex flex-col flex-1 h-full overflow-hidden">
+      <div className="flex flex-col flex-1 min-w-0 h-full overflow-hidden">
         <Navbar
           title={currentMeta.title}
           subtitle={currentMeta.subtitle}
@@ -279,7 +279,7 @@ const CMSApp: React.FC = () => {
           onToggleMobileMenu={() => setIsMobileNavOpen((prev) => !prev)}
         />
 
-        <main className={`flex-1 bg-[#0F172A] ${
+        <main className={`flex-1 min-h-0 min-w-0 bg-[#0F172A] ${
           activeScreen === 'messages'
             ? 'min-h-0 overflow-hidden'
             : 'overflow-y-auto pb-12'

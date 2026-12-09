@@ -159,6 +159,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <button
               onClick={onMobileClose}
               className="p-1 text-[#FFFFFF]/75 hover:text-white hover:bg-[#0F172A] transition-colors cursor-pointer"
+              aria-label="Close navigation menu"
             >
               <X className="w-5 h-5" />
             </button>

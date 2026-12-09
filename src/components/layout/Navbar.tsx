@@ -72,6 +72,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={onToggleMobileMenu}
             className="md:hidden p-2 bg-[#0F172A] hover:bg-[#0F172A] text-[#FFFFFF]/75 hover:text-white transition-colors cursor-pointer shrink-0"
             title="Open navigation menu"
+            aria-label="Open navigation menu"
           >
             <Menu className="w-5 h-5" />
           </button>

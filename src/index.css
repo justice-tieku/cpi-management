@@ -122,6 +122,18 @@ input[type="radio"] {
   accent-color: #2563EB;
 }
 
+@media (max-width: 640px) {
+  button {
+    min-height: 2.75rem;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    min-height: 2.75rem;
+  }
+}
+
 img {
   border-radius: 0.5rem;
 }

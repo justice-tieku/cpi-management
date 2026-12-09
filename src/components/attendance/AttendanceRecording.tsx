@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react';
 import {
   CalendarCheck,
   Download,
-  Search,
   Check,
   Save,
   Users,
@@ -555,13 +554,12 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
             <div className="min-w-0 sm:col-span-2 lg:col-span-1">
               <label className="text-[10px] font-semibold text-[#FFFFFF]/75 block mb-1">Search Member</label>
               <div className="relative">
-                <Search className="w-3.5 h-3.5 text-[#FFFFFF]/65 absolute left-3 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   placeholder="Search by name or phone..."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full rounded-lg pl-8 pr-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                  className="w-full rounded-lg px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
                 />
               </div>
             </div>

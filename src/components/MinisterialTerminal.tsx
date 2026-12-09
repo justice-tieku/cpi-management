@@ -1,12 +1,9 @@
 import React, { useState } from 'react';
 import {
   Lock,
-  Mail,
   Eye,
   EyeOff,
   ArrowRight,
-  Church,
-  Users,
   X,
   CheckCircle2,
   AlertCircle
@@ -160,8 +157,11 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
     setForgotStatus(null);
 
     try {
+      const configuredAppUrl = import.meta.env.VITE_APP_URL?.trim();
+      const localHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+      const redirectTo = configuredAppUrl || (localHost ? 'https://onlinecpi.live' : window.location.origin);
       const { error } = await supabase.auth.resetPasswordForEmail(forgotEmail.trim(), {
-        redirectTo: window.location.origin
+        redirectTo
       });
 
       if (error) throw error;
@@ -224,7 +224,6 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                       : 'border-transparent bg-transparent text-[#FFFFFF]/75 hover:border-white/10 hover:text-white'
                   }`}
                 >
-                  <Church className="w-3.5 h-3.5" />
                   <span>Pastor</span>
                 </button>
                 <button
@@ -236,7 +235,6 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                       : 'border-transparent bg-transparent text-[#FFFFFF]/75 hover:border-white/10 hover:text-white'
                   }`}
                 >
-                  <Users className="w-3.5 h-3.5" />
                   <span>Shepherd</span>
                 </button>
               </div>
@@ -249,13 +247,12 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                     Email
                   </label>
                   <div className="relative flex items-center">
-                    <Mail className="w-4 h-4 text-[#FFFFFF]/75 absolute left-4 pointer-events-none" />
                     <input
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Enter your email"
-                      className="w-full bg-[#0F172A] text-white text-sm font-medium pl-11 pr-4 py-3.5 outline-none placeholder:text-[#FFFFFF]/65 focus:ring-2 focus:ring-[#2563EB] transition-all"
+                      className="w-full bg-[#0F172A] text-white text-sm font-medium px-4 py-3.5 outline-none placeholder:text-[#FFFFFF]/65 focus:ring-2 focus:ring-[#2563EB] transition-all"
                     />
                   </div>
                 </div>
@@ -279,13 +276,12 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                     </button>
                   </div>
                   <div className="relative flex items-center">
-                    <Lock className="w-4 h-4 text-[#FFFFFF]/75 absolute left-4 pointer-events-none" />
                     <input
                       type={showPassword ? 'text' : 'password'}
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Enter your password"
-                      className="w-full bg-[#0F172A] text-white text-sm font-medium pl-11 pr-12 py-3.5 outline-none placeholder:text-[#FFFFFF]/65 focus:ring-2 focus:ring-[#2563EB] transition-all"
+                      className="w-full bg-[#0F172A] text-white text-sm font-medium pl-4 pr-12 py-3.5 outline-none placeholder:text-[#FFFFFF]/65 focus:ring-2 focus:ring-[#2563EB] transition-all"
                     />
                     <button
                       type="button"

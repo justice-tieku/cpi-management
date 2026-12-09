@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, UserPlus, Phone, Mail, Calendar, MapPin, User, CheckCircle2, UserCheck, Sparkles } from 'lucide-react';
+import { X, UserPlus, CheckCircle2, UserCheck, Sparkles } from 'lucide-react';
 import { useCMS } from '../../context/CMSContext';
 import { validateName, validatePhone, validateEmail, validateDob, formatPhone } from '../../utils/validation';
 
@@ -250,14 +250,13 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
               Full Name <span className="text-[#2563EB]">*</span>
             </label>
             <div className="relative">
-              <User className="w-3.5 h-3.5 text-[#FFFFFF]/65 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 required
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="e.g. Samuel Tieku"
-                className="w-full pl-9 pr-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                className="w-full px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
               />
             </div>
           </div>
@@ -268,14 +267,13 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
               Contact / Telephone <span className="text-[#2563EB]">*</span>
             </label>
             <div className="relative">
-              <Phone className="w-3.5 h-3.5 text-[#FFFFFF]/65 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="tel"
                 required
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="e.g. +233 24 000 0000"
-                className="w-full pl-9 pr-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                className="w-full px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
               />
             </div>
           </div>
@@ -296,12 +294,11 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
               {isGuest ? 'Visit Date' : 'Date of Birth'}
             </label>
             <div className="relative">
-              <Calendar className="w-3.5 h-3.5 text-[#FFFFFF]/65 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="date"
                 value={dob}
                 onChange={(e) => setDob(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                className="w-full px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
               />
             </div>
           </div>
@@ -312,13 +309,12 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
               {isGuest ? 'Invited By / Residential Area' : 'Location / Residential Area'}
             </label>
             <div className="relative">
-              <MapPin className="w-3.5 h-3.5 text-[#FFFFFF]/65 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder={isGuest ? 'e.g. Invited by Bro. Samuel / East Gate' : 'e.g. Metro Campus / East Gate'}
-                className="w-full pl-9 pr-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                className="w-full px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
               />
             </div>
           </div>
@@ -329,13 +325,12 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
               Email Address <span className="text-[#FFFFFF]/65 font-normal">(optional)</span>
             </label>
             <div className="relative">
-              <Mail className="w-3.5 h-3.5 text-[#FFFFFF]/65 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="e.g. member@email.com"
-                className="w-full pl-9 pr-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                className="w-full px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
               />
             </div>
           </div>

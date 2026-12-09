@@ -9,7 +9,6 @@ import {
   Clock,
   ArrowRight,
   Filter,
-  Search,
   Shield,
   MessageSquare,
   Pencil,
@@ -253,13 +252,12 @@ export const FirstTimersTracking: React.FC = () => {
       {/* Search and Filters */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 bg-[#0F172A]">
         <div className="relative w-full sm:w-80">
-          <Search className="w-4 h-4 text-[#FFFFFF]/65 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Search by name, email, or telephone..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 bg-[#0F172A] text-xs text-[#FFFFFF]/85 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+            className="w-full px-3 py-1.5 bg-[#0F172A] text-xs text-[#FFFFFF]/85 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
           />
         </div>
 

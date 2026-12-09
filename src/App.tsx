@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { CMSProvider, useCMS } from './context/CMSContext';
 import { MinisterialTerminal } from './components/MinisterialTerminal';
+import { PasswordRecovery } from './components/PasswordRecovery';
 import { Sidebar, ActiveScreen } from './components/layout/Sidebar';
 import { Navbar } from './components/layout/Navbar';
 import { ExecutiveDashboard } from './components/dashboard/ExecutiveDashboard';
@@ -53,12 +54,26 @@ const CMSApp: React.FC = () => {
     const session = getStoredSession();
     return !!session;
   });
+  const [isPasswordRecovery, setIsPasswordRecovery] = useState(() =>
+    typeof window !== 'undefined' && (window.location.hash.includes('type=recovery') || new URLSearchParams(window.location.search).get('type') === 'recovery')
+  );
   const [activeScreen, setActiveScreen] = useState<ActiveScreen>('dashboard');
   const [isAddPersonOpen, setIsAddPersonOpen] = useState(false);
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const [showTourPrompt, setShowTourPrompt] = useState(false);
   const [tourStepIndex, setTourStepIndex] = useState<number | null>(null);
   const lastTouchRef = useRef<number>(Date.now());
+
+  useEffect(() => {
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        setIsPasswordRecovery(true);
+        setIsAuthenticated(false);
+        window.history.replaceState(null, document.title, window.location.pathname);
+      }
+    });
+    return () => subscription.unsubscribe();
+  }, []);
 
   // Restore session on initial load if present and valid
   useEffect(() => {
@@ -125,6 +140,18 @@ const CMSApp: React.FC = () => {
       clearInterval(interval);
     };
   }, [isAuthenticated]);
+
+  if (isPasswordRecovery) {
+    return (
+      <PasswordRecovery
+        onComplete={() => {
+          clearStoredSession();
+          setIsPasswordRecovery(false);
+          setIsAuthenticated(false);
+        }}
+      />
+    );
+  }
 
   if (!isAuthenticated) {
     return (

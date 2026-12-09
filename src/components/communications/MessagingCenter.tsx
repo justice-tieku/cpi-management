@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Send, MessageSquare, Search, Check, CheckCheck, Clock, Menu, ArrowLeft, Pencil, Trash2, Save, X } from 'lucide-react';
+import { Send, MessageSquare, Check, CheckCheck, Clock, Menu, ArrowLeft, Pencil, Trash2, Save, X } from 'lucide-react';
 import { useCMS } from '../../context/CMSContext';
 
 export const MessagingCenter: React.FC = () => {
@@ -160,13 +160,12 @@ export const MessagingCenter: React.FC = () => {
         {isPastor && (
           <div className="p-3">
             <div className="relative">
-              <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#FFFFFF]/65" />
               <input
                 type="text"
                 placeholder="Search shepherds..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-8 pr-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 placeholder-slate-500 outline-none focus:ring-2 focus:ring-[#2563EB]"
+                className="w-full px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 placeholder-slate-500 outline-none focus:ring-2 focus:ring-[#2563EB]"
               />
             </div>
           </div>

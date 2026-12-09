@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   ShieldCheck,
-  Search,
   Download
 } from 'lucide-react';
 import { useCMS } from '../../context/CMSContext';
@@ -65,13 +64,12 @@ export const AuditLogsView: React.FC = () => {
 
       {/* Search */}
       <div className="relative w-full md:w-96">
-        <Search className="w-4 h-4 text-[#FFFFFF]/65 absolute left-3.5 top-1/2 -translate-y-1/2" />
         <input
           type="text"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           placeholder="Search by actor, action type, or record ID..."
-          className="w-full pl-10 pr-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 placeholder-slate-500 focus:outline-none"
+          className="w-full px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 placeholder-slate-500 focus:outline-none"
         />
       </div>
 

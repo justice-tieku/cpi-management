@@ -170,12 +170,27 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
       if (error) throw error;
 
       setForgotStatus({
-        message: 'Password reset link sent! Please check your email inbox.',
+        message: 'If an account exists for this email, a reset link will arrive shortly. Check your inbox and spam folder.',
         isError: false
       });
     } catch (err: any) {
+      const message = String(err?.message || '').toLowerCase();
+      const code = String(err?.code || '').toLowerCase();
+      const status = Number(err?.status || 0);
+      console.warn('Password reset request failed:', { code: err?.code, status: err?.status });
+
+      let userMessage = 'We could not send the reset email. Check your connection and try again.';
+      if (status === 429 || code.includes('rate_limit') || message.includes('rate limit') || message.includes('too many')) {
+        userMessage = 'Too many reset requests were made recently. Wait a few minutes, then try again.';
+      } else if (message.includes('not authorized')) {
+        userMessage = 'Email delivery is not enabled for this address yet. Please contact your administrator.';
+      } else if (message.includes('redirect') || message.includes('allow list') || message.includes('allowlist')) {
+        userMessage = 'The reset link address is not approved in authentication settings. Please contact your administrator.';
+      } else if (message.includes('smtp') || message.includes('email provider') || message.includes('sending')) {
+        userMessage = 'The email service could not send the reset link. Please try again later or contact your administrator.';
+      }
       setForgotStatus({
-        message: 'Request unsuccessful. Please try again.',
+        message: userMessage,
         isError: true
       });
     } finally {
@@ -376,7 +391,10 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                 <input
                   type="email"
                   value={forgotEmail}
-                  onChange={(e) => setForgotEmail(e.target.value)}
+                  onChange={(e) => {
+                    setForgotEmail(e.target.value);
+                    setForgotStatus(null);
+                  }}
                   placeholder="pastor@gmail.com"
                   className="w-full bg-[#0F172A] text-white text-xs p-3 outline-none focus:ring-1 focus:ring-[#2563EB]"
                 />
@@ -412,7 +430,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                   disabled={isSendingReset}
                   className="flex-1 py-2.5 px-4 text-xs font-bold bg-[#2563EB] text-[#FFFFFF] hover:bg-[#2563EB] cursor-pointer disabled:opacity-50"
                 >
-                  {isSendingReset ? 'Sending...' : 'Send Reset Link'}
+                  {isSendingReset ? 'Sending...' : forgotStatus && !forgotStatus.isError ? 'Resend Reset Link' : 'Send Reset Link'}
                 </button>
               </div>
             </form>

@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Shield, UserPlus, FileSpreadsheet, Download, Users, CalendarCheck, Eye } from 'lucide-react';
+import { Shield, UserPlus, FileSpreadsheet, Download, Users, CalendarCheck, Eye, Phone, MessageSquare } from 'lucide-react';
 import { Member } from '../../types/cms';
 import { useCMS } from '../../context/CMSContext';
 import { AddPersonModal } from '../common/AddPersonModal';
 import { MemberDetailModal } from './MemberDetailModal';
 import { DirectOutreachModal } from '../common/DirectOutreachModal';
-import { formatGhanaianPhone } from '../../utils/phone';
+import { formatGhanaianPhone, getCleanDialPhone } from '../../utils/phone';
 import { getGenderSummary } from '../../utils/gender';
 import { exportReportExcel, exportReportPdf, ReportExport } from '../../utils/reportExport';
 import { AttendanceRecording } from '../attendance/AttendanceRecording';
@@ -202,120 +202,171 @@ export const MemberDirectory: React.FC<{
       </div>
 
       {/* Members Table */}
-      <div className="space-y-3 md:space-y-0">
-        <div className="space-y-3 md:hidden">
-          {filteredMembers.length === 0 ? (
-            <div className="rounded-xl border border-white/10 bg-[#111D35] p-8 text-center text-sm text-[#FFFFFF]/75">No members match your search.</div>
-          ) : pagedMembers.map((member) => (
-            <article key={member.id} className="rounded-xl border border-white/10 bg-[#111D35] p-4 shadow-sm">
-              <div className="flex min-w-0 items-start justify-between gap-3">
-                <h3 className="min-w-0 break-words text-sm font-bold text-white">
-                  {member.lastName === '-' ? member.firstName : `${member.firstName} ${member.lastName}`}
-                </h3>
-                <span className="shrink-0 rounded-full border border-white/10 bg-[#0F172A] px-2.5 py-1 text-[10px] font-semibold text-[#2563EB]">{member.status}</span>
-              </div>
-              <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-xs">
-                <div className="min-w-0"><dt className="text-[10px] uppercase tracking-wide text-[#FFFFFF]/60">Location</dt><dd className="break-words text-[#FFFFFF]/85">{member.city || 'Central District'}</dd></div>
-                <div className="min-w-0"><dt className="text-[10px] uppercase tracking-wide text-[#FFFFFF]/60">Shepherd</dt><dd className="break-words text-[#FFFFFF]/85">{member.currentShepherdName || 'Unassigned'}</dd></div>
-                <div className="min-w-0"><dt className="text-[10px] uppercase tracking-wide text-[#FFFFFF]/60">Gender</dt><dd className="text-[#FFFFFF]/85">{member.gender || 'Not specified'}</dd></div>
-                <div className="min-w-0"><dt className="text-[10px] uppercase tracking-wide text-[#FFFFFF]/60">Group</dt><dd className="break-words text-[#FFFFFF]/85">{member.cellGroup || 'Unassigned'}</dd></div>
-              </dl>
-              <button type="button" onClick={() => setSelectedMember(member)} className="mt-4 min-h-11 w-full rounded-lg border border-white/10 bg-[#0F172A] px-3 py-2 text-xs font-semibold text-white hover:border-[#2563EB]/50">View profile</button>
-            </article>
-          ))}
-        </div>
-        <div className="hidden overflow-hidden rounded-xl border border-white/10 bg-[#0F172A] md:block">
+      {/* Members Table */}
+      <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0F172A] shadow-md">
         <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs">
+          <table className="w-full text-left border-collapse text-xs min-w-[760px]">
             <thead>
               <tr className="border-b border-white/10 bg-[#0F172A] text-[11px] uppercase tracking-wider text-[#FFFFFF]/75 font-extrabold">
-                <th className="py-3 px-4">Name</th>
-                <th className="py-3 px-4">Location</th>
-                <th className="py-3 px-4">Shepherd</th>
-                <th className="py-3 px-4">Gender</th>
-                <th className="py-3 px-4">Status</th>
-                <th className="py-3 px-4 text-right">Actions</th>
+                <th className="py-3.5 px-4">Name</th>
+                <th className="py-3.5 px-4">Contact</th>
+                <th className="py-3.5 px-4">Location</th>
+                <th className="py-3.5 px-4">Shepherd</th>
+                <th className="py-3.5 px-4">Gender</th>
+                <th className="py-3.5 px-4">Status</th>
+                <th className="py-3.5 px-4 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/5">
               {filteredMembers.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-12 text-center text-[#FFFFFF]/75 text-sm">
-                    No data recorded yet
+                  <td colSpan={7} className="py-12 text-center text-[#FFFFFF]/75 text-sm">
+                    No members match your search.
                   </td>
                 </tr>
               ) : (
-                pagedMembers.map((member) => (
-                <tr key={member.id} className="text-white hover:bg-[#0F172A]/70 transition-colors">
-                  <td className="py-3 px-4">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedMember(member)}
-                      className="font-bold text-white hover:text-[#2563EB] transition-colors cursor-pointer text-left uppercase"
-                    >
-                      {member.lastName === '-' ? member.firstName : `${member.firstName} ${member.lastName}`}
-                    </button>
-                  </td>
+                pagedMembers.map((member) => {
+                  const fullName = member.lastName === '-' ? member.firstName : `${member.firstName} ${member.lastName}`;
+                  const cleanPhone = getCleanDialPhone(member.phone);
+                  const formattedPhone = formatGhanaianPhone(member.phone);
+                  return (
+                    <tr key={member.id} className="text-white hover:bg-[#111D35]/80 transition-colors">
+                      {/* Name in BLOCK LETTERS with eye button right beside the name */}
+                      <td className="py-3.5 px-4">
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => setSelectedMember(member)}
+                            className="font-bold text-white hover:text-[#2563EB] transition-colors cursor-pointer text-left uppercase tracking-wide"
+                            title={`View full information for ${fullName.toUpperCase()}`}
+                          >
+                            {fullName}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setSelectedMember(member)}
+                            title={`View full information for ${fullName.toUpperCase()}`}
+                            aria-label={`View full information for ${fullName.toUpperCase()}`}
+                            className="p-1 rounded-md text-[#2563EB] hover:text-white hover:bg-[#2563EB] transition-colors cursor-pointer inline-flex items-center justify-center"
+                          >
+                            <Eye className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </td>
 
-                  <td className="py-3 px-4">
-                    <span className="font-semibold text-[#FFFFFF]/85 uppercase">{member.city || 'Central District'}</span>
-                  </td>
+                      {/* Contact */}
+                      <td className="py-3.5 px-4">
+                        <div className="flex items-center gap-2 font-mono text-xs">
+                          {formattedPhone ? (
+                            <span className="font-semibold text-white whitespace-nowrap">
+                              {formattedPhone}
+                            </span>
+                          ) : (
+                            <span className="text-[#FFFFFF]/50 font-sans">No phone</span>
+                          )}
+                        </div>
+                      </td>
 
-                  <td className="py-3 px-4">
-                    {member.currentShepherdName ? (
-                      <p className="text-[11px] text-[#2563EB] flex items-center gap-1 font-semibold uppercase">
-                        <Shield className="w-3 h-3" />
-                        <span>{member.currentShepherdName}</span>
-                      </p>
-                    ) : (
-                      <span className="text-[#FFFFFF]/75">Unassigned</span>
-                    )}
-                  </td>
-
-                  <td className="py-3 px-4 text-[#FFFFFF]/75">
-                    {member.gender || 'Not specified'}
-                  </td>
-
-                  <td className="py-3 px-4 space-y-1">
-                    <div>
-                      <span className="px-2 py-0.5 text-[10px] font-bold bg-[#0F172A] text-[#2563EB]">
-                        {member.status}
-                      </span>
-                    </div>
-                    {redMap.has(member.id) && (
-                      <div>
-                        <span className="px-2 py-0.5 text-[9px] font-extrabold bg-[#0F172A] text-[#FFFFFF]">
-                          Red List ({redMap.get(member.id)?.consecutiveMissedSundays} Missed)
+                      {/* Location */}
+                      <td className="py-3.5 px-4">
+                        <span className="font-semibold text-[#FFFFFF]/85 uppercase">
+                          {member.city || 'Central District'}
                         </span>
-                      </div>
-                    )}
-                    {critMap.has(member.id) && (
-                      <div>
-                        <span className="px-2 py-0.5 text-[9px] font-extrabold bg-[#0F172A] text-[#FFFFFF]">
-                          Critical ({critMap.get(member.id)?.consecutiveMissedSundays}+ Missed)
-                        </span>
-                      </div>
-                    )}
-                  </td>
+                      </td>
 
-                  <td className="py-3 px-4 text-right">
-                    <div className="flex items-center justify-end gap-1.5">
-                      <button
-                        onClick={() => setSelectedMember(member)}
-                        title="View & Edit Member Profile"
-                        className="flex items-center gap-1 rounded-lg bg-[#0F172A] px-3 py-1.5 text-xs font-bold text-[#2563EB] hover:bg-[#2563EB] hover:text-[#FFFFFF] cursor-pointer transition-colors"
-                      >
-                        <Eye className="h-3.5 w-3.5" />
-                        <span>View profile</span>
-                      </button>
-                    </div>
-                  </td>
-                </tr>
-              )))}
+                      {/* Shepherd & Group */}
+                      <td className="py-3.5 px-4">
+                        <div>
+                          {member.currentShepherdName ? (
+                            <p className="text-[11px] text-[#2563EB] flex items-center gap-1 font-semibold uppercase">
+                              <Shield className="w-3 h-3 shrink-0" />
+                              <span className="truncate">{member.currentShepherdName}</span>
+                            </p>
+                          ) : (
+                            <span className="text-[#FFFFFF]/75">Unassigned</span>
+                          )}
+                          <span className="text-[10px] text-[#FFFFFF]/60 block mt-0.5">
+                            {member.cellGroup || 'Main Congregation'}
+                          </span>
+                        </div>
+                      </td>
+
+                      {/* Gender */}
+                      <td className="py-3.5 px-4 text-[#FFFFFF]/75">
+                        {member.gender || 'Not specified'}
+                      </td>
+
+                      {/* Status */}
+                      <td className="py-3.5 px-4 space-y-1">
+                        <div>
+                          <span className="px-2 py-0.5 text-[10px] font-bold rounded bg-[#0F172A] border border-white/10 text-[#2563EB]">
+                            {member.status}
+                          </span>
+                        </div>
+                        {redMap.has(member.id) && (
+                          <div>
+                            <span className="px-2 py-0.5 text-[9px] font-extrabold rounded bg-red-950/80 border border-red-500/40 text-red-300">
+                              Red List ({redMap.get(member.id)?.consecutiveMissedSundays} Missed)
+                            </span>
+                          </div>
+                        )}
+                        {critMap.has(member.id) && (
+                          <div>
+                            <span className="px-2 py-0.5 text-[9px] font-extrabold rounded bg-red-950 border border-red-500/60 text-red-200">
+                              Critical ({critMap.get(member.id)?.consecutiveMissedSundays}+ Missed)
+                            </span>
+                          </div>
+                        )}
+                      </td>
+
+                      {/* Actions */}
+                      <td className="py-3.5 px-4 text-right">
+                        <div className="flex items-center justify-end gap-1.5">
+                          {cleanPhone && (
+                            <>
+                              <a
+                                href={`tel:${cleanPhone}`}
+                                title={`Call ${fullName}`}
+                                className="p-1.5 rounded-lg border border-white/10 bg-[#0F172A] text-[#FFFFFF]/80 hover:text-white hover:border-[#2563EB] transition-colors cursor-pointer inline-flex items-center justify-center"
+                              >
+                                <Phone className="w-3.5 h-3.5" />
+                              </a>
+                              <button
+                                type="button"
+                                onClick={() => setOutreachMember({
+                                  isOpen: true,
+                                  name: fullName,
+                                  phone: formattedPhone,
+                                  category: redMap.has(member.id) ? 'red_list_1' : critMap.has(member.id) ? 'critical' : 'custom',
+                                  consecutiveMissed: redMap.get(member.id)?.consecutiveMissedSundays || critMap.get(member.id)?.consecutiveMissedSundays || 0,
+                                  cellGroup: member.cellGroup
+                                })}
+                                title={`Message ${fullName}`}
+                                className="p-1.5 rounded-lg border border-white/10 bg-[#0F172A] text-[#2563EB] hover:bg-[#2563EB] hover:text-white transition-colors cursor-pointer inline-flex items-center justify-center"
+                              >
+                                <MessageSquare className="w-3.5 h-3.5" />
+                              </button>
+                            </>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => setSelectedMember(member)}
+                            title={`View full information for ${fullName.toUpperCase()}`}
+                            className="flex items-center gap-1 rounded-lg border border-[#2563EB]/40 bg-[#0F172A] px-2.5 py-1.5 text-xs font-bold text-[#2563EB] hover:bg-[#2563EB] hover:text-[#FFFFFF] cursor-pointer transition-colors"
+                          >
+                            <Eye className="h-3.5 w-3.5" />
+                            <span className="hidden sm:inline">View profile</span>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
             </tbody>
           </table>
         </div>
-        </div>
+      </div>
         {filteredMembers.length > 0 && (
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#111D35] px-4 py-3 md:border-t-0 md:bg-transparent">
             <p className="text-[11px] text-[#FFFFFF]/75">

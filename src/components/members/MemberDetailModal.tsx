@@ -15,13 +15,16 @@ import {
   MessageSquare,
   Cake,
   AlertCircle,
-  Trash2
+  Trash2,
+  Send,
+  Users
 } from 'lucide-react';
 import { Member, SpiritualStage, MemberStatus } from '../../types/cms';
 import { useCMS } from '../../context/CMSContext';
 import { formatGhanaianPhone, getCleanDialPhone } from '../../utils/phone';
 import { normalizeDate } from '../../utils/date';
 import { validateName, validatePhone, validateEmail, validateDob, formatPhone } from '../../utils/validation';
+import { DirectOutreachModal } from '../common/DirectOutreachModal';
 
 interface MemberDetailModalProps {
   member: Member | null;
@@ -60,6 +63,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
   const [assignShepherdId, setAssignShepherdId] = useState('');
   const [assignReason, setAssignReason] = useState('');
   const [isAssigning, setIsAssigning] = useState(false);
+  const [isOutreachOpen, setIsOutreachOpen] = useState(false);
 
   // Editable form state
   const [form, setForm] = useState({
@@ -335,39 +339,47 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
           {activeTab === 'profile' && !isEditing && (
             <div className="space-y-5">
               {/* Quick Contact Bar */}
-              <div className="p-4 bg-[#0F172A] flex flex-wrap items-center justify-between gap-3">
+              <div className="p-4 bg-[#0F172A] rounded-xl border border-white/10 flex flex-wrap items-center justify-between gap-3 shadow-sm">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 bg-[#0F172A]/50 flex items-center justify-center text-[#FFFFFF]">
+                  <div className="w-10 h-10 rounded-lg bg-[#2563EB]/10 border border-[#2563EB]/30 flex items-center justify-center text-[#2563EB]">
                     <Phone className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-[10px] text-[#FFFFFF]/75 block font-mono">Telephone</span>
-                    <span className="font-bold text-white text-sm font-mono">{formatGhanaianPhone(member.phone)}</span>
+                    <span className="text-[10px] text-[#FFFFFF]/70 block font-bold uppercase tracking-wider">Telephone</span>
+                    <span className="font-bold text-white text-sm font-mono">{formatGhanaianPhone(member.phone) || 'No contact'}</span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2">
                   <a
                     href={`tel:${getCleanDialPhone(member.phone)}`}
-                    className="px-3 py-1.5 bg-[#0F172A]/40 hover:bg-[#0F172A]/60 text-[#FFFFFF] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg border border-white/10 bg-[#0F172A] hover:bg-[#2563EB] hover:text-white text-[#FFFFFF] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <Phone className="w-3.5 h-3.5" />
                     <span>Call</span>
                   </a>
                   <a
                     href={`sms:${getCleanDialPhone(member.phone)}`}
-                    className="px-3 py-1.5 bg-[#0F172A] hover:bg-[#2563EB] hover:text-[#FFFFFF] text-[#2563EB] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="px-3 py-1.5 rounded-lg border border-white/10 bg-[#0F172A] hover:bg-[#2563EB] hover:text-white text-[#FFFFFF] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />
                     <span>SMS</span>
                   </a>
+                  <button
+                    type="button"
+                    onClick={() => setIsOutreachOpen(true)}
+                    className="px-3 py-1.5 rounded-lg bg-[#2563EB] hover:bg-blue-600 text-white font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-md"
+                  >
+                    <Send className="w-3.5 h-3.5" />
+                    <span>Send Message</span>
+                  </button>
                 </div>
               </div>
 
               {/* Information Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-3.5 bg-[#0F172A] space-y-1">
-                  <span className="text-[10px] uppercase tracking-wider text-[#FFFFFF]/75 font-semibold flex items-center gap-1.5">
+                <div className="p-3.5 bg-[#0F172A] rounded-xl border border-white/5 space-y-1">
+                  <span className="text-[10px] uppercase tracking-wider text-[#FFFFFF]/70 font-bold flex items-center gap-1.5">
                     <Mail className="w-3 h-3 text-[#2563EB]" />
                     Email Address
                   </span>
@@ -376,16 +388,38 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                   </p>
                 </div>
 
-                <div className="p-3.5 bg-[#0F172A] space-y-1">
-                  <span className="text-[10px] uppercase tracking-wider text-[#FFFFFF]/75 font-semibold flex items-center gap-1.5">
+                <div className="p-3.5 bg-[#0F172A] rounded-xl border border-white/5 space-y-1">
+                  <span className="text-[10px] uppercase tracking-wider text-[#FFFFFF]/70 font-bold flex items-center gap-1.5">
                     <MapPin className="w-3 h-3 text-[#2563EB]" />
                     Residential Area / City
                   </span>
-                  <p className="font-semibold text-white">{member.city || 'Central District'}</p>
+                  <p className="font-semibold text-white uppercase">{member.city || 'Central District'}</p>
                 </div>
 
-                <div className="p-3.5 bg-[#0F172A] space-y-1">
-                  <span className="text-[10px] uppercase tracking-wider text-[#FFFFFF]/75 font-semibold flex items-center gap-1.5">
+                <div className="p-3.5 bg-[#0F172A] rounded-xl border border-white/5 space-y-1">
+                  <span className="text-[10px] uppercase tracking-wider text-[#FFFFFF]/70 font-bold flex items-center gap-1.5">
+                    <Users className="w-3 h-3 text-[#2563EB]" />
+                    Shepherd Group
+                  </span>
+                  <p className="font-semibold text-white uppercase">{member.cellGroup || 'Main Congregation'}</p>
+                  {member.currentShepherdName && (
+                    <p className="text-[10px] text-[#2563EB] font-bold flex items-center gap-1 uppercase">
+                      <Shield className="w-2.5 h-2.5" />
+                      {member.currentShepherdName}
+                    </p>
+                  )}
+                </div>
+
+                <div className="p-3.5 bg-[#0F172A] rounded-xl border border-white/5 space-y-1">
+                  <span className="text-[10px] uppercase tracking-wider text-[#FFFFFF]/70 font-bold flex items-center gap-1.5">
+                    <User className="w-3 h-3 text-[#2563EB]" />
+                    Gender
+                  </span>
+                  <p className="font-semibold text-white">{member.gender || 'Not specified'}</p>
+                </div>
+
+                <div className="p-3.5 bg-[#0F172A] rounded-xl border border-white/5 space-y-1">
+                  <span className="text-[10px] uppercase tracking-wider text-[#FFFFFF]/70 font-bold flex items-center gap-1.5">
                     <Cake className="w-3 h-3 text-[#FFFFFF]" />
                     Date of Birth &amp; Age
                   </span>
@@ -405,17 +439,17 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                   </p>
                 </div>
 
-                <div className="p-3.5 bg-[#0F172A] space-y-1">
-                  <span className="text-[10px] uppercase tracking-wider text-[#FFFFFF]/75 font-semibold flex items-center gap-1.5">
+                <div className="p-3.5 bg-[#0F172A] rounded-xl border border-white/5 space-y-1">
+                  <span className="text-[10px] uppercase tracking-wider text-[#FFFFFF]/70 font-bold flex items-center gap-1.5">
                     <Shield className="w-3 h-3 text-[#FFFFFF]" />
                     Spiritual Stage
                   </span>
-                  <p className="font-bold text-[#2563EB]">{member.spiritualStage}</p>
+                  <p className="font-bold text-[#2563EB] uppercase">{member.spiritualStage}</p>
                 </div>
               </div>
 
               {/* Enrolled metadata */}
-              <div className="p-3.5 bg-[#0F172A] flex items-center justify-between text-[#FFFFFF]/75">
+              <div className="p-3.5 bg-[#0F172A] rounded-xl border border-white/5 flex items-center justify-between text-[#FFFFFF]/70">
                 <span>Member ID: <strong className="text-white font-mono">{member.id}</strong></span>
                 <span>Enrolled on {member.registeredAt} by {member.registeredBy}</span>
               </div>

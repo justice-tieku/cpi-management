@@ -165,19 +165,19 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
   const isGuest = registrationType === 'guest';
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#0F172A]/75 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-[#0F172A] shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 bg-[#2D3A2E]/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="w-full max-w-md bg-[#2D3A2E] shadow-2xl overflow-hidden">
         {/* Modal Header */}
-        <div className="px-5 py-4 flex items-center justify-between border-b border-[#0F172A]/40">
+        <div className="px-5 py-4 flex items-center justify-between  border-[#2D3A2E]/40">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 bg-[#0F172A] flex items-center justify-center text-[#2563EB]">
+            <div className="w-8 h-8 bg-[#2D3A2E] flex items-center justify-center text-[#C27803]">
               {isGuest ? <Sparkles className="w-4 h-4" /> : <UserPlus className="w-4 h-4" />}
             </div>
             <div>
-              <h3 className="text-sm font-bold text-white tracking-wide">
+              <h3 className="text-sm font-bold text-[#F7F5F0] tracking-wide">
                 {isGuest ? 'Register New Guest' : 'Add New Person'}
               </h3>
-              <p className="text-[11px] text-[#FFFFFF]/75">
+              <p className="text-[11px] text-[#F7F5F0]/78">
                 {isGuest
                   ? 'First-timer registry & pastoral follow-up'
                   : 'Register into church & shepherd group records'}
@@ -186,7 +186,7 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
           </div>
           <button
             onClick={onClose}
-            className="w-7 h-7 hover:bg-[#0F172A] text-[#FFFFFF]/75 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+            className="w-7 h-7 hover:bg-[#2D3A2E] text-[#F7F5F0]/78 hover:text-[#F7F5F0] flex items-center justify-center transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -194,7 +194,7 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
 
         {/* Type Selector Toggle: Member vs First-Timer / Guest */}
         <div className="p-4 pb-0">
-          <div className="grid grid-cols-2 gap-2 bg-[#0F172A] p-1">
+          <div className="grid grid-cols-2 gap-2 bg-[#2D3A2E] p-1">
             <button
               type="button"
               onClick={() => {
@@ -203,8 +203,8 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
               }}
               className={`py-2 px-3 text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
                 !isGuest
-                  ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm'
-                  : 'bg-transparent text-[#FFFFFF]/75 hover:text-white'
+                  ? 'bg-[#C27803] text-[#F7F5F0] shadow-sm'
+                  : 'bg-transparent text-[#F7F5F0]/78 hover:text-[#F7F5F0]'
               }`}
             >
               <UserCheck className="w-3.5 h-3.5" />
@@ -218,8 +218,8 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
               }}
               className={`py-2 px-3 text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
                 isGuest
-                  ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm'
-                  : 'bg-transparent text-[#FFFFFF]/75 hover:text-white'
+                  ? 'bg-[#C27803] text-[#F7F5F0] shadow-sm'
+                  : 'bg-transparent text-[#F7F5F0]/78 hover:text-[#F7F5F0]'
               }`}
             >
               <Sparkles className="w-3.5 h-3.5" />
@@ -231,13 +231,13 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
         {/* Feedback Alert */}
         {feedback && (
           <div
-            className={`mx-4 mt-3 rounded-lg border px-4 py-2.5 text-xs font-semibold flex items-center gap-2 ${
+            className={`mx-4 mt-3 rounded-lg  px-4 py-2.5 text-xs font-semibold flex items-center gap-2 ${
               feedback.type === 'success'
-                ? 'border-emerald-500/60 bg-emerald-950/75 text-emerald-300'
-                : 'border-red-500/60 bg-red-950/75 text-red-300'
+                ? 'border-[#F7F5F0]/20 bg-[#364537] text-[#C27803]'
+                : 'border-[#F7F5F0]/20 bg-[#364537] text-[#F7F5F0]'
             }`}
           >
-            {feedback.type === 'success' && <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />}
+            {feedback.type === 'success' && <CheckCircle2 className="w-4 h-4 text-[#C27803] shrink-0" />}
             <span>{feedback.message}</span>
           </div>
         )}
@@ -246,8 +246,8 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
         <form onSubmit={handleSubmit} className="p-4 pt-3 space-y-3 text-xs">
           {/* 1. Full Name */}
           <div>
-            <label className="text-[11px] font-semibold text-[#FFFFFF]/85 block mb-1">
-              Full Name <span className="text-[#2563EB]">*</span>
+            <label className="text-[11px] font-semibold text-[#F7F5F0]/78 block mb-1">
+              Full Name <span className="text-[#C27803]">*</span>
             </label>
             <div className="relative">
               <input
@@ -256,15 +256,15 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="e.g. Samuel Tieku"
-                className="w-full px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                className="w-full px-3 py-2 bg-[#2D3A2E] text-xs text-[#F7F5F0]/78 placeholder-[#F7F5F0]/78 focus:outline-none focus:ring-2 focus:ring-[#C27803]"
               />
             </div>
           </div>
 
           {/* 2. Contact Phone */}
           <div>
-            <label className="text-[11px] font-semibold text-[#FFFFFF]/85 block mb-1">
-              Contact / Telephone <span className="text-[#2563EB]">*</span>
+            <label className="text-[11px] font-semibold text-[#F7F5F0]/78 block mb-1">
+              Contact / Telephone <span className="text-[#C27803]">*</span>
             </label>
             <div className="relative">
               <input
@@ -273,7 +273,7 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="e.g. +233 24 000 0000"
-                className="w-full px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                className="w-full px-3 py-2 bg-[#2D3A2E] text-xs text-[#F7F5F0]/78 placeholder-[#F7F5F0]/78 focus:outline-none focus:ring-2 focus:ring-[#C27803]"
               />
             </div>
           </div>
@@ -281,8 +281,8 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
           {/* 3. Date of Birth / Visit Date */}
           {!isGuest && (
             <div>
-              <label className="text-[11px] font-semibold text-[#FFFFFF]/85 block mb-1">Gender (optional)</label>
-              <select value={gender} onChange={(e) => setGender(e.target.value as '' | 'Male' | 'Female')} className="w-full px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 focus:outline-none focus:ring-2 focus:ring-[#2563EB]">
+              <label className="text-[11px] font-semibold text-[#F7F5F0]/78 block mb-1">Gender (optional)</label>
+              <select value={gender} onChange={(e) => setGender(e.target.value as '' | 'Male' | 'Female')} className="w-full px-3 py-2 bg-[#2D3A2E] text-xs text-[#F7F5F0]/78 focus:outline-none focus:ring-2 focus:ring-[#C27803]">
                 <option value="">Not specified</option>
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
@@ -290,23 +290,23 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
             </div>
           )}
           <div>
-            <label className="text-[11px] font-semibold text-[#FFFFFF]/85 block mb-1">
+            <label className="text-[11px] font-semibold text-[#F7F5F0]/78 block mb-1">
               {isGuest ? 'Visit Date' : 'Date of Birth'}
             </label>
             <div className="relative">
-              <Calendar className="w-3.5 h-3.5 text-[#FFFFFF]/65 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Calendar className="w-3.5 h-3.5 text-[#F7F5F0]/78 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="date"
                 value={dob}
                 onChange={(e) => setDob(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                className="w-full pl-9 pr-3 py-2 bg-[#2D3A2E] text-xs text-[#F7F5F0]/78 focus:outline-none focus:ring-2 focus:ring-[#C27803]"
               />
             </div>
           </div>
 
           {/* 4. Location / Invited By */}
           <div>
-            <label className="text-[11px] font-semibold text-[#FFFFFF]/85 block mb-1">
+            <label className="text-[11px] font-semibold text-[#F7F5F0]/78 block mb-1">
               {isGuest ? 'Invited By / Residential Area' : 'Location / Residential Area'}
             </label>
             <div className="relative">
@@ -315,15 +315,15 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder={isGuest ? 'e.g. Invited by Bro. Samuel / East Gate' : 'e.g. Metro Campus / East Gate'}
-                className="w-full px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                className="w-full px-3 py-2 bg-[#2D3A2E] text-xs text-[#F7F5F0]/78 placeholder-[#F7F5F0]/78 focus:outline-none focus:ring-2 focus:ring-[#C27803]"
               />
             </div>
           </div>
 
           {/* 5. Email (Optional) */}
           <div>
-            <label className="text-[11px] font-semibold text-[#FFFFFF]/85 block mb-1">
-              Email Address <span className="text-[#FFFFFF]/65 font-normal">(optional)</span>
+            <label className="text-[11px] font-semibold text-[#F7F5F0]/78 block mb-1">
+              Email Address <span className="text-[#F7F5F0]/78 font-normal">(optional)</span>
             </label>
             <div className="relative">
               <input
@@ -331,7 +331,7 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="e.g. member@email.com"
-                className="w-full px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                className="w-full px-3 py-2 bg-[#2D3A2E] text-xs text-[#F7F5F0]/78 placeholder-[#F7F5F0]/78 focus:outline-none focus:ring-2 focus:ring-[#C27803]"
               />
             </div>
           </div>
@@ -339,13 +339,13 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
           {/* If Pastor is adding, allow assigning to a specific Shepherd */}
           {isPastor && (
             <div>
-              <label className="text-[11px] font-semibold text-[#FFFFFF]/85 block mb-1">
+              <label className="text-[11px] font-semibold text-[#F7F5F0]/78 block mb-1">
                 Assign to Shepherd Group
               </label>
               <select
                 value={selectedShepherdId}
                 onChange={(e) => setSelectedShepherdId(e.target.value)}
-                className="w-full px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 focus:outline-none focus:ring-2 focus:ring-[#2563EB] cursor-pointer"
+                className="w-full px-3 py-2 bg-[#2D3A2E] text-xs text-[#F7F5F0]/78 focus:outline-none focus:ring-2 focus:ring-[#C27803] cursor-pointer"
               >
                 <option value="">Select shepherd to assign</option>
                 {shepherds.map((s) => (
@@ -362,14 +362,14 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-2 bg-[#0F172A] hover:bg-[#0F172A] text-[#FFFFFF]/85 text-xs font-semibold transition-colors cursor-pointer"
+              className="px-3.5 py-2 bg-[#2D3A2E] hover:bg-[#2D3A2E] text-[#F7F5F0]/78 text-xs font-semibold transition-colors cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-4 py-2 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-semibold shadow-md transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+              className="px-4 py-2 bg-[#C27803] hover:bg-[#C27803] text-[#F7F5F0] text-xs font-semibold shadow-md transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
             >
               <UserPlus className="w-3.5 h-3.5" />
               <span>{isSubmitting ? 'Saving...' : isGuest ? 'Register Guest' : 'Add Person'}</span>

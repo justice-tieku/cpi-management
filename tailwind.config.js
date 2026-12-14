@@ -4,15 +4,18 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
-  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        brand: {
-          crimson: '#8B0000',
-          ruby: '#A91B2C',
-          gold: '#D4AF37',
-        }
+        olive: '#2D3A2E',
+        sand: '#F7F5F0',
+        ochre: '#C27803',
+        background: 'var(--background)',
+        foreground: 'var(--foreground)',
+        card: 'var(--card)',
+        surface: 'var(--surface)',
+        accent: 'var(--accent)',
+        border: 'var(--border)',
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],

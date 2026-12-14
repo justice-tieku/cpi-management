@@ -6,13 +6,13 @@ import { validateText } from '../../utils/validation';
 import { supabase, isSupabaseConfigured } from '../../../backend/client';
 
 const categoryColors: Record<string, { bg: string; text: string }> = {
-  Conference: { bg: 'bg-[#0F172A]', text: 'text-[#2563EB]' },
-  Revival: { bg: 'bg-[#0F172A]', text: 'text-[#FFFFFF]' },
-  'Cell Outreach': { bg: 'bg-[#0F172A]', text: 'text-[#2563EB]' },
-  Vigil: { bg: 'bg-[#0F172A]', text: 'text-[#2563EB]' },
-  Communion: { bg: 'bg-[#0F172A]', text: 'text-[#FFFFFF]' },
-  Youth: { bg: 'bg-[#0F172A]', text: 'text-[#2563EB]' },
-  'Special Service': { bg: 'bg-[#0F172A]', text: 'text-[#FFFFFF]' }
+  Conference: { bg: 'bg-[#2D3A2E]', text: 'text-[#C27803]' },
+  Revival: { bg: 'bg-[#2D3A2E]', text: 'text-[#F7F5F0]' },
+  'Cell Outreach': { bg: 'bg-[#2D3A2E]', text: 'text-[#C27803]' },
+  Vigil: { bg: 'bg-[#2D3A2E]', text: 'text-[#C27803]' },
+  Communion: { bg: 'bg-[#2D3A2E]', text: 'text-[#F7F5F0]' },
+  Youth: { bg: 'bg-[#2D3A2E]', text: 'text-[#C27803]' },
+  'Special Service': { bg: 'bg-[#2D3A2E]', text: 'text-[#F7F5F0]' }
 };
 
 const categories: ChurchEvent['category'][] = [
@@ -170,10 +170,10 @@ export const ChurchEventsBoard: React.FC = () => {
   return (
     <div className="p-6 max-w-5xl mx-auto space-y-4">
       {bannerNotice && (
-        <div className={`rounded-lg border p-4 text-xs font-semibold flex items-center gap-2 ${
-          bannerNotice.isError ? 'border-red-500/60 bg-red-950/75 text-red-300' : 'border-emerald-500/60 bg-emerald-950/75 text-emerald-300'
+        <div className={`rounded-lg  p-4 text-xs font-semibold flex items-center gap-2 ${
+          bannerNotice.isError ? 'border-[#F7F5F0]/20 bg-[#364537] text-[#F7F5F0]' : 'border-[#F7F5F0]/20 bg-[#364537] text-[#C27803]'
         }`}>
-          {bannerNotice.isError ? <AlertCircle className="w-4 h-4 shrink-0 text-red-400" /> : <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />}
+          {bannerNotice.isError ? <AlertCircle className="w-4 h-4 shrink-0 text-[#F7F5F0]" /> : <CheckCircle2 className="w-4 h-4 shrink-0 text-[#C27803]" />}
           <span>{bannerNotice.message}</span>
         </div>
       )}
@@ -182,13 +182,13 @@ export const ChurchEventsBoard: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <CalendarDays className="w-5 h-5 text-[#2563EB]" />
-            <h1 className="text-lg font-bold text-white">Church Events</h1>
-            <span className="px-2 py-0.5 bg-[#0F172A] text-[#2563EB] text-[10px] font-bold">
+            <CalendarDays className="w-5 h-5 text-[#C27803]" />
+            <h1 className="text-lg font-bold text-[#F7F5F0]">Church Events</h1>
+            <span className="px-2 py-0.5 bg-[#2D3A2E] text-[#C27803] text-[10px] font-bold">
               {sorted.filter((e) => isUpcoming(e.date)).length} upcoming
             </span>
           </div>
-          <p className="text-xs text-[#FFFFFF]/65 mt-0.5">
+          <p className="text-xs text-[#F7F5F0]/78 mt-0.5">
             {isPastor ? 'Church programs & flyers' : 'Upcoming church programs'}
           </p>
         </div>
@@ -197,7 +197,7 @@ export const ChurchEventsBoard: React.FC = () => {
           <select
             value={filterCategory}
             onChange={(e) => setFilterCategory(e.target.value as typeof filterCategory)}
-            className="appearance-none px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/85 outline-none focus:ring-2 focus:ring-[#2563EB] cursor-pointer"
+            className="appearance-none px-3 py-2 bg-[#2D3A2E] text-xs text-[#F7F5F0]/78 outline-none focus:ring-2 focus:ring-[#C27803] cursor-pointer"
           >
             <option value="All">All Categories</option>
             {categories.map((cat) => (
@@ -212,7 +212,7 @@ export const ChurchEventsBoard: React.FC = () => {
                 setForm({ title: '', date: '', time: '', location: '', description: '', flyerUrl: '', category: 'Conference' });
                 setShowModal(true);
               }}
-              className="flex items-center gap-2 px-4 py-2 bg-[#2563EB] hover:bg-[#2563EB] text-xs font-semibold text-[#FFFFFF] transition-colors cursor-pointer"
+              className="flex items-center gap-2 px-4 py-2 bg-[#C27803] hover:bg-[#C27803] text-xs font-semibold text-[#F7F5F0] transition-colors cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               Create Event
@@ -224,8 +224,8 @@ export const ChurchEventsBoard: React.FC = () => {
       {/* Events Grid */}
       {sorted.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 text-center">
-          <CalendarDays className="w-10 h-10 text-[#FFFFFF]/65 mb-3" />
-          <p className="text-[#FFFFFF]/65 text-sm font-medium">No data recorded yet</p>
+          <CalendarDays className="w-10 h-10 text-[#F7F5F0]/78 mb-3" />
+          <p className="text-[#F7F5F0]/78 text-sm font-medium">No data recorded yet</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -236,13 +236,13 @@ export const ChurchEventsBoard: React.FC = () => {
             return (
               <div
                 key={event.id}
-                className={`  bg-[#0F172A] overflow-hidden transition-all  ${
+                className={`  bg-[#2D3A2E] overflow-hidden transition-all  ${
                   upcoming ? '' : ' opacity-70'
                 }`}
               >
                 {/* Flyer Image */}
                 {event.flyerUrl ? (
-                  <div className="relative h-44 w-full overflow-hidden bg-[#0F172A]">
+                  <div className="relative h-44 w-full overflow-hidden bg-[#2D3A2E]">
                     <img
                       src={event.flyerUrl}
                       alt={event.title}
@@ -258,14 +258,14 @@ export const ChurchEventsBoard: React.FC = () => {
                       </span>
                     </div>
                     {!upcoming && (
-                      <div className="absolute top-3 right-3 px-2.5 py-1 bg-[#0F172A]/80 text-[#FFFFFF]/75 text-[10px] font-bold">
+                      <div className="absolute top-3 right-3 px-2.5 py-1 bg-[#2D3A2E]/80 text-[#F7F5F0]/78 text-[10px] font-bold">
                         Past Event
                       </div>
                     )}
                   </div>
                 ) : (
-                  <div className="relative h-28 w-full bg-[#0F172A] flex items-center justify-center">
-                    <Image className="w-8 h-8 text-[#FFFFFF]/65" />
+                  <div className="relative h-28 w-full bg-[#2D3A2E] flex items-center justify-center">
+                    <Image className="w-8 h-8 text-[#F7F5F0]/78" />
                     <div className="absolute top-3 left-3">
                       <span className={`px-2.5 py-1 text-[10px] font-bold ${catColor.bg} ${catColor.text}`}>
                         {event.category}
@@ -276,31 +276,31 @@ export const ChurchEventsBoard: React.FC = () => {
 
                 {/* Event Details */}
                 <div className="p-5">
-                  <h3 className="text-sm font-bold text-white leading-snug mb-3">{event.title}</h3>
+                  <h3 className="text-sm font-bold text-[#F7F5F0] leading-snug mb-3">{event.title}</h3>
 
                   <div className="space-y-2 mb-4">
                     <div className="flex items-center gap-2">
-                      <CalendarDays className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
-                      <span className="text-xs text-[#FFFFFF]/85">{formatDate(event.date)}</span>
+                      <CalendarDays className="w-3.5 h-3.5 text-[#C27803] shrink-0" />
+                      <span className="text-xs text-[#F7F5F0]/78">{formatDate(event.date)}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Clock className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
-                      <span className="text-xs text-[#FFFFFF]/85">{event.time}</span>
+                      <Clock className="w-3.5 h-3.5 text-[#C27803] shrink-0" />
+                      <span className="text-xs text-[#F7F5F0]/78">{event.time}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <MapPin className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
-                      <span className="text-xs text-[#FFFFFF]/85">{event.location}</span>
+                      <MapPin className="w-3.5 h-3.5 text-[#C27803] shrink-0" />
+                      <span className="text-xs text-[#F7F5F0]/78">{event.location}</span>
                     </div>
                   </div>
 
-                  <p className="text-xs text-[#FFFFFF]/75 leading-relaxed mb-4 line-clamp-3">{event.description}</p>
+                  <p className="text-xs text-[#F7F5F0]/78 leading-relaxed mb-4 line-clamp-3">{event.description}</p>
 
                   <div className="flex items-center justify-between pt-3">
                     <div className="flex items-center gap-2">
-                      <div className="w-5 h-5 bg-[#0F172A] flex items-center justify-center text-[8px] font-bold text-[#2563EB]">
+                      <div className="w-5 h-5 bg-[#2D3A2E] flex items-center justify-center text-[8px] font-bold text-[#C27803]">
                         {event.createdBy.split(' ').map((n) => n[0]).join('').slice(0, 2)}
                       </div>
-                      <span className="text-[10px] text-[#FFFFFF]/65">{event.createdBy}</span>
+                      <span className="text-[10px] text-[#F7F5F0]/78">{event.createdBy}</span>
                     </div>
                     <div className="flex items-center gap-1">
                       {isPastor && (
@@ -321,7 +321,7 @@ export const ChurchEventsBoard: React.FC = () => {
                               });
                               setShowModal(true);
                             }}
-                            className="p-1.5 text-[#FFFFFF]/75 hover:text-[#2563EB] hover:bg-[#0F172A]"
+                            className="p-1.5 text-[#F7F5F0]/78 hover:text-[#C27803] hover:bg-[#2D3A2E]"
                           >
                             <Edit3 className="w-3.5 h-3.5" />
                           </button>
@@ -330,13 +330,13 @@ export const ChurchEventsBoard: React.FC = () => {
                             title="Delete event"
                             disabled={deletingId === event.id}
                             onClick={() => handleDelete(event)}
-                            className="p-1.5 text-[#FFFFFF] hover:text-[#FFFFFF] hover:bg-[#0F172A]/40 disabled:opacity-50"
+                            className="p-1.5 text-[#F7F5F0] hover:text-[#F7F5F0] hover:bg-[#2D3A2E]/40 disabled:opacity-50"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
                         </>
                       )}
-                      <span className="text-[10px] text-[#FFFFFF]/65 ml-1">Posted {event.createdAt}</span>
+                      <span className="text-[10px] text-[#F7F5F0]/78 ml-1">Posted {event.createdAt}</span>
                     </div>
                   </div>
                 </div>
@@ -348,19 +348,19 @@ export const ChurchEventsBoard: React.FC = () => {
 
       {/* =========== Create Event Modal =========== */}
       {showModal && isPastor && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/70 backdrop-blur-sm">
-          <div className="w-full max-w-lg bg-[#0F172A] shadow-2xl max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2D3A2E]/70 backdrop-blur-sm">
+          <div className="w-full max-w-lg bg-[#2D3A2E] shadow-2xl max-h-[90vh] overflow-y-auto">
             {/* Modal Header */}
-            <div className="flex items-center justify-between p-5 sticky top-0 bg-[#0F172A] z-10">
+            <div className="flex items-center justify-between p-5 sticky top-0 bg-[#2D3A2E] z-10">
               <div>
-                <h2 className="text-sm font-bold text-white">{editingId ? 'Edit Event' : 'Create New Event'}</h2>
-                <p className="text-xs text-[#FFFFFF]/65 mt-0.5">{editingId ? 'Update event details' : 'Visible to all shepherds'}</p>
+                <h2 className="text-sm font-bold text-[#F7F5F0]">{editingId ? 'Edit Event' : 'Create New Event'}</h2>
+                <p className="text-xs text-[#F7F5F0]/78 mt-0.5">{editingId ? 'Update event details' : 'Visible to all shepherds'}</p>
               </div>
               <button
                 onClick={() => { setShowModal(false); setEditingId(null); setErrors({}); }}
-                className="p-1.5 hover:bg-[#0F172A]/40 transition-colors cursor-pointer"
+                className="p-1.5 hover:bg-[#2D3A2E]/40 transition-colors cursor-pointer"
               >
-                <X className="w-4 h-4 text-[#FFFFFF]/75" />
+                <X className="w-4 h-4 text-[#F7F5F0]/78" />
               </button>
             </div>
 
@@ -368,58 +368,58 @@ export const ChurchEventsBoard: React.FC = () => {
             <div className="p-5 space-y-4">
               {/* Event Title */}
               <div>
-                <label className="block text-xs font-semibold text-[#FFFFFF]/85 mb-1.5">Event Title *</label>
+                <label className="block text-xs font-semibold text-[#F7F5F0]/78 mb-1.5">Event Title *</label>
                 <input
                   type="text"
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
                   placeholder="e.g. Annual Kingdom Harvest Convention"
-                  className={`w-full px-3 py-2.5 bg-[#0F172A]   text-xs text-[#FFFFFF]/85 placeholder-slate-500 outline-none focus:ring-2 focus:ring-[#2563EB]/60 ${errors.title ? '' : ''}`}
+                  className={`w-full px-3 py-2.5 bg-[#2D3A2E]   text-xs text-[#F7F5F0]/78 placeholder-[#F7F5F0]/78 outline-none focus:ring-2 focus:ring-[#C27803]/60 ${errors.title ? '' : ''}`}
                 />
-                {errors.title && <p className="text-[#FFFFFF] text-[10px] mt-1">{errors.title}</p>}
+                {errors.title && <p className="text-[#F7F5F0] text-[10px] mt-1">{errors.title}</p>}
               </div>
 
               {/* Date + Time Row */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#FFFFFF]/85 mb-1.5">Event Date *</label>
+                  <label className="block text-xs font-semibold text-[#F7F5F0]/78 mb-1.5">Event Date *</label>
                   <input
                     type="date"
                     value={form.date}
                     onChange={(e) => setForm({ ...form, date: e.target.value })}
-                    className={`w-full px-3 py-2.5 bg-[#0F172A]   text-xs text-[#FFFFFF]/85 outline-none focus:ring-2 focus:ring-[#2563EB]/60 cursor-pointer ${errors.date ? '' : ''}`}
+                    className={`w-full px-3 py-2.5 bg-[#2D3A2E]   text-xs text-[#F7F5F0]/78 outline-none focus:ring-2 focus:ring-[#C27803]/60 cursor-pointer ${errors.date ? '' : ''}`}
                   />
-                  {errors.date && <p className="text-[#FFFFFF] text-[10px] mt-1">{errors.date}</p>}
+                  {errors.date && <p className="text-[#F7F5F0] text-[10px] mt-1">{errors.date}</p>}
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#FFFFFF]/85 mb-1.5">Time *</label>
+                  <label className="block text-xs font-semibold text-[#F7F5F0]/78 mb-1.5">Time *</label>
                   <input
                     type="text"
                     value={form.time}
                     onChange={(e) => setForm({ ...form, time: e.target.value })}
                     placeholder="e.g. 6:00 PM - 9:00 PM"
-                    className={`w-full px-3 py-2.5 bg-[#0F172A]   text-xs text-[#FFFFFF]/85 placeholder-slate-500 outline-none focus:ring-2 focus:ring-[#2563EB]/60 ${errors.time ? '' : ''}`}
+                    className={`w-full px-3 py-2.5 bg-[#2D3A2E]   text-xs text-[#F7F5F0]/78 placeholder-[#F7F5F0]/78 outline-none focus:ring-2 focus:ring-[#C27803]/60 ${errors.time ? '' : ''}`}
                   />
-                  {errors.time && <p className="text-[#FFFFFF] text-[10px] mt-1">{errors.time}</p>}
+                  {errors.time && <p className="text-[#F7F5F0] text-[10px] mt-1">{errors.time}</p>}
                 </div>
               </div>
 
               {/* Location */}
               <div>
-                <label className="block text-xs font-semibold text-[#FFFFFF]/85 mb-1.5">Location *</label>
+                <label className="block text-xs font-semibold text-[#F7F5F0]/78 mb-1.5">Location *</label>
                 <input
                   type="text"
                   value={form.location}
                   onChange={(e) => setForm({ ...form, location: e.target.value })}
                   placeholder="e.g. Central Cathedral — Main Sanctuary"
-                  className={`w-full px-3 py-2.5 bg-[#0F172A]   text-xs text-[#FFFFFF]/85 placeholder-slate-500 outline-none focus:ring-2 focus:ring-[#2563EB]/60 ${errors.location ? '' : ''}`}
+                  className={`w-full px-3 py-2.5 bg-[#2D3A2E]   text-xs text-[#F7F5F0]/78 placeholder-[#F7F5F0]/78 outline-none focus:ring-2 focus:ring-[#C27803]/60 ${errors.location ? '' : ''}`}
                 />
-                {errors.location && <p className="text-[#FFFFFF] text-[10px] mt-1">{errors.location}</p>}
+                {errors.location && <p className="text-[#F7F5F0] text-[10px] mt-1">{errors.location}</p>}
               </div>
 
               {/* Category */}
               <div>
-                <label className="block text-xs font-semibold text-[#FFFFFF]/85 mb-1.5">Category</label>
+                <label className="block text-xs font-semibold text-[#F7F5F0]/78 mb-1.5">Category</label>
                 <div className="flex flex-wrap gap-2">
                   {categories.map((cat) => {
                     const catColor = categoryColors[cat] || categoryColors.Conference;
@@ -430,8 +430,8 @@ export const ChurchEventsBoard: React.FC = () => {
                         onClick={() => setForm({ ...form, category: cat })}
                         className={`px-3 py-1.5 text-[10px] font-bold transition-colors cursor-pointer ${
                           selected
-                            ? `${catColor.bg} ${catColor.text} ring-1 ring-[#2563EB]/30`
-                            : 'bg-[#0F172A] text-[#FFFFFF]/65'
+                            ? `${catColor.bg} ${catColor.text} ring-1 ring-[#C27803]/30`
+                            : 'bg-[#2D3A2E] text-[#F7F5F0]/78'
                         }`}
                       >
                         {cat}
@@ -443,24 +443,24 @@ export const ChurchEventsBoard: React.FC = () => {
 
               {/* Description */}
               <div>
-                <label className="block text-xs font-semibold text-[#FFFFFF]/85 mb-1.5">Description *</label>
+                <label className="block text-xs font-semibold text-[#F7F5F0]/78 mb-1.5">Description *</label>
                 <textarea
                   rows={4}
                   value={form.description}
                   onChange={(e) => setForm({ ...form, description: e.target.value })}
                   placeholder="Describe the event details, what to expect, who should attend…"
-                  className={`w-full px-3 py-2.5 bg-[#0F172A]   text-xs text-[#FFFFFF]/85 placeholder-slate-500 outline-none focus:ring-2 focus:ring-[#2563EB]/60 resize-none leading-relaxed ${errors.description ? '' : ''}`}
+                  className={`w-full px-3 py-2.5 bg-[#2D3A2E]   text-xs text-[#F7F5F0]/78 placeholder-[#F7F5F0]/78 outline-none focus:ring-2 focus:ring-[#C27803]/60 resize-none leading-relaxed ${errors.description ? '' : ''}`}
                 />
-                {errors.description && <p className="text-[#FFFFFF] text-[10px] mt-1">{errors.description}</p>}
+                {errors.description && <p className="text-[#F7F5F0] text-[10px] mt-1">{errors.description}</p>}
               </div>
 
               {/* Flyer URL */}
               <div>
-                <label className="block text-xs font-semibold text-[#FFFFFF]/85 mb-1.5">
+                <label className="block text-xs font-semibold text-[#F7F5F0]/78 mb-1.5">
                   <span className="flex items-center gap-1.5">
                     <Image className="w-3 h-3" />
                     Event Flyer
-                    <span className="text-[#FFFFFF]/65 font-normal">(optional)</span>
+                    <span className="text-[#F7F5F0]/78 font-normal">(optional)</span>
                   </span>
                 </label>
                 <input
@@ -474,13 +474,13 @@ export const ChurchEventsBoard: React.FC = () => {
                   type="button"
                   onClick={() => flyerInputRef.current?.click()}
                   disabled={isUploadingFlyer}
-                  className="w-full min-h-11 px-3 py-3 border border-dashed border-[#2563EB] bg-[#0F172A] text-xs text-[#FFFFFF]/75 hover:border-[#2563EB] hover:text-white flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="w-full min-h-11 px-3 py-3  border-dashed border-[#C27803] bg-[#2D3A2E] text-xs text-[#F7F5F0]/78 hover:border-[#C27803] hover:text-[#F7F5F0] flex items-center justify-center gap-2 disabled:opacity-50"
                 >
-                  <Upload className="w-4 h-4 text-[#2563EB]" />
+                  <Upload className="w-4 h-4 text-[#C27803]" />
                   {isUploadingFlyer ? 'Uploading flyer…' : form.flyerUrl ? 'Replace Flyer Image' : 'Choose Flyer Image'}
                 </button>
-                <p className="text-[10px] text-[#FFFFFF]/65 mt-1">PNG, JPG or WebP · Maximum 5 MB</p>
-                {errors.flyerUrl && <p className="text-[#FFFFFF] text-[10px] mt-1">{errors.flyerUrl}</p>}
+                <p className="text-[10px] text-[#F7F5F0]/78 mt-1">PNG, JPG or WebP · Maximum 5 MB</p>
+                {errors.flyerUrl && <p className="text-[#F7F5F0] text-[10px] mt-1">{errors.flyerUrl}</p>}
 
                 {/* Flyer Preview */}
                 {form.flyerUrl.trim() && (
@@ -498,7 +498,7 @@ export const ChurchEventsBoard: React.FC = () => {
               </div>
 
               {formError && (
-                <div className="p-3 bg-[#0F172A] text-[#FFFFFF] text-xs flex items-center gap-2">
+                <div className="p-3 bg-[#2D3A2E] text-[#F7F5F0] text-xs flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{formError}</span>
                 </div>
@@ -506,17 +506,17 @@ export const ChurchEventsBoard: React.FC = () => {
             </div>
 
             {/* Modal Footer */}
-            <div className="flex items-center justify-end gap-3 p-5 sticky bottom-0 bg-[#0F172A]">
+            <div className="flex items-center justify-end gap-3 p-5 sticky bottom-0 bg-[#2D3A2E]">
               <button
                 onClick={() => { setShowModal(false); setEditingId(null); setFormError(null); }}
-                className="px-4 py-2 text-xs font-medium text-[#FFFFFF]/75 hover:text-[#FFFFFF]/85 hover:bg-[#0F172A]/40 transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-medium text-[#F7F5F0]/78 hover:text-[#F7F5F0]/78 hover:bg-[#2D3A2E]/40 transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 onClick={handleSubmit}
                 disabled={isSubmitting}
-                className="px-5 py-2 bg-[#2563EB] hover:bg-[#2563EB] text-xs font-semibold text-[#FFFFFF] transition-colors cursor-pointer disabled:opacity-50"
+                className="px-5 py-2 bg-[#C27803] hover:bg-[#C27803] text-xs font-semibold text-[#F7F5F0] transition-colors cursor-pointer disabled:opacity-50"
               >
                 {isSubmitting ? 'Saving...' : editingId ? 'Save Changes' : 'Create Event'}
               </button>

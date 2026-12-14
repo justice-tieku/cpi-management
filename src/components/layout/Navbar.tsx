@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { Bell, UserPlus, Check, X, Shield, User, Menu, Key, Lock, CheckCircle2, AlertCircle } from 'lucide-react';
 import { useCMS } from '../../context/CMSContext';
 import { supabase } from '../../../backend/client';
-import { ThemeToggle } from '../common/ThemeToggle';
 
 interface NavbarProps {
   title: string;
@@ -63,14 +62,14 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className="h-16 px-4 sm:px-6 bg-[#0F172A] flex items-center justify-between shrink-0 relative z-30">
+    <header className="h-16 px-4 sm:px-6 bg-[#2D3A2E] flex items-center justify-between shrink-0 relative z-30">
       {/* Mobile Hamburger & Title */}
       <div className="flex items-center gap-3 min-w-0">
         {onToggleMobileMenu && (
           <button
             type="button"
             onClick={onToggleMobileMenu}
-            className="md:hidden p-2 bg-[#0F172A] hover:bg-[#0F172A] text-[#FFFFFF]/75 hover:text-white transition-colors cursor-pointer shrink-0"
+            className="md:hidden p-2 bg-[#2D3A2E] hover:bg-[#2D3A2E] text-[#F7F5F0]/78 hover:text-[#F7F5F0] transition-colors cursor-pointer shrink-0"
             title="Open navigation menu"
             aria-label="Open navigation menu"
           >
@@ -78,22 +77,21 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
         )}
         <div className="min-w-0">
-          <h2 className="text-base font-bold text-white tracking-tight truncate">
+          <h2 className="text-base font-bold text-[#F7F5F0] tracking-tight truncate">
             {title}
           </h2>
           {subtitle && (
-            <p className="text-xs text-[#FFFFFF]/75 mt-0.5 truncate hidden sm:block">{subtitle}</p>
+            <p className="text-xs text-[#F7F5F0]/78 mt-0.5 truncate hidden sm:block">{subtitle}</p>
           )}
         </div>
       </div>
 
       <div className="flex items-center gap-2 sm:gap-3">
-        <ThemeToggle />
         {/* '+ Add Person' Button only visible on relevant pages */}
         {showAddPerson && (
           <button
             onClick={onOpenAddPerson}
-            className="flex items-center gap-2 px-3.5 py-1.5 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold shadow-md transition-colors cursor-pointer"
+            className="flex items-center gap-2 px-3.5 py-1.5 bg-[#C27803] hover:bg-[#C27803] text-[#F7F5F0] text-xs font-bold shadow-md transition-colors cursor-pointer"
           >
             <UserPlus className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Add New Person</span>
@@ -104,12 +102,12 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="relative">
           <button
             onClick={() => setShowNotifMenu(!showNotifMenu)}
-            className="relative w-8 h-8 bg-[#0F172A] hover:bg-[#0F172A] flex items-center justify-center text-[#FFFFFF]/75 hover:text-white transition-colors cursor-pointer"
+            className="relative w-8 h-8 bg-[#2D3A2E] hover:bg-[#2D3A2E] flex items-center justify-center text-[#F7F5F0]/78 hover:text-[#F7F5F0] transition-colors cursor-pointer"
             title="Notifications"
           >
             <Bell className="w-4 h-4" />
             {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#FFFFFF] text-[10px] font-bold text-white flex items-center justify-center animate-pulse">
+              <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#F7F5F0] text-[10px] font-bold text-[#F7F5F0] flex items-center justify-center animate-pulse">
                 {unreadCount}
               </span>
             )}
@@ -117,38 +115,38 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Notification Dropdown Menu */}
           {showNotifMenu && (
-            <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-10 sm:w-80 rounded-xl border border-white/15 bg-[#0F172A] shadow-2xl p-4 space-y-3 z-50">
+            <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-10 sm:w-80 rounded-xl  border-white/15 bg-[#2D3A2E] shadow-2xl p-4 space-y-3 z-50">
               <div className="flex items-center justify-between pb-2">
-                <span className="text-xs font-bold text-white uppercase tracking-wider">
+                <span className="text-xs font-bold text-[#F7F5F0] uppercase tracking-wider">
                   Notifications ({unreadCount} new)
                 </span>
                 <button
                   onClick={() => setShowNotifMenu(false)}
-                  className="text-[#FFFFFF]/75 hover:text-white cursor-pointer"
+                  className="text-[#F7F5F0]/78 hover:text-[#F7F5F0] cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               </div>
 
               {visibleNotifications.length === 0 ? (
-                <p className="text-[#FFFFFF]/75 text-xs py-4 text-center">
+                <p className="text-[#F7F5F0]/78 text-xs py-4 text-center">
                   No notifications yet.
                 </p>
               ) : (
-                <div className="max-h-64 overflow-y-auto space-y-2 divide-y divide-[#0F172A]">
+                <div className="max-h-64 overflow-y-auto space-y-2  divide-[#2D3A2E]">
                   {visibleNotifications.map((n) => (
                     <div
                       key={n.id}
                       onClick={() => markNotificationRead(n.id)}
                       className={`pt-2 text-xs cursor-pointer  p-2.5 transition-colors ${
-                        !n.read ? 'bg-[#0F172A] text-[#2563EB]' : 'hover:bg-[#0F172A] text-[#FFFFFF]/85'
+                        !n.read ? 'bg-[#2D3A2E] text-[#C27803]' : 'hover:bg-[#2D3A2E] text-[#F7F5F0]/78'
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-semibold text-white">{n.title}</span>
-                        <span className="text-[10px] text-[#FFFFFF]/75">{n.timestamp}</span>
+                        <span className="font-semibold text-[#F7F5F0]">{n.title}</span>
+                        <span className="text-[10px] text-[#F7F5F0]/78">{n.timestamp}</span>
                       </div>
-                      <p className="text-[#FFFFFF]/75 text-[11px] mt-1 leading-relaxed">
+                      <p className="text-[#F7F5F0]/78 text-[11px] mt-1 leading-relaxed">
                         {n.message}
                       </p>
                     </div>
@@ -168,20 +166,20 @@ export const Navbar: React.FC<NavbarProps> = ({
               setConfirmPassword('');
               setShowPasswordModal(true);
             }}
-            className="p-2 bg-[#0F172A] hover:bg-[#0F172A] text-[#2563EB] hover:text-white transition-colors cursor-pointer"
+            className="p-2 bg-[#2D3A2E] hover:bg-[#2D3A2E] text-[#C27803] hover:text-[#F7F5F0] transition-colors cursor-pointer"
             title="Change My Password"
           >
             <Key className="w-3.5 h-3.5" />
           </button>
 
-          <div className="w-8 h-8 bg-[#0F172A] text-[#2563EB] flex items-center justify-center font-bold text-xs">
+          <div className="w-8 h-8 bg-[#2D3A2E] text-[#C27803] flex items-center justify-center font-bold text-xs">
             {currentUser.name.split(' ').map((n) => n[0]).join('').slice(0, 2)}
           </div>
           <div className="hidden sm:block text-left">
-            <p className="text-xs font-bold text-white leading-none">
+            <p className="text-xs font-bold text-[#F7F5F0] leading-none">
               {currentUser.name}
             </p>
-            <p className="text-[10px] text-[#FFFFFF]/75 leading-none mt-1">
+            <p className="text-[10px] text-[#F7F5F0]/78 leading-none mt-1">
               {currentUser.role === 'pastor' ? 'Pastor' : currentUser.assignedCell || 'Shepherd'}
             </p>
           </div>
@@ -190,28 +188,28 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Change Password Modal */}
       {showPasswordModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/80 backdrop-blur-sm">
-          <div className="w-full max-w-sm bg-[#0F172A] shadow-2xl p-6 space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-[#0F172A]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2D3A2E]/80 backdrop-blur-sm">
+          <div className="w-full max-w-sm bg-[#2D3A2E] shadow-2xl p-6 space-y-4">
+            <div className="flex items-center justify-between pb-2  border-[#2D3A2E]">
               <div className="flex items-center gap-2">
-                <Lock className="w-4 h-4 text-[#2563EB]" />
-                <h3 className="text-sm font-bold text-white">Change Password</h3>
+                <Lock className="w-4 h-4 text-[#C27803]" />
+                <h3 className="text-sm font-bold text-[#F7F5F0]">Change Password</h3>
               </div>
               <button
                 onClick={() => setShowPasswordModal(false)}
-                className="text-[#FFFFFF]/75 hover:text-white"
+                className="text-[#F7F5F0]/78 hover:text-[#F7F5F0]"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <p className="text-xs text-[#FFFFFF]/75">
-              Update your private password for <strong className="text-white">{currentUser.name}</strong>.
+            <p className="text-xs text-[#F7F5F0]/78">
+              Update your private password for <strong className="text-[#F7F5F0]">{currentUser.name}</strong>.
             </p>
 
             <form onSubmit={handleUpdatePassword} className="space-y-3">
               <div>
-                <label className="text-[11px] font-semibold text-[#FFFFFF]/75 block mb-1">
+                <label className="text-[11px] font-semibold text-[#F7F5F0]/78 block mb-1">
                   New Password
                 </label>
                 <input
@@ -220,12 +218,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Min 6 characters"
-                  className="w-full px-3 py-2 bg-[#0F172A] text-xs text-white outline-none focus:ring-1 focus:ring-[#2563EB]"
+                  className="w-full px-3 py-2 bg-[#2D3A2E] text-xs text-[#F7F5F0] outline-none focus:ring-1 focus:ring-[#C27803]"
                 />
               </div>
 
               <div>
-                <label className="text-[11px] font-semibold text-[#FFFFFF]/75 block mb-1">
+                <label className="text-[11px] font-semibold text-[#F7F5F0]/78 block mb-1">
                   Confirm New Password
                 </label>
                 <input
@@ -234,39 +232,39 @@ export const Navbar: React.FC<NavbarProps> = ({
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Re-enter new password"
-                  className="w-full px-3 py-2 bg-[#0F172A] text-xs text-white outline-none focus:ring-1 focus:ring-[#2563EB]"
+                  className="w-full px-3 py-2 bg-[#2D3A2E] text-xs text-[#F7F5F0] outline-none focus:ring-1 focus:ring-[#C27803]"
                 />
               </div>
 
               {passwordStatus && (
                 <div
-                  className={`rounded-lg border p-2.5 text-xs font-semibold flex items-center gap-2 ${
+                  className={`rounded-lg  p-2.5 text-xs font-semibold flex items-center gap-2 ${
                     passwordStatus.isError
-                      ? 'border-red-500/60 bg-red-950/75 text-red-300'
-                      : 'border-emerald-500/60 bg-emerald-950/75 text-emerald-300'
+                      ? 'border-[#F7F5F0]/20 bg-[#364537] text-[#F7F5F0]'
+                      : 'border-[#F7F5F0]/20 bg-[#364537] text-[#C27803]'
                   }`}
                 >
                   {passwordStatus.isError ? (
-                    <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
+                    <AlertCircle className="w-4 h-4 shrink-0 text-[#F7F5F0]" />
                   ) : (
-                    <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
+                    <CheckCircle2 className="w-4 h-4 shrink-0 text-[#C27803]" />
                   )}
                   <span>{passwordStatus.message}</span>
                 </div>
               )}
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#0F172A]">
+              <div className="flex items-center justify-end gap-2 pt-2  border-[#2D3A2E]">
                 <button
                   type="button"
                   onClick={() => setShowPasswordModal(false)}
-                  className="px-3.5 py-2 bg-[#0F172A] hover:bg-[#0F172A] text-xs font-semibold text-[#FFFFFF]/75 cursor-pointer"
+                  className="px-3.5 py-2 bg-[#2D3A2E] hover:bg-[#2D3A2E] text-xs font-semibold text-[#F7F5F0]/78 cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isUpdatingPassword}
-                  className="px-4 py-2 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 bg-[#C27803] hover:bg-[#C27803] text-[#F7F5F0] text-xs font-bold cursor-pointer disabled:opacity-50"
                 >
                   {isUpdatingPassword ? 'Updating...' : 'Update Password'}
                 </button>

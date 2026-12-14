@@ -103,10 +103,10 @@ export const MemberDirectory: React.FC<{
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-xl font-bold text-white tracking-tight">
+          <h2 className="text-xl font-bold text-[#F7F5F0] tracking-tight">
             {currentUser.role === 'pastor' ? 'Church Membership' : 'My Assigned Flock'}
           </h2>
-          <p className="text-xs text-[#FFFFFF]/75">
+          <p className="text-xs text-[#F7F5F0]/78">
             {currentUser.role === 'pastor'
               ? `${visibleMembers.length} Members Enrolled Church-Wide`
               : `${visibleMembers.length} Souls assigned to your care`}
@@ -116,15 +116,15 @@ export const MemberDirectory: React.FC<{
         <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
           {activeTab === 'roster' && (
             <>
-              <button type="button" onClick={() => void handleExport('excel')} className="flex min-h-11 w-full items-center justify-center rounded-lg bg-white px-4 py-2.5 text-xs font-semibold text-[#0F172A] sm:w-auto">
+              <button type="button" onClick={() => void handleExport('excel')} className="flex min-h-11 w-full items-center justify-center rounded-lg bg-[#364537] px-4 py-2.5 text-xs font-semibold text-[#232E24] sm:w-auto">
                 <FileSpreadsheet className="mr-2 h-4 w-4" />
                 Excel
               </button>
-              <button type="button" onClick={() => void handleExport('pdf')} className="flex min-h-11 w-full items-center justify-center rounded-lg bg-white px-4 py-2.5 text-xs font-semibold text-[#0F172A] sm:w-auto">
+              <button type="button" onClick={() => void handleExport('pdf')} className="flex min-h-11 w-full items-center justify-center rounded-lg bg-[#364537] px-4 py-2.5 text-xs font-semibold text-[#232E24] sm:w-auto">
                 <Download className="mr-2 h-4 w-4" />
                 PDF
               </button>
-              <button type="button" onClick={() => setIsModalOpen(true)} className="col-span-2 flex min-h-11 w-full items-center justify-center rounded-lg bg-[#2563EB] px-4 py-2.5 text-xs font-bold text-white sm:col-span-1 sm:w-auto">
+              <button type="button" onClick={() => setIsModalOpen(true)} className="col-span-2 flex min-h-11 w-full items-center justify-center rounded-lg bg-[#C27803] px-4 py-2.5 text-xs font-bold text-[#F7F5F0] sm:col-span-1 sm:w-auto">
                 <UserPlus className="mr-2 h-4 w-4" />
                 Add member
               </button>
@@ -132,29 +132,29 @@ export const MemberDirectory: React.FC<{
           )}
         </div>
       </div>
-      {exportError && <p className="rounded-lg border border-red-500/60 bg-red-950/75 p-3 text-sm font-semibold text-red-300" role="alert">{exportError}</p>}
+      {exportError && <p className="rounded-lg  border-[#F7F5F0]/20 bg-[#364537] p-3 text-sm font-semibold text-[#F7F5F0]" role="alert">{exportError}</p>}
 
       <div className="grid w-full grid-cols-2 gap-2 sm:w-fit">
         <button
           type="button"
           onClick={() => setActiveTab('roster')}
-          className={`flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/10 px-3 py-2.5 text-xs font-bold transition-colors ${
+          className={`flex min-h-11 w-full items-center justify-center gap-2 rounded-lg  border-white/10 px-3 py-2.5 text-xs font-bold transition-colors ${
             activeTab === 'roster'
-              ? 'bg-[#2563EB] text-[#FFFFFF]'
-              : 'bg-[#0F172A] text-[#FFFFFF]/75 hover:text-white'
+              ? 'bg-[#C27803] text-[#F7F5F0]'
+              : 'bg-[#2D3A2E] text-[#F7F5F0]/78 hover:text-[#F7F5F0]'
           }`}
         >
           <Users className="h-4 w-4" />
           Roster
-          <span className="rounded-full bg-[#0F172A]/10 px-2 py-0.5">{visibleMembers.length}</span>
+          <span className="rounded-full bg-[#2D3A2E]/10 px-2 py-0.5">{visibleMembers.length}</span>
         </button>
         <button
           type="button"
           onClick={() => setActiveTab('attendance')}
-          className={`flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/10 px-3 py-2.5 text-xs font-bold transition-colors ${
+          className={`flex min-h-11 w-full items-center justify-center gap-2 rounded-lg  border-white/10 px-3 py-2.5 text-xs font-bold transition-colors ${
             activeTab === 'attendance'
-              ? 'bg-[#2563EB] text-[#FFFFFF]'
-              : 'bg-[#0F172A] text-[#FFFFFF]/75 hover:text-white'
+              ? 'bg-[#C27803] text-[#F7F5F0]'
+              : 'bg-[#2D3A2E] text-[#F7F5F0]/78 hover:text-[#F7F5F0]'
           }`}
         >
           <CalendarCheck className="h-4 w-4" />
@@ -166,19 +166,19 @@ export const MemberDirectory: React.FC<{
         <AttendanceRecording embedded />
       ) : (
         <>
-      <div className="rounded-lg border border-white/10 bg-[#0F172A] px-4 py-3 text-xs text-[#FFFFFF]/75">
+      <div className="rounded-lg  border-white/10 bg-[#2D3A2E] px-4 py-3 text-xs text-[#F7F5F0]/78">
         Gender totals for the current roster filter: {genderSummary.male} male ({genderSummary.maleShare}), {genderSummary.female} female ({genderSummary.femaleShare}), {genderSummary.unspecified} not specified. M:F {genderSummary.maleToFemale}.
       </div>
 
       {/* Search & Filter */}
-      <div className="rounded-xl border border-white/10 bg-[#0F172A] p-3 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div className="rounded-xl  border-white/10 bg-[#2D3A2E] p-3 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="w-full min-w-0 sm:w-80">
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search by name, email, or telephone..."
-            className="w-full px-3 py-2.5 bg-[#0F172A] text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#2563EB] transition-all"
+            className="w-full px-3 py-2.5 bg-[#2D3A2E] text-sm text-[#F7F5F0] placeholder-[#F7F5F0]/78 focus:outline-none focus:ring-2 focus:ring-[#C27803] transition-all"
           />
         </div>
 
@@ -187,7 +187,7 @@ export const MemberDirectory: React.FC<{
             <select
               value={selectedCell}
               onChange={(e) => setSelectedCell(e.target.value)}
-              className="w-full min-w-0 rounded-lg px-3 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB] cursor-pointer transition-all"
+              className="w-full min-w-0 rounded-lg px-3 py-2.5 text-sm text-[#F7F5F0] focus:outline-none focus:ring-2 focus:ring-[#C27803] cursor-pointer transition-all"
             >
               <option value="all">All Shepherd Groups</option>
               <option value="Unassigned">Unassigned</option>
@@ -203,11 +203,11 @@ export const MemberDirectory: React.FC<{
 
       {/* Members Table */}
       {/* Members Table */}
-      <div className="overflow-hidden rounded-xl border border-white/10 bg-[#0F172A] shadow-md">
+      <div className="overflow-hidden rounded-xl  border-white/10 bg-[#2D3A2E] shadow-md">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs min-w-[760px]">
             <thead>
-              <tr className="border-b border-white/10 bg-[#0F172A] text-[11px] uppercase tracking-wider text-[#FFFFFF]/75 font-extrabold">
+              <tr className=" border-white/10 bg-[#2D3A2E] text-[11px] uppercase tracking-wider text-[#F7F5F0]/78 font-extrabold">
                 <th className="py-3.5 px-4">Name</th>
                 <th className="py-3.5 px-4">Contact</th>
                 <th className="py-3.5 px-4">Location</th>
@@ -217,10 +217,10 @@ export const MemberDirectory: React.FC<{
                 <th className="py-3.5 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/5">
+            <tbody className=" divide-white/5">
               {filteredMembers.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-[#FFFFFF]/75 text-sm">
+                  <td colSpan={7} className="py-12 text-center text-[#F7F5F0]/78 text-sm">
                     No members match your search.
                   </td>
                 </tr>
@@ -230,28 +230,28 @@ export const MemberDirectory: React.FC<{
                   const cleanPhone = getCleanDialPhone(member.phone);
                   const formattedPhone = formatGhanaianPhone(member.phone);
                   return (
-                    <tr key={member.id} className="text-white hover:bg-[#111D35]/80 transition-colors">
+                    <tr key={member.id} className="text-[#F7F5F0] hover:bg-[#364537]/80 transition-colors">
                       {/* Name */}
                       <td className="py-3.5 px-4">
-                        <span className="font-bold text-white uppercase tracking-wide">{fullName}</span>
+                        <span className="font-bold text-[#F7F5F0] uppercase tracking-wide">{fullName}</span>
                       </td>
 
                       {/* Contact */}
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-2 font-mono text-xs">
                           {formattedPhone ? (
-                            <span className="font-semibold text-white whitespace-nowrap">
+                            <span className="font-semibold text-[#F7F5F0] whitespace-nowrap">
                               {formattedPhone}
                             </span>
                           ) : (
-                            <span className="text-[#FFFFFF]/50 font-sans">No phone</span>
+                            <span className="text-[#F7F5F0]/78 font-sans">No phone</span>
                           )}
                         </div>
                       </td>
 
                       {/* Location */}
                       <td className="py-3.5 px-4">
-                        <span className="font-semibold text-[#FFFFFF]/85 uppercase">
+                        <span className="font-semibold text-[#F7F5F0]/78 uppercase">
                           {member.city || 'Central District'}
                         </span>
                       </td>
@@ -260,41 +260,41 @@ export const MemberDirectory: React.FC<{
                       <td className="py-3.5 px-4">
                         <div>
                           {member.currentShepherdName ? (
-                            <p className="text-[11px] text-[#2563EB] flex items-center gap-1 font-semibold uppercase">
+                            <p className="text-[11px] text-[#C27803] flex items-center gap-1 font-semibold uppercase">
                               <Shield className="w-3 h-3 shrink-0" />
                               <span className="truncate">{member.currentShepherdName}</span>
                             </p>
                           ) : (
-                            <span className="text-[#FFFFFF]/75">Unassigned</span>
+                            <span className="text-[#F7F5F0]/78">Unassigned</span>
                           )}
-                          <span className="text-[10px] text-[#FFFFFF]/60 block mt-0.5">
+                          <span className="text-[10px] text-[#F7F5F0]/78 block mt-0.5">
                             {member.cellGroup || 'Main Congregation'}
                           </span>
                         </div>
                       </td>
 
                       {/* Gender */}
-                      <td className="py-3.5 px-4 text-[#FFFFFF]/75">
+                      <td className="py-3.5 px-4 text-[#F7F5F0]/78">
                         {member.gender || 'Not specified'}
                       </td>
 
                       {/* Status */}
                       <td className="py-3.5 px-4 space-y-1">
                         <div>
-                          <span className="px-2 py-0.5 text-[10px] font-bold rounded bg-[#0F172A] border border-white/10 text-[#2563EB]">
+                          <span className="px-2 py-0.5 text-[10px] font-bold rounded bg-[#2D3A2E]  border-white/10 text-[#C27803]">
                             {member.status}
                           </span>
                         </div>
                         {redMap.has(member.id) && (
                           <div>
-                            <span className="px-2 py-0.5 text-[9px] font-extrabold rounded bg-red-950/80 border border-red-500/40 text-red-300">
+                            <span className="px-2 py-0.5 text-[9px] font-extrabold rounded bg-[#364537]  border-[#F7F5F0]/20 text-[#F7F5F0]">
                               Red List ({redMap.get(member.id)?.consecutiveMissedSundays} Missed)
                             </span>
                           </div>
                         )}
                         {critMap.has(member.id) && (
                           <div>
-                            <span className="px-2 py-0.5 text-[9px] font-extrabold rounded bg-red-950 border border-red-500/60 text-red-200">
+                            <span className="px-2 py-0.5 text-[9px] font-extrabold rounded bg-[#364537]  border-[#F7F5F0]/20 text-[#F7F5F0]">
                               Critical ({critMap.get(member.id)?.consecutiveMissedSundays}+ Missed)
                             </span>
                           </div>
@@ -309,7 +309,7 @@ export const MemberDirectory: React.FC<{
                               <a
                                 href={`tel:${cleanPhone}`}
                                 title={`Call ${fullName}`}
-                                className="p-1.5 rounded-lg border border-white/10 bg-[#0F172A] text-[#FFFFFF]/80 hover:text-white hover:border-[#2563EB] transition-colors cursor-pointer inline-flex items-center justify-center"
+                                className="p-1.5 rounded-lg  border-white/10 bg-[#2D3A2E] text-[#F7F5F0]/78 hover:text-[#F7F5F0] hover:border-[#C27803] transition-colors cursor-pointer inline-flex items-center justify-center"
                               >
                                 <Phone className="w-3.5 h-3.5" />
                               </a>
@@ -324,7 +324,7 @@ export const MemberDirectory: React.FC<{
                                   cellGroup: member.cellGroup
                                 })}
                                 title={`Message ${fullName}`}
-                                className="p-1.5 rounded-lg border border-white/10 bg-[#0F172A] text-[#2563EB] hover:bg-[#2563EB] hover:text-white transition-colors cursor-pointer inline-flex items-center justify-center"
+                                className="p-1.5 rounded-lg  border-white/10 bg-[#2D3A2E] text-[#C27803] hover:bg-[#C27803] hover:text-[#F7F5F0] transition-colors cursor-pointer inline-flex items-center justify-center"
                               >
                                 <MessageSquare className="w-3.5 h-3.5" />
                               </button>
@@ -335,7 +335,7 @@ export const MemberDirectory: React.FC<{
                             onClick={() => setSelectedMember(member)}
                             title={`View full information for ${fullName.toUpperCase()}`}
                             aria-label={`View full information for ${fullName}`}
-                            className="rounded-lg bg-[#0F172A] p-2 text-[#2563EB] hover:bg-[#111D35]"
+                            className="rounded-lg bg-[#2D3A2E] p-2 text-[#C27803] hover:bg-[#364537]"
                           >
                             <Eye className="h-4 w-4" />
                           </button>
@@ -350,8 +350,8 @@ export const MemberDirectory: React.FC<{
         </div>
       </div>
         {filteredMembers.length > 0 && (
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#111D35] px-4 py-3 md:border-t-0 md:bg-transparent">
-            <p className="text-[11px] text-[#FFFFFF]/75">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-xl  border-white/10 bg-[#364537] px-4 py-3  md:bg-transparent">
+            <p className="text-[11px] text-[#F7F5F0]/78">
               Showing {(currentPage - 1) * pageSize + 1}-{Math.min(currentPage * pageSize, filteredMembers.length)} of {filteredMembers.length}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2">
@@ -359,16 +359,16 @@ export const MemberDirectory: React.FC<{
                 type="button"
                 disabled={currentPage <= 1}
                 onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
-                className="min-h-10 min-w-20 rounded-lg px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/75 disabled:opacity-40"
+                className="min-h-10 min-w-20 rounded-lg px-3 py-2 bg-[#2D3A2E] text-xs text-[#F7F5F0]/78 disabled:opacity-40"
               >
                 Previous
               </button>
-              <span className="text-xs font-mono text-white">Page {Math.min(currentPage, totalPages)} of {totalPages}</span>
+              <span className="text-xs font-mono text-[#F7F5F0]">Page {Math.min(currentPage, totalPages)} of {totalPages}</span>
               <button
                 type="button"
                 disabled={currentPage >= totalPages}
                 onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))}
-                className="min-h-10 min-w-20 rounded-lg px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/75 disabled:opacity-40"
+                className="min-h-10 min-w-20 rounded-lg px-3 py-2 bg-[#2D3A2E] text-xs text-[#F7F5F0]/78 disabled:opacity-40"
               >
                 Next
               </button>

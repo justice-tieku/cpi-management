@@ -213,13 +213,14 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
               className="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-xl"
             />
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#FFFFFF] leading-tight tracking-tight">
-              Extending God's Kingdom to the ends of the earth.
-            </h1>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#FFFFFF] leading-tight tracking-tight">Welcome to Cross Passion International.</h1>
+            <p className="text-xl sm:text-2xl font-semibold text-[#FFFFFF]/78">Sign in to start leading your sheep now.</p>
+            <p className="max-w-xl text-base sm:text-lg leading-relaxed text-[#FFFFFF]/78">Manage church members, first-timers, and visitors; organize and assign Shepherd groups; track PPIT, care and follow-ups, shepherd meetings, weekly reports, announcements, messages, and upcoming church events—all in one unified ministerial portal.</p>
+            <p className="text-base sm:text-lg font-semibold text-[#FFFFFF]">Extending God's Kingdom to the ends of the earth.</p>
           </div>
 
           {/* Right Column: Clean Solid Sign In Card */}
-          <div className="lg:col-span-6 w-full max-w-md mx-auto lg:ml-auto">
+          <div className="lg:col-span-6 w-full max-w-2xl mx-auto lg:ml-auto">
             <div className="rounded-2xl  border-white/10 bg-[#111D35] p-8 sm:p-10 shadow-2xl space-y-6">
               {/* Card Title */}
               <div>
@@ -260,7 +261,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
               </div>
 
               {/* Login Form */}
-              <form onSubmit={handleSubmit} className="space-y-4">
+              <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Email Input */}
                 <div className="space-y-1.5">
                   <label className="text-xs font-semibold text-[#FFFFFF]/78 block">
@@ -314,7 +315,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                 </div>
 
                 {/* Session Checkbox */}
-                <div className="flex items-center gap-2 pt-1">
+                <div className="flex items-center gap-2 pt-1 md:col-span-2">
                   <input
                     type="checkbox"
                     id="remember"
@@ -332,8 +333,8 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
 
                 {/* Error Banner */}
                 {error && (
-                  <div className="rounded-lg  border-[#FFFFFF]/20 bg-[#111D35] text-[#FFFFFF] text-xs font-semibold p-3 flex items-center gap-2" role="alert">
-                    <AlertCircle className="w-4 h-4 flex-shrink-0 text-[#FFFFFF]" />
+                  <div className="rounded-lg border border-red-400/40 bg-red-950/30 text-red-300 text-sm font-semibold p-3 flex items-center gap-2 md:col-span-2" role="alert">
+                    <AlertCircle className="w-4 h-4 flex-shrink-0 text-red-300" />
                     <span>{error}</span>
                   </div>
                 )}
@@ -342,7 +343,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-[#2563EB] hover:bg-[#2563EB] active:bg-[#2563EB] text-[#FFFFFF] text-sm font-extrabold py-3.5 px-6 shadow-xl flex items-center justify-center gap-2 cursor-pointer transition-colors duration-150 disabled:opacity-60"
+                  className="w-full bg-[#2563EB] hover:bg-[#2563EB] active:bg-[#2563EB] text-[#FFFFFF] text-sm font-extrabold py-3.5 px-6 shadow-xl flex items-center justify-center gap-2 cursor-pointer transition-colors duration-150 disabled:opacity-60 md:col-span-2"
                 >
                   {isSubmitting ? (
                     <div className="flex items-center gap-2">
@@ -400,6 +401,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
 
               {forgotStatus && (
                 <div
+                  data-feedback={forgotStatus.isError ? 'error' : 'success'}
                   className={`rounded-lg  p-3 text-xs font-semibold flex items-center gap-2 ${
                     forgotStatus.isError
                       ? 'border-[#FFFFFF]/20 bg-[#111D35] text-[#FFFFFF]'

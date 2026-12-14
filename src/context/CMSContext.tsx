@@ -52,7 +52,6 @@ interface CMSContextType {
   setPpitShepherdPermission: (shepherdId: string, granted: boolean) => Promise<{ success: boolean; error?: string }>;
   reassignMember: (memberId: string, newShepherdId: string, reason: string) => Promise<{ success: boolean; error?: string }>;
   shepherds: { id: string; name: string; cell: string; assignedCount: number; maxCapacity: number; isPpitShepherd: boolean }[];
-  recordShepherdLogin: (name: string, cellName?: string) => { id: string; name: string; cell: string; email: string };
   assignmentsHistory: ShepherdAssignment[];
   attendanceRecords: AttendanceRecord[];
   visibleAttendance: AttendanceRecord[];
@@ -114,53 +113,16 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const session = getStoredSession();
     if (session?.user) return session.user;
     return {
-      id: 'USR-PASTOR-01',
-      name: 'Senior Pastor',
+      id: '',
+      name: '',
       email: '',
       role: 'pastor',
-      branch: 'Main Church',
+      branch: '',
     };
   });
 
   // Cell Shepherds definition (live from backend only)
   const [shepherds, setShepherds] = useState<{ id: string; name: string; cell: string; assignedCount: number; maxCapacity: number; isPpitShepherd: boolean }[]>([]);
-
-  const recordShepherdLogin = (name: string, cellName?: string) => {
-    const trimmed = name.trim();
-    const existing = shepherds.find(
-      (s) => s.name.toLowerCase() === trimmed.toLowerCase() ||
-             s.name.toLowerCase().includes(trimmed.toLowerCase())
-    );
-
-    if (existing) {
-      return {
-        id: existing.id,
-        name: existing.name,
-        cell: existing.cell,
-        email: `${existing.name.toLowerCase().replace(/[^a-z0-9]/g, '.')}@crosspassion.org`
-      };
-    }
-
-    const newId = `SH-0${shepherds.length + 1}`;
-    const cell = cellName?.trim() || `${trimmed}'s Shepherd Group`;
-    const newShepherd = {
-      id: newId,
-      name: trimmed,
-      cell,
-      assignedCount: 0,
-      maxCapacity: 30,
-      isPpitShepherd: false
-    };
-
-    setShepherds((prev) => [...prev, newShepherd]);
-
-    return {
-      id: newId,
-      name: trimmed,
-      cell,
-      email: `${trimmed.toLowerCase().replace(/[^a-z0-9]/g, '.')}@crosspassion.org`
-    };
-  };
 
   // Canonical Members Store (Family management explicitly excluded)
   const [members, setMembers] = useState<Member[]>([]);
@@ -2418,7 +2380,6 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setPpitShepherdPermission,
         reassignMember,
         shepherds,
-        recordShepherdLogin,
         assignmentsHistory,
         attendanceRecords,
         visibleAttendance,

@@ -238,6 +238,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               {passwordStatus && (
                 <div
+                  data-feedback={passwordStatus.isError ? 'error' : 'success'}
                   className={`rounded-lg  p-2.5 text-xs font-semibold flex items-center gap-2 ${
                     passwordStatus.isError
                       ? 'border-[#FFFFFF]/20 bg-[#111D35] text-[#FFFFFF]'

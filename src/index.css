@@ -30,6 +30,39 @@ body {
   color-scheme: dark;
 }
 
+[role="alert"] {
+  color: #fca5a5;
+  border-color: rgba(248, 113, 113, 0.4) !important;
+  background-color: rgba(127, 29, 29, 0.2) !important;
+}
+
+[aria-invalid="true"] {
+  border-color: #f87171 !important;
+  box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.2) !important;
+}
+
+[data-feedback="success"] {
+  color: #86efac !important;
+  border-color: rgba(74, 222, 128, 0.4) !important;
+  background-color: rgba(20, 83, 45, 0.24) !important;
+}
+
+[data-feedback="error"] {
+  color: #fca5a5 !important;
+  border-color: rgba(248, 113, 113, 0.4) !important;
+  background-color: rgba(127, 29, 29, 0.2) !important;
+}
+
+main .rounded-xl:not(a):not(button):not([role="button"]) {
+  cursor: default;
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out, background-color 200ms ease-out;
+}
+
+main .rounded-xl:not(a):not(button):not([role="button"]):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
 h1,
 h2,
 h3,
@@ -175,6 +208,10 @@ label:not(.flex) {
 
 form textarea {
   min-height: 5rem;
+}
+
+form :is(input:not([type='checkbox']):not([type='radio']), select, textarea) {
+  min-height: 3rem;
 }
 
 input[type='date'],

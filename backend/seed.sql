@@ -1,3 +1,5 @@
+/*
+-- Sample records are disabled so a fresh church database starts empty.
 -- ============================================================================
 -- Cross Passion International (CPI) Church Management System
 -- Initial Seed Data
@@ -76,3 +78,4 @@ VALUES
     ('EVT-002', 'All-Night Prophetic & Miracle Communion Vigil', '2026-11-27', '10:00 PM - 5:00 AM', 'Cathedral Dome & Global Live Stream', 'Overnight breakthrough night of warfare prayers, communion of fire, and prophetic decree. All cell shepherds are expected with their flock delegates.', 'https://images.unsplash.com/photo-1507692049790-de58290a4334?auto=format&fit=crop&w=1200&q=80', 'Vigil', 'Pastor Adams'),
     ('EVT-003', 'District Cell Street Evangelism & Soul Outreach', '2026-12-05', '8:00 AM - 12:00 PM', 'Designated Metro Cell Zones & Neighborhoods', 'Simultaneous soul-winning drive across all 5 cell territories. Materials, tracts, and follow-up cards provided by pastoral secretariat.', 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1200&q=80', 'Cell Outreach', 'Pastor Adams')
 ON CONFLICT (id) DO NOTHING;
+*/

@@ -9,7 +9,7 @@ This folder contains the complete, production-grade Supabase backend for the Cro
 ```text
 backend/
 ├── schema.sql              # Complete PostgreSQL Database Schema with RLS Policies & Triggers
-├── seed.sql                # Initial Seed Data (Pastor, Shepherds, Members, Meetings, Events)
+├── seed.sql                # Intentionally disabled sample data; new databases start empty
 ├── types.ts                # TypeScript Database Definitions matching Supabase tables
 ├── client.ts               # Typed Supabase Client initialized from Vite environment variables
 ├── index.ts                # Unified module export entrypoint
@@ -62,11 +62,8 @@ Every table has **Row Level Security (RLS)** enabled with strict policies:
 3. Paste into the SQL Editor and click **Run**.
 4. All tables, custom enums, RLS policies, performance indexes, and realtime publications will be created instantly.
 
-### Step 3: Populate Initial Seed Data
-1. In the SQL Editor, create a new query.
-2. Copy the contents of [backend/seed.sql](seed.sql).
-3. Paste and click **Run**.
-4. Initial care cells (Bethel, Eden, Moriah, Sharon, Hebron), initial shepherd profiles, canonical members, sample cell meetings, and flyers will be inserted.
+### Step 3: Start with an Empty Database
+The setup scripts do not insert sample people, meetings, offerings, announcements, or events. Add real church records through the application after creating and connecting authenticated accounts.
 
 ### Step 4: Set up the PPIT roster
 1. In Supabase SQL Editor, run [backend/ppit_migration.sql](ppit_migration.sql).

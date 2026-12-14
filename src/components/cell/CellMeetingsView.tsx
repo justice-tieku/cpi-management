@@ -298,7 +298,7 @@ export const CellMeetingsView: React.FC = () => {
       {/* Record Meeting Modal */}
       {showForm && !isPastor && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/70 backdrop-blur-sm">
-          <div className="bg-[#0F172A] w-full max-w-md shadow-2xl">
+          <div className="bg-[#0F172A] w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl">
             {/* Modal header */}
             <div className="flex items-center justify-between px-5 py-4">
               <div className="flex items-center gap-2">
@@ -314,7 +314,7 @@ export const CellMeetingsView: React.FC = () => {
             </div>
 
             {/* Form */}
-            <div className="p-5 space-y-4">
+            <div className="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Cell name (read-only) */}
               <div>
                 <label className={labelCls}>Shepherd Group</label>
@@ -324,7 +324,7 @@ export const CellMeetingsView: React.FC = () => {
               </div>
 
               {/* Date */}
-              <div>
+              <div className="md:col-span-2">
                 <label className={labelCls}>Meeting Date *</label>
                 <input
                   type="date"
@@ -386,14 +386,14 @@ export const CellMeetingsView: React.FC = () => {
               </div>
 
               {error && (
-                <p className="text-xs text-[#FFFFFF] bg-[#0F172A]/30 -red-800/30 px-3 py-2">
+                <p className="text-sm px-3 py-2 md:col-span-2" role="alert">
                   {error}
                 </p>
               )}
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-end gap-3 px-5 py-4">
+            <div className="flex items-center justify-end gap-3 px-5 py-4 sticky bottom-0 bg-[#0F172A]">
               <button
                 onClick={() => { setShowForm(false); setError(''); }}
                 className="text-xs font-medium text-[#FFFFFF]/78 hover:text-[#FFFFFF] px-4 py-2 hover:bg-[#0F172A] transition-colors"

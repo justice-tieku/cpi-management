@@ -348,7 +348,7 @@ export const ShepherdReports: React.FC = () => {
             </div>
 
             {submittedNotice && (
-              <div className="rounded-lg  border-[#FFFFFF]/20 bg-[#111D35] p-3 text-[#2563EB] text-xs font-semibold flex items-center gap-2">
+              <div data-feedback="success" className="rounded-lg border p-3 text-sm font-semibold flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 shrink-0 text-[#2563EB]" />
                 <span>Report submitted successfully to the pastor.</span>
               </div>

@@ -226,7 +226,7 @@ export const FirstTimersTracking: React.FC = () => {
       </div>
 
       {feedback && (
-        <div className={`rounded-lg  p-3.5 text-xs font-semibold flex items-center gap-2 ${
+        <div data-feedback={feedback.isError ? 'error' : 'success'} className={`rounded-lg  p-3.5 text-xs font-semibold flex items-center gap-2 ${
           feedback.isError ? 'border-[#FFFFFF]/20 bg-[#111D35] text-[#FFFFFF]' : 'border-[#FFFFFF]/20 bg-[#111D35] text-[#2563EB]'
         }`}>
           <CheckCircle2 className={`w-4 h-4 shrink-0 ${feedback.isError ? 'text-[#FFFFFF]' : 'text-[#2563EB]'}`} />
@@ -431,7 +431,7 @@ export const FirstTimersTracking: React.FC = () => {
         <div className="fixed inset-0 z-50 bg-[#0F172A]/75 backdrop-blur-sm flex items-center justify-center p-4">
           <form
             onSubmit={handleSaveEdit}
-            className="w-full max-w-lg bg-[#0F172A]  border-white/10 p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto"
+            className="w-full max-w-2xl bg-[#0F172A] border-white/10 p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto"
           >
             <div className="flex items-center justify-between  border-[#0F172A] pb-3">
               <div>
@@ -454,8 +454,8 @@ export const FirstTimersTracking: React.FC = () => {
               </div>
             )}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div className="sm:col-span-2">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
                 <label className="block text-[11px] font-semibold text-[#FFFFFF]/78 mb-1">Full Name *</label>
                 <input
                   type="text"
@@ -531,7 +531,7 @@ export const FirstTimersTracking: React.FC = () => {
                   ))}
                 </select>
               </div>
-              <div className="sm:col-span-2">
+              <div className="md:col-span-2">
                 <label className="block text-[11px] font-semibold text-[#FFFFFF]/78 mb-1">Invited By / Location</label>
                 <input
                   type="text"
@@ -540,7 +540,7 @@ export const FirstTimersTracking: React.FC = () => {
                   className="w-full px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
                 />
               </div>
-              <div className="sm:col-span-2">
+              <div className="md:col-span-2">
                 <label className="block text-[11px] font-semibold text-[#FFFFFF]/78 mb-1">Notes</label>
                 <textarea
                   rows={3}
@@ -551,7 +551,7 @@ export const FirstTimersTracking: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex justify-end gap-2 pt-2  border-[#0F172A]">
+            <div className="sticky bottom-0 flex justify-end gap-2 pt-3 bg-[#0F172A] border-t border-white/10">
               <button
                 type="button"
                 onClick={() => setEditingVisitor(null)}

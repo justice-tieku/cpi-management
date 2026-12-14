@@ -18,7 +18,7 @@ export const isSupabaseConfigured = Boolean(
 
 if (!isSupabaseConfigured) {
   console.info(
-    '[CPI Backend] Supabase credentials not detected or using placeholder. Running in offline/local mock mode. Populate VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY in your .env file to activate the cloud backend.'
+    '[CPI Backend] Supabase credentials not detected or using placeholder. Cloud data is unavailable until VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY are configured.'
   );
 }
 

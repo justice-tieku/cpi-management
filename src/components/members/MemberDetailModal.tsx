@@ -325,7 +325,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
 
         {/* Status feedback alert */}
         {saveNotice && (
-          <div className={`mx-5 mt-4 rounded-lg  p-3 text-xs font-semibold flex items-center gap-2 ${
+          <div data-feedback={saveNotice.isError ? 'error' : 'success'} className={`mx-5 mt-4 rounded-lg  p-3 text-xs font-semibold flex items-center gap-2 ${
             saveNotice.isError ? 'border-[#FFFFFF]/20 bg-[#111D35] text-[#FFFFFF]' : 'border-[#FFFFFF]/20 bg-[#111D35] text-[#2563EB]'
           }`}>
             {saveNotice.isError ? <AlertCircle className="w-4 h-4 shrink-0 text-[#FFFFFF]" /> : <CheckCircle2 className="w-4 h-4 shrink-0 text-[#2563EB]" />}
@@ -663,7 +663,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2.5 pt-2">
+              <div className="sticky bottom-0 bg-[#0F172A] flex items-center justify-end gap-2.5 pt-3">
                 <button
                   type="button"
                   onClick={() => setIsEditing(false)}

@@ -170,7 +170,7 @@ export const ChurchEventsBoard: React.FC = () => {
   return (
     <div className="p-6 max-w-5xl mx-auto space-y-4">
       {bannerNotice && (
-        <div className={`rounded-lg  p-4 text-xs font-semibold flex items-center gap-2 ${
+        <div data-feedback={bannerNotice.isError ? 'error' : 'success'} className={`rounded-lg  p-4 text-xs font-semibold flex items-center gap-2 ${
           bannerNotice.isError ? 'border-[#FFFFFF]/20 bg-[#111D35] text-[#FFFFFF]' : 'border-[#FFFFFF]/20 bg-[#111D35] text-[#2563EB]'
         }`}>
           {bannerNotice.isError ? <AlertCircle className="w-4 h-4 shrink-0 text-[#FFFFFF]" /> : <CheckCircle2 className="w-4 h-4 shrink-0 text-[#2563EB]" />}
@@ -349,7 +349,7 @@ export const ChurchEventsBoard: React.FC = () => {
       {/* =========== Create Event Modal =========== */}
       {showModal && isPastor && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/70 backdrop-blur-sm">
-          <div className="w-full max-w-lg bg-[#0F172A] shadow-2xl max-h-[90vh] overflow-y-auto">
+          <div className="w-full max-w-2xl bg-[#0F172A] shadow-2xl max-h-[92vh] overflow-y-auto">
             {/* Modal Header */}
             <div className="flex items-center justify-between p-5 sticky top-0 bg-[#0F172A] z-10">
               <div>
@@ -365,9 +365,9 @@ export const ChurchEventsBoard: React.FC = () => {
             </div>
 
             {/* Modal Body */}
-            <div className="p-5 space-y-4">
+            <div className="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
               {/* Event Title */}
-              <div>
+              <div className="md:col-span-2">
                 <label className="block text-xs font-semibold text-[#FFFFFF]/78 mb-1.5">Event Title *</label>
                 <input
                   type="text"
@@ -380,7 +380,7 @@ export const ChurchEventsBoard: React.FC = () => {
               </div>
 
               {/* Date + Time Row */}
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:col-span-2">
                 <div>
                   <label className="block text-xs font-semibold text-[#FFFFFF]/78 mb-1.5">Event Date *</label>
                   <input
@@ -405,7 +405,7 @@ export const ChurchEventsBoard: React.FC = () => {
               </div>
 
               {/* Location */}
-              <div>
+              <div className="md:col-span-2">
                 <label className="block text-xs font-semibold text-[#FFFFFF]/78 mb-1.5">Location *</label>
                 <input
                   type="text"
@@ -418,7 +418,7 @@ export const ChurchEventsBoard: React.FC = () => {
               </div>
 
               {/* Category */}
-              <div>
+              <div className="md:col-span-2">
                 <label className="block text-xs font-semibold text-[#FFFFFF]/78 mb-1.5">Category</label>
                 <div className="flex flex-wrap gap-2">
                   {categories.map((cat) => {
@@ -498,7 +498,7 @@ export const ChurchEventsBoard: React.FC = () => {
               </div>
 
               {formError && (
-                <div className="p-3 bg-[#0F172A] text-[#FFFFFF] text-xs flex items-center gap-2">
+                <div className="p-3 text-sm flex items-center gap-2 md:col-span-2" role="alert">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{formError}</span>
                 </div>

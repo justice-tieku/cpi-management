@@ -44,12 +44,12 @@ export const ShepherdAssignmentManagement: React.FC = () => {
 
   // Mode: 'categories' (overview of all cells) or 'deep-dive' (individual shepherd)
   const [viewMode, setViewMode] = useState<'categories' | 'deep-dive'>('categories');
-  const [selectedShepherdId, setSelectedShepherdId] = useState<string>(shepherds[0]?.id || 'SH-01');
+  const [selectedShepherdId, setSelectedShepherdId] = useState<string>(shepherds[0]?.id || '');
 
   // Reassignment Modal State
   const [showReassignModal, setShowReassignModal] = useState(false);
   const [reassignMemberId, setReassignMemberId] = useState<string>('');
-  const [targetShepherdId, setTargetShepherdId] = useState<string>(shepherds[1]?.id || 'SH-02');
+  const [targetShepherdId, setTargetShepherdId] = useState<string>(shepherds[1]?.id || '');
   const [transferReason, setTransferReason] = useState('Relocation');
   const [isTransferring, setIsTransferring] = useState(false);
   const [reassignError, setReassignError] = useState<string | null>(null);
@@ -355,7 +355,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
 
       {/* Success Notification Alert */}
       {successNotice && (
-        <div className="rounded-lg  border-[#FFFFFF]/20 bg-[#111D35] p-4 text-[#2563EB] text-xs font-semibold flex items-center gap-2 shadow-sm">
+        <div data-feedback="success" className="rounded-lg border p-4 text-xs font-semibold flex items-center gap-2 shadow-sm">
           <CheckCircle2 className="w-4 h-4 text-[#2563EB] shrink-0" />
           <span>{successNotice}</span>
         </div>
@@ -790,7 +790,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
               </button>
             </div>
 
-            <form onSubmit={handleExecuteTransfer} className="p-5 space-y-4 text-xs">
+          <form onSubmit={handleExecuteTransfer} className="p-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
               <div>
                 <label className="text-[11px] font-semibold text-[#FFFFFF]/78 block mb-1">
                   Select Member to Reassign
@@ -839,13 +839,13 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
               </div>
 
               {reassignError && (
-                <div className="p-3 bg-[#0F172A] text-[#FFFFFF] text-xs flex items-center gap-2">
+                <div className="p-3 text-sm flex items-center gap-2 md:col-span-2" role="alert">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{reassignError}</span>
                 </div>
               )}
 
-              <div className="flex items-center justify-end gap-2.5 pt-2">
+              <div className="flex items-center justify-end gap-2.5 pt-3 md:col-span-2 sticky bottom-0 bg-[#0F172A]">
                 <button
                   type="button"
                   onClick={() => { setShowReassignModal(false); setReassignError(null); }}
@@ -868,7 +868,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
       {/* Invite / Add Shepherd Modal */}
       {showInviteModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/80 backdrop-blur-sm">
-          <div className="w-full max-w-lg bg-[#0F172A] shadow-2xl overflow-hidden flex flex-col p-6 space-y-5">
+          <div className="w-full max-w-2xl max-h-[92vh] bg-[#0F172A] shadow-2xl overflow-y-auto flex flex-col p-6 space-y-5">
             <div className="flex items-center justify-between pb-3  border-[#0F172A]">
               <div className="flex items-center gap-2">
                 <UserPlus className="w-5 h-5 text-[#2563EB]" />
@@ -933,7 +933,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleCreateShepherd} className="space-y-3.5">
+              <form onSubmit={handleCreateShepherd} className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <label className="text-[11px] font-semibold text-[#FFFFFF]/78 block mb-1">
                     Shepherd Full Name *
@@ -962,7 +962,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                   />
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:col-span-2">
                   <div>
                     <label className="text-[11px] font-semibold text-[#FFFFFF]/78 block mb-1">
                       Phone Number (optional)
@@ -1030,13 +1030,13 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                 </label>
 
                 {inviteError && (
-                  <div className="p-3 bg-[#0F172A] text-[#FFFFFF] text-xs flex items-center gap-2">
+                  <div className="p-3 text-sm flex items-center gap-2 md:col-span-2" role="alert">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{inviteError}</span>
                   </div>
                 )}
 
-                <div className="flex items-center justify-end gap-2.5 pt-3  border-[#0F172A]">
+                <div className="sticky bottom-0 bg-[#0F172A] flex items-center justify-end gap-2.5 pt-3 md:col-span-2">
                   <button
                     type="button"
                     onClick={() => setShowInviteModal(false)}

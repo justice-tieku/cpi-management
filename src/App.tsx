@@ -49,7 +49,7 @@ const getTourSteps = (isPastor: boolean): TourStep[] => [
 ];
 
 const CMSApp: React.FC = () => {
-  const { currentUser, setCurrentUser, recordShepherdLogin } = useCMS();
+  const { currentUser, setCurrentUser } = useCMS();
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
     const session = getStoredSession();
     return !!session;
@@ -161,20 +161,19 @@ const CMSApp: React.FC = () => {
             let newUser: User;
             if (role === 'pastor') {
               newUser = {
-                id: profile.id || 'USR-PASTOR-01',
+              id: profile.id || '',
                 name: profile.name,
                 email: profile.email,
                 role: 'pastor',
                 branch: 'Main Sanctuary — Central Cathedral'
               };
             } else {
-              const registered = recordShepherdLogin(profile.name, profile.assignedCell);
               newUser = {
-                id: registered.id,
-                name: registered.name,
-                email: registered.email,
+                id: profile.id || '',
+                name: profile.name,
+                email: profile.email,
                 role: 'shepherd',
-                assignedCell: registered.cell,
+                assignedCell: profile.assignedCell,
                 isPpitShepherd: profile.isPpitShepherd === true,
                 branch: 'Main Sanctuary — Central Cathedral'
               };

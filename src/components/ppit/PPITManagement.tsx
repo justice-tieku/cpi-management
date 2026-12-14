@@ -780,7 +780,7 @@ export const PPITManagement: React.FC = () => {
       </p>
       {error && <div className="rounded-lg  border-[#FFFFFF]/20 bg-[#111D35] p-3 text-sm font-semibold text-[#FFFFFF]" role="alert">{error}</div>}
       {notice && (
-        <div className={`rounded-lg  p-3 text-sm font-semibold ${notice.isError ? 'border-[#FFFFFF]/20 bg-[#111D35] text-[#FFFFFF]' : 'border-[#FFFFFF]/20 bg-[#111D35] text-[#2563EB]'}`} role={notice.isError ? 'alert' : 'status'}>
+        <div data-feedback={notice.isError ? 'error' : 'success'} className={`rounded-lg p-3 text-sm font-semibold ${notice.isError ? 'border-[#FFFFFF]/20 bg-[#111D35] text-[#FFFFFF]' : 'border-[#FFFFFF]/20 bg-[#111D35] text-[#2563EB]'}`} role={notice.isError ? 'alert' : 'status'}>
           {notice.message}
         </div>
       )}
@@ -1202,12 +1202,12 @@ export const PPITManagement: React.FC = () => {
 
       {isCreatingMember && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/75 p-4" role="presentation">
-          <form onSubmit={handleSaveMember} className="w-full max-w-md space-y-4 rounded-xl  border-white/10 bg-[#0F172A] p-5 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="ppit-member-modal-title">
-            <div className="flex items-center justify-between">
+          <form onSubmit={handleSaveMember} className="w-full max-w-2xl max-h-[92vh] overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4 rounded-xl border-white/10 bg-[#0F172A] p-6 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="ppit-member-modal-title">
+            <div className="flex items-center justify-between md:col-span-2">
               <h2 id="ppit-member-modal-title" className="text-base font-bold text-[#FFFFFF]">{editingMember ? 'Edit PPIT member' : 'Add PPIT member'}</h2>
               <button type="button" onClick={() => setIsCreatingMember(false)} aria-label="Close dialog" className="rounded-lg p-2 text-[#FFFFFF]/78 hover:bg-[#0F172A]"><X className="h-4 w-4" /></button>
             </div>
-            {memberFormError && <div className="rounded-lg  border-[#FFFFFF]/20 bg-[#111D35] p-3 text-sm font-semibold text-[#FFFFFF]" role="alert">{memberFormError}</div>}
+            {memberFormError && <div className="rounded-lg border p-3 text-sm font-semibold md:col-span-2" role="alert">{memberFormError}</div>}
             <label className="block text-xs text-[#FFFFFF]/78">
               Full name
               <input required minLength={2} maxLength={120} value={memberForm.name} onChange={(event) => { setMemberForm((form) => ({ ...form, name: event.target.value })); setMemberFormError(''); }} className="mt-1 w-full rounded-lg bg-[#0F172A] px-3 py-2.5 text-sm text-[#FFFFFF] outline-none focus:ring-2 focus:ring-[#2563EB]" />
@@ -1228,7 +1228,7 @@ export const PPITManagement: React.FC = () => {
                 <option value="Female">Female</option>
               </select>
             </label>
-            <div className="flex justify-end gap-2 pt-2">
+            <div className="sticky bottom-0 flex justify-end gap-2 pt-3 bg-[#0F172A] md:col-span-2">
               <button type="button" onClick={() => setIsCreatingMember(false)} className="rounded-lg bg-[#0F172A] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF]/78">Cancel</button>
               <button type="submit" disabled={isSavingMember} className="rounded-lg bg-[#2563EB] px-4 py-2.5 text-xs font-bold text-[#FFFFFF] disabled:opacity-50">{isSavingMember ? 'Saving…' : 'Save member'}</button>
             </div>

@@ -428,8 +428,8 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
 
           {/* Week-by-Week Breakdown Table (Week 1 / Date) */}
           <div className="bg-[#0F172A] p-3 overflow-x-auto">
-            <p className="text-[11px] font-bold text-[#2563EB] uppercase tracking-wider mb-2.5">
-              Period Breakdown — {periodLabel}
+            <p className="text-[11px] font-bold text-[#FFFFFF] uppercase tracking-wider mb-2.5">
+              Weekly Meetings Breakdown — {periodLabel}
             </p>
             <table className="w-full min-w-[460px] text-left text-xs">
               <thead>
@@ -499,7 +499,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
 
           {/* Category Breakdown */}
           <div>
-            <p className="text-[11px] font-bold text-[#2563EB] uppercase tracking-wider mb-3">
+            <p className="text-[11px] font-bold text-[#FFFFFF] uppercase tracking-wider mb-3">
               Category Breakdown — GH₵{totalOffering.toLocaleString()} MTD
             </p>
             <div className="space-y-2.5">
@@ -539,7 +539,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
 
           {/* Member status */}
           <div>
-            <p className="text-[11px] font-bold text-[#2563EB] uppercase tracking-wider mb-3">Membership Status</p>
+            <p className="text-[11px] font-bold text-[#FFFFFF] uppercase tracking-wider mb-3">Membership Status</p>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {['Pending Verification', 'New Member', 'Active', 'Inactive', 'Transferred', 'Deceased'].map((status) => {
                 const count = members.filter((member) => member.status === status).length;
@@ -555,7 +555,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
 
           {/* Age Ranges */}
           <div>
-            <p className="text-[11px] font-bold text-[#2563EB] uppercase tracking-wider mb-3">Age Distribution</p>
+            <p className="text-[11px] font-bold text-[#FFFFFF] uppercase tracking-wider mb-3">Age Distribution</p>
             <div className="space-y-2">
               {ageCounts.map(a => {
                 const widthPct = Math.round((a.count / maxAge) * 100);
@@ -582,7 +582,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
 
           {/* Spiritual Stage */}
           <div>
-            <p className="text-[11px] font-bold text-[#2563EB] uppercase tracking-wider mb-3">Spiritual Growth Stage</p>
+            <p className="text-[11px] font-bold text-[#FFFFFF] uppercase tracking-wider mb-3">Spiritual Growth Stage</p>
             <div className="grid grid-cols-2 gap-2">
               {stageCounts.map(s => (
                 <div key={s.label} className="p-2.5 bg-[#0F172A] flex items-center justify-between gap-2">
@@ -655,7 +655,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
 
           {/* Week-by-Week Cell Meetings Breakdown */}
           <div className="bg-[#0F172A] p-3 overflow-x-auto">
-            <p className="text-[11px] font-bold text-[#2563EB] uppercase tracking-wider mb-2.5">
+            <p className="text-[11px] font-bold text-[#FFFFFF] uppercase tracking-wider mb-2.5">
               Weekly Cell Attendance — {periodLabel}
             </p>
             <table className="w-full min-w-[380px] text-left text-xs">

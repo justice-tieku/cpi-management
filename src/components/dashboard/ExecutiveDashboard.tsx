@@ -234,7 +234,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
             Church overview
           </h2>
           <p className="text-xs text-[#FFFFFF]/78 mt-1">
-            {currentUser.name} • {currentUser.branch}
+            Cross Passion International
           </p>
         </div>
 
@@ -566,14 +566,14 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
             {/* Modal Header */}
             <div className="flex items-center justify-between p-6 border-b border-white/15">
               <div>
-                <p className="text-[10px] uppercase font-bold text-[#2563EB] tracking-wider">
-                  Shepherd Dossier &amp; Weekly Activity
+                <p className="text-[10px] uppercase font-bold text-[#FFFFFF] tracking-wider">
+                  Weekly Activity Breakdown
                 </p>
                 <h3 className="text-lg font-bold text-[#FFFFFF] mt-0.5">
                   {selectedShepherd.name}
                 </h3>
                 <p className="text-xs text-[#FFFFFF]/78">
-                  {selectedShepherd.cell} • ID: {selectedShepherd.id}
+                  {selectedShepherd.cell}
                 </p>
               </div>
               <button

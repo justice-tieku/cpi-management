@@ -556,9 +556,6 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
                   <h3 className="text-lg font-bold text-[#FFFFFF]">{activeShepherd.name}</h3>
-                  <span className="rounded border border-white/15 text-[10px] font-mono text-[#60A5FA] bg-[#0F172A] px-2 py-0.5">
-                    {activeShepherd.id}
-                  </span>
                   {activeShepherd.isPpitShepherd && (
                     <span className="rounded text-[10px] font-bold uppercase tracking-wider text-[#FFFFFF] bg-[#2563EB] px-2 py-0.5">
                       PPIT Permitted

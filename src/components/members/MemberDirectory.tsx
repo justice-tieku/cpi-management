@@ -231,27 +231,9 @@ export const MemberDirectory: React.FC<{
                   const formattedPhone = formatGhanaianPhone(member.phone);
                   return (
                     <tr key={member.id} className="text-white hover:bg-[#111D35]/80 transition-colors">
-                      {/* Name in BLOCK LETTERS with eye button right beside the name */}
+                      {/* Name */}
                       <td className="py-3.5 px-4">
-                        <div className="flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() => setSelectedMember(member)}
-                            className="font-bold text-white hover:text-[#2563EB] transition-colors cursor-pointer text-left uppercase tracking-wide"
-                            title={`View full information for ${fullName.toUpperCase()}`}
-                          >
-                            {fullName}
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => setSelectedMember(member)}
-                            title={`View full information for ${fullName.toUpperCase()}`}
-                            aria-label={`View full information for ${fullName.toUpperCase()}`}
-                            className="p-1 rounded-md text-[#2563EB] hover:text-white hover:bg-[#2563EB] transition-colors cursor-pointer inline-flex items-center justify-center"
-                          >
-                            <Eye className="w-3.5 h-3.5" />
-                          </button>
-                        </div>
+                        <span className="font-bold text-white uppercase tracking-wide">{fullName}</span>
                       </td>
 
                       {/* Contact */}
@@ -352,10 +334,10 @@ export const MemberDirectory: React.FC<{
                             type="button"
                             onClick={() => setSelectedMember(member)}
                             title={`View full information for ${fullName.toUpperCase()}`}
-                            className="flex items-center gap-1 rounded-lg border border-[#2563EB]/40 bg-[#0F172A] px-2.5 py-1.5 text-xs font-bold text-[#2563EB] hover:bg-[#2563EB] hover:text-[#FFFFFF] cursor-pointer transition-colors"
+                            aria-label={`View full information for ${fullName}`}
+                            className="rounded-lg bg-[#0F172A] p-2 text-[#2563EB] hover:bg-[#111D35]"
                           >
-                            <Eye className="h-3.5 w-3.5" />
-                            <span className="hidden sm:inline">View profile</span>
+                            <Eye className="h-4 w-4" />
                           </button>
                         </div>
                       </td>

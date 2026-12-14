@@ -165,10 +165,10 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
   const isGuest = registrationType === 'guest';
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#0F172A]/75 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="w-full max-w-2xl max-h-[92vh] bg-[#0F172A] shadow-2xl overflow-hidden flex flex-col">
+    <div className="fixed inset-0 z-50 bg-[#060B16]/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div role="dialog" aria-modal="true" className="w-full max-w-lg max-h-[92vh] rounded-2xl border border-white/25 bg-[#14223D] shadow-2xl overflow-hidden flex flex-col">
         {/* Modal Header */}
-        <div className="px-5 py-4 flex items-center justify-between  border-[#0F172A]/40">
+        <div className="px-5 py-4 flex items-center justify-between border-b border-white/15">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 bg-[#0F172A] flex items-center justify-center text-[#2563EB]">
               {isGuest ? <Sparkles className="w-4 h-4" /> : <UserPlus className="w-4 h-4" />}
@@ -244,7 +244,7 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
         )}
 
         {/* Concise Form */}
-        <form onSubmit={handleSubmit} className="p-5 pt-3 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm overflow-y-auto">
+        <form onSubmit={handleSubmit} className="p-5 pt-3 flex flex-col gap-4 text-sm overflow-y-auto">
           {/* 1. Full Name */}
           <div>
             <label className="text-[11px] font-semibold text-[#FFFFFF]/78 block mb-1">
@@ -359,11 +359,11 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
           )}
 
           {/* Action Buttons */}
-          <div className="pt-3 flex items-center justify-end gap-2.5 md:col-span-2 sticky bottom-0 bg-[#0F172A]">
+          <div className="pt-3 flex items-center justify-end gap-2.5 sticky bottom-0 bg-[#14223D] border-t border-white/15">
             <button
               type="button"
               onClick={onClose}
-              className="px-3.5 py-2 bg-[#0F172A] hover:bg-[#0F172A] text-[#FFFFFF]/78 text-xs font-semibold transition-colors cursor-pointer"
+              className="px-3.5 py-2 rounded-lg border border-white/20 bg-[#17212D] hover:bg-white/10 text-[#FFFFFF]/90 text-xs font-semibold transition-colors cursor-pointer"
             >
               Cancel
             </button>

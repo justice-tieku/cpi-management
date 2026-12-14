@@ -221,10 +221,10 @@ export const AnnouncementsBoard: React.FC = () => {
 
       {/* Create Announcement Modal */}
       {showModal && isPastor && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/70 backdrop-blur-sm">
-          <div className="w-full max-w-2xl max-h-[92vh] overflow-y-auto bg-[#0F172A] shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#060B16]/80 backdrop-blur-sm">
+          <div role="dialog" aria-modal="true" className="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-2xl border border-white/25 bg-[#14223D] shadow-2xl">
             {/* Modal Header */}
-            <div className="flex items-center justify-between p-5">
+            <div className="flex items-center justify-between p-5 border-b border-white/15">
               <div>
                 <h2 className="text-sm font-bold text-[#FFFFFF]">{editingId ? 'Edit Announcement' : 'Post New Announcement'}</h2>
                 <p className="text-xs text-[#FFFFFF]/78 mt-0.5">{editingId ? 'Update announcement details' : 'Broadcast to all shepherds'}</p>
@@ -238,9 +238,9 @@ export const AnnouncementsBoard: React.FC = () => {
             </div>
 
             {/* Modal Body */}
-            <div className="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="p-5 flex flex-col gap-4">
               {/* Title */}
-              <div className="md:col-span-2">
+              <div>
                 <label className="block text-xs font-semibold text-[#FFFFFF]/78 mb-1.5">Announcement Title *</label>
                 <input
                   type="text"
@@ -253,7 +253,7 @@ export const AnnouncementsBoard: React.FC = () => {
               </div>
 
               {/* Message Content */}
-              <div className="md:col-span-2">
+              <div>
                 <label className="block text-xs font-semibold text-[#FFFFFF]/78 mb-1.5">Message *</label>
                 <textarea
                   rows={5}
@@ -265,8 +265,8 @@ export const AnnouncementsBoard: React.FC = () => {
                 {errors.content && <p className="text-[#FFFFFF] text-[10px] mt-1">{errors.content}</p>}
               </div>
 
-              {/* Priority + Target in a row */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:col-span-2">
+              {/* Priority + Target */}
+              <div className="flex flex-col gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-[#FFFFFF]/78 mb-1.5">Priority Level</label>
                   <select

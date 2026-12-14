@@ -138,7 +138,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const renderSidebarContent = (isMobileView = false) => (
     <div className="flex flex-col h-full justify-between">
       {/* Brand Header */}
-      <div className="min-h-0 flex-1 overflow-y-auto">
+      <div className="min-h-0 flex-1 overflow-y-hidden">
         <div className="p-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <img

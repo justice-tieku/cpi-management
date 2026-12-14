@@ -88,13 +88,8 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
     (n) => n.type === 'assignment' && !n.read
   );
 
-  const getLatestService = (category: 'sunday' | 'midweek' | 'vigil') => {
-    const records = visibleAttendance.filter((record) => {
-      const name = record.serviceName.toLowerCase();
-      if (category === 'midweek') return name.includes('midweek') || name.includes('wednesday');
-      if (category === 'vigil') return name.includes('prayer') || name.includes('vigil');
-      return name.includes('sunday') || name.includes('communion');
-    });
+  const getLatestSundayService = () => {
+    const records = visibleAttendance.filter((record) => record.serviceName.toLowerCase().includes('sunday'));
     const latestDate = records.reduce((latest, record) =>
       record.serviceDate > latest ? record.serviceDate : latest, '');
     const latest = records.filter((record) => record.serviceDate === latestDate);
@@ -105,9 +100,7 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
     };
   };
 
-  const latestSunday = getLatestService('sunday');
-  const latestMidweek = getLatestService('midweek');
-  const latestVigil = getLatestService('vigil');
+  const latestSunday = getLatestSundayService();
   const sundayPresent = latestSunday.present;
   const sundayAbsent = latestSunday.absent;
   const sundayRate = flockCount > 0
@@ -156,7 +149,7 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
     record.serviceDate === latestSunday.latestDate &&
     record.status !== 'Excused' &&
     record.status !== 'Not Recorded' &&
-    (record.serviceName.toLowerCase().includes('sunday') || record.serviceName.toLowerCase().includes('communion'))
+    record.serviceName.toLowerCase().includes('sunday')
   );
   const presentGender = getGenderSummary(sundayRecords
     .filter((record) => record.status === 'Present')
@@ -319,7 +312,7 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
             {sundayPresent} / {flockCount}
           </div>
           <p className="text-xs text-[#FFFFFF]/78">
-            <span className="text-[#2563EB] font-bold">{sundayRate}% attendance rate</span> • joint communion
+            <span className="text-[#2563EB] font-bold">{sundayRate}% attendance rate</span> • Sunday Service
           </p>
         </div>
 
@@ -390,13 +383,11 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
         <div className="lg:col-span-7 rounded-2xl  border-white/10 bg-[#111D35] p-4 sm:p-6 shadow-lg space-y-4">
           <div>
             <h3 className="text-sm font-bold text-[#FFFFFF] uppercase tracking-wider">Service Attendance Overview</h3>
-            <p className="text-xs text-[#FFFFFF]/78 mt-0.5">Latest recorded session for each service</p>
+            <p className="text-xs text-[#FFFFFF]/78 mt-0.5">Latest Sunday Service attendance</p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 gap-3">
             {[
-              { label: 'Sunday', data: latestSunday, color: '#2563EB' },
-              { label: 'Midweek', data: latestMidweek, color: '#2563EB' },
-              { label: 'Friday Prayer', data: latestVigil, color: '#FFFFFF' }
+              { label: 'Sunday Service', data: latestSunday, color: '#2563EB' }
             ].map((service) => (
               <div key={service.label} className="rounded-xl  border-white/10 p-4 bg-[#0F172A]">
                 <p className="text-[10px] font-bold uppercase" style={{ color: service.color }}>{service.label}</p>

@@ -93,18 +93,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
         record.serviceDate <= endStr &&
         record.status === 'Present'
       );
-      const sunday = weekRecords.filter((record) => {
-        const name = record.serviceName.toLowerCase();
-        return name.includes('sunday') || name.includes('communion');
-      }).length;
-      const midweek = weekRecords.filter((record) => {
-        const name = record.serviceName.toLowerCase();
-        return name.includes('midweek') || name.includes('wednesday');
-      }).length;
-      const vigil = weekRecords.filter((record) => {
-        const name = record.serviceName.toLowerCase();
-        return name.includes('friday') || name.includes('prayer') || name.includes('vigil');
-      }).length;
+      const sunday = weekRecords.filter((record) => record.serviceName.toLowerCase().includes('sunday')).length;
 
       const weekCells = cellMeetings.filter((cm) => cm.date >= startStr && cm.date <= endStr);
       const cellsAttendance = weekCells.reduce((sum, cm) => sum + (cm.attendeesCount || 0), 0);
@@ -130,8 +119,6 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
         startStr,
         endStr,
         sunday,
-        midweek,
-        vigil,
         cellsCount: weekCells.length,
         cellsAttendance,
         cellsOffering,
@@ -251,7 +238,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
 
   /* ── Chart helpers (safe for empty data — never crash) ── */
   const maxOffering = Math.max(1, ...weeklyTrends.map(w => w.offerings));
-  const maxAttendance = Math.max(1, ...weeklyTrends.flatMap((week) => [week.sunday, week.midweek, week.vigil]));
+  const maxAttendance = Math.max(1, ...weeklyTrends.map((week) => week.sunday));
   const chartMax = Math.ceil(maxAttendance / 4) * 4 || 4;
   const chartPoints = (values: number[]) => values.map((value, index) => ({
     x: 44 + (index / Math.max(weeklyTrends.length - 1, 1)) * 660,
@@ -265,8 +252,8 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
     ? `${chartPath(weeklyTrends.map((week) => week.sunday))} L ${sundayPoints[sundayPoints.length - 1].x} 222 L ${sundayPoints[0].x} 222 Z`
     : '';
   const chartTickIndexes = Array.from(new Set([0, Math.floor((weeklyTrends.length - 1) / 3), Math.floor(2 * (weeklyTrends.length - 1) / 3), weeklyTrends.length - 1]));
-  const firstWeek   = weeklyTrends[0] || { label: '', sunday: 0, midweek: 0, vigil: 0, offerings: 0 };
-  const latestWeek  = weeklyTrends[weeklyTrends.length - 1] || { label: '', sunday: 0, midweek: 0, vigil: 0, offerings: 0 };
+  const firstWeek   = weeklyTrends[0] || { label: '', sunday: 0, offerings: 0 };
+  const latestWeek  = weeklyTrends[weeklyTrends.length - 1] || { label: '', sunday: 0, offerings: 0 };
   const prevWeek    = weeklyTrends[weeklyTrends.length - 2] || latestWeek;
   const sundayGrowth = latestWeek.sunday   - prevWeek.sunday;
   const sundayGrowthPct = firstWeek.sunday > 0
@@ -357,7 +344,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
         })}
       </div>
 
-      {activeTab === 'attendance' && weeklyTrends.every((week) => week.sunday + week.midweek + week.vigil === 0) ? (
+      {activeTab === 'attendance' && weeklyTrends.every((week) => week.sunday === 0) ? (
         <div className="m-5 rounded-xl  border-white/10 bg-[#0F172A] py-14 text-center text-sm text-[#FFFFFF]/78">
           No attendance recorded for {periodLabel}. Choose another period or record a service to see the trend.
         </div>
@@ -371,8 +358,6 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
             <div className="flex items-center gap-4 flex-wrap">
               {[
                 { label: 'Sunday Service', color: '#2563EB' },
-                { label: 'Midweek',        color: '#2563EB' },
-                { label: 'Night Vigil',    color: '#FFFFFF' },
               ].map(l => (
                 <span key={l.label} className="flex items-center gap-1.5 font-semibold text-[#FFFFFF]/78">
                   <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: l.color }} /> {l.label}
@@ -410,8 +395,6 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
               <path d={sundayArea} fill="url(#sunday-area)" />
               {[
                 { key: 'Sunday Service', values: weeklyTrends.map((week) => week.sunday), color: '#2563EB' },
-                { key: 'Midweek', values: weeklyTrends.map((week) => week.midweek), color: '#2563EB' },
-                { key: 'Night Vigil', values: weeklyTrends.map((week) => week.vigil), color: '#FFFFFF' },
               ].map((series) => (
                 <g key={series.key}>
                   <path d={chartPath(series.values)} fill="none" stroke={series.color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -431,11 +414,9 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
           </div>
 
           {/* Summary row */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 gap-3">
             {[
-              { label: 'Avg Church (Sun)', val: Math.round(weeklyTrends.reduce((s,w)=>s+w.sunday,0)/Math.max(1, weeklyTrends.length)),  color: '#2563EB' },
-              { label: 'Avg Midweek',      val: Math.round(weeklyTrends.reduce((s,w)=>s+w.midweek,0)/Math.max(1, weeklyTrends.length)), color: '#2563EB' },
-              { label: 'Avg Vigil',        val: Math.round(weeklyTrends.reduce((s,w)=>s+w.vigil,0)/Math.max(1, weeklyTrends.length)),   color: '#FFFFFF' },
+              { label: 'Avg Sunday Service', val: Math.round(weeklyTrends.reduce((s,w)=>s+w.sunday,0)/Math.max(1, weeklyTrends.length)), color: '#2563EB' },
               { label: 'Avg Cells',        val: Math.round(weeklyTrends.reduce((s,w)=>s+w.cellsAttendance,0)/Math.max(1, weeklyTrends.length)), color: '#2563EB' },
             ].map(s => (
               <div key={s.label} className="p-3 bg-[#0F172A] text-center">
@@ -452,11 +433,9 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
             </p>
             <table className="w-full min-w-[460px] text-left text-xs">
               <thead>
-                <tr className=" border-[#0F172A] text-[10px] uppercase text-[#FFFFFF]/78">
+                <tr className="border-b border-white/20 text-[10px] uppercase text-[#FFFFFF]/78">
                   <th className="py-2 pr-3">Week / Date</th>
-                  <th className="py-2 px-2 text-[#2563EB]">Church (Sun)</th>
-                  <th className="py-2 px-2 text-[#2563EB]">Midweek</th>
-                  <th className="py-2 px-2 text-[#FFFFFF]">Vigil</th>
+                  <th className="py-2 px-2 text-[#2563EB]">Sunday Service</th>
                   <th className="py-2 px-2 text-[#2563EB]">Cells</th>
                   <th className="py-2 pl-2 text-[#FFFFFF]">PPIT</th>
                 </tr>
@@ -466,8 +445,6 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
                   <tr key={w.weekNumber} className="text-[#FFFFFF]">
                     <td className="py-2 pr-3 font-semibold whitespace-nowrap">{w.weekDateLabel}</td>
                     <td className="py-2 px-2 font-mono font-bold text-[#2563EB]">{w.sunday}</td>
-                    <td className="py-2 px-2 font-mono font-bold text-[#2563EB]">{w.midweek}</td>
-                    <td className="py-2 px-2 font-mono font-bold text-[#FFFFFF]">{w.vigil}</td>
                     <td className="py-2 px-2 font-mono font-bold text-[#2563EB]">
                       {w.cellsAttendance}
                       {w.cellsCount > 0 && <span className="text-[10px] text-[#FFFFFF]/78 font-normal ml-1">({w.cellsCount}m)</span>}

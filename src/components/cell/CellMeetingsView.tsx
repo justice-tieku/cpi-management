@@ -184,7 +184,7 @@ export const CellMeetingsView: React.FC = () => {
           return (
             <div
               key={kpi.label}
-              className="bg-[#0F172A] p-4 flex items-center gap-3"
+              className="rounded-xl border border-white/25 bg-[#111D35] p-4 flex items-center gap-3"
             >
               <div className={`w-10 h-10  flex items-center justify-center  ${colorMap[kpi.color]}`}>
                 <Icon className="w-5 h-5" />
@@ -199,15 +199,15 @@ export const CellMeetingsView: React.FC = () => {
       </div>
 
       {/* Meeting log */}
-      <div className="bg-[#0F172A] overflow-hidden">
-        <div className="px-5 py-3 flex items-center gap-2">
+      <div className="rounded-2xl border border-white/30 bg-[#111D35] overflow-hidden">
+        <div className="px-5 py-4 flex items-center gap-2 border-b border-white/20">
           <BookOpen className="w-4 h-4 text-[#2563EB]" />
           <span className="text-sm font-semibold text-[#FFFFFF]">Meeting Log</span>
           <span className="ml-auto text-xs text-[#FFFFFF]/78">{visibleCellMeetings.length} records</span>
         </div>
 
         {visibleCellMeetings.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-16 text-[#FFFFFF]/78">
+          <div className="m-4 rounded-xl border border-white/25 bg-[#0F172A] flex flex-col items-center justify-center py-16 text-[#FFFFFF]/78">
             <BookOpen className="w-8 h-8 mb-2 opacity-40" />
             <p className="text-sm">No data recorded yet</p>
           </div>
@@ -297,10 +297,10 @@ export const CellMeetingsView: React.FC = () => {
 
       {/* Record Meeting Modal */}
       {showForm && !isPastor && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/70 backdrop-blur-sm">
-          <div className="bg-[#0F172A] w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#060B16]/80 backdrop-blur-sm">
+          <div role="dialog" aria-modal="true" className="rounded-2xl border border-white/25 bg-[#14223D] w-full max-w-lg max-h-[92vh] overflow-y-auto shadow-2xl">
             {/* Modal header */}
-            <div className="flex items-center justify-between px-5 py-4">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-white/15">
               <div className="flex items-center gap-2">
                 <Clock className="w-4 h-4 text-[#2563EB]" />
                 <h3 className="text-sm font-bold text-[#FFFFFF]">{editingId ? 'Edit Cell Meeting' : 'Record Cell Meeting'}</h3>
@@ -314,7 +314,7 @@ export const CellMeetingsView: React.FC = () => {
             </div>
 
             {/* Form */}
-            <div className="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="p-5 flex flex-col gap-4">
               {/* Cell name (read-only) */}
               <div>
                 <label className={labelCls}>Shepherd Group</label>
@@ -324,7 +324,7 @@ export const CellMeetingsView: React.FC = () => {
               </div>
 
               {/* Date */}
-              <div className="md:col-span-2">
+              <div>
                 <label className={labelCls}>Meeting Date *</label>
                 <input
                   type="date"
@@ -346,8 +346,8 @@ export const CellMeetingsView: React.FC = () => {
                 />
               </div>
 
-              {/* Attendees + Offering in row */}
-              <div className="grid grid-cols-2 gap-3">
+              {/* Attendees + Offering */}
+              <div className="flex flex-col gap-4">
                 <div>
                   <label className={labelCls}>Number of Attendees *</label>
                   <input

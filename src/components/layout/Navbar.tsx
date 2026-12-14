@@ -188,9 +188,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Change Password Modal */}
       {showPasswordModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/80 backdrop-blur-sm">
-          <div className="w-full max-w-sm bg-[#0F172A] shadow-2xl p-6 space-y-4">
-            <div className="flex items-center justify-between pb-2  border-[#0F172A]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#060B16]/80 backdrop-blur-sm">
+          <div role="dialog" aria-modal="true" className="w-full max-w-sm rounded-2xl border border-white/25 bg-[#14223D] shadow-2xl p-6 space-y-4">
+            <div className="flex items-center justify-between pb-2 border-b border-white/15">
               <div className="flex items-center gap-2">
                 <Lock className="w-4 h-4 text-[#2563EB]" />
                 <h3 className="text-sm font-bold text-[#FFFFFF]">Change Password</h3>

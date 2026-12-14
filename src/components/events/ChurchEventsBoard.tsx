@@ -9,14 +9,12 @@ const categoryColors: Record<string, { bg: string; text: string }> = {
   Conference: { bg: 'bg-[#0F172A]', text: 'text-[#2563EB]' },
   Revival: { bg: 'bg-[#0F172A]', text: 'text-[#FFFFFF]' },
   'Cell Outreach': { bg: 'bg-[#0F172A]', text: 'text-[#2563EB]' },
-  Vigil: { bg: 'bg-[#0F172A]', text: 'text-[#2563EB]' },
-  Communion: { bg: 'bg-[#0F172A]', text: 'text-[#FFFFFF]' },
   Youth: { bg: 'bg-[#0F172A]', text: 'text-[#2563EB]' },
   'Special Service': { bg: 'bg-[#0F172A]', text: 'text-[#FFFFFF]' }
 };
 
 const categories: ChurchEvent['category'][] = [
-  'Conference', 'Revival', 'Cell Outreach', 'Vigil', 'Communion', 'Youth', 'Special Service'
+  'Conference', 'Revival', 'Cell Outreach', 'Youth', 'Special Service'
 ];
 
 export const ChurchEventsBoard: React.FC = () => {
@@ -348,10 +346,10 @@ export const ChurchEventsBoard: React.FC = () => {
 
       {/* =========== Create Event Modal =========== */}
       {showModal && isPastor && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/70 backdrop-blur-sm">
-          <div className="w-full max-w-2xl bg-[#0F172A] shadow-2xl max-h-[92vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#060B16]/80 backdrop-blur-sm">
+          <div role="dialog" aria-modal="true" className="w-full max-w-lg rounded-2xl border border-white/25 bg-[#14223D] shadow-2xl max-h-[92vh] overflow-y-auto">
             {/* Modal Header */}
-            <div className="flex items-center justify-between p-5 sticky top-0 bg-[#0F172A] z-10">
+            <div className="flex items-center justify-between p-5 sticky top-0 bg-[#14223D] border-b border-white/15 z-10">
               <div>
                 <h2 className="text-sm font-bold text-[#FFFFFF]">{editingId ? 'Edit Event' : 'Create New Event'}</h2>
                 <p className="text-xs text-[#FFFFFF]/78 mt-0.5">{editingId ? 'Update event details' : 'Visible to all shepherds'}</p>
@@ -365,9 +363,9 @@ export const ChurchEventsBoard: React.FC = () => {
             </div>
 
             {/* Modal Body */}
-            <div className="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="p-5 flex flex-col gap-4">
               {/* Event Title */}
-              <div className="md:col-span-2">
+              <div>
                 <label className="block text-xs font-semibold text-[#FFFFFF]/78 mb-1.5">Event Title *</label>
                 <input
                   type="text"
@@ -379,8 +377,8 @@ export const ChurchEventsBoard: React.FC = () => {
                 {errors.title && <p className="text-[#FFFFFF] text-[10px] mt-1">{errors.title}</p>}
               </div>
 
-              {/* Date + Time Row */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:col-span-2">
+              {/* Date + Time */}
+              <div className="flex flex-col gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-[#FFFFFF]/78 mb-1.5">Event Date *</label>
                   <input
@@ -405,7 +403,7 @@ export const ChurchEventsBoard: React.FC = () => {
               </div>
 
               {/* Location */}
-              <div className="md:col-span-2">
+              <div>
                 <label className="block text-xs font-semibold text-[#FFFFFF]/78 mb-1.5">Location *</label>
                 <input
                   type="text"
@@ -418,7 +416,7 @@ export const ChurchEventsBoard: React.FC = () => {
               </div>
 
               {/* Category */}
-              <div className="md:col-span-2">
+              <div>
                 <label className="block text-xs font-semibold text-[#FFFFFF]/78 mb-1.5">Category</label>
                 <div className="flex flex-wrap gap-2">
                   {categories.map((cat) => {

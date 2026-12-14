@@ -22,6 +22,7 @@ import {
 import { Member, SpiritualStage, MemberStatus } from '../../types/cms';
 import { useCMS } from '../../context/CMSContext';
 import { formatGhanaianPhone, getCleanDialPhone } from '../../utils/phone';
+import { formatMemberId } from '../../utils/memberId';
 import { normalizeDate } from '../../utils/date';
 import { validateName, validatePhone, validateEmail, validateDob, formatPhone } from '../../utils/validation';
 import { DirectOutreachModal } from '../common/DirectOutreachModal';
@@ -216,10 +217,10 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#0F172A]/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
-      <div className="w-full max-w-2xl bg-[#0F172A] shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
+    <div className="fixed inset-0 z-50 bg-[#060B16]/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+      <div role="dialog" aria-modal="true" className="w-full max-w-2xl rounded-2xl border border-white/25 bg-[#14223D] shadow-2xl flex flex-col max-h-[92vh] overflow-hidden">
         {/* Modal Header */}
-        <div className="p-4 sm:p-5 bg-[#0F172A]  border-white/10 space-y-3">
+        <div className="p-4 sm:p-5 bg-[#14223D] border-b border-white/15 space-y-3">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 min-w-0 flex-1">
               <div className="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-xl bg-[#2563EB]/20  border-[#2563EB]/40 flex items-center justify-center text-[#FFFFFF] font-bold text-sm">
@@ -450,7 +451,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
 
               {/* Enrolled metadata */}
               <div className="p-3.5 bg-[#0F172A] rounded-xl  border-white/5 flex items-center justify-between text-[#FFFFFF]/78">
-                <span>Member ID: <strong className="text-[#FFFFFF] font-mono">{member.id}</strong></span>
+                <span>Member ID: <strong className="text-[#FFFFFF] font-mono">{formatMemberId(member.id)}</strong></span>
                 <span>Enrolled on {member.registeredAt} by {member.registeredBy}</span>
               </div>
 

@@ -428,12 +428,14 @@ export const FirstTimersTracking: React.FC = () => {
 
       {/* Edit Visitor Modal */}
       {editingVisitor && (
-        <div className="fixed inset-0 z-50 bg-[#0F172A]/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#060B16]/80 backdrop-blur-sm flex items-center justify-center p-4">
           <form
+            role="dialog"
+            aria-modal="true"
             onSubmit={handleSaveEdit}
-            className="w-full max-w-2xl bg-[#0F172A] border-white/10 p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto"
+            className="w-full max-w-lg rounded-2xl border border-white/25 bg-[#14223D] p-6 shadow-2xl space-y-4 max-h-[92vh] overflow-y-auto"
           >
-            <div className="flex items-center justify-between  border-[#0F172A] pb-3">
+            <div className="flex items-center justify-between border-b border-white/15 pb-3">
               <div>
                 <h3 className="text-base font-bold text-[#FFFFFF]">Edit Visitor Details</h3>
                 <p className="text-[11px] text-[#FFFFFF]/78 mt-0.5">{editingVisitor.id}</p>
@@ -454,7 +456,7 @@ export const FirstTimersTracking: React.FC = () => {
               </div>
             )}
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="flex flex-col gap-4">
               <div>
                 <label className="block text-[11px] font-semibold text-[#FFFFFF]/78 mb-1">Full Name *</label>
                 <input

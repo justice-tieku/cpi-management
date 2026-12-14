@@ -66,7 +66,7 @@ export const PasswordRecovery: React.FC<PasswordRecoveryProps> = ({ onComplete }
         )}
 
         {!isComplete ? (
-          <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div>
               <label htmlFor="recovery-password" className="mb-1.5 block text-xs font-medium text-[#FFFFFF]">New password</label>
               <input
@@ -95,7 +95,7 @@ export const PasswordRecovery: React.FC<PasswordRecoveryProps> = ({ onComplete }
                 className="w-full rounded-md  border-[#FFFFFF]/20 bg-[#111D35] px-3 py-3 text-sm text-[#FFFFFF] placeholder:text-[#FFFFFF] focus:border-[#2563EB] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20"
               />
             </div>
-            <button type="submit" disabled={isSaving} className="min-h-11 w-full rounded-lg bg-[#2563EB] px-4 py-3 text-sm font-bold text-[#FFFFFF] transition-colors hover:bg-[#2563EB] disabled:cursor-not-allowed disabled:opacity-60 md:col-span-2">
+            <button type="submit" disabled={isSaving} className="min-h-11 w-full rounded-lg bg-[#2563EB] px-4 py-3 text-sm font-bold text-[#FFFFFF] transition-colors hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-60">
               {isSaving ? 'Saving password…' : 'Save new password'}
             </button>
           </form>

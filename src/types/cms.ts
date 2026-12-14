@@ -259,7 +259,7 @@ export interface ChurchEvent {
   location: string;
   description: string;
   flyerUrl: string;
-  category: 'Conference' | 'Revival' | 'Cell Outreach' | 'Vigil' | 'Communion' | 'Youth' | 'Special Service';
+  category: 'Conference' | 'Revival' | 'Cell Outreach' | 'Youth' | 'Special Service';
   createdBy: string;
   createdAt: string;
 }

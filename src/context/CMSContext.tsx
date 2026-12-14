@@ -27,6 +27,7 @@ import { normalizeDate } from '../utils/date';
 import { mapError } from '../utils/errors';
 import { getConsecutiveSundayAttendance, isSundayDate } from '../utils/visitorAttendance';
 import { isSameAttendanceSession } from '../utils/attendance';
+import { nextMemberId } from '../utils/memberId';
 
 export interface CMSNotification {
   id: string;
@@ -943,19 +944,8 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
     }
 
-    // Generate safe, collision-free member ID
-    const maxNum = members.reduce((max, m) => {
-      const match = m.id.match(/CPI-M-(\d+)/);
-      if (match) {
-        const num = parseInt(match[1], 10);
-        return num > max ? num : max;
-      }
-      return max;
-    }, 1032);
-    let newId = `CPI-M-${maxNum + 1}`;
-    while (members.some((m) => m.id === newId)) {
-      newId = `CPI-M-${parseInt(newId.replace('CPI-M-', ''), 10) + 1}`;
-    }
+    const newId = nextMemberId(members.map((member) => member.id));
+    if (!newId) return { success: false, error: 'The three-digit member ID range is full.' };
 
     const newMember: Member = {
       ...newMemData,
@@ -1282,11 +1272,8 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       );
     }
     if (!member) {
-      const maxMemberNumber = members.reduce((max, item) => {
-        const match = item.id.match(/CPI-M-(\d+)/);
-        return match ? Math.max(max, Number(match[1])) : max;
-      }, 1032);
-      linkedMemberId = `CPI-M-${maxMemberNumber + 1}`;
+      linkedMemberId = nextMemberId(members.map((item) => item.id));
+      if (!linkedMemberId) return { success: false, error: 'The three-digit member ID range is full.' };
       const nameParts = visitor.name.split(' ');
       const assignedShepherd = shepherds.find((s) => s.id === visitor.assignedShepherdId);
       member = {
@@ -1730,14 +1717,14 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const recordSundayAttendance = async (
     memberId: string,
     status: AttendanceStatus,
-    date = '2026-11-08',
+    date = new Date().toISOString().split('T')[0],
     serviceName?: string,
     serviceCategory?: string
   ): Promise<{ success: boolean; error?: string }> => {
     if (!memberId || !status) {
       return { success: false, error: 'Please enter the required information.' };
     }
-    if (serviceCategory && !['sunday', 'midweek', 'vigil'].includes(serviceCategory)) {
+    if (serviceCategory && serviceCategory !== 'sunday') {
       return { success: false, error: 'Select a valid service category.' };
     }
     const member = members.find((m) => m.id === memberId);
@@ -1751,7 +1738,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         r.memberId === memberId &&
         isSameAttendanceSession(r, {
           serviceDate: date,
-          serviceName: serviceName || 'Sunday 1st Service — Communion',
+          serviceName: 'Sunday Service',
           serviceCategory: serviceCategory || 'sunday'
         })
     );
@@ -1763,7 +1750,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       try {
         const { error } = await (supabase.from('attendance_records') as any).upsert({
           id: targetRecordId,
-          service_name: serviceName || 'Sunday 1st Service — Communion',
+          service_name: 'Sunday Service',
           service_category: serviceCategory || 'sunday',
           service_date: date,
           member_id: member.id,
@@ -1792,7 +1779,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           r.memberId === memberId &&
           isSameAttendanceSession(r, {
             serviceDate: date,
-            serviceName: serviceName || 'Sunday 1st Service — Communion',
+            serviceName: 'Sunday Service',
             serviceCategory: serviceCategory || 'sunday'
           })
       );
@@ -1811,7 +1798,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const newRecord: AttendanceRecord = {
         id: targetRecordId,
         serviceId: 'SRV-SUN-04',
-        serviceName: serviceName || 'Sunday 1st Service — Communion',
+        serviceName: 'Sunday Service',
         serviceCategory: serviceCategory || 'sunday',
         serviceDate: date,
         memberId: member.id,
@@ -1850,9 +1837,9 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const authUserId = isSupabaseConfigured
       ? (await supabase.auth.getUser()).data.user?.id || null
       : null;
-    const resolvedServiceName = serviceName || 'Sunday 1st Service — Communion';
-    const resolvedCategory = serviceCategory || 'sunday';
-    if (!['sunday', 'midweek', 'vigil'].includes(resolvedCategory)) {
+    const resolvedServiceName = (serviceName || '').trim() || 'Sunday Service';
+    const resolvedCategory = 'sunday';
+    if (serviceCategory && serviceCategory !== 'sunday') {
       return { success: false, error: 'Select a valid service category.' };
     }
     const uniqueRecords = Array.from(
@@ -1961,7 +1948,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     serviceCategory: string,
     memberIds: string[]
   ): Promise<{ success: boolean; error?: string; count?: number }> => {
-    if (!date || !serviceName || !['sunday', 'midweek', 'vigil'].includes(serviceCategory)) {
+    if (!date || serviceCategory !== 'sunday') {
       return { success: false, error: 'Select a valid service date and session to clear.' };
     }
 
@@ -2049,7 +2036,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
       let category: SundayAbsenceCategory = 'regular';
       let stageLabel = 'Good Standing (Active)';
-      let actionPrompt = 'Regular Sunday communion attendance';
+      let actionPrompt = 'Sunday service attendance';
 
       if (consecutiveMissedSundays === 1) {
         category = 'red_list';

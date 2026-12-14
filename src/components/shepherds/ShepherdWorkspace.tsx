@@ -155,26 +155,30 @@ export const ShepherdWorkspace: React.FC = () => {
       )}
 
       {/* Tabs */}
-      <div className="flex items-center gap-2 pb-2">
+      <div className="flex flex-wrap items-center gap-3 pb-3">
         <button
+          type="button"
           onClick={() => setActiveTab('tasks')}
-          className={`px-4 py-2  text-xs font-semibold transition-colors cursor-pointer ${
+          className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-all cursor-pointer ${
             activeTab === 'tasks'
-              ? 'bg-[#0F172A] text-[#FFFFFF]  '
-              : 'text-[#FFFFFF]/78 hover:text-[#FFFFFF]/78'
+              ? 'border-[#2563EB] bg-[#2563EB] text-[#FFFFFF] shadow-md'
+              : 'border-white/25 bg-[#17212D] text-[#FFFFFF]/90 hover:border-white/50 hover:bg-[#1E2B3A] hover:text-[#FFFFFF]'
           }`}
         >
-          Follow-Up Tasks ({openTasksCount} Pending)
+          <CheckCircle2 className="w-4 h-4" />
+          <span>Follow-Up Tasks ({openTasksCount} Pending)</span>
         </button>
         <button
+          type="button"
           onClick={() => setActiveTab('notes')}
-          className={`px-4 py-2  text-xs font-semibold transition-colors cursor-pointer ${
+          className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-all cursor-pointer ${
             activeTab === 'notes'
-              ? 'bg-[#0F172A] text-[#FFFFFF]  '
-              : 'text-[#FFFFFF]/78 hover:text-[#FFFFFF]/78'
+              ? 'border-[#2563EB] bg-[#2563EB] text-[#FFFFFF] shadow-md'
+              : 'border-white/25 bg-[#17212D] text-[#FFFFFF]/90 hover:border-white/50 hover:bg-[#1E2B3A] hover:text-[#FFFFFF]'
           }`}
         >
-          Care Notes &amp; Touchpoints
+          <MessageSquare className="w-4 h-4" />
+          <span>Care Notes &amp; Touchpoints</span>
         </button>
       </div>
 
@@ -293,7 +297,7 @@ export const ShepherdWorkspace: React.FC = () => {
                 Flock Contact &amp; Quick Reach
               </h3>
               <p className="text-[11px] text-[#FFFFFF]/78">
-                Call or message assigned members directly to provide encouragement and track communion.
+                Call or message assigned members directly to provide encouragement and care.
               </p>
 
               <div className="space-y-2 pt-1 max-h-72 overflow-y-auto">

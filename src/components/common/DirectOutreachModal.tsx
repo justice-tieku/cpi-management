@@ -33,7 +33,7 @@ export const DirectOutreachModal: React.FC<DirectOutreachModalProps> = ({
 
     if (category === 'red_list_1') {
       setMessage(
-        `Calvary greetings ${firstName}! We missed your fellowship at CPI Sunday Communion service. Praying God's continuous peace and strength over you and your household this week. Let us know if you need prayer! — Cross Passion International`
+        `Calvary greetings ${firstName}! We missed you at Sunday service. Praying God's peace and strength over you and your household this week. Let us know if you need prayer. — Cross Passion International`
       );
     } else if (category === 'red_list_2') {
       setMessage(
@@ -96,10 +96,10 @@ export const DirectOutreachModal: React.FC<DirectOutreachModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/80 backdrop-blur-sm">
-      <div className="w-full max-w-lg bg-[#0F172A] shadow-2xl overflow-hidden flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#060B16]/80 backdrop-blur-sm">
+      <div role="dialog" aria-modal="true" className="w-full max-w-lg rounded-2xl border border-white/25 bg-[#14223D] shadow-2xl overflow-hidden flex flex-col">
         {/* Modal Header */}
-        <div className="flex items-center justify-between p-5 bg-[#0F172A]">
+        <div className="flex items-center justify-between p-5 border-b border-white/15 bg-[#14223D]">
           <div>
             <span className="text-[10px] font-bold text-[#2563EB] uppercase tracking-wider block">
               Direct Pastoral Outreach

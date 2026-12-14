@@ -210,18 +210,17 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
             <img
               src={cpiLogo}
               alt="Cross Passion International"
-              className="w-24 h-24 sm:w-28 sm:h-28 object-contain drop-shadow-xl"
+              className="w-28 h-28 sm:w-32 sm:h-32 object-contain drop-shadow-xl"
             />
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#FFFFFF] leading-tight tracking-tight">Welcome to Cross Passion International.</h1>
-            <p className="text-xl sm:text-2xl font-semibold text-[#FFFFFF]/78">Sign in to start leading your sheep now.</p>
-            <p className="max-w-xl text-base sm:text-lg leading-relaxed text-[#FFFFFF]/78">Manage church members, first-timers, and visitors; organize and assign Shepherd groups; track PPIT, care and follow-ups, shepherd meetings, weekly reports, announcements, messages, and upcoming church events—all in one unified ministerial portal.</p>
-            <p className="text-base sm:text-lg font-semibold text-[#FFFFFF]">Extending God's Kingdom to the ends of the earth.</p>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#FFFFFF] leading-tight tracking-tight">
+              Extending God&apos;s Kingdom to the ends of the earth.
+            </h1>
           </div>
 
           {/* Right Column: Clean Solid Sign In Card */}
-          <div className="lg:col-span-6 w-full max-w-2xl mx-auto lg:ml-auto">
-            <div className="rounded-2xl  border-white/10 bg-[#111D35] p-8 sm:p-10 shadow-2xl space-y-6">
+          <div className="lg:col-span-6 w-full max-w-xl mx-auto lg:ml-auto">
+            <div className="rounded-2xl border border-white/25 bg-[#111D35] p-8 sm:p-10 shadow-2xl space-y-6">
               {/* Card Title */}
               <div>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-[#FFFFFF] tracking-tight">
@@ -261,7 +260,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
               </div>
 
               {/* Login Form */}
-              <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                 {/* Email Input */}
                 <div className="space-y-1.5">
                   <label className="text-xs font-semibold text-[#FFFFFF]/78 block">
@@ -315,7 +314,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                 </div>
 
                 {/* Session Checkbox */}
-                <div className="flex items-center gap-2 pt-1 md:col-span-2">
+                <div className="flex items-center gap-2 pt-1">
                   <input
                     type="checkbox"
                     id="remember"
@@ -333,7 +332,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
 
                 {/* Error Banner */}
                 {error && (
-                  <div className="rounded-lg border border-red-400/40 bg-red-950/30 text-red-300 text-sm font-semibold p-3 flex items-center gap-2 md:col-span-2" role="alert">
+                  <div className="rounded-lg border border-red-400/40 bg-red-950/30 text-red-300 text-sm font-semibold p-3 flex items-center gap-2" role="alert">
                     <AlertCircle className="w-4 h-4 flex-shrink-0 text-red-300" />
                     <span>{error}</span>
                   </div>
@@ -343,7 +342,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-[#2563EB] hover:bg-[#2563EB] active:bg-[#2563EB] text-[#FFFFFF] text-sm font-extrabold py-3.5 px-6 shadow-xl flex items-center justify-center gap-2 cursor-pointer transition-colors duration-150 disabled:opacity-60 md:col-span-2"
+                  className="w-full bg-[#2563EB] hover:bg-[#1D4ED8] active:bg-[#1E40AF] text-[#FFFFFF] text-sm font-extrabold py-3.5 px-6 shadow-xl flex items-center justify-center gap-2 cursor-pointer transition-colors duration-150 disabled:opacity-60"
                 >
                   {isSubmitting ? (
                     <div className="flex items-center gap-2">
@@ -365,8 +364,8 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
 
       {/* Forgot Password Modal */}
       {showForgotModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/80 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl  border-white/10 bg-[#111D35] shadow-2xl overflow-hidden flex flex-col p-6 space-y-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#060B16]/80 backdrop-blur-sm">
+          <div role="dialog" aria-modal="true" className="w-full max-w-md rounded-2xl border border-white/25 bg-[#14223D] shadow-2xl overflow-hidden flex flex-col p-6 space-y-4">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Lock className="w-5 h-5 text-[#2563EB]" />

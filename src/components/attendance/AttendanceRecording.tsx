@@ -42,9 +42,24 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
   // Navigation between Roster mark-up, Red List, and Critical Absentee List
   const [activeTab, setActiveTab] = useState<'roster' | 'red_list' | 'critical_absentee'>('roster');
 
-  const [serviceCategory, setServiceCategory] = useState<'sunday' | 'midweek' | 'vigil'>('sunday');
+  const serviceCategory = 'sunday';
   const [serviceDate, setServiceDate] = useState(() => new Date().toISOString().split('T')[0]);
-  const [serviceName, setServiceName] = useState('Sunday 1st Service — Communion');
+  const [serviceName, setServiceName] = useState(() => {
+    try {
+      return localStorage.getItem('cpi_custom_service_name') || 'Sunday Service';
+    } catch {
+      return 'Sunday Service';
+    }
+  });
+
+  const handleServiceNameChange = (value: string) => {
+    setServiceName(value);
+    try {
+      localStorage.setItem('cpi_custom_service_name', value);
+    } catch {
+      // Ignore storage errors
+    }
+  };
   const selectedSessionRecords = visibleAttendance.filter((record) =>
     isSameAttendanceSession(record, { serviceDate, serviceName, serviceCategory })
   );
@@ -69,24 +84,6 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
     category: 'red_list_1',
     consecutiveMissed: 1
   });
-
-  // Switch category updates serviceName & default day
-  const handleCategoryChange = (cat: 'sunday' | 'midweek' | 'vigil') => {
-    setServiceCategory(cat);
-    if (cat === 'sunday') {
-      setServiceName('Sunday Service');
-      setServiceDate(new Date().toISOString().split('T')[0]);
-    } else if (cat === 'midweek') {
-      setServiceName('Wednesday Midweek');
-      setServiceDate(new Date().toISOString().split('T')[0]);
-    } else if (cat === 'vigil') {
-      setServiceName('Friday Prayer Meeting');
-      setServiceDate(new Date().toISOString().split('T')[0]);
-    } else {
-      setServiceName('Friday Prayer Meeting');
-      setServiceDate(new Date().toISOString().split('T')[0]);
-    }
-  };
 
   // Local state for interactive status overrides
   const [presentMembers, setPresentMembers] = useState<Record<string, boolean>>(() => {
@@ -462,48 +459,9 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
             </div>
           </div>
 
-          {/* Service Type Switcher */}
-          <div className="flex flex-col items-stretch gap-3 rounded-xl  border-white/5 bg-[#0F172A] p-3 text-xs sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center gap-2">
-              <CalendarCheck className="w-4 h-4 text-[#2563EB]" />
-              <span className="font-semibold text-[#FFFFFF]">Service:</span>
-            </div>
-
-            <div className="grid w-full grid-cols-1 gap-1 rounded-lg bg-[#0F172A] p-1 text-[11px] sm:grid-cols-3 sm:w-auto">
-              <button
-                type="button"
-                onClick={() => handleCategoryChange('sunday')}
-                className={`w-full rounded-md px-3 py-2 text-left font-medium transition-colors cursor-pointer sm:py-1.5 ${
-                  serviceCategory === 'sunday'
-                    ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm font-bold'
-                    : 'text-[#FFFFFF]/78 hover:text-[#FFFFFF]/78'
-                }`}
-              >
-                Sunday Service
-              </button>
-              <button
-                type="button"
-                onClick={() => handleCategoryChange('midweek')}
-                className={`w-full rounded-md px-3 py-2 text-left font-medium transition-colors cursor-pointer sm:py-1.5 ${
-                  serviceCategory === 'midweek'
-                    ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm font-bold'
-                    : 'text-[#FFFFFF]/78 hover:text-[#FFFFFF]/78'
-                }`}
-              >
-                Wednesday Midweek
-              </button>
-              <button
-                type="button"
-                onClick={() => handleCategoryChange('vigil')}
-                className={`w-full rounded-md px-3 py-2 text-left font-medium transition-colors cursor-pointer sm:py-1.5 ${
-                  serviceCategory === 'vigil'
-                    ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm font-bold'
-                    : 'text-[#FFFFFF]/78 hover:text-[#FFFFFF]/78'
-                }`}
-              >
-                Friday Night Prayer
-              </button>
-            </div>
+          <div className="flex items-center gap-2 rounded-xl border border-white/20 bg-[#0F172A] p-4">
+            <CalendarCheck className="w-5 h-5 text-[#2563EB]" />
+            <span className="font-semibold text-[#FFFFFF]">{serviceName.trim() || 'Sunday Service'} Attendance</span>
           </div>
 
           {/* Controls: Date, Service, Search, and optional Cell Filter */}
@@ -519,18 +477,16 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
             </div>
 
             <div>
-              <label className="text-[10px] font-semibold text-[#FFFFFF]/78 block mb-1">Service Session</label>
-              <select
+              <label htmlFor="attendance-service-name" className="text-[10px] font-semibold text-[#FFFFFF]/78 block mb-1">Service Name (Editable)</label>
+              <input
+                id="attendance-service-name"
+                type="text"
                 value={serviceName}
-                onChange={(e) => setServiceName(e.target.value)}
-                className="w-full rounded-lg px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/78 focus:outline-none focus:ring-2 focus:ring-[#2563EB] cursor-pointer"
-              >
-                <option>Sunday 1st Service — Communion</option>
-                <option>Sunday Service</option>
-                <option>PPIT Meeting</option>
-                <option>Wednesday Midweek Encounter</option>
-                <option>Friday Night Prayer</option>
-              </select>
+                onChange={(e) => handleServiceNameChange(e.target.value)}
+                placeholder="Sunday Service"
+                maxLength={80}
+                className="w-full rounded-lg border border-white/20 bg-[#17212D] px-3 py-2 text-sm text-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+              />
             </div>
 
             {isPastor && (

@@ -373,10 +373,10 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
           {/* Category Metric Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Category A: Sunday Attendance */}
-            <div className="rounded-2xl  border-white/10 bg-[#111D35] p-5 shadow-lg space-y-2">
+            <div className="rounded-2xl border border-white/25 bg-[#111D35] p-5 shadow-lg space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-semibold text-[#FFFFFF] uppercase tracking-wider">
-                  Category: Attendance
+                  Attendance
                 </span>
                 <CalendarCheck className="w-4 h-4 text-[#FFFFFF]" />
               </div>
@@ -384,15 +384,15 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                 {Math.round(cellStats.reduce((sum, s) => sum + s.sundayRate, 0) / cellStats.length)}% Avg
               </p>
               <p className="text-[11px] text-[#FFFFFF]/78">
-                Joint Sunday communion attendance rate across all 5 cells
+                Sunday attendance across {cellStats.length} groups
               </p>
             </div>
 
             {/* Category B: Cell Offerings */}
-            <div className="rounded-2xl  border-white/10 bg-[#111D35] p-5 shadow-lg space-y-2">
+            <div className="rounded-2xl border border-white/25 bg-[#111D35] p-5 shadow-lg space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-semibold text-[#FFFFFF] uppercase tracking-wider">
-                  Category: Cell Offerings
+                  Cell Offerings
                 </span>
                 <CircleDollarSign className="w-4 h-4 text-[#FFFFFF]" />
               </div>
@@ -400,39 +400,39 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                 GH₵ {cellStats.reduce((sum, s) => sum + s.totalOffering, 0).toFixed(2)}
               </p>
               <p className="text-[11px] text-[#FFFFFF]/78">
-                Total fellowship offerings collected from cell meetings
+                Total cell offerings
               </p>
             </div>
 
             {/* Category C: Growth & Capacity */}
-            <div className="rounded-2xl  border-white/10 bg-[#111D35] p-5 shadow-lg space-y-2">
+            <div className="rounded-2xl border border-white/25 bg-[#111D35] p-5 shadow-lg space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-semibold text-[#2563EB] uppercase tracking-wider">
-                  Category: Growth &amp; Capacity
+                  Growth &amp; Capacity
                 </span>
                 <Users className="w-4 h-4 text-[#2563EB]" />
               </div>
               <p className="text-xl font-bold text-[#FFFFFF] font-mono">
-                {members.length} Souls Enrolled
+                {members.length} Members
               </p>
               <p className="text-[11px] text-[#FFFFFF]/78">
-                Across 5 shepherd groups • {Math.round((members.length / 150) * 100)}% capacity utilized
+                {cellStats.length} groups • {Math.round((members.length / 150) * 100)}% capacity
               </p>
             </div>
 
             {/* Category D: Cell Meetings */}
-            <div className="rounded-2xl  border-white/10 bg-[#111D35] p-5 shadow-lg space-y-2">
+            <div className="rounded-2xl border border-white/25 bg-[#111D35] p-5 shadow-lg space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-semibold text-[#FFFFFF] uppercase tracking-wider">
-                  Category: Cell Meetings
+                  Cell Meetings
                 </span>
                 <BookOpen className="w-4 h-4 text-[#FFFFFF]" />
               </div>
               <p className="text-xl font-bold text-[#FFFFFF] font-mono">
-                {cellMeetings.length} Meetings Held
+                {cellMeetings.length} Held
               </p>
               <p className="text-[11px] text-[#FFFFFF]/78">
-                Weekly fellowship sessions reported by shepherds
+                Reported by shepherds
               </p>
             </div>
           </div>
@@ -773,9 +773,9 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
 
       {/* REASSIGNMENT / TRANSFER MODAL */}
       {showReassignModal && (
-        <div className="fixed inset-0 z-50 bg-[#0F172A]/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-md bg-[#0F172A] shadow-2xl overflow-hidden">
-            <div className="px-5 py-4 flex items-center justify-between">
+        <div className="fixed inset-0 z-50 bg-[#060B16]/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div role="dialog" aria-modal="true" className="w-full max-w-md rounded-2xl border border-white/25 bg-[#14223D] shadow-2xl overflow-hidden">
+            <div className="px-5 py-4 flex items-center justify-between border-b border-white/15">
               <div className="flex items-center gap-2">
                 <RefreshCw className="w-4 h-4 text-[#2563EB]" />
                 <h3 className="text-sm font-bold text-[#FFFFFF]">
@@ -790,7 +790,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
               </button>
             </div>
 
-          <form onSubmit={handleExecuteTransfer} className="p-5 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <form onSubmit={handleExecuteTransfer} className="p-5 flex flex-col gap-4 text-sm">
               <div>
                 <label className="text-[11px] font-semibold text-[#FFFFFF]/78 block mb-1">
                   Select Member to Reassign
@@ -867,9 +867,9 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
       )}
       {/* Invite / Add Shepherd Modal */}
       {showInviteModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/80 backdrop-blur-sm">
-          <div className="w-full max-w-2xl max-h-[92vh] bg-[#0F172A] shadow-2xl overflow-y-auto flex flex-col p-6 space-y-5">
-            <div className="flex items-center justify-between pb-3  border-[#0F172A]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#060B16]/80 backdrop-blur-sm">
+          <div role="dialog" aria-modal="true" className="w-full max-w-lg max-h-[92vh] rounded-2xl border border-white/25 bg-[#14223D] shadow-2xl overflow-y-auto flex flex-col p-6 space-y-5">
+            <div className="flex items-center justify-between pb-3 border-b border-white/15">
               <div className="flex items-center gap-2">
                 <UserPlus className="w-5 h-5 text-[#2563EB]" />
                 <div>
@@ -933,7 +933,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleCreateShepherd} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <form onSubmit={handleCreateShepherd} className="flex flex-col gap-4">
                 <div>
                   <label className="text-[11px] font-semibold text-[#FFFFFF]/78 block mb-1">
                     Shepherd Full Name *
@@ -962,7 +962,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                   />
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:col-span-2">
+                <div className="flex flex-col gap-4">
                   <div>
                     <label className="text-[11px] font-semibold text-[#FFFFFF]/78 block mb-1">
                       Phone Number (optional)

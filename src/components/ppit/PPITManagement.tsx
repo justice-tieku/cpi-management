@@ -696,13 +696,13 @@ export const PPITManagement: React.FC = () => {
             </button>
           )}
           {showTransferModal && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/75 p-4">
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#060B16]/80 backdrop-blur-sm p-4">
               <form
                 onSubmit={(event) => {
                   event.preventDefault();
                   void handleConfirmTransfer();
                 }}
-                className="w-full max-w-md space-y-5 rounded-2xl  border-white/10 bg-[#0F172A] p-6 shadow-2xl"
+                className="w-full max-w-md space-y-5 rounded-2xl border border-white/25 bg-[#14223D] p-6 shadow-2xl"
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="ppit-transfer-title"
@@ -1201,35 +1201,35 @@ export const PPITManagement: React.FC = () => {
       )}
 
       {isCreatingMember && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/75 p-4" role="presentation">
-          <form onSubmit={handleSaveMember} className="w-full max-w-2xl max-h-[92vh] overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4 rounded-xl border-white/10 bg-[#0F172A] p-6 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="ppit-member-modal-title">
-            <div className="flex items-center justify-between md:col-span-2">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#060B16]/80 backdrop-blur-sm p-4" role="presentation">
+          <form onSubmit={handleSaveMember} className="w-full max-w-lg max-h-[92vh] overflow-y-auto flex flex-col gap-4 rounded-2xl border border-white/25 bg-[#14223D] p-6 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="ppit-member-modal-title">
+            <div className="flex items-center justify-between border-b border-white/15 pb-3">
               <h2 id="ppit-member-modal-title" className="text-base font-bold text-[#FFFFFF]">{editingMember ? 'Edit PPIT member' : 'Add PPIT member'}</h2>
-              <button type="button" onClick={() => setIsCreatingMember(false)} aria-label="Close dialog" className="rounded-lg p-2 text-[#FFFFFF]/78 hover:bg-[#0F172A]"><X className="h-4 w-4" /></button>
+              <button type="button" onClick={() => setIsCreatingMember(false)} aria-label="Close dialog" className="rounded-lg p-2 text-[#FFFFFF]/78 hover:bg-white/10"><X className="h-4 w-4" /></button>
             </div>
-            {memberFormError && <div className="rounded-lg border p-3 text-sm font-semibold md:col-span-2" role="alert">{memberFormError}</div>}
+            {memberFormError && <div className="rounded-lg border p-3 text-sm font-semibold" role="alert">{memberFormError}</div>}
             <label className="block text-xs text-[#FFFFFF]/78">
               Full name
-              <input required minLength={2} maxLength={120} value={memberForm.name} onChange={(event) => { setMemberForm((form) => ({ ...form, name: event.target.value })); setMemberFormError(''); }} className="mt-1 w-full rounded-lg bg-[#0F172A] px-3 py-2.5 text-sm text-[#FFFFFF] outline-none focus:ring-2 focus:ring-[#2563EB]" />
+              <input required minLength={2} maxLength={120} value={memberForm.name} onChange={(event) => { setMemberForm((form) => ({ ...form, name: event.target.value })); setMemberFormError(''); }} className="mt-1 w-full rounded-lg bg-[#17212D] px-3 py-2.5 text-sm text-[#FFFFFF] outline-none focus:ring-2 focus:ring-[#2563EB]" />
             </label>
             <label className="block text-xs text-[#FFFFFF]/78">
               Branch
-              <input required minLength={2} maxLength={120} value={memberForm.branch} onChange={(event) => { setMemberForm((form) => ({ ...form, branch: event.target.value })); setMemberFormError(''); }} className="mt-1 w-full rounded-lg bg-[#0F172A] px-3 py-2.5 text-sm text-[#FFFFFF] outline-none focus:ring-2 focus:ring-[#2563EB]" />
+              <input required minLength={2} maxLength={120} value={memberForm.branch} onChange={(event) => { setMemberForm((form) => ({ ...form, branch: event.target.value })); setMemberFormError(''); }} className="mt-1 w-full rounded-lg bg-[#17212D] px-3 py-2.5 text-sm text-[#FFFFFF] outline-none focus:ring-2 focus:ring-[#2563EB]" />
             </label>
             <label className="block text-xs text-[#FFFFFF]/78">
               Mobile number (optional)
-              <input type="tel" inputMode="tel" maxLength={18} value={memberForm.contact} onChange={(event) => { setMemberForm((form) => ({ ...form, contact: event.target.value })); setMemberFormError(''); }} placeholder="e.g. 024 123 4567" className="mt-1 w-full rounded-lg bg-[#0F172A] px-3 py-2.5 text-sm text-[#FFFFFF] outline-none focus:ring-2 focus:ring-[#2563EB]" />
+              <input type="tel" inputMode="tel" maxLength={18} value={memberForm.contact} onChange={(event) => { setMemberForm((form) => ({ ...form, contact: event.target.value })); setMemberFormError(''); }} placeholder="e.g. 024 123 4567" className="mt-1 w-full rounded-lg bg-[#17212D] px-3 py-2.5 text-sm text-[#FFFFFF] outline-none focus:ring-2 focus:ring-[#2563EB]" />
             </label>
             <label className="block text-xs text-[#FFFFFF]/78">
               Gender (optional)
-              <select value={memberForm.gender} onChange={(event) => setMemberForm((form) => ({ ...form, gender: event.target.value as '' | 'Male' | 'Female' }))} className="mt-1 w-full rounded-lg bg-[#0F172A] px-3 py-2.5 text-sm text-[#FFFFFF]">
+              <select value={memberForm.gender} onChange={(event) => setMemberForm((form) => ({ ...form, gender: event.target.value as '' | 'Male' | 'Female' }))} className="mt-1 w-full rounded-lg bg-[#17212D] px-3 py-2.5 text-sm text-[#FFFFFF]">
                 <option value="">Not specified</option>
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
               </select>
             </label>
-            <div className="sticky bottom-0 flex justify-end gap-2 pt-3 bg-[#0F172A] md:col-span-2">
-              <button type="button" onClick={() => setIsCreatingMember(false)} className="rounded-lg bg-[#0F172A] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF]/78">Cancel</button>
+            <div className="sticky bottom-0 flex justify-end gap-2 pt-3 border-t border-white/15 bg-[#14223D]">
+              <button type="button" onClick={() => setIsCreatingMember(false)} className="rounded-lg border border-white/20 bg-[#17212D] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF]/90 hover:bg-white/10">Cancel</button>
               <button type="submit" disabled={isSavingMember} className="rounded-lg bg-[#2563EB] px-4 py-2.5 text-xs font-bold text-[#FFFFFF] disabled:opacity-50">{isSavingMember ? 'Saving…' : 'Save member'}</button>
             </div>
           </form>

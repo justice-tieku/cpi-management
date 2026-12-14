@@ -336,8 +336,8 @@ export const ShepherdReports: React.FC = () => {
 
       {/* Shepherd Submit Modal */}
       {showSubmitModal && (
-        <div className="fixed inset-0 z-50 bg-[#0F172A]/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="w-full max-w-lg bg-[#0F172A] p-6 shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 bg-[#060B16]/80 backdrop-blur-sm flex items-center justify-center p-4">
+          <div role="dialog" aria-modal="true" className="w-full max-w-lg rounded-2xl border border-white/25 bg-[#14223D] p-6 shadow-2xl space-y-4">
             <div className="flex items-start justify-between">
               <div>
                 <h3 className="text-base font-bold text-[#FFFFFF]">Submit Monthly Shepherd Report</h3>

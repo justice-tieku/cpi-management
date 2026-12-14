@@ -90,7 +90,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
   const totalSouls = members.length;
   const sundayRecords = attendanceRecords.filter((record) => {
     const service = record.serviceName.toLowerCase();
-    return service.includes('sunday') || service.includes('communion');
+    return service.includes('sunday');
   });
   const latestSundayDate = sundayRecords.reduce((latest, record) => record.serviceDate > latest ? record.serviceDate : latest, '');
   const sundayAttendanceCount = sundayRecords.filter((record) => record.serviceDate === latestSundayDate && record.status === 'Present').length;
@@ -105,40 +105,40 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
       title: 'Total Members',
       value: String(totalSouls),
       unit: 'members',
-      change: `${assignedMemberCount} assigned to shepherds`,
-      subtext: 'Canonical church roll',
+      change: `${assignedMemberCount} with shepherds`,
+      subtext: 'Church roll',
       icon: Users
     },
     {
-      title: 'Latest Sunday Attendance',
+      title: 'Sunday Attendance',
       value: String(sundayAttendanceCount),
       unit: 'present',
-      change: latestSundayDate || 'No Sunday service recorded',
-      subtext: 'Latest recorded Sunday or Communion service',
+      change: latestSundayDate || 'No service yet',
+      subtext: '',
       icon: CalendarCheck
     },
     {
-      title: 'First-Timers in Follow-Up',
+      title: 'First-Timers',
       value: String(activeVisitorsCount),
       unit: 'guests',
-      change: `${visitors.filter((visitor) => visitor.journeyStage !== 'Closed' && visitor.journeyStage !== 'Joined/Registered' && !!visitor.assignedShepherdId).length} assigned to shepherds`,
-      subtext: 'In follow-up queue',
+      change: `${visitors.filter((visitor) => visitor.journeyStage !== 'Closed' && visitor.journeyStage !== 'Joined/Registered' && !!visitor.assignedShepherdId).length} with shepherds`,
+      subtext: '',
       icon: UserPlus
     },
     {
-      title: 'Cell Meeting Reports',
+      title: 'Cell Meetings',
       value: String(weeklyCellMeetingsCount),
       unit: weeklyCellMeetingsCount === 1 ? 'report' : 'reports',
-      change: 'Cell fellowship network',
-      subtext: 'Offerings & Bible studies',
+      change: 'Weekly fellowships',
+      subtext: '',
       icon: BookOpen
     },
     {
-      title: 'Latest PPIT Attendance',
+      title: 'PPIT Attendance',
       value: ppitSummary ? `${ppitSummary.presentCount}/${ppitSummary.totalCount}` : '—',
       unit: 'present',
-      change: ppitSummary ? ppitSummary.sessionDate : 'No PPIT session recorded',
-      subtext: ppitSummary ? `${ppitSummary.absentCount} absent` : 'Summary updates in real time',
+      change: ppitSummary ? ppitSummary.sessionDate : 'No session yet',
+      subtext: ppitSummary ? `${ppitSummary.absentCount} absent` : '',
       icon: CalendarCheck
     }
   ];
@@ -283,9 +283,11 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
               <p className="text-xs text-[#2563EB] font-semibold mt-1">
                 {kpi.change}
               </p>
-              <p className="text-[11px] text-[#FFFFFF]/78 mt-2 pt-2">
-                {kpi.subtext}
-              </p>
+              {kpi.subtext && (
+                <p className="text-[11px] text-[#FFFFFF]/78 mt-1.5">
+                  {kpi.subtext}
+                </p>
+              )}
             </div>
           );
         })}
@@ -562,10 +564,10 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
 
       {/* PASTOR MODAL: Individual Shepherd Full Dossier */}
       {selectedShepherd && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/75 backdrop-blur-sm">
-          <div className="bg-[#0F172A] w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#060B16]/80 backdrop-blur-sm">
+          <div role="dialog" aria-modal="true" className="rounded-2xl border border-white/25 bg-[#14223D] w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
             {/* Modal Header */}
-            <div className="flex items-center justify-between p-6">
+            <div className="flex items-center justify-between p-6 border-b border-white/15">
               <div>
                 <p className="text-[10px] uppercase font-bold text-[#2563EB] tracking-wider">
                   Shepherd Dossier &amp; Weekly Activity
@@ -600,7 +602,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
                   </span>
                 </div>
 
-                <div className="bg-[#0F172A]  divide-[#0F172A]">
+                <div className="rounded-xl border border-white/15 bg-[#0F172A]/80 divide-y divide-white/10">
                   {selectedShepherdMembers.length === 0 ? (
                     <div className="p-4 text-xs text-[#FFFFFF]/78 text-center">
                       No data recorded yet
@@ -633,7 +635,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
                   <span>Cell Fellowship Meetings &amp; Offerings</span>
                 </h4>
 
-                <div className="bg-[#0F172A]  divide-[#0F172A]">
+                <div className="rounded-xl border border-white/15 bg-[#0F172A]/80 divide-y divide-white/10">
                   {selectedShepherdMeetings.length === 0 ? (
                     <div className="p-4 text-xs text-[#FFFFFF]/78 text-center">
                       No data recorded yet
@@ -662,7 +664,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
                   <span>Member Follow-Up Tasks ({selectedShepherdTasks.length})</span>
                 </h4>
 
-                <div className="bg-[#0F172A]  divide-[#0F172A]">
+                <div className="rounded-xl border border-white/15 bg-[#0F172A]/80 divide-y divide-white/10">
                   {selectedShepherdTasks.length === 0 ? (
                     <div className="p-4 text-xs text-[#FFFFFF]/78 text-center">
                       No data recorded yet

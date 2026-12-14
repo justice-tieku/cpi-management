@@ -96,22 +96,22 @@ export const DirectOutreachModal: React.FC<DirectOutreachModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2D3A2E]/80 backdrop-blur-sm">
-      <div className="w-full max-w-lg bg-[#2D3A2E] shadow-2xl overflow-hidden flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/80 backdrop-blur-sm">
+      <div className="w-full max-w-lg bg-[#0F172A] shadow-2xl overflow-hidden flex flex-col">
         {/* Modal Header */}
-        <div className="flex items-center justify-between p-5 bg-[#2D3A2E]">
+        <div className="flex items-center justify-between p-5 bg-[#0F172A]">
           <div>
-            <span className="text-[10px] font-bold text-[#C27803] uppercase tracking-wider block">
+            <span className="text-[10px] font-bold text-[#2563EB] uppercase tracking-wider block">
               Direct Pastoral Outreach
             </span>
-            <h2 className="text-base font-bold text-[#F7F5F0] tracking-tight mt-0.5">
+            <h2 className="text-base font-bold text-[#FFFFFF] tracking-tight mt-0.5">
               Contact {recipientName}
             </h2>
-            <p className="text-xs text-[#F7F5F0]/78 font-mono mt-0.5">{formatGhanaianPhone(phone)}</p>
+            <p className="text-xs text-[#FFFFFF]/78 font-mono mt-0.5">{formatGhanaianPhone(phone)}</p>
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 text-[#F7F5F0]/78 hover:text-[#F7F5F0] hover:bg-[#2D3A2E] transition-colors cursor-pointer"
+            className="p-1.5 text-[#FFFFFF]/78 hover:text-[#FFFFFF] hover:bg-[#0F172A] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -120,27 +120,27 @@ export const DirectOutreachModal: React.FC<DirectOutreachModalProps> = ({
         {/* Modal Body */}
         <div className="p-5 space-y-4">
           {/* Context Tag */}
-          <div className="p-3 bg-[#2D3A2E] flex items-center justify-between text-xs">
+          <div className="p-3 bg-[#0F172A] flex items-center justify-between text-xs">
             <div>
-              <span className="text-[#F7F5F0]/78 block text-[10px] uppercase font-semibold">Shepherd Group</span>
-              <span className="text-[#F7F5F0] font-bold">{cellGroup || 'Main Congregation'}</span>
+              <span className="text-[#FFFFFF]/78 block text-[10px] uppercase font-semibold">Shepherd Group</span>
+              <span className="text-[#FFFFFF] font-bold">{cellGroup || 'Main Congregation'}</span>
             </div>
             {category.startsWith('red_list') && (
               <div className="text-right">
-                <span className="text-[#F7F5F0] font-bold block text-[10px] uppercase">Red List Alert</span>
-                <span className="text-[#F7F5F0] font-mono">{consecutiveMissed} Missed Sunday{consecutiveMissed > 1 ? 's' : ''}</span>
+                <span className="text-[#FFFFFF] font-bold block text-[10px] uppercase">Red List Alert</span>
+                <span className="text-[#FFFFFF] font-mono">{consecutiveMissed} Missed Sunday{consecutiveMissed > 1 ? 's' : ''}</span>
               </div>
             )}
             {category === 'critical' && (
               <div className="text-right">
-                <span className="text-[#F7F5F0] font-bold block text-[10px] uppercase">Critical Absentee</span>
-                <span className="text-[#F7F5F0] font-mono">{consecutiveMissed}+ Missed Sundays</span>
+                <span className="text-[#FFFFFF] font-bold block text-[10px] uppercase">Critical Absentee</span>
+                <span className="text-[#FFFFFF] font-mono">{consecutiveMissed}+ Missed Sundays</span>
               </div>
             )}
             {category === 'first_timer' && (
               <div className="text-right">
-                <span className="text-[#C27803] font-bold block text-[10px] uppercase">New Guest</span>
-                <span className="text-[#F7F5F0] font-mono">48h Welcome Call</span>
+                <span className="text-[#2563EB] font-bold block text-[10px] uppercase">New Guest</span>
+                <span className="text-[#FFFFFF] font-mono">48h Welcome Call</span>
               </div>
             )}
           </div>
@@ -148,15 +148,15 @@ export const DirectOutreachModal: React.FC<DirectOutreachModalProps> = ({
           {/* Message Textarea */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <label className="text-xs font-semibold text-[#F7F5F0]/78">
+              <label className="text-xs font-semibold text-[#FFFFFF]/78">
                 Pastoral Message Preview
               </label>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="text-[11px] font-bold text-[#C27803] hover:underline flex items-center gap-1 cursor-pointer"
+                className="text-[11px] font-bold text-[#2563EB] hover:underline flex items-center gap-1 cursor-pointer"
               >
-                {copied ? <Check className="w-3 h-3 text-[#C27803]" /> : <Copy className="w-3 h-3" />}
+                {copied ? <Check className="w-3 h-3 text-[#2563EB]" /> : <Copy className="w-3 h-3" />}
                 <span>{copied ? 'Copied' : 'Copy Text'}</span>
               </button>
             </div>
@@ -164,12 +164,12 @@ export const DirectOutreachModal: React.FC<DirectOutreachModalProps> = ({
               rows={5}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              className="w-full p-3 bg-[#2D3A2E] text-xs text-[#F7F5F0] placeholder-[#F7F5F0] focus:outline-none focus:ring-2 focus:ring-[#C27803] leading-relaxed resize-none"
+              className="w-full p-3 bg-[#0F172A] text-xs text-[#FFFFFF] placeholder-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#2563EB] leading-relaxed resize-none"
             />
           </div>
 
           {errorNotice && (
-            <div className="p-3 bg-[#2D3A2E] text-[#F7F5F0] text-xs flex items-center gap-2">
+            <div className="p-3 bg-[#0F172A] text-[#FFFFFF] text-xs flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{errorNotice}</span>
             </div>
@@ -181,7 +181,7 @@ export const DirectOutreachModal: React.FC<DirectOutreachModalProps> = ({
             <button
               type="button"
               onClick={handleWhatsAppSend}
-              className="py-3 px-4 bg-[#C27803] hover:bg-[#C27803] text-[#F7F5F0] text-xs font-extrabold shadow-md flex items-center justify-center gap-2 cursor-pointer transition-colors"
+              className="py-3 px-4 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-extrabold shadow-md flex items-center justify-center gap-2 cursor-pointer transition-colors"
             >
               {/* WhatsApp SVG Icon */}
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
@@ -194,7 +194,7 @@ export const DirectOutreachModal: React.FC<DirectOutreachModalProps> = ({
             <button
               type="button"
               onClick={handleSmsSend}
-              className="py-3 px-4 bg-[#C27803] hover:bg-[#C27803] text-[#F7F5F0] text-xs font-extrabold shadow-md flex items-center justify-center gap-2 cursor-pointer transition-colors"
+              className="py-3 px-4 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-extrabold shadow-md flex items-center justify-center gap-2 cursor-pointer transition-colors"
             >
               <Send className="w-4 h-4" />
               <span>Send SMS</span>

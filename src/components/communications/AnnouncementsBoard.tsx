@@ -5,9 +5,9 @@ import { ChurchAnnouncement } from '../../types/cms';
 import { validateText } from '../../utils/validation';
 
 const priorityConfig = {
-  Normal: { label: 'Normal', bg: 'bg-[#2D3A2E]', text: 'text-[#F7F5F0]/78', dot: 'bg-[#F7F5F0]' },
-  High: { label: 'High Priority', bg: 'bg-[#2D3A2E]/30', text: 'text-[#F7F5F0]', dot: 'bg-[#C27803]' },
-  Urgent: { label: 'Urgent', bg: 'bg-[#2D3A2E]/30', text: 'text-[#F7F5F0]', dot: 'bg-[#C27803]' }
+  Normal: { label: 'Normal', bg: 'bg-[#0F172A]', text: 'text-[#FFFFFF]/78', dot: 'bg-[#FFFFFF]' },
+  High: { label: 'High Priority', bg: 'bg-[#0F172A]/30', text: 'text-[#FFFFFF]', dot: 'bg-[#2563EB]' },
+  Urgent: { label: 'Urgent', bg: 'bg-[#0F172A]/30', text: 'text-[#FFFFFF]', dot: 'bg-[#2563EB]' }
 };
 
 export const AnnouncementsBoard: React.FC = () => {
@@ -91,9 +91,9 @@ export const AnnouncementsBoard: React.FC = () => {
     <div className="p-6 max-w-4xl mx-auto space-y-4">
       {bannerNotice && (
         <div className={`rounded-lg  p-4 text-xs font-semibold flex items-center gap-2 ${
-          bannerNotice.isError ? 'border-[#F7F5F0]/20 bg-[#364537] text-[#F7F5F0]' : 'border-[#F7F5F0]/20 bg-[#364537] text-[#C27803]'
+          bannerNotice.isError ? 'border-[#FFFFFF]/20 bg-[#111D35] text-[#FFFFFF]' : 'border-[#FFFFFF]/20 bg-[#111D35] text-[#2563EB]'
         }`}>
-          {bannerNotice.isError ? <AlertCircle className="w-4 h-4 shrink-0 text-[#F7F5F0]" /> : <CheckCircle2 className="w-4 h-4 shrink-0 text-[#C27803]" />}
+          {bannerNotice.isError ? <AlertCircle className="w-4 h-4 shrink-0 text-[#FFFFFF]" /> : <CheckCircle2 className="w-4 h-4 shrink-0 text-[#2563EB]" />}
           <span>{bannerNotice.message}</span>
         </div>
       )}
@@ -102,17 +102,17 @@ export const AnnouncementsBoard: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <Megaphone className="w-5 h-5 text-[#C27803]" />
-            <h1 className="text-lg font-bold text-[#F7F5F0]">
+            <Megaphone className="w-5 h-5 text-[#2563EB]" />
+            <h1 className="text-lg font-bold text-[#FFFFFF]">
               {isPastor ? 'Announcements' : 'Church Announcements'}
             </h1>
             {urgentCount > 0 && (
-              <span className="px-2 py-0.5 bg-[#C27803]/20 text-[#F7F5F0] text-[10px] font-bold">
+              <span className="px-2 py-0.5 bg-[#2563EB]/20 text-[#FFFFFF] text-[10px] font-bold">
                 {urgentCount} urgent
               </span>
             )}
           </div>
-          <p className="text-xs text-[#F7F5F0]/78 mt-0.5">
+          <p className="text-xs text-[#FFFFFF]/78 mt-0.5">
             {isPastor
               ? 'Church announcements & directives'
               : 'Messages from the Senior Pastor'}
@@ -124,14 +124,14 @@ export const AnnouncementsBoard: React.FC = () => {
             <select
               value={filterPriority}
               onChange={(e) => setFilterPriority(e.target.value as typeof filterPriority)}
-              className="appearance-none pl-3 pr-8 py-2 bg-[#2D3A2E] text-xs text-[#F7F5F0]/78 outline-none focus:ring-2 focus:ring-[#C27803] cursor-pointer"
+              className="appearance-none pl-3 pr-8 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/78 outline-none focus:ring-2 focus:ring-[#2563EB] cursor-pointer"
             >
               <option value="All">All Priorities</option>
               <option value="Urgent">Urgent</option>
               <option value="High">High</option>
               <option value="Normal">Normal</option>
             </select>
-            <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-[#F7F5F0]/78 pointer-events-none" />
+            <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-[#FFFFFF]/78 pointer-events-none" />
           </div>
 
           {isPastor && (
@@ -141,7 +141,7 @@ export const AnnouncementsBoard: React.FC = () => {
                 setForm({ title: '', content: '', priority: 'Normal', target: 'all_shepherds' });
                 setShowModal(true);
               }}
-              className="flex items-center gap-2 px-4 py-2 bg-[#C27803] hover:bg-[#C27803] text-xs font-semibold text-[#F7F5F0] transition-colors cursor-pointer"
+              className="flex items-center gap-2 px-4 py-2 bg-[#2563EB] hover:bg-[#2563EB] text-xs font-semibold text-[#FFFFFF] transition-colors cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               Post Announcement
@@ -153,8 +153,8 @@ export const AnnouncementsBoard: React.FC = () => {
       {/* Announcements List */}
       {filtered.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 text-center">
-          <Megaphone className="w-10 h-10 text-[#F7F5F0]/78 mb-3" />
-          <p className="text-[#F7F5F0]/78 text-sm font-medium">No data recorded yet</p>
+          <Megaphone className="w-10 h-10 text-[#FFFFFF]/78 mb-3" />
+          <p className="text-[#FFFFFF]/78 text-sm font-medium">No data recorded yet</p>
         </div>
       ) : (
         <div className="space-y-4">
@@ -166,7 +166,7 @@ export const AnnouncementsBoard: React.FC = () => {
                 className={`p-5 ${cfg.bg}`}
               >
                 <div className="flex items-start justify-between gap-4 mb-3">
-                  <h3 className="text-sm font-bold text-[#F7F5F0] leading-snug">{ann.title}</h3>
+                  <h3 className="text-sm font-bold text-[#FFFFFF] leading-snug">{ann.title}</h3>
                   <div className="flex items-center gap-2 shrink-0">
                     {isPastor && (
                       <>
@@ -178,7 +178,7 @@ export const AnnouncementsBoard: React.FC = () => {
                             setForm({ title: ann.title, content: ann.content, priority: ann.priority, target: ann.target });
                             setShowModal(true);
                           }}
-                          className="p-1.5 text-[#F7F5F0]/78 hover:text-[#C27803] hover:bg-[#2D3A2E]"
+                          className="p-1.5 text-[#FFFFFF]/78 hover:text-[#2563EB] hover:bg-[#0F172A]"
                         >
                           <Edit3 className="w-3.5 h-3.5" />
                         </button>
@@ -187,7 +187,7 @@ export const AnnouncementsBoard: React.FC = () => {
                           title="Delete announcement"
                           disabled={deletingId === ann.id}
                           onClick={() => handleDelete(ann)}
-                          className="p-1.5 text-[#F7F5F0] hover:text-[#F7F5F0] hover:bg-[#2D3A2E]/40 disabled:opacity-50"
+                          className="p-1.5 text-[#FFFFFF] hover:text-[#FFFFFF] hover:bg-[#0F172A]/40 disabled:opacity-50"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -199,15 +199,15 @@ export const AnnouncementsBoard: React.FC = () => {
                     </div>
                   </div>
                 </div>
-                <p className="text-xs text-[#F7F5F0]/78 leading-relaxed mb-4">{ann.content}</p>
+                <p className="text-xs text-[#FFFFFF]/78 leading-relaxed mb-4">{ann.content}</p>
                 <div className="flex items-center justify-between pt-3">
                   <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 bg-[#2D3A2E] flex items-center justify-center text-[9px] font-bold text-[#C27803]">
+                    <div className="w-6 h-6 bg-[#0F172A] flex items-center justify-center text-[9px] font-bold text-[#2563EB]">
                       {ann.authorName.split(' ').map((n) => n[0]).join('').slice(0, 2)}
                     </div>
-                    <span className="text-[10px] text-[#F7F5F0]/78">{ann.authorName}</span>
+                    <span className="text-[10px] text-[#FFFFFF]/78">{ann.authorName}</span>
                   </div>
-                  <div className="flex items-center gap-2 text-[10px] text-[#F7F5F0]/78">
+                  <div className="flex items-center gap-2 text-[10px] text-[#FFFFFF]/78">
                     <span>{ann.target === 'all_shepherds' ? '→ All Shepherds' : '→ Church-Wide'}</span>
                     <span>·</span>
                     <span>{ann.date}</span>
@@ -221,19 +221,19 @@ export const AnnouncementsBoard: React.FC = () => {
 
       {/* Create Announcement Modal */}
       {showModal && isPastor && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2D3A2E]/70 backdrop-blur-sm">
-          <div className="w-full max-w-lg bg-[#2D3A2E] shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/70 backdrop-blur-sm">
+          <div className="w-full max-w-lg bg-[#0F172A] shadow-2xl">
             {/* Modal Header */}
             <div className="flex items-center justify-between p-5">
               <div>
-                <h2 className="text-sm font-bold text-[#F7F5F0]">{editingId ? 'Edit Announcement' : 'Post New Announcement'}</h2>
-                <p className="text-xs text-[#F7F5F0]/78 mt-0.5">{editingId ? 'Update announcement details' : 'Broadcast to all shepherds'}</p>
+                <h2 className="text-sm font-bold text-[#FFFFFF]">{editingId ? 'Edit Announcement' : 'Post New Announcement'}</h2>
+                <p className="text-xs text-[#FFFFFF]/78 mt-0.5">{editingId ? 'Update announcement details' : 'Broadcast to all shepherds'}</p>
               </div>
               <button
                 onClick={() => { setShowModal(false); setErrors({}); }}
-                className="p-1.5 hover:bg-[#2D3A2E]/40 transition-colors cursor-pointer"
+                className="p-1.5 hover:bg-[#0F172A]/40 transition-colors cursor-pointer"
               >
-                <X className="w-4 h-4 text-[#F7F5F0]/78" />
+                <X className="w-4 h-4 text-[#FFFFFF]/78" />
               </button>
             </div>
 
@@ -241,38 +241,38 @@ export const AnnouncementsBoard: React.FC = () => {
             <div className="p-5 space-y-4">
               {/* Title */}
               <div>
-                <label className="block text-xs font-semibold text-[#F7F5F0]/78 mb-1.5">Announcement Title *</label>
+                <label className="block text-xs font-semibold text-[#FFFFFF]/78 mb-1.5">Announcement Title *</label>
                 <input
                   type="text"
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
                   placeholder="e.g. Special Prayer & Fasting Week"
-                  className={`w-full px-3 py-2.5 bg-[#2D3A2E]   text-xs text-[#F7F5F0]/78 placeholder-[#F7F5F0]/78 outline-none focus:ring-2 focus:ring-[#C27803]/60 ${errors.title ? '' : ''}`}
+                  className={`w-full px-3 py-2.5 bg-[#0F172A]   text-xs text-[#FFFFFF]/78 placeholder-[#FFFFFF]/78 outline-none focus:ring-2 focus:ring-[#2563EB]/60 ${errors.title ? '' : ''}`}
                 />
-                {errors.title && <p className="text-[#F7F5F0] text-[10px] mt-1">{errors.title}</p>}
+                {errors.title && <p className="text-[#FFFFFF] text-[10px] mt-1">{errors.title}</p>}
               </div>
 
               {/* Message Content */}
               <div>
-                <label className="block text-xs font-semibold text-[#F7F5F0]/78 mb-1.5">Message *</label>
+                <label className="block text-xs font-semibold text-[#FFFFFF]/78 mb-1.5">Message *</label>
                 <textarea
                   rows={5}
                   value={form.content}
                   onChange={(e) => setForm({ ...form, content: e.target.value })}
                   placeholder="Write your announcement message here…"
-                  className={`w-full px-3 py-2.5 bg-[#2D3A2E]   text-xs text-[#F7F5F0]/78 placeholder-[#F7F5F0]/78 outline-none focus:ring-2 focus:ring-[#C27803]/60 resize-none leading-relaxed ${errors.content ? '' : ''}`}
+                  className={`w-full px-3 py-2.5 bg-[#0F172A]   text-xs text-[#FFFFFF]/78 placeholder-[#FFFFFF]/78 outline-none focus:ring-2 focus:ring-[#2563EB]/60 resize-none leading-relaxed ${errors.content ? '' : ''}`}
                 />
-                {errors.content && <p className="text-[#F7F5F0] text-[10px] mt-1">{errors.content}</p>}
+                {errors.content && <p className="text-[#FFFFFF] text-[10px] mt-1">{errors.content}</p>}
               </div>
 
               {/* Priority + Target in a row */}
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#F7F5F0]/78 mb-1.5">Priority Level</label>
+                  <label className="block text-xs font-semibold text-[#FFFFFF]/78 mb-1.5">Priority Level</label>
                   <select
                     value={form.priority}
                     onChange={(e) => setForm({ ...form, priority: e.target.value as ChurchAnnouncement['priority'] })}
-                    className="w-full px-3 py-2.5 bg-[#2D3A2E] text-xs text-[#F7F5F0]/78 outline-none focus:ring-2 focus:ring-[#C27803]/60 cursor-pointer"
+                    className="w-full px-3 py-2.5 bg-[#0F172A] text-xs text-[#FFFFFF]/78 outline-none focus:ring-2 focus:ring-[#2563EB]/60 cursor-pointer"
                   >
                     <option value="Normal">Normal</option>
                     <option value="High">High</option>
@@ -280,11 +280,11 @@ export const AnnouncementsBoard: React.FC = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#F7F5F0]/78 mb-1.5">Send To</label>
+                  <label className="block text-xs font-semibold text-[#FFFFFF]/78 mb-1.5">Send To</label>
                   <select
                     value={form.target}
                     onChange={(e) => setForm({ ...form, target: e.target.value as ChurchAnnouncement['target'] })}
-                    className="w-full px-3 py-2.5 bg-[#2D3A2E] text-xs text-[#F7F5F0]/78 outline-none focus:ring-2 focus:ring-[#C27803]/60 cursor-pointer"
+                    className="w-full px-3 py-2.5 bg-[#0F172A] text-xs text-[#FFFFFF]/78 outline-none focus:ring-2 focus:ring-[#2563EB]/60 cursor-pointer"
                   >
                     <option value="all_shepherds">All Shepherds</option>
                     <option value="church_wide">Church-Wide</option>
@@ -293,7 +293,7 @@ export const AnnouncementsBoard: React.FC = () => {
               </div>
 
               {formError && (
-                <div className="p-3 bg-[#2D3A2E] text-[#F7F5F0] text-xs flex items-center gap-2">
+                <div className="p-3 bg-[#0F172A] text-[#FFFFFF] text-xs flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>{formError}</span>
                 </div>
@@ -304,14 +304,14 @@ export const AnnouncementsBoard: React.FC = () => {
             <div className="flex items-center justify-end gap-3 p-5">
               <button
                 onClick={() => { setShowModal(false); setEditingId(null); setFormError(null); }}
-                className="px-4 py-2 text-xs font-medium text-[#F7F5F0]/78 hover:text-[#F7F5F0]/78 hover:bg-[#2D3A2E]/40 transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-medium text-[#FFFFFF]/78 hover:text-[#FFFFFF]/78 hover:bg-[#0F172A]/40 transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 onClick={handleSubmit}
                 disabled={isSubmitting}
-                className="px-5 py-2 bg-[#C27803] hover:bg-[#C27803] text-xs font-semibold text-[#F7F5F0] transition-colors cursor-pointer disabled:opacity-50"
+                className="px-5 py-2 bg-[#2563EB] hover:bg-[#2563EB] text-xs font-semibold text-[#FFFFFF] transition-colors cursor-pointer disabled:opacity-50"
               >
                 {isSubmitting ? 'Saving...' : editingId ? 'Save Changes' : 'Post Announcement'}
               </button>

@@ -7,9 +7,9 @@ export default {
   theme: {
     extend: {
       colors: {
-        olive: '#2D3A2E',
-        sand: '#F7F5F0',
-        ochre: '#C27803',
+        navy: '#0F172A',
+        cloud: '#FFFFFF',
+        blue: '#2563EB',
         background: 'var(--background)',
         foreground: 'var(--foreground)',
         card: 'var(--card)',
@@ -18,8 +18,8 @@ export default {
         border: 'var(--border)',
       },
       fontFamily: {
-        sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
-        serif: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+        sans: ['Delight', 'Malinton', 'sans-serif'],
+        serif: ['Malinton', 'Delight', 'sans-serif'],
       }
     },
   },

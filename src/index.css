@@ -4,15 +4,15 @@
 
 :root {
   color-scheme: dark;
-  --background: #2D3A2E;
-  --foreground: #F7F5F0;
-  --card: #364537;
-  --surface: #232E24;
-  --accent: #C27803;
-  --border: rgba(247, 245, 240, 0.12);
-  --muted: rgba(247, 245, 240, 0.78);
-  --font-body: 'Inter', sans-serif;
-  --font-heading: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  --background: #0F172A;
+  --foreground: #FFFFFF;
+  --card: #111D35;
+  --surface: #17212D;
+  --accent: #2563EB;
+  --border: rgba(255, 255, 255, 0.22);
+  --muted: rgba(255, 255, 255, 0.78);
+  --font-body: 'Delight', 'Malinton', sans-serif;
+  --font-heading: 'Malinton', 'Delight', sans-serif;
 }
 
 html,
@@ -43,10 +43,45 @@ h6 {
   line-height: 1.2;
 }
 
-:is(div, section, aside):is([class*="rounded-xl"], [class*="rounded-2xl"]):is([class*="p-4"], [class*="p-5"], [class*="p-6"], [class*="p-8"]):is([class*="bg-[#364537]"], [class*="bg-[#2D3A2E]"]) {
+:is([class~="text-[9px]"], [class~="text-[10px]"], [class~="text-[11px]"]) {
+  font-size: 0.875rem !important;
+  line-height: 1.35rem !important;
+}
+
+[class~="text-xs"] {
+  font-size: 0.875rem !important;
+  line-height: 1.35rem !important;
+}
+
+[class~="text-sm"] {
+  font-size: 1rem !important;
+  line-height: 1.5rem !important;
+}
+
+[class~="text-lg"] {
+  font-size: 1.25rem !important;
+  line-height: 1.75rem !important;
+}
+
+[class~="text-xl"] {
+  font-size: 1.375rem !important;
+  line-height: 1.875rem !important;
+}
+
+[class~="text-2xl"] {
+  font-size: 1.75rem !important;
+  line-height: 2.125rem !important;
+}
+
+[class~="text-3xl"] {
+  font-size: 2rem !important;
+  line-height: 2.375rem !important;
+}
+
+:is(div, section, aside):is([class*="rounded-xl"], [class*="rounded-2xl"]):is([class~="p-3"], [class~="p-4"], [class~="p-5"], [class~="p-6"], [class~="p-8"], [class~="sm:p-3"], [class~="sm:p-4"], [class~="sm:p-5"], [class~="sm:p-6"], [class~="md:p-3"], [class~="md:p-4"], [class~="md:p-5"], [class~="md:p-6"]):is([class*="bg-[#111D35]"], [class*="bg-[#0F172A]"]) {
   background-color: var(--card);
   border: 1px solid var(--border);
-  box-shadow: 0 12px 28px rgba(35, 46, 36, 0.28);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
 }
 
 button,
@@ -61,9 +96,9 @@ button {
   transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
-button[class~="bg-[#C27803]"],
-a[class~="bg-[#C27803]"] {
-  color: var(--surface) !important;
+button[class~="bg-[#2563EB]"],
+a[class~="bg-[#2563EB]"] {
+  color: var(--foreground) !important;
   font-weight: 700;
 }
 
@@ -91,8 +126,8 @@ textarea {
   border: 1px solid var(--border) !important;
   color: var(--foreground) !important;
   color-scheme: dark;
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  font-size: 1rem;
+  line-height: 1.5rem;
   transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
 }
 
@@ -106,7 +141,7 @@ input:not([type='checkbox']):not([type='radio']):focus,
 select:focus,
 textarea:focus {
   border-color: var(--accent) !important;
-  box-shadow: 0 0 0 2px rgba(194, 120, 3, 0.3);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.3);
   outline: none;
 }
 
@@ -122,11 +157,19 @@ input[type='radio'] {
   accent-color: var(--accent);
 }
 
+tbody tr + tr td {
+  border-top: 1px solid var(--border);
+}
+
+thead th {
+  border-bottom: 1px solid var(--border);
+}
+
 label:not(.flex) {
   color: var(--muted);
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35rem;
   margin-bottom: 0.375rem;
 }
 

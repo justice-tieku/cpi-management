@@ -145,9 +145,9 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
   const genderSummary = getGenderSummary(members);
   const genderCircumference = 2 * Math.PI * 38;
   const genderSegments = [
-    { label: 'Men', value: genderSummary.male, color: '#C27803' },
-    { label: 'Women', value: genderSummary.female, color: '#C27803' },
-    { label: 'Not specified', value: genderSummary.unspecified, color: '#F7F5F0' }
+    { label: 'Men', value: genderSummary.male, color: '#2563EB' },
+    { label: 'Women', value: genderSummary.female, color: '#2563EB' },
+    { label: 'Not specified', value: genderSummary.unspecified, color: '#FFFFFF' }
   ].map((segment, index, all) => ({
     ...segment,
     dash: genderSummary.total ? genderCircumference * segment.value / genderSummary.total : 0,
@@ -207,7 +207,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
       title: log.details,
       detail: `${log.actorName} • ${log.action.replace(/_/g, ' ')}`,
       time: log.timestamp,
-      tone: '#C27803'
+      tone: '#2563EB'
     })),
     ...visitors.slice(0, 3).map((visitor) => ({
       title: `${visitor.name} registered as a first-timer`,
@@ -215,49 +215,49 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
         ? `Assigned to ${visitor.assignedShepherdName}`
         : 'Awaiting shepherd assignment',
       time: visitor.visitDate,
-      tone: '#C27803'
+      tone: '#2563EB'
     })),
     ...cellMeetings.slice(0, 3).map((meeting) => ({
       title: `${meeting.cellName} submitted a fellowship report`,
       detail: `${meeting.attendeesCount} attendees • GH₵ ${meeting.offeringAmount.toFixed(2)}`,
       time: meeting.date,
-      tone: '#F7F5F0'
+      tone: '#FFFFFF'
     }))
   ].slice(0, 6);
 
   return (
     <div className="p-5 md:p-8 space-y-6 max-w-[1600px] mx-auto">
       {/* Top Header Card */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 rounded-2xl  border-white/10 bg-[#364537] p-6 shadow-xl">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 rounded-2xl  border-white/10 bg-[#111D35] p-6 shadow-xl">
         <div>
-          <span className="text-xs font-bold text-[#C27803] uppercase tracking-wider block">
+          <span className="text-xs font-bold text-[#2563EB] uppercase tracking-wider block">
             Pastor Console • Cross Passion International
           </span>
-            <h2 className="text-2xl md:text-3xl font-bold text-[#F7F5F0] tracking-tight mt-1">
+            <h2 className="text-2xl md:text-3xl font-bold text-[#FFFFFF] tracking-tight mt-1">
             Church overview
           </h2>
-          <p className="text-xs text-[#F7F5F0]/78">
+          <p className="text-xs text-[#FFFFFF]/78">
             {currentUser.name} • {currentUser.branch}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={() => void handleExport('excel')} className="rounded-lg px-3.5 py-2 bg-[#364537] text-[#232E24] text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+          <button type="button" onClick={() => void handleExport('excel')} className="rounded-lg px-3.5 py-2 bg-[#111D35] text-[#FFFFFF] text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
             <FileSpreadsheet className="w-3.5 h-3.5" />
             <span>Export Excel</span>
           </button>
-          <button type="button" onClick={() => void handleExport('pdf')} className="rounded-lg px-3.5 py-2 bg-[#364537] text-[#232E24] text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+          <button type="button" onClick={() => void handleExport('pdf')} className="rounded-lg px-3.5 py-2 bg-[#111D35] text-[#FFFFFF] text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
             <Download className="w-3.5 h-3.5" />
             <span>Download PDF</span>
           </button>
-          <span className="rounded-full  border-white/10 bg-[#2D3A2E] px-3 py-1.5 text-xs font-bold text-[#F7F5F0]/78 flex items-center gap-1.5">
-            <span className="w-2 h-2 bg-[#C27803]" />
+          <span className="rounded-full  border-white/10 bg-[#0F172A] px-3 py-1.5 text-xs font-bold text-[#FFFFFF]/78 flex items-center gap-1.5">
+            <span className="w-2 h-2 bg-[#2563EB]" />
             {shepherds.length} Shepherd Groups
           </span>
         </div>
       </div>
 
-      {exportError && <p className="rounded-lg  border-[#F7F5F0]/20 bg-[#364537] p-3 text-sm font-semibold text-[#F7F5F0]" role="alert">{exportError}</p>}
+      {exportError && <p className="rounded-lg  border-[#FFFFFF]/20 bg-[#111D35] p-3 text-sm font-semibold text-[#FFFFFF]" role="alert">{exportError}</p>}
 
       {/* KPI Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
@@ -266,24 +266,24 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
           return (
             <div
               key={idx}
-              className="rounded-2xl  border-white/10 bg-[#364537] p-5 shadow-lg transition-shadow hover:shadow-xl"
+              className="rounded-2xl  border-white/10 bg-[#111D35] p-5 shadow-lg transition-shadow hover:shadow-xl"
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs text-[#F7F5F0]/78 font-medium">
+                <span className="text-xs text-[#FFFFFF]/78 font-medium">
                   {kpi.title}
                 </span>
-                <div className="w-9 h-9 rounded-xl  border-white/10 bg-[#2D3A2E] flex items-center justify-center text-[#C27803]">
+                <div className="w-9 h-9 rounded-xl  border-white/10 bg-[#0F172A] flex items-center justify-center text-[#2563EB]">
                   <Icon className="w-4 h-4" />
                 </div>
               </div>
-              <div className="flex items-baseline gap-2 text-[#C27803]">
+              <div className="flex items-baseline gap-2 text-[#2563EB]">
                 <span className="text-3xl font-extrabold tracking-tight tabular-nums">{kpi.value}</span>
-                <span className="text-xs font-semibold text-[#F7F5F0]/78">{kpi.unit}</span>
+                <span className="text-xs font-semibold text-[#FFFFFF]/78">{kpi.unit}</span>
               </div>
-              <p className="text-xs text-[#C27803] font-semibold mt-1">
+              <p className="text-xs text-[#2563EB] font-semibold mt-1">
                 {kpi.change}
               </p>
-              <p className="text-[11px] text-[#F7F5F0]/78 mt-2 pt-2">
+              <p className="text-[11px] text-[#FFFFFF]/78 mt-2 pt-2">
                 {kpi.subtext}
               </p>
             </div>
@@ -303,13 +303,13 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
         </div>
 
         <div className="xl:col-span-4 space-y-6">
-          <div className="rounded-2xl  border-white/10 bg-[#364537] p-5 shadow-lg">
+          <div className="rounded-2xl  border-white/10 bg-[#111D35] p-5 shadow-lg">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-bold text-[#F7F5F0]">Member profile</h3>
-                <p className="text-[11px] text-[#F7F5F0]/78 mt-1">Gender distribution in the church roll</p>
+                <h3 className="text-sm font-bold text-[#FFFFFF]">Member profile</h3>
+                <p className="text-[11px] text-[#FFFFFF]/78 mt-1">Gender distribution in the church roll</p>
               </div>
-              <Users className="h-4 w-4 text-[#C27803]" />
+              <Users className="h-4 w-4 text-[#2563EB]" />
             </div>
             <div className="mt-5 flex items-center gap-5">
               <svg viewBox="0 0 100 100" className="h-32 w-32 shrink-0 -rotate-90" role="img" aria-label={`Gender distribution across ${genderSummary.total} members`}>
@@ -331,16 +331,16 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
                 ))}
               </svg>
               <div className="min-w-0 flex-1">
-                <p className="text-2xl font-bold text-[#F7F5F0] tabular-nums">{genderSummary.total}</p>
-                <p className="text-[11px] text-[#F7F5F0]/78">members</p>
+                <p className="text-2xl font-bold text-[#FFFFFF] tabular-nums">{genderSummary.total}</p>
+                <p className="text-[11px] text-[#FFFFFF]/78">members</p>
                 <div className="mt-3 space-y-2">
                   {genderSegments.map((segment) => (
                     <div key={segment.label} className="flex items-center justify-between gap-2 text-xs">
-                      <span className="flex min-w-0 items-center gap-2 text-[#F7F5F0]/78">
+                      <span className="flex min-w-0 items-center gap-2 text-[#FFFFFF]/78">
                         <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: segment.color }} />
                         <span className="truncate">{segment.label}</span>
                       </span>
-              <span className="shrink-0 font-semibold text-[#F7F5F0] tabular-nums">{segment.value} <span className="text-[#F7F5F0]/78">· {segment.percent}%</span></span>
+              <span className="shrink-0 font-semibold text-[#FFFFFF] tabular-nums">{segment.value} <span className="text-[#FFFFFF]/78">· {segment.percent}%</span></span>
                     </div>
                   ))}
                 </div>
@@ -348,39 +348,39 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
             </div>
           </div>
 
-          <div className="rounded-2xl  border-white/10 bg-[#364537] p-5 shadow-lg">
+          <div className="rounded-2xl  border-white/10 bg-[#111D35] p-5 shadow-lg">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <h3 className="text-sm font-bold text-[#F7F5F0]">Recent activity</h3>
-                <p className="text-[11px] text-[#F7F5F0]/78">Latest church updates</p>
+                <h3 className="text-sm font-bold text-[#FFFFFF]">Recent activity</h3>
+                <p className="text-[11px] text-[#FFFFFF]/78">Latest church updates</p>
               </div>
-              {isCloudConnected && <span className="flex items-center gap-1.5 text-[10px] font-bold text-[#C27803]">
-                <span className="w-2 h-2 bg-[#C27803] animate-pulse" />
+              {isCloudConnected && <span className="flex items-center gap-1.5 text-[10px] font-bold text-[#2563EB]">
+                <span className="w-2 h-2 bg-[#2563EB] animate-pulse" />
                 LIVE
               </span>}
             </div>
-            <div className=" divide-[#2D3A2E]">
+            <div className=" divide-[#0F172A]">
               {recentActivity.length === 0 ? (
-                <p className="py-8 text-center text-xs text-[#F7F5F0]/78">No recent activity</p>
+                <p className="py-8 text-center text-xs text-[#FFFFFF]/78">No recent activity</p>
               ) : recentActivity.map((item, index) => (
                 <div key={`${item.title}-${index}`} className="py-3 flex gap-3">
                   <span className="mt-1.5 w-2 h-2 shrink-0" style={{ backgroundColor: item.tone }} />
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold text-[#F7F5F0] line-clamp-2">{item.title}</p>
-                    <p className="text-[10px] text-[#F7F5F0]/78 mt-1">{item.detail}</p>
-                    <p className="text-[10px] text-[#F7F5F0]/78 mt-1 font-mono">{item.time}</p>
+                    <p className="text-xs font-semibold text-[#FFFFFF] line-clamp-2">{item.title}</p>
+                    <p className="text-[10px] text-[#FFFFFF]/78 mt-1">{item.detail}</p>
+                    <p className="text-[10px] text-[#FFFFFF]/78 mt-1 font-mono">{item.time}</p>
                   </div>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="rounded-2xl  border-white/10 bg-[#364537] p-5 shadow-lg">
+          <div className="rounded-2xl  border-white/10 bg-[#111D35] p-5 shadow-lg">
             <div className="flex items-center gap-2 mb-4">
-              <Wrench className="w-4 h-4 text-[#C27803]" />
+              <Wrench className="w-4 h-4 text-[#2563EB]" />
               <div>
-                <h3 className="text-sm font-bold text-[#F7F5F0]">Quick Actions</h3>
-                <p className="text-[11px] text-[#F7F5F0]/78">Common pastor tasks</p>
+                <h3 className="text-sm font-bold text-[#FFFFFF]">Quick Actions</h3>
+                <p className="text-[11px] text-[#FFFFFF]/78">Common pastor tasks</p>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -396,9 +396,9 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
                     key={action.label}
                     type="button"
                     onClick={() => onNavigate?.(action.screen)}
-                    className="p-3 bg-[#2D3A2E] hover:bg-[#2D3A2E] text-[#F7F5F0]/78 hover:text-[#F7F5F0] text-xs font-bold flex items-center gap-2 cursor-pointer transition-colors"
+                    className="p-3 bg-[#0F172A] hover:bg-[#0F172A] text-[#FFFFFF]/78 hover:text-[#FFFFFF] text-xs font-bold flex items-center gap-2 cursor-pointer transition-colors"
                   >
-                    <Icon className="w-4 h-4 text-[#C27803]" />
+                    <Icon className="w-4 h-4 text-[#2563EB]" />
                     {action.label}
                   </button>
                 );
@@ -409,17 +409,17 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
       </div>
 
       {/* Weekly Shepherd Activity Compilation */}
-      <div className="rounded-2xl  border-white/10 bg-[#364537] p-6 shadow-lg space-y-4">
+      <div className="rounded-2xl  border-white/10 bg-[#111D35] p-6 shadow-lg space-y-4">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
           <div>
-            <h3 className="text-sm font-bold text-[#F7F5F0] uppercase tracking-wide">
+            <h3 className="text-sm font-bold text-[#FFFFFF] uppercase tracking-wide">
               Weekly Shepherd Activity
             </h3>
-            <p className="text-xs text-[#F7F5F0]/78">
+            <p className="text-xs text-[#FFFFFF]/78">
               Compiled weekly reports submitted by shepherds
             </p>
           </div>
-          <span className="text-xs text-[#C27803] bg-[#2D3A2E] px-3 py-1 font-bold">
+          <span className="text-xs text-[#2563EB] bg-[#0F172A] px-3 py-1 font-bold">
             Pastoral View: All {shepherds.length} Shepherds
           </span>
         </div>
@@ -427,7 +427,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="text-[10px] uppercase tracking-wider text-[#F7F5F0]/78 font-bold bg-[#2D3A2E]">
+              <tr className="text-[10px] uppercase tracking-wider text-[#FFFFFF]/78 font-bold bg-[#0F172A]">
                 <th className="py-3 px-3">Shepherd</th>
                 <th className="py-3 px-3">Shepherd Group</th>
                 <th className="py-3 px-3">Flock Count</th>
@@ -438,7 +438,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
                 <th className="py-3 px-3 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className=" divide-[#2D3A2E]">
+            <tbody className=" divide-[#0F172A]">
               {shepherds.map((sh) => {
                 const assigned = members.filter(
                   (m) => m.currentShepherdId === sh.id || m.cellGroup === sh.cell
@@ -452,37 +452,37 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
                 const totalOffering = meetings.reduce((sum, m) => sum + (m.offeringAmount || 0), 0);
 
                 return (
-                  <tr key={sh.id} className="hover:bg-[#2D3A2E] transition-colors">
+                  <tr key={sh.id} className="hover:bg-[#0F172A] transition-colors">
                     <td className="py-3 px-3">
-                      <p className="font-bold text-[#F7F5F0]">{sh.name}</p>
-                      <p className="text-[10px] text-[#F7F5F0]/78 font-mono">{sh.id}</p>
+                      <p className="font-bold text-[#FFFFFF]">{sh.name}</p>
+                      <p className="text-[10px] text-[#FFFFFF]/78 font-mono">{sh.id}</p>
                     </td>
                     <td className="py-3 px-3">
-                      <span className="text-[#F7F5F0]/78">{sh.cell}</span>
+                      <span className="text-[#FFFFFF]/78">{sh.cell}</span>
                     </td>
                     <td className="py-3 px-3 font-mono">
-                      <strong className="text-[#F7F5F0]">{assigned.length}</strong> / {sh.maxCapacity}
+                      <strong className="text-[#FFFFFF]">{assigned.length}</strong> / {sh.maxCapacity}
                     </td>
                     <td className="py-3 px-3">
                       {latestMeeting ? (
                         <div>
-                          <p className="text-[#C27803] font-bold flex items-center gap-1">
+                          <p className="text-[#2563EB] font-bold flex items-center gap-1">
                             <CheckCircle2 className="w-3 h-3 shrink-0" />
                             <span>{latestMeeting.topic}</span>
                           </p>
-                          <p className="text-[10px] text-[#F7F5F0]/78">
+                          <p className="text-[10px] text-[#FFFFFF]/78">
                             {latestMeeting.attendeesCount} attended • {latestMeeting.date}
                           </p>
                         </div>
                       ) : (
-                        <span className="text-[#F7F5F0]/78 text-[11px]">No meeting this week</span>
+                        <span className="text-[#FFFFFF]/78 text-[11px]">No meeting this week</span>
                       )}
                     </td>
-                    <td className="py-3 px-3 font-mono text-[#F7F5F0] font-bold">
+                    <td className="py-3 px-3 font-mono text-[#FFFFFF] font-bold">
                       GH₵ {totalOffering.toFixed(2)}
                     </td>
                     <td className="py-3 px-3">
-                      <span className="text-[#F7F5F0]/78">
+                      <span className="text-[#FFFFFF]/78">
                         {tasks.filter((t) => t.status === 'Completed').length} done / {tasks.length} total
                       </span>
                     </td>
@@ -490,10 +490,10 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
                       <span
                         className={`px-2 py-0.5  text-[10px] font-bold ${
                           report?.status === 'Approved'
-                            ? 'bg-[#2D3A2E] text-[#C27803]'
+                            ? 'bg-[#0F172A] text-[#2563EB]'
                             : report?.status === 'Submitted'
-                            ? 'bg-[#2D3A2E] text-[#C27803]'
-                            : 'bg-[#2D3A2E] text-[#F7F5F0]/78'
+                            ? 'bg-[#0F172A] text-[#2563EB]'
+                            : 'bg-[#0F172A] text-[#FFFFFF]/78'
                         }`}
                       >
                         {report?.status || 'Pending'}
@@ -503,7 +503,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
                       <button
                         type="button"
                         onClick={() => setSelectedShepherdId(sh.id)}
-                        className="px-3 py-1.5 bg-[#2D3A2E] hover:bg-[#C27803] hover:text-[#F7F5F0] text-[#F7F5F0]/78 text-xs font-bold flex items-center gap-1 ml-auto cursor-pointer transition-colors"
+                        className="px-3 py-1.5 bg-[#0F172A] hover:bg-[#2563EB] hover:text-[#FFFFFF] text-[#FFFFFF]/78 text-xs font-bold flex items-center gap-1 ml-auto cursor-pointer transition-colors"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>View Dossier</span>
@@ -519,13 +519,13 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
 
       {/* Pastoral Attention & Red List Alerts */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="rounded-2xl  border-white/10 bg-[#364537] p-5 text-[#F7F5F0] shadow-lg flex items-start gap-3">
-          <AlertTriangle className="w-5 h-5 text-[#F7F5F0] shrink-0 mt-0.5" />
+        <div className="rounded-2xl  border-white/10 bg-[#111D35] p-5 text-[#FFFFFF] shadow-lg flex items-start gap-3">
+          <AlertTriangle className="w-5 h-5 text-[#FFFFFF] shrink-0 mt-0.5" />
           <div>
-            <p className="text-xs font-bold text-[#F7F5F0] uppercase tracking-wider">
+            <p className="text-xs font-bold text-[#FFFFFF] uppercase tracking-wider">
               Sunday Red List ({redListMembers.length})
             </p>
-            <p className="text-xs text-[#F7F5F0]/78 mt-1 leading-relaxed">
+            <p className="text-xs text-[#FFFFFF]/78 mt-1 leading-relaxed">
               {redListMembers.length > 0
                 ? redListMembers.map((r) => `${r.memberName} (${r.consecutiveMissedSundays} missed)`).join(', ')
                 : 'All members attended the latest Sunday.'}
@@ -533,13 +533,13 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
           </div>
         </div>
 
-        <div className="rounded-2xl  border-white/10 bg-[#364537] p-5 text-[#F7F5F0] shadow-lg flex items-start gap-3">
-          <UserX className="w-5 h-5 text-[#F7F5F0] shrink-0 mt-0.5" />
+        <div className="rounded-2xl  border-white/10 bg-[#111D35] p-5 text-[#FFFFFF] shadow-lg flex items-start gap-3">
+          <UserX className="w-5 h-5 text-[#FFFFFF] shrink-0 mt-0.5" />
           <div>
-            <p className="text-xs font-bold text-[#F7F5F0] uppercase tracking-wider">
+            <p className="text-xs font-bold text-[#FFFFFF] uppercase tracking-wider">
               Critical Absentees ({criticalAbsenteeMembers.length})
             </p>
-            <p className="text-xs text-[#F7F5F0]/78 mt-1 leading-relaxed">
+            <p className="text-xs text-[#FFFFFF]/78 mt-1 leading-relaxed">
               {criticalAbsenteeMembers.length > 0
                 ? criticalAbsenteeMembers.map((r) => `${r.memberName} (${r.consecutiveMissedSundays}+ missed)`).join(', ')
                 : 'No members on critical 3+ absence roster.'}
@@ -547,13 +547,13 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
           </div>
         </div>
 
-        <div className="rounded-2xl  border-white/10 bg-[#364537] p-5 shadow-lg flex items-start gap-3">
-          <Clock className="w-5 h-5 text-[#F7F5F0] shrink-0 mt-0.5" />
+        <div className="rounded-2xl  border-white/10 bg-[#111D35] p-5 shadow-lg flex items-start gap-3">
+          <Clock className="w-5 h-5 text-[#FFFFFF] shrink-0 mt-0.5" />
           <div>
-            <p className="text-xs font-bold text-[#F7F5F0] uppercase tracking-wider">
+            <p className="text-xs font-bold text-[#FFFFFF] uppercase tracking-wider">
               First-Timers Welcome ({activeVisitorsCount})
             </p>
-            <p className="text-xs text-[#F7F5F0]/78 mt-1 leading-relaxed">
+            <p className="text-xs text-[#FFFFFF]/78 mt-1 leading-relaxed">
               {activeVisitorsCount} new guests registered for follow-up.
             </p>
           </div>
@@ -562,25 +562,25 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
 
       {/* PASTOR MODAL: Individual Shepherd Full Dossier */}
       {selectedShepherd && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#2D3A2E]/75 backdrop-blur-sm">
-          <div className="bg-[#2D3A2E] w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F172A]/75 backdrop-blur-sm">
+          <div className="bg-[#0F172A] w-full max-w-3xl max-h-[90vh] flex flex-col shadow-2xl">
             {/* Modal Header */}
             <div className="flex items-center justify-between p-6">
               <div>
-                <p className="text-[10px] uppercase font-bold text-[#C27803] tracking-wider">
+                <p className="text-[10px] uppercase font-bold text-[#2563EB] tracking-wider">
                   Shepherd Dossier &amp; Weekly Activity
                 </p>
-                <h3 className="text-lg font-bold text-[#F7F5F0] mt-0.5">
+                <h3 className="text-lg font-bold text-[#FFFFFF] mt-0.5">
                   {selectedShepherd.name}
                 </h3>
-                <p className="text-xs text-[#F7F5F0]/78">
+                <p className="text-xs text-[#FFFFFF]/78">
                   {selectedShepherd.cell} • ID: {selectedShepherd.id}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedShepherdId(null)}
-                className="p-1.5 text-[#F7F5F0]/78 hover:text-[#F7F5F0] hover:bg-[#2D3A2E] transition-colors cursor-pointer"
+                className="p-1.5 text-[#FFFFFF]/78 hover:text-[#FFFFFF] hover:bg-[#0F172A] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -591,34 +591,34 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
               {/* Section 1: Assigned Members */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-bold text-[#F7F5F0] uppercase tracking-wider flex items-center gap-1.5">
-                    <Users className="w-3.5 h-3.5 text-[#C27803]" />
+                  <h4 className="text-xs font-bold text-[#FFFFFF] uppercase tracking-wider flex items-center gap-1.5">
+                    <Users className="w-3.5 h-3.5 text-[#2563EB]" />
                     <span>Assigned Members ({selectedShepherdMembers.length})</span>
                   </h4>
-                  <span className="text-[11px] text-[#F7F5F0]/78">
+                  <span className="text-[11px] text-[#FFFFFF]/78">
                     Capacity: {selectedShepherd.maxCapacity} Max
                   </span>
                 </div>
 
-                <div className="bg-[#2D3A2E]  divide-[#2D3A2E]">
+                <div className="bg-[#0F172A]  divide-[#0F172A]">
                   {selectedShepherdMembers.length === 0 ? (
-                    <div className="p-4 text-xs text-[#F7F5F0]/78 text-center">
+                    <div className="p-4 text-xs text-[#FFFFFF]/78 text-center">
                       No data recorded yet
                     </div>
                   ) : (
                     selectedShepherdMembers.map((m) => (
                       <div key={m.id} className="p-3.5 flex items-center justify-between gap-3 text-xs">
                         <div>
-                          <p className="font-bold text-[#F7F5F0]">
+                          <p className="font-bold text-[#FFFFFF]">
                             {m.firstName} {m.lastName}
                           </p>
-                          <p className="text-[10px] text-[#F7F5F0]/78 font-mono">{m.phone}</p>
+                          <p className="text-[10px] text-[#FFFFFF]/78 font-mono">{m.phone}</p>
                         </div>
                         <div className="text-right">
-                          <span className="px-2 py-0.5 text-[10px] bg-[#2D3A2E] text-[#C27803] font-semibold">
+                          <span className="px-2 py-0.5 text-[10px] bg-[#0F172A] text-[#2563EB] font-semibold">
                             {m.spiritualStage}
                           </span>
-                          <p className="text-[10px] text-[#F7F5F0]/78 mt-0.5">Enrolled: {m.registeredAt}</p>
+                          <p className="text-[10px] text-[#FFFFFF]/78 mt-0.5">Enrolled: {m.registeredAt}</p>
                         </div>
                       </div>
                     ))
@@ -628,25 +628,25 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
 
               {/* Section 2: Cell Meetings & Offerings */}
               <div className="space-y-2">
-                <h4 className="text-xs font-bold text-[#F7F5F0] uppercase tracking-wider flex items-center gap-1.5">
-                  <BookOpen className="w-3.5 h-3.5 text-[#F7F5F0]" />
+                <h4 className="text-xs font-bold text-[#FFFFFF] uppercase tracking-wider flex items-center gap-1.5">
+                  <BookOpen className="w-3.5 h-3.5 text-[#FFFFFF]" />
                   <span>Cell Fellowship Meetings &amp; Offerings</span>
                 </h4>
 
-                <div className="bg-[#2D3A2E]  divide-[#2D3A2E]">
+                <div className="bg-[#0F172A]  divide-[#0F172A]">
                   {selectedShepherdMeetings.length === 0 ? (
-                    <div className="p-4 text-xs text-[#F7F5F0]/78 text-center">
+                    <div className="p-4 text-xs text-[#FFFFFF]/78 text-center">
                       No data recorded yet
                     </div>
                   ) : (
                     selectedShepherdMeetings.map((cm) => (
                       <div key={cm.id} className="p-3.5 space-y-1 text-xs">
                         <div className="flex items-center justify-between">
-                          <span className="font-bold text-[#F7F5F0]">{cm.topic}</span>
-                          <span className="font-mono text-[#F7F5F0] font-bold">GH₵ {(cm.offeringAmount || 0).toFixed(2)} Offering</span>
+                          <span className="font-bold text-[#FFFFFF]">{cm.topic}</span>
+                          <span className="font-mono text-[#FFFFFF] font-bold">GH₵ {(cm.offeringAmount || 0).toFixed(2)} Offering</span>
                         </div>
-                        <p className="text-[#F7F5F0]/78 text-[11px]">{cm.notes}</p>
-                        <p className="text-[10px] text-[#F7F5F0]/78">
+                        <p className="text-[#FFFFFF]/78 text-[11px]">{cm.notes}</p>
+                        <p className="text-[10px] text-[#FFFFFF]/78">
                           Date: {cm.date} • Attendees: {cm.attendeesCount}
                         </p>
                       </div>
@@ -657,34 +657,34 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
 
               {/* Section 3: Follow-Up Tasks */}
               <div className="space-y-2">
-                <h4 className="text-xs font-bold text-[#F7F5F0] uppercase tracking-wider flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-[#C27803]" />
+                <h4 className="text-xs font-bold text-[#FFFFFF] uppercase tracking-wider flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-[#2563EB]" />
                   <span>Member Follow-Up Tasks ({selectedShepherdTasks.length})</span>
                 </h4>
 
-                <div className="bg-[#2D3A2E]  divide-[#2D3A2E]">
+                <div className="bg-[#0F172A]  divide-[#0F172A]">
                   {selectedShepherdTasks.length === 0 ? (
-                    <div className="p-4 text-xs text-[#F7F5F0]/78 text-center">
+                    <div className="p-4 text-xs text-[#FFFFFF]/78 text-center">
                       No data recorded yet
                     </div>
                   ) : (
                     selectedShepherdTasks.map((t) => (
                       <div key={t.id} className="p-3.5 flex items-center justify-between gap-3 text-xs">
                         <div>
-                          <p className="font-bold text-[#F7F5F0]">{t.memberName}</p>
-                          <p className="text-[#F7F5F0]/78 text-[11px]">{t.notes}</p>
+                          <p className="font-bold text-[#FFFFFF]">{t.memberName}</p>
+                          <p className="text-[#FFFFFF]/78 text-[11px]">{t.notes}</p>
                         </div>
                         <div className="text-right">
                           <span
                             className={`px-2 py-0.5  text-[10px] font-bold ${
                               t.status === 'Completed'
-                                ? 'bg-[#2D3A2E] text-[#C27803]'
-                                : 'bg-[#2D3A2E] text-[#C27803]'
+                                ? 'bg-[#0F172A] text-[#2563EB]'
+                                : 'bg-[#0F172A] text-[#2563EB]'
                             }`}
                           >
                             {t.status}
                           </span>
-                          <p className="text-[10px] text-[#F7F5F0]/78 mt-0.5">{t.dueDate}</p>
+                          <p className="text-[10px] text-[#FFFFFF]/78 mt-0.5">{t.dueDate}</p>
                         </div>
                       </div>
                     ))
@@ -695,18 +695,18 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
               {/* Section 4: Submitted Reports */}
               {selectedShepherdReports.length > 0 && (
                 <div className="space-y-2">
-                  <h4 className="text-xs font-bold text-[#F7F5F0] uppercase tracking-wider flex items-center gap-1.5">
-                    <FileText className="w-3.5 h-3.5 text-[#C27803]" />
+                  <h4 className="text-xs font-bold text-[#FFFFFF] uppercase tracking-wider flex items-center gap-1.5">
+                    <FileText className="w-3.5 h-3.5 text-[#2563EB]" />
                     <span>Monthly / Weekly Shepherd Report</span>
                   </h4>
                   {selectedShepherdReports.map((rpt) => (
-                    <div key={rpt.id} className="p-4 bg-[#2D3A2E] text-xs space-y-1">
+                    <div key={rpt.id} className="p-4 bg-[#0F172A] text-xs space-y-1">
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-[#F7F5F0]">{rpt.period}</span>
-                        <span className="text-[#C27803] font-bold">{rpt.status}</span>
+                        <span className="font-bold text-[#FFFFFF]">{rpt.period}</span>
+                        <span className="text-[#2563EB] font-bold">{rpt.status}</span>
                       </div>
-                      <p className="text-[#F7F5F0]/78 text-[11px]">{rpt.narrative}</p>
-                      <div className="flex gap-4 text-[10px] text-[#F7F5F0]/78 pt-1">
+                      <p className="text-[#FFFFFF]/78 text-[11px]">{rpt.narrative}</p>
+                      <div className="flex gap-4 text-[10px] text-[#FFFFFF]/78 pt-1">
                         <span>Attendance: {rpt.attendanceAvgRate}%</span>
                         <span>Follow-ups: {rpt.followUpsCompleted}</span>
                         <span>Souls in care: {rpt.assignedSoulsCount}</span>
@@ -722,7 +722,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
               <button
                 type="button"
                 onClick={() => setSelectedShepherdId(null)}
-                className="px-5 py-2.5 bg-[#C27803] hover:bg-[#C27803] text-[#F7F5F0] text-xs font-extrabold cursor-pointer transition-colors"
+                className="px-5 py-2.5 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-extrabold cursor-pointer transition-colors"
               >
                 Close Dossier
               </button>

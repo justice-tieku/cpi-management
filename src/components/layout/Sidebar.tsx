@@ -147,10 +147,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
               className="w-10 h-10 object-contain shrink-0"
             />
             <div className="overflow-hidden">
-              <h1 className="text-xs font-bold text-[#F7F5F0] uppercase tracking-wider font-serif truncate">
+              <h1 className="text-xs font-bold text-[#FFFFFF] uppercase tracking-wider font-serif truncate">
                 Cross Passion
               </h1>
-              <p className="text-xs font-bold text-[#F7F5F0] uppercase tracking-wider font-serif">
+              <p className="text-xs font-bold text-[#FFFFFF] uppercase tracking-wider font-serif">
                 International
               </p>
             </div>
@@ -158,7 +158,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           {isMobileView && onMobileClose && (
             <button
               onClick={onMobileClose}
-              className="p-1 text-[#F7F5F0]/78 hover:text-[#F7F5F0] hover:bg-[#2D3A2E] transition-colors cursor-pointer"
+              className="p-1 text-[#FFFFFF]/78 hover:text-[#FFFFFF] hover:bg-[#0F172A] transition-colors cursor-pointer"
               aria-label="Close navigation menu"
             >
               <X className="w-5 h-5" />
@@ -167,19 +167,19 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         {/* Current User Badge in Sidebar */}
-        <div className="mx-3 mt-3 px-3 py-2 bg-[#2D3A2E] shadow-sm">
-          <p className="text-[10px] uppercase font-bold text-[#C27803] tracking-wider">
+        <div className="mx-3 mt-3 px-3 py-2 bg-[#0F172A] shadow-sm">
+          <p className="text-[10px] uppercase font-bold text-[#2563EB] tracking-wider">
             {isPastor ? 'Pastor' : 'Shepherd'}
           </p>
-          <p className="text-xs font-bold text-[#F7F5F0] truncate mt-0.5">{currentUser.name}</p>
+          <p className="text-xs font-bold text-[#FFFFFF] truncate mt-0.5">{currentUser.name}</p>
           {!isPastor && currentUser.assignedCell && (
-            <p className="text-[11px] text-[#F7F5F0]/78 truncate mt-0.5">{currentUser.assignedCell}</p>
+            <p className="text-[11px] text-[#FFFFFF]/78 truncate mt-0.5">{currentUser.assignedCell}</p>
           )}
         </div>
 
         {/* Navigation List */}
         <nav className="p-3 space-y-1">
-          <div className="px-3 py-1.5 text-[10px] font-bold text-[#F7F5F0]/78 uppercase tracking-wider">
+          <div className="px-3 py-1.5 text-[10px] font-bold text-[#FFFFFF]/78 uppercase tracking-wider">
             Menu
           </div>
           {filteredItems.map((item) => {
@@ -193,14 +193,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 onClick={() => handleItemClick(item.id)}
                 className={`w-full flex items-center justify-between px-3.5 py-2.5  text-xs font-semibold transition-colors cursor-pointer ${
                   isActive
-                    ? 'bg-[#C27803] text-[#F7F5F0] shadow-md'
-                    : 'text-[#F7F5F0]/78 hover:text-[#F7F5F0] hover:bg-[#2D3A2E]'
+                    ? 'bg-[#2563EB] text-[#FFFFFF] shadow-md'
+                    : 'text-[#FFFFFF]/78 hover:text-[#FFFFFF] hover:bg-[#0F172A]'
                 }`}
               >
                 <div className="flex items-center gap-2.5">
                   <Icon
                     className={`w-4 h-4 ${
-                      isActive ? 'text-[#232E24]' : 'text-[#F7F5F0]/78'
+                      isActive ? 'text-[#FFFFFF]' : 'text-[#FFFFFF]/78'
                     }`}
                   />
                   <span>{item.label}</span>
@@ -209,8 +209,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   <span
                     className={`text-[10px] px-2 py-0.5  font-bold ${
                       isActive
-                        ? 'bg-[#2D3A2E] text-[#C27803]'
-                        : 'bg-[#2D3A2E] text-[#C27803]'
+                        ? 'bg-[#0F172A] text-[#2563EB]'
+                        : 'bg-[#0F172A] text-[#2563EB]'
                     }`}
                   >
                     {item.badge}
@@ -229,7 +229,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             if (onMobileClose) onMobileClose();
             onLogout();
           }}
-          className="w-full flex items-center justify-center gap-2 py-2 px-3 text-xs font-medium text-[#F7F5F0]/78 hover:text-[#F7F5F0] hover:bg-[#2D3A2E] transition-colors cursor-pointer"
+          className="w-full flex items-center justify-center gap-2 py-2 px-3 text-xs font-medium text-[#FFFFFF]/78 hover:text-[#FFFFFF] hover:bg-[#0F172A] transition-colors cursor-pointer"
         >
           <LogOut className="w-3.5 h-3.5" />
           <span>Sign Out</span>
@@ -241,7 +241,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   return (
     <>
       {/* Desktop Sidebar (hidden on mobile, flex on md and above) */}
-      <aside className="hidden md:flex w-64 bg-[#2D3A2E] flex-col justify-between shrink-0 select-none h-full">
+      <aside className="hidden md:flex w-64 bg-[#0F172A] flex-col justify-between shrink-0 select-none h-full">
         {renderSidebarContent(false)}
       </aside>
 
@@ -250,12 +250,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="fixed inset-0 z-50 md:hidden flex">
           {/* Backdrop overlay */}
           <div
-            className="fixed inset-0 bg-[#2D3A2E]/75 backdrop-blur-sm transition-opacity"
+            className="fixed inset-0 bg-[#0F172A]/75 backdrop-blur-sm transition-opacity"
             onClick={onMobileClose}
           />
 
           {/* Drawer Panel */}
-          <div className="relative w-72 max-w-[80vw] bg-[#2D3A2E] z-10 flex flex-col justify-between select-none shadow-2xl h-full animate-in slide-in-from-left duration-200">
+          <div className="relative w-72 max-w-[80vw] bg-[#0F172A] z-10 flex flex-col justify-between select-none shadow-2xl h-full animate-in slide-in-from-left duration-200">
             {renderSidebarContent(true)}
           </div>
         </div>

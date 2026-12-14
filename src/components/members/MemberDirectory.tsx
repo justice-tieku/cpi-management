@@ -393,7 +393,6 @@ export const MemberDirectory: React.FC<{
             </div>
           </div>
         )}
-      </div>
 
       {/* Member Profile / Edit Modal */}
       <MemberDetailModal

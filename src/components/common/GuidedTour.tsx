@@ -478,7 +478,7 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({
   }
 
   return (
-    <div className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={`Guided tour: ${step.title}`}>
+    <div className="fixed inset-0 z-50 pointer-events-none">
       {/* Dimmed Focus Backdrop with SVG Spotlight Cutout */}
       <svg
         className="fixed inset-0 h-full w-full pointer-events-auto"
@@ -530,7 +530,10 @@ export const GuidedTour: React.FC<GuidedTourProps> = ({
       {/* Floating Tour Tooltip Card */}
       <div
         ref={tooltipRef}
-        className="fixed z-50 rounded-2xl border border-white/25 bg-[#14223D] shadow-2xl overflow-hidden"
+        role="dialog"
+        aria-modal="true"
+        aria-label={`Guided tour: ${step.title}`}
+        className="fixed z-50 pointer-events-auto rounded-2xl border border-white/25 bg-[#14223D] shadow-2xl overflow-hidden"
         style={{
           top: tooltipTop,
           left: tooltipLeft,

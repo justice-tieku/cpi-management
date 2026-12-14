@@ -536,11 +536,12 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
             {shepherds.map((sh) => (
               <button
                 key={sh.id}
+                type="button"
                 onClick={() => setSelectedShepherdId(sh.id)}
-                className={`px-3.5 py-2  text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                className={`rounded-xl border px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                   selectedShepherdId === sh.id
-                    ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm'
-                    : 'bg-[#0F172A] text-[#FFFFFF]/78 hover:text-[#FFFFFF]  '
+                    ? 'border-[#2563EB] bg-[#2563EB] text-[#FFFFFF] shadow-md'
+                    : 'border-white/25 bg-[#17212D] text-[#FFFFFF]/85 hover:border-white/50 hover:bg-[#1E2B3A] hover:text-[#FFFFFF]'
                 }`}
               >
                 {sh.name} ({sh.cell.split(' ')[0]})
@@ -549,35 +550,35 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
           </div>
 
           {/* Deep Dive Dossier Card */}
-          <div className="p-6 bg-[#0F172A] space-y-6">
+          <div className="rounded-2xl border border-white/20 bg-[#111D35] p-6 shadow-xl space-y-6">
             {/* Top Shepherd Identity Row */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-5">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-5 border-b border-white/15">
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
                   <h3 className="text-lg font-bold text-[#FFFFFF]">{activeShepherd.name}</h3>
-                  <span className="text-[10px] font-mono text-[#2563EB] bg-[#0F172A] px-2 py-0.5">
+                  <span className="rounded border border-white/15 text-[10px] font-mono text-[#60A5FA] bg-[#0F172A] px-2 py-0.5">
                     {activeShepherd.id}
                   </span>
                   {activeShepherd.isPpitShepherd && (
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#FFFFFF] bg-[#2563EB] px-2 py-0.5">
+                    <span className="rounded text-[10px] font-bold uppercase tracking-wider text-[#FFFFFF] bg-[#2563EB] px-2 py-0.5">
                       PPIT Permitted
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-[#FFFFFF]/78 mt-0.5">
+                <p className="text-xs text-[#FFFFFF]/78 mt-1">
                   Shepherd Group: <strong className="text-[#FFFFFF]">{activeShepherd.cell}</strong>
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
                   onClick={handleTogglePpitPermission}
                   disabled={isUpdatingPpit || !activeShepherd.id}
-                  className={`px-3.5 py-2 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors disabled:opacity-50 ${
+                  className={`rounded-lg border px-3.5 py-2 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors disabled:opacity-50 ${
                     activeShepherd.isPpitShepherd
-                      ? 'bg-[#0F172A] hover:bg-[#0F172A] text-[#2563EB]'
-                      : 'bg-[#0F172A] hover:bg-[#0F172A] text-[#FFFFFF]/78  border-[#2563EB]/30'
+                      ? 'border-[#2563EB]/50 bg-[#17212D] hover:bg-[#2563EB]/20 text-[#60A5FA]'
+                      : 'border-white/25 bg-[#17212D] hover:bg-white/10 text-[#FFFFFF]'
                   }`}
                 >
                   <Shield className="w-3.5 h-3.5" />
@@ -593,14 +594,15 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                   type="button"
                   onClick={handleDeleteShepherd}
                   disabled={isDeletingShepherd}
-                  className="px-3.5 py-2 bg-[#0F172A] hover:bg-[#0F172A] text-[#FFFFFF] text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors disabled:opacity-50"
+                  className="rounded-lg border border-red-400/40 bg-red-950/30 hover:bg-red-950/50 text-red-300 px-3.5 py-2 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors disabled:opacity-50"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   <span>{isDeletingShepherd ? 'Deleting...' : 'Delete Shepherd'}</span>
                 </button>
                 <button
+                  type="button"
                   onClick={() => handleOpenTransfer()}
-                  className="px-3.5 py-2 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors shadow-sm"
+                  className="rounded-lg border border-[#2563EB] px-3.5 py-2 bg-[#2563EB] hover:bg-[#1D4ED8] text-[#FFFFFF] text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors shadow-sm"
                 >
                   <RefreshCw className="w-3.5 h-3.5" />
                   <span>Assign / Transfer Soul</span>
@@ -610,26 +612,26 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
 
             {/* Quick Stats Grid for this Shepherd */}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-              <div className="p-3.5 bg-[#0F172A]">
+              <div className="rounded-xl border border-white/20 bg-[#0F172A]/80 p-4">
                 <span className="text-[10px] uppercase text-[#FFFFFF]/78 block font-medium">Assigned Flock</span>
                 <span className="text-lg font-bold text-[#FFFFFF] font-mono mt-0.5 block">
                   {activeMembers.length} / {activeShepherd.maxCapacity} Souls
                 </span>
               </div>
-              <div className="p-3.5 bg-[#0F172A]">
-                <span className="text-[10px] uppercase text-[#FFFFFF] block font-medium">Sunday Attendance</span>
+              <div className="rounded-xl border border-white/20 bg-[#0F172A]/80 p-4">
+                <span className="text-[10px] uppercase text-[#FFFFFF]/78 block font-medium">Sunday Attendance</span>
                 <span className="text-lg font-bold text-[#FFFFFF] font-mono mt-0.5 block">
                   {activeAttendance.filter((a) => a.status === 'Present').length} Present
                 </span>
               </div>
-              <div className="p-3.5 bg-[#0F172A]">
-                <span className="text-[10px] uppercase text-[#FFFFFF] block font-medium">Cell Meetings</span>
+              <div className="rounded-xl border border-white/20 bg-[#0F172A]/80 p-4">
+                <span className="text-[10px] uppercase text-[#FFFFFF]/78 block font-medium">Cell Meetings</span>
                 <span className="text-lg font-bold text-[#FFFFFF] font-mono mt-0.5 block">
                   {activeMeetings.length} Held
                 </span>
               </div>
-              <div className="p-3.5 bg-[#0F172A]">
-                <span className="text-[10px] uppercase text-[#FFFFFF] block font-medium">Cell Offering Remitted</span>
+              <div className="rounded-xl border border-white/20 bg-[#0F172A]/80 p-4">
+                <span className="text-[10px] uppercase text-[#FFFFFF]/78 block font-medium">Cell Offering Remitted</span>
                 <span className="text-lg font-bold text-[#FFFFFF] font-mono mt-0.5 block">
                   GH₵ {activeMeetings.reduce((sum, m) => sum + (m.offeringAmount || 0), 0).toFixed(2)}
                 </span>
@@ -648,51 +650,55 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                 </span>
               </div>
 
-              <div className="overflow-x-auto bg-[#0F172A]">
-                <table className="w-full text-left border-collapse text-xs">
-                  <thead>
-                    <tr className="text-[10px] uppercase tracking-wider text-[#FFFFFF]/78 font-semibold bg-[#0F172A]">
-                      <th className="py-2.5 px-3">Member Name</th>
-                      <th className="py-2.5 px-3">Telephone</th>
-                      <th className="py-2.5 px-3">Enrolled Date</th>
-                      <th className="py-2.5 px-3 text-right">Action</th>
-                    </tr>
-                  </thead>
-                  <tbody className=" divide-[#0F172A]">
-                    {activeMembers.length === 0 ? (
-                      <tr>
-                        <td colSpan={5} className="py-6 text-center text-[#FFFFFF]/78">
-                          No data recorded yet
-                        </td>
+              <div className="overflow-hidden rounded-xl border border-white/20 bg-[#0F172A]/70">
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-xs">
+                    <thead>
+                      <tr className="border-b border-white/20 text-[10px] uppercase tracking-wider text-[#FFFFFF]/85 font-semibold bg-[#14223D]">
+                        <th className="py-2.5 px-3">Member Name</th>
+                        <th className="py-2.5 px-3">Telephone</th>
+                        <th className="py-2.5 px-3">Stage</th>
+                        <th className="py-2.5 px-3">Enrolled Date</th>
+                        <th className="py-2.5 px-3 text-right">Action</th>
                       </tr>
-                    ) : (
-                      activeMembers.map((m) => (
-                        <tr key={m.id} className="hover:bg-[#0F172A]/40 transition-colors">
-                          <td className="py-2.5 px-3 font-semibold text-[#FFFFFF]">
-                            {m.firstName} {m.lastName}
-                          </td>
-                          <td className="py-2.5 px-3 text-[#FFFFFF]/78 font-mono">{formatGhanaianPhone(m.phone)}</td>
-                          <td className="py-2.5 px-3">
-                            <span className="px-2 py-0.5 text-[10px] bg-[#0F172A] text-[#FFFFFF]/78">
-                              {m.spiritualStage}
-                            </span>
-                          </td>
-                          <td className="py-2.5 px-3 text-[#FFFFFF]/78 font-mono text-[11px]">
-                            {m.registeredAt}
-                          </td>
-                          <td className="py-2.5 px-3 text-right">
-                            <button
-                              onClick={() => handleOpenTransfer(m.id)}
-                              className="px-2.5 py-1 bg-[#0F172A] hover:bg-[#2563EB] text-[#FFFFFF]/78 hover:text-[#FFFFFF] text-xs font-medium cursor-pointer transition-colors"
-                            >
-                              Transfer Out
-                            </button>
+                    </thead>
+                    <tbody className="divide-y divide-white/15">
+                      {activeMembers.length === 0 ? (
+                        <tr>
+                          <td colSpan={5} className="py-6 text-center text-[#FFFFFF]/78">
+                            No data recorded yet
                           </td>
                         </tr>
-                      ))
-                    )}
-                  </tbody>
-                </table>
+                      ) : (
+                        activeMembers.map((m) => (
+                          <tr key={m.id} className="hover:bg-[#14223D]/60 transition-colors">
+                            <td className="py-2.5 px-3 font-semibold text-[#FFFFFF]">
+                              {m.firstName} {m.lastName}
+                            </td>
+                            <td className="py-2.5 px-3 text-[#FFFFFF]/78 font-mono">{formatGhanaianPhone(m.phone)}</td>
+                            <td className="py-2.5 px-3">
+                              <span className="rounded border border-white/15 px-2 py-0.5 text-[10px] bg-[#17212D] text-[#FFFFFF]/85">
+                                {m.spiritualStage}
+                              </span>
+                            </td>
+                            <td className="py-2.5 px-3 text-[#FFFFFF]/78 font-mono text-[11px]">
+                              {m.registeredAt}
+                            </td>
+                            <td className="py-2.5 px-3 text-right">
+                              <button
+                                type="button"
+                                onClick={() => handleOpenTransfer(m.id)}
+                                className="rounded-lg border border-white/20 px-2.5 py-1 bg-[#17212D] hover:bg-[#2563EB] hover:border-[#2563EB] text-[#FFFFFF]/90 hover:text-[#FFFFFF] text-xs font-medium cursor-pointer transition-colors"
+                              >
+                                Transfer Out
+                              </button>
+                            </td>
+                          </tr>
+                        ))
+                      )}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
 
@@ -703,7 +709,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                 <span>Cell Meetings Log for {activeShepherd.cell}</span>
               </h4>
 
-              <div className="overflow-x-auto bg-[#0F172A]  divide-[#0F172A]">
+              <div className="overflow-hidden rounded-xl border border-white/20 bg-[#0F172A]/70 divide-y divide-white/15">
                 {activeMeetings.length === 0 ? (
                   <p className="p-5 text-center text-[#FFFFFF]/78 text-xs">
                     No data recorded yet
@@ -736,34 +742,36 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
       )}
 
       {viewMode === 'categories' && assignmentsHistory.length > 0 && (
-        <div className="rounded-2xl  border-white/10 bg-[#111D35] p-5 shadow-lg space-y-4">
+        <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-lg space-y-4">
           <div>
             <h3 className="text-sm font-bold text-[#FFFFFF] uppercase tracking-wider">Recent Assignment History</h3>
             <p className="text-xs text-[#FFFFFF]/78 mt-0.5">Pastor review of recent member transfers</p>
           </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr className="text-[10px] uppercase tracking-wider text-[#FFFFFF]/78 font-semibold bg-[#0F172A]">
-                  <th className="py-2.5 px-3">Member</th>
-                  <th className="py-2.5 px-3">Assigned Shepherd</th>
-                  <th className="py-2.5 px-3">Cell</th>
-                  <th className="py-2.5 px-3">Date</th>
-                  <th className="py-2.5 px-3">Reason</th>
-                </tr>
-              </thead>
-              <tbody className=" divide-[#0F172A]">
-                {assignmentsHistory.slice(0, 10).map((assignment) => (
-                  <tr key={assignment.id}>
-                    <td className="py-2.5 px-3 font-semibold text-[#FFFFFF]">{assignment.memberName}</td>
-                    <td className="py-2.5 px-3 text-[#FFFFFF]/78">{assignment.shepherdName}</td>
-                    <td className="py-2.5 px-3 text-[#2563EB]">{assignment.cellGroup}</td>
-                    <td className="py-2.5 px-3 text-[#FFFFFF]/78">{assignment.startDate}</td>
-                    <td className="py-2.5 px-3 text-[#FFFFFF]/78">{assignment.reason || '—'}</td>
+          <div className="overflow-hidden rounded-xl border border-white/20 bg-[#0F172A]/70">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr className="border-b border-white/20 text-[10px] uppercase tracking-wider text-[#FFFFFF]/85 font-semibold bg-[#14223D]">
+                    <th className="py-2.5 px-3">Member</th>
+                    <th className="py-2.5 px-3">Assigned Shepherd</th>
+                    <th className="py-2.5 px-3">Cell</th>
+                    <th className="py-2.5 px-3">Date</th>
+                    <th className="py-2.5 px-3">Reason</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-white/15">
+                  {assignmentsHistory.slice(0, 10).map((assignment) => (
+                    <tr key={assignment.id} className="hover:bg-[#14223D]/60 transition-colors">
+                      <td className="py-2.5 px-3 font-semibold text-[#FFFFFF]">{assignment.memberName}</td>
+                      <td className="py-2.5 px-3 text-[#FFFFFF]/78">{assignment.shepherdName}</td>
+                      <td className="py-2.5 px-3 text-[#2563EB]">{assignment.cellGroup}</td>
+                      <td className="py-2.5 px-3 text-[#FFFFFF]/78">{assignment.startDate}</td>
+                      <td className="py-2.5 px-3 text-[#FFFFFF]/78">{assignment.reason || '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       )}

@@ -217,6 +217,7 @@ export const FirstTimersTracking: React.FC = () => {
         </div>
 
         <button
+          data-tour="visitors-add"
           onClick={() => setIsModalOpen(true)}
           className="px-4 py-2 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-semibold shadow-sm flex items-center gap-2 cursor-pointer transition-colors"
         >

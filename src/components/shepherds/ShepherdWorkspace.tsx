@@ -152,7 +152,7 @@ export const ShepherdWorkspace: React.FC = () => {
       )}
 
       {/* Tabs */}
-      <div className="flex flex-wrap items-center gap-3 pb-3">
+      <div data-tour="care-tabs" className="flex flex-wrap items-center gap-3 pb-3">
         <button
           type="button"
           onClick={() => setActiveTab('tasks')}

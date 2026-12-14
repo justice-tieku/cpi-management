@@ -147,7 +147,7 @@ export const CellMeetingsView: React.FC = () => {
       )}
 
       {/* KPI Cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div data-tour="cell-meetings-main" className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           {
             label: 'Meetings Held',

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Bell, UserPlus, Check, X, Shield, User, Menu, Key, Lock, CheckCircle2, AlertCircle } from 'lucide-react';
+import { Bell, UserPlus, Check, X, Shield, User, Menu, Key, Lock, CheckCircle2, AlertCircle, HelpCircle } from 'lucide-react';
 import { useCMS } from '../../context/CMSContext';
 import { supabase } from '../../../backend/client';
 
@@ -9,6 +9,7 @@ interface NavbarProps {
   onOpenAddPerson: () => void;
   showAddPerson?: boolean;
   onToggleMobileMenu?: () => void;
+  onStartTour?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
@@ -16,7 +17,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   subtitle,
   onOpenAddPerson,
   showAddPerson = false,
-  onToggleMobileMenu
+  onToggleMobileMenu,
+  onStartTour
 }) => {
   const { currentUser, visibleNotifications, markNotificationRead, isCloudConnected } = useCMS();
   const [showNotifMenu, setShowNotifMenu] = useState(false);
@@ -95,6 +97,21 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <UserPlus className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Add New Person</span>
+          </button>
+        )}
+
+        {/* Guided Tour / Help Trigger */}
+        {onStartTour && (
+          <button
+            type="button"
+            data-tour="navbar-help"
+            onClick={onStartTour}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-[#17212D] hover:bg-white/10 px-2.5 py-1.5 text-xs font-semibold text-[#FFFFFF]/90 hover:text-[#FFFFFF] transition-colors cursor-pointer"
+            title="Start guided workspace tour"
+            aria-label="Start guided workspace tour"
+          >
+            <HelpCircle className="w-3.5 h-3.5 text-[#3B82F6]" />
+            <span className="hidden sm:inline">Tour</span>
           </button>
         )}
 

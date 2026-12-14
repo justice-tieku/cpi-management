@@ -313,6 +313,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
         {/* Actions & View Mode Switcher */}
         <div className="flex flex-wrap items-center gap-3">
           <button
+            data-tour="shepherds-add"
             onClick={() => {
               setCreatedCredentials(null);
               setInviteError('');
@@ -325,7 +326,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
             <span>+ Add New Shepherd</span>
           </button>
 
-          <div className="flex items-center gap-2 rounded-lg border border-white/20 bg-[#0F172A] p-1">
+          <div data-tour="shepherds-mode" className="flex items-center gap-2 rounded-lg border border-white/20 bg-[#0F172A] p-1">
             <button
               onClick={() => setViewMode('categories')}
               className={`px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${

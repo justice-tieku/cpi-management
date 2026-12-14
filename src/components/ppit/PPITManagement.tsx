@@ -668,7 +668,7 @@ export const PPITManagement: React.FC = () => {
         <div>
           <h1 className="text-xl font-bold text-[#FFFFFF]">PPIT Full Membership</h1>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div data-tour="ppit-controls" className="flex flex-wrap items-center gap-2">
           <button type="button" onClick={() => void handleExport('excel')} className="flex items-center gap-2 rounded-lg bg-[#111D35] px-3 py-2 text-xs font-semibold text-[#FFFFFF]">
             <FileSpreadsheet className="h-4 w-4" /> Excel
           </button>

@@ -171,7 +171,7 @@ export const MemberDirectory: React.FC<{
       </div>
 
       {/* Search & Filter */}
-      <div className="rounded-xl border border-white/20 bg-[#111D35] p-3 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div data-tour="members-search" className="rounded-xl border border-white/20 bg-[#111D35] p-3 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="w-full min-w-0 sm:w-80">
           <input
             type="text"
@@ -202,7 +202,7 @@ export const MemberDirectory: React.FC<{
       </div>
 
       {/* Members Table */}
-      <div className="overflow-hidden rounded-xl border border-white/20 bg-[#111D35] shadow-md">
+      <div data-tour="members-table" className="overflow-hidden rounded-xl border border-white/20 bg-[#111D35] shadow-md">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs min-w-[760px]">
             <thead>

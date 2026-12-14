@@ -348,6 +348,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
             <span>Download PDF</span>
           </button>
           <button
+            data-tour="attendance-save"
             onClick={handleSave}
             disabled={isSaving || isClearing}
             className="col-span-2 flex w-full items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-semibold text-[#FFFFFF] shadow-md shadow-black/40 transition-colors hover:bg-[#2563EB] disabled:opacity-50 cursor-pointer sm:col-span-1 sm:w-auto"
@@ -465,7 +466,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
           </div>
 
           {/* Controls: Date, Service, Search, and optional Cell Filter */}
-          <div className="grid grid-cols-1 gap-3 rounded-xl  border-white/10 bg-[#0F172A] p-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-tour="attendance-service-name" className="grid grid-cols-1 gap-3 rounded-xl  border-white/10 bg-[#0F172A] p-4 sm:grid-cols-2 lg:grid-cols-4">
             <div className="min-w-0">
               <label className="text-[10px] font-semibold text-[#FFFFFF]/78 block mb-1">Service Date</label>
               <input

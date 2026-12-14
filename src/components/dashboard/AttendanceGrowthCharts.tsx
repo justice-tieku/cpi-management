@@ -270,7 +270,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
   ];
 
   return (
-    <div className="rounded-2xl  border-white/10 bg-[#111D35] shadow-xl overflow-hidden">
+    <div data-tour="dashboard-analytics" className="rounded-2xl  border-white/10 bg-[#111D35] shadow-xl overflow-hidden">
 
       {/* ── Header ── */}
       <div className="px-5 pt-5 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">

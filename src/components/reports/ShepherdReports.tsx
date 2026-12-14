@@ -128,7 +128,7 @@ export const ShepherdReports: React.FC = () => {
     <div className="p-6 md:p-8 space-y-6 max-w-7xl mx-auto">
 
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-lg">
+      <div data-tour="reports-header" className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-lg">
         <div>
           <h2 className="text-xl font-bold text-[#FFFFFF] tracking-tight">Monthly Reports</h2>
           <p className="text-xs text-[#FFFFFF]/78 mt-0.5">

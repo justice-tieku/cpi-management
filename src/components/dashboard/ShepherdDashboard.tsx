@@ -208,7 +208,7 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
   return (
     <div className="p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6 max-w-7xl mx-auto">
       {/* Top Banner */}
-      <div className="rounded-2xl border border-white/20 bg-[#111D35] shadow-lg p-4 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div data-tour="shepherd-banner" className="rounded-2xl border border-white/20 bg-[#111D35] shadow-lg p-4 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <h2 className="text-xl font-bold text-[#FFFFFF] tracking-tight">
             Welcome, {currentUser.name}
@@ -281,7 +281,7 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
       )}
 
       {/* Core operational KPI cards */}
-      <div className="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+      <div data-tour="shepherd-kpis" className="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
         {/* 1. Cell Flock */}
         <div className="p-5 bg-[#0F172A] shadow-xl space-y-2">
           <div className="flex items-center justify-between">

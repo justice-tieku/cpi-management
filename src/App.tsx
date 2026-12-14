@@ -17,7 +17,8 @@ import { MessagingCenter } from './components/communications/MessagingCenter';
 import { AnnouncementsBoard } from './components/communications/AnnouncementsBoard';
 import { ChurchEventsBoard } from './components/events/ChurchEventsBoard';
 import { PPITManagement } from './components/ppit/PPITManagement';
-import { ArrowLeft, ArrowRight, HelpCircle, X } from 'lucide-react';
+import { ArrowRight, HelpCircle, X } from 'lucide-react';
+import { GuidedTour, getTourSteps, getTourStorageKey } from './components/common/GuidedTour';
 import {
   getStoredSession,
   saveStoredSession,
@@ -26,27 +27,6 @@ import {
 } from './utils/session';
 import { supabase } from '../backend/client';
 import { User } from './types/cms';
-
-interface TourStep {
-  screen: ActiveScreen;
-  title: string;
-  description: string;
-}
-
-const getTourSteps = (isPastor: boolean): TourStep[] => [
-  { screen: 'dashboard', title: 'Dashboard', description: 'See key updates at a glance.' },
-  { screen: 'members', title: 'Members', description: 'Find and update member records.' },
-  ...(isPastor ? [{ screen: 'shepherds' as ActiveScreen, title: 'Shepherds', description: 'Create accounts and manage flocks.' }] : []),
-  { screen: 'attendance', title: 'Attendance', description: 'Record service attendance.' },
-  { screen: 'ppit', title: 'PPIT', description: 'Manage the PPIT roster and attendance.' },
-  { screen: 'first-timers', title: 'First Timers', description: 'Track visitors and follow-ups.' },
-  { screen: 'care', title: 'Care & Follow-Ups', description: 'Manage care tasks and visits.' },
-  { screen: 'cell-meetings', title: 'Shepherd Meetings', description: 'Review meetings and offerings.' },
-  { screen: 'reports', title: 'Reports', description: 'View or submit weekly reports.' },
-  { screen: 'messages', title: 'Messages', description: 'Send and read ministry messages.' },
-  { screen: 'announcements', title: 'Announcements', description: 'Read church-wide notices.' },
-  { screen: 'events', title: 'Events', description: 'See upcoming church events.' }
-];
 
 const CMSApp: React.FC = () => {
   const { currentUser, setCurrentUser } = useCMS();
@@ -81,7 +61,12 @@ const CMSApp: React.FC = () => {
     if (session) {
       setCurrentUser(session.user);
       setIsAuthenticated(true);
-      setShowTourPrompt(true);
+      try {
+        const key = getTourStorageKey(session.user.id, session.user.role);
+        setShowTourPrompt(!localStorage.getItem(key));
+      } catch {
+        setShowTourPrompt(false);
+      }
     } else {
       setIsAuthenticated(false);
     }
@@ -183,7 +168,12 @@ const CMSApp: React.FC = () => {
             saveStoredSession(newUser, role);
             setIsAuthenticated(true);
             setActiveScreen('dashboard');
-            setShowTourPrompt(true);
+            try {
+              const key = getTourStorageKey(newUser.id, newUser.role);
+              setShowTourPrompt(!localStorage.getItem(key));
+            } catch {
+              setShowTourPrompt(true);
+            }
           }}
         />
       </div>
@@ -193,12 +183,31 @@ const CMSApp: React.FC = () => {
   const isPastor = currentUser.role === 'pastor';
   const tourSteps = getTourSteps(isPastor);
   const activeTourStep = tourStepIndex === null ? null : tourSteps[tourStepIndex];
+  const markTourCompleted = () => {
+    try {
+      localStorage.setItem(getTourStorageKey(currentUser.id, currentUser.role), 'done');
+    } catch {
+      // Ignore storage errors
+    }
+  };
   const goToTourStep = (index: number) => {
     const step = tourSteps[index];
     if (!step) return;
     setTourStepIndex(index);
     setActiveScreen(step.screen);
     setIsMobileNavOpen(false);
+  };
+  const handleStartTour = () => {
+    setShowTourPrompt(false);
+    goToTourStep(0);
+  };
+  const handleEndTour = () => {
+    markTourCompleted();
+    setTourStepIndex(null);
+  };
+  const handleDismissPrompt = () => {
+    markTourCompleted();
+    setShowTourPrompt(false);
   };
 
   // Simple, clean, short titles & descriptions with "Shepherd" terminology
@@ -276,6 +285,7 @@ const CMSApp: React.FC = () => {
           onOpenAddPerson={() => setIsAddPersonOpen(true)}
           showAddPerson={activeScreen === 'first-timers'}
           onToggleMobileMenu={() => setIsMobileNavOpen((prev) => !prev)}
+          onStartTour={handleStartTour}
         />
 
         <main className={`flex-1 min-h-0 min-w-0 bg-[#0F172A] ${
@@ -309,73 +319,53 @@ const CMSApp: React.FC = () => {
       />
 
       {showTourPrompt && !activeTourStep && (
-        <aside className="fixed bottom-4 right-4 z-40 w-[calc(100vw-2rem)] max-w-sm rounded-xl  border-[#2563EB]/25 bg-[#0F172A] p-4 shadow-2xl" aria-live="polite">
+        <aside className="fixed bottom-4 right-4 z-40 w-[calc(100vw-2rem)] max-w-sm rounded-2xl border border-white/25 bg-[#14223D] p-4 shadow-2xl" aria-live="polite">
           <button
             type="button"
-            onClick={() => setShowTourPrompt(false)}
+            onClick={handleDismissPrompt}
             aria-label="Dismiss tour prompt"
-            className="absolute right-3 top-3 rounded-md p-1 text-[#FFFFFF]/78 hover:bg-[#0F172A] hover:text-[#FFFFFF]"
+            className="absolute right-3 top-3 rounded-md p-1 text-[#FFFFFF]/78 hover:bg-white/10 hover:text-[#FFFFFF]"
           >
             <X className="h-4 w-4" />
           </button>
           <div className="flex items-start gap-3 pr-7">
-            <HelpCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#2563EB]" />
+            <HelpCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#3B82F6]" />
             <div>
-              <p className="text-sm font-bold text-[#FFFFFF]">Need help?</p>
-              <p className="mt-1 text-xs text-[#FFFFFF]/78">Take a quick tour of your workspace.</p>
-              <button
-                type="button"
-                onClick={() => {
-                  setShowTourPrompt(false);
-                  goToTourStep(0);
-                }}
-                className="mt-3 inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-3 py-2 text-xs font-bold text-[#FFFFFF] hover:bg-[#2563EB]"
-              >
-                Take a tour <ArrowRight className="h-3.5 w-3.5" />
-              </button>
+              <p className="text-sm font-bold text-[#FFFFFF]">Welcome! Ready for a guided tour?</p>
+              <p className="mt-1 text-xs text-[#FFFFFF]/80 leading-relaxed">
+                Explore key features, reports, and tools across your workspace in a quick interactive walkthrough.
+              </p>
+              <div className="mt-3 flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleStartTour}
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] px-3 py-2 text-xs font-bold text-[#FFFFFF] cursor-pointer"
+                >
+                  Start Guided Tour <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleDismissPrompt}
+                  className="rounded-lg border border-white/20 bg-[#17212D] hover:bg-white/10 px-3 py-2 text-xs font-semibold text-[#FFFFFF]/85 cursor-pointer"
+                >
+                  Maybe later
+                </button>
+              </div>
             </div>
           </div>
         </aside>
       )}
 
-      {activeTourStep && tourStepIndex !== null && (
-        <aside className="fixed bottom-4 right-4 z-40 w-[calc(100vw-2rem)] max-w-sm overflow-hidden rounded-xl  border-[#2563EB]/25 bg-[#0F172A] shadow-2xl" aria-label="Workspace tour">
-          <div className="h-1 bg-[#0F172A]">
-            <div className="h-full bg-[#2563EB] transition-all" style={{ width: `${((tourStepIndex + 1) / tourSteps.length) * 100}%` }} />
-          </div>
-          <div className="p-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-xs font-semibold text-[#FFFFFF]/78">
-                <HelpCircle className="h-4 w-4 text-[#2563EB]" />
-                Quick tour <span className="text-[#FFFFFF]/78">{tourStepIndex + 1} of {tourSteps.length}</span>
-              </div>
-              <button type="button" onClick={() => setTourStepIndex(null)} aria-label="End tour" className="rounded-md p-1 text-[#FFFFFF]/78 hover:bg-[#0F172A] hover:text-[#FFFFFF]">
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <h2 className="mt-3 text-sm font-bold text-[#FFFFFF]">{activeTourStep.title}</h2>
-            <p className="mt-1 text-xs text-[#FFFFFF]/78">{activeTourStep.description}</p>
-            <div className="mt-4 flex items-center justify-between">
-              <button
-                type="button"
-                onClick={() => goToTourStep(tourStepIndex - 1)}
-                disabled={tourStepIndex === 0}
-                className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold text-[#FFFFFF]/78 hover:bg-[#0F172A] disabled:opacity-40"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" /> Back
-              </button>
-              <button
-                type="button"
-                onClick={() => tourStepIndex === tourSteps.length - 1 ? setTourStepIndex(null) : goToTourStep(tourStepIndex + 1)}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] px-3 py-2 text-xs font-bold text-[#FFFFFF] hover:bg-[#2563EB]"
-              >
-                {tourStepIndex === tourSteps.length - 1 ? 'Finish' : 'Next'}
-                {tourStepIndex !== tourSteps.length - 1 && <ArrowRight className="h-3.5 w-3.5" />}
-              </button>
-            </div>
-          </div>
-        </aside>
-      )}
+      <GuidedTour
+        isOpen={tourStepIndex !== null}
+        steps={tourSteps}
+        stepIndex={tourStepIndex ?? 0}
+        activeScreen={activeScreen}
+        onNavigate={setActiveScreen}
+        onStepChange={goToTourStep}
+        onFinish={handleEndTour}
+        onSkip={handleEndTour}
+      />
     </div>
   );
 };

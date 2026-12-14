@@ -300,15 +300,12 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
   return (
     <div className="p-5 md:p-8 space-y-6 max-w-[1600px] mx-auto">
       {/* Header */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 rounded-2xl  border-white/10 bg-[#111D35] p-6 shadow-xl">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 rounded-2xl border border-white/20 bg-[#111D35] p-6 shadow-xl">
         <div>
-          <span className="text-xs font-bold text-[#2563EB] uppercase tracking-wider block">
-            Pastor Console · Cross Passion International
-          </span>
-          <h2 className="text-2xl md:text-3xl font-bold text-[#FFFFFF] tracking-tight mt-1">
+          <h2 className="text-2xl md:text-3xl font-bold text-[#FFFFFF] tracking-tight">
             Shepherds Management
           </h2>
-          <p className="text-xs text-[#FFFFFF]/78">
+          <p className="text-xs text-[#FFFFFF]/78 mt-1">
             Manage shepherd groups, assignments, and flock activity
           </p>
         </div>
@@ -328,7 +325,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
             <span>+ Add New Shepherd</span>
           </button>
 
-          <div className="flex items-center gap-2 rounded-lg  border-white/10 bg-[#0F172A] p-1">
+          <div className="flex items-center gap-2 rounded-lg border border-white/20 bg-[#0F172A] p-1">
             <button
               onClick={() => setViewMode('categories')}
               className={`px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
@@ -438,7 +435,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
           </div>
 
           {/* Collated Category Table of All Cells */}
-          <div className="rounded-2xl  border-white/10 bg-[#111D35] p-5 shadow-lg space-y-4">
+          <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-lg space-y-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div>
                 <h3 className="text-sm font-bold text-[#FFFFFF] uppercase tracking-wider">

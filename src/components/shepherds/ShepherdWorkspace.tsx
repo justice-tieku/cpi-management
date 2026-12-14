@@ -103,12 +103,9 @@ export const ShepherdWorkspace: React.FC = () => {
   return (
     <div className="p-6 md:p-8 space-y-6 max-w-7xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-5 bg-[#0F172A]">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-lg">
         <div>
-          <span className="text-[11px] font-semibold text-[#2563EB] uppercase tracking-wider block">
-            {isPastor ? 'Pastoral Care & Follow-Up Oversight' : 'Shepherd Care Workspace'}
-          </span>
-          <h2 className="text-xl font-bold text-[#FFFFFF] tracking-tight mt-0.5">
+          <h2 className="text-xl font-bold text-[#FFFFFF] tracking-tight">
             {isPastor ? 'Church-Wide Care & Member Touchpoints' : `${currentUser.name} — Care Console`}
           </h2>
           <p className="text-xs text-[#FFFFFF]/78 mt-0.5">

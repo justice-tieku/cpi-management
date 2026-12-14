@@ -228,30 +228,27 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
   return (
     <div className="p-5 md:p-8 space-y-6 max-w-[1600px] mx-auto">
       {/* Top Header Card */}
-      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 rounded-2xl  border-white/10 bg-[#111D35] p-6 shadow-xl">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 rounded-2xl border border-white/20 bg-[#111D35] p-6 shadow-xl">
         <div>
-          <span className="text-xs font-bold text-[#2563EB] uppercase tracking-wider block">
-            Pastor Console • Cross Passion International
-          </span>
-            <h2 className="text-2xl md:text-3xl font-bold text-[#FFFFFF] tracking-tight mt-1">
+          <h2 className="text-2xl md:text-3xl font-bold text-[#FFFFFF] tracking-tight">
             Church overview
           </h2>
-          <p className="text-xs text-[#FFFFFF]/78">
+          <p className="text-xs text-[#FFFFFF]/78 mt-1">
             {currentUser.name} • {currentUser.branch}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={() => void handleExport('excel')} className="rounded-lg px-3.5 py-2 bg-[#111D35] text-[#FFFFFF] text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+          <button type="button" onClick={() => void handleExport('excel')} className="rounded-lg border border-white/20 px-3.5 py-2 bg-[#17212D] hover:bg-white/10 text-[#FFFFFF] text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
             <FileSpreadsheet className="w-3.5 h-3.5" />
             <span>Export Excel</span>
           </button>
-          <button type="button" onClick={() => void handleExport('pdf')} className="rounded-lg px-3.5 py-2 bg-[#111D35] text-[#FFFFFF] text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+          <button type="button" onClick={() => void handleExport('pdf')} className="rounded-lg border border-white/20 px-3.5 py-2 bg-[#17212D] hover:bg-white/10 text-[#FFFFFF] text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
             <Download className="w-3.5 h-3.5" />
             <span>Download PDF</span>
           </button>
-          <span className="rounded-full  border-white/10 bg-[#0F172A] px-3 py-1.5 text-xs font-bold text-[#FFFFFF]/78 flex items-center gap-1.5">
-            <span className="w-2 h-2 bg-[#2563EB]" />
+          <span className="rounded-full border border-white/20 bg-[#0F172A] px-3 py-1.5 text-xs font-bold text-[#FFFFFF]/85 flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-[#2563EB]" />
             {shepherds.length} Shepherd Groups
           </span>
         </div>

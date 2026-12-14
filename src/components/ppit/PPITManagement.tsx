@@ -667,9 +667,6 @@ export const PPITManagement: React.FC = () => {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="text-xl font-bold text-[#FFFFFF]">PPIT Full Membership</h1>
-          <p className="mt-1 text-xs text-[#FFFFFF]/78">
-            {isPastor ? 'Pastor view — review records and assign the PPIT shepherd.' : 'Manage the PPIT roster and record attendance.'}
-          </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" onClick={() => void handleExport('excel')} className="flex items-center gap-2 rounded-lg bg-[#111D35] px-3 py-2 text-xs font-semibold text-[#FFFFFF]">
@@ -769,13 +766,7 @@ export const PPITManagement: React.FC = () => {
         </div>
       </div>
 
-      {isPastor && (
-        <div className="flex items-start gap-2 rounded-lg  border-[#2563EB]/20 bg-[#0F172A] p-3 text-xs text-[#FFFFFF]/78">
-          <ShieldCheck className="h-4 w-4 shrink-0 text-[#2563EB]" />
-          You can view PPIT records and assign the shepherd responsible for managing this page.
-        </div>
-      )}
-      <p className="rounded-lg  border-[#2563EB]/20 bg-[#0F172A] px-3 py-2 text-sm text-[#FFFFFF]/78">
+      <p className="rounded-lg border border-white/20 bg-[#111D35] px-3 py-2 text-sm text-[#FFFFFF]/78">
         <span className="font-semibold text-[#FFFFFF]">Pastor:</span> {meetingLeader?.name || meetingLeaderName}
       </p>
       {error && <div className="rounded-lg  border-[#FFFFFF]/20 bg-[#111D35] p-3 text-sm font-semibold text-[#FFFFFF]" role="alert">{error}</div>}

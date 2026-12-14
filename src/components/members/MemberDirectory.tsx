@@ -166,12 +166,12 @@ export const MemberDirectory: React.FC<{
         <AttendanceRecording embedded />
       ) : (
         <>
-      <div className="rounded-lg  border-white/10 bg-[#0F172A] px-4 py-3 text-xs text-[#FFFFFF]/78">
+      <div className="rounded-xl border border-white/20 bg-[#111D35] px-4 py-3 text-xs text-[#FFFFFF]/85">
         Gender totals for the current roster filter: {genderSummary.male} male ({genderSummary.maleShare}), {genderSummary.female} female ({genderSummary.femaleShare}), {genderSummary.unspecified} not specified. M:F {genderSummary.maleToFemale}.
       </div>
 
       {/* Search & Filter */}
-      <div className="rounded-xl  border-white/10 bg-[#0F172A] p-3 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div className="rounded-xl border border-white/20 bg-[#111D35] p-3 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div className="w-full min-w-0 sm:w-80">
           <input
             type="text"
@@ -202,12 +202,11 @@ export const MemberDirectory: React.FC<{
       </div>
 
       {/* Members Table */}
-      {/* Members Table */}
-      <div className="overflow-hidden rounded-xl  border-white/10 bg-[#0F172A] shadow-md">
+      <div className="overflow-hidden rounded-xl border border-white/20 bg-[#111D35] shadow-md">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs min-w-[760px]">
             <thead>
-              <tr className=" border-white/10 bg-[#0F172A] text-[11px] uppercase tracking-wider text-[#FFFFFF]/78 font-extrabold">
+              <tr className="border-b border-white/20 bg-[#14223D] text-[11px] uppercase tracking-wider text-[#FFFFFF]/85 font-extrabold">
                 <th className="py-3.5 px-4">Name</th>
                 <th className="py-3.5 px-4">Contact</th>
                 <th className="py-3.5 px-4">Location</th>
@@ -217,7 +216,7 @@ export const MemberDirectory: React.FC<{
                 <th className="py-3.5 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className=" divide-white/5">
+            <tbody className="divide-y divide-white/15">
               {filteredMembers.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="py-12 text-center text-[#FFFFFF]/78 text-sm">
@@ -350,7 +349,7 @@ export const MemberDirectory: React.FC<{
         </div>
       </div>
         {filteredMembers.length > 0 && (
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-xl  border-white/10 bg-[#111D35] px-4 py-3  md:bg-transparent">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-xl border border-white/20 bg-[#111D35] px-4 py-3">
             <p className="text-[11px] text-[#FFFFFF]/78">
               Showing {(currentPage - 1) * pageSize + 1}-{Math.min(currentPage * pageSize, filteredMembers.length)} of {filteredMembers.length}
             </p>

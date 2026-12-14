@@ -208,26 +208,22 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
   return (
     <div className="p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6 max-w-7xl mx-auto">
       {/* Top Banner */}
-      <div className="rounded-2xl  border-white/10 bg-[#111D35] shadow-lg p-4 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="rounded-2xl border border-white/20 bg-[#111D35] shadow-lg p-4 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 text-[#2563EB] text-xs font-bold uppercase tracking-wider">
-            <Shield className="w-3.5 h-3.5" />
-            <span>Shepherd Dashboard</span>
-          </div>
-          <h2 className="text-xl font-bold text-[#FFFFFF] tracking-tight mt-0.5">
+          <h2 className="text-xl font-bold text-[#FFFFFF] tracking-tight">
             Welcome, {currentUser.name}
           </h2>
-          <p className="text-xs text-[#FFFFFF]/78 mt-0.5">
+          <p className="text-xs text-[#FFFFFF]/78 mt-1">
             Shepherd Group: <strong className="text-[#FFFFFF]">{currentUser.assignedCell}</strong>
           </p>
         </div>
 
         <div className="flex w-full sm:w-auto flex-wrap items-center gap-2">
-          <button type="button" onClick={() => void handleExport('excel')} className="min-h-11 flex-1 sm:flex-none justify-center px-3.5 py-2 bg-[#111D35] text-[#FFFFFF] text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+          <button type="button" onClick={() => void handleExport('excel')} className="min-h-11 flex-1 sm:flex-none justify-center rounded-lg border border-white/20 px-3.5 py-2 bg-[#17212D] hover:bg-white/10 text-[#FFFFFF] text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
             <FileSpreadsheet className="w-3.5 h-3.5" />
             <span>Export Excel</span>
           </button>
-          <button type="button" onClick={() => void handleExport('pdf')} className="min-h-11 flex-1 sm:flex-none justify-center px-3.5 py-2 bg-[#111D35] text-[#FFFFFF] text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+          <button type="button" onClick={() => void handleExport('pdf')} className="min-h-11 flex-1 sm:flex-none justify-center rounded-lg border border-white/20 px-3.5 py-2 bg-[#17212D] hover:bg-white/10 text-[#FFFFFF] text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
             <Download className="w-3.5 h-3.5" />
             <span>Download PDF</span>
           </button>

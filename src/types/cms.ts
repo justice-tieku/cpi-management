@@ -114,6 +114,7 @@ export interface CellMeeting {
   date: string;
   topic: string;
   attendeesCount: number;
+  attendeeMemberIds?: string[];
   offeringAmount: number;
   notes?: string;
 }

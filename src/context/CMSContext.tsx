@@ -2131,9 +2131,9 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const authUserId = isSupabaseConfigured
       ? (await supabase.auth.getUser()).data.user?.id || null
       : null;
-    const resolvedServiceName = (serviceName || '').trim() || 'Sunday Service';
-    const resolvedCategory = 'sunday';
-    if (serviceCategory && serviceCategory !== 'sunday') {
+    const resolvedServiceName = (serviceName || '').trim() || (serviceCategory === 'cell' ? 'Cell Meeting' : 'Sunday Service');
+    const resolvedCategory = serviceCategory === 'cell' ? 'cell' : 'sunday';
+    if (serviceCategory && serviceCategory !== 'sunday' && serviceCategory !== 'cell') {
       return { success: false, error: 'Select a valid service category.' };
     }
     const uniqueRecords = Array.from(

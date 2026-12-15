@@ -21,7 +21,16 @@ const inputCls =
 const labelCls = 'block text-xs text-[#FFFFFF]/78 mb-1 font-medium';
 
 export const CellMeetingsView: React.FC = () => {
-  const { currentUser, visibleCellMeetings, recordCellMeeting, updateCellMeeting, deleteCellMeeting } = useCMS();
+  const {
+    currentUser,
+    visibleMembers,
+    visibleCellMeetings,
+    attendanceRecords,
+    recordCellMeeting,
+    updateCellMeeting,
+    deleteCellMeeting,
+    batchSaveAttendance
+  } = useCMS();
   const isPastor = currentUser.role === 'pastor';
 
   const [showForm, setShowForm] = useState(false);
@@ -29,6 +38,8 @@ export const CellMeetingsView: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [selectedAttendeeIds, setSelectedAttendeeIds] = useState<string[]>([]);
+  const [memberSearch, setMemberSearch] = useState('');
   const [form, setForm] = useState({
     date: new Date().toISOString().split('T')[0],
     topic: '',
@@ -37,6 +48,31 @@ export const CellMeetingsView: React.FC = () => {
     notes: ''
   });
   const [error, setError] = useState('');
+
+  const getAttendeesForMeeting = (mtg: { date: string; cellName: string; attendeeMemberIds?: string[] }) => {
+    if (mtg.attendeeMemberIds && mtg.attendeeMemberIds.length > 0) {
+      return mtg.attendeeMemberIds;
+    }
+    return attendanceRecords
+      .filter(
+        (a) =>
+          a.serviceCategory === 'cell' &&
+          a.serviceDate === mtg.date &&
+          a.cellGroup === mtg.cellName &&
+          a.status === 'Present'
+      )
+      .map((a) => a.memberId);
+  };
+
+  const toggleAttendee = (memberId: string) => {
+    setSelectedAttendeeIds((prev) => {
+      const next = prev.includes(memberId)
+        ? prev.filter((id) => id !== memberId)
+        : [...prev, memberId];
+      setForm((f) => ({ ...f, attendeesCount: String(next.length) }));
+      return next;
+    });
+  };
 
   // KPIs derived from visible meetings
   const totalMeetings = visibleCellMeetings.length;
@@ -79,6 +115,7 @@ export const CellMeetingsView: React.FC = () => {
         date: form.date,
         topic: form.topic.trim(),
         attendeesCount: Number(form.attendeesCount),
+        attendeeMemberIds: selectedAttendeeIds,
         offeringAmount: Number(form.offeringAmount) || 0,
         notes: form.notes.trim()
       };
@@ -87,6 +124,14 @@ export const CellMeetingsView: React.FC = () => {
         : await recordCellMeeting(payload);
 
       if (result.success) {
+        if (visibleMembers.length > 0) {
+          const attendancePayload = visibleMembers.map((m) => ({
+            memberId: m.id,
+            status: (selectedAttendeeIds.includes(m.id) ? 'Present' : 'Absent') as 'Present' | 'Absent',
+            date: form.date
+          }));
+          await batchSaveAttendance(attendancePayload, 'Cell Meeting', 'cell');
+        }
         setForm({
           date: new Date().toISOString().split('T')[0],
           topic: '',
@@ -94,6 +139,8 @@ export const CellMeetingsView: React.FC = () => {
           offeringAmount: '',
           notes: ''
         });
+        setSelectedAttendeeIds([]);
+        setMemberSearch('');
         setSubmitted(true);
         setEditingId(null);
         setShowForm(false);
@@ -126,11 +173,13 @@ export const CellMeetingsView: React.FC = () => {
           <button
             onClick={() => {
               setEditingId(null);
-              setForm({ date: new Date().toISOString().split('T')[0], topic: '', attendeesCount: '', offeringAmount: '', notes: '' });
+              setSelectedAttendeeIds([]);
+              setMemberSearch('');
+              setForm({ date: new Date().toISOString().split('T')[0], topic: '', attendeesCount: '0', offeringAmount: '', notes: '' });
               setShowForm(true);
               setSubmitted(false);
             }}
-            className="flex items-center gap-2 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-semibold px-4 py-2 transition-colors"
+            className="flex items-center gap-2 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-[#FFFFFF] text-xs font-semibold px-4 py-2 transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Record Meeting
@@ -241,6 +290,20 @@ export const CellMeetingsView: React.FC = () => {
                   {mtg.notes && (
                     <p className="text-xs text-[#FFFFFF]/78 mt-1 line-clamp-2">{mtg.notes}</p>
                   )}
+                  {(() => {
+                    const presentIds = getAttendeesForMeeting(mtg);
+                    if (presentIds.length === 0) return null;
+                    const names = presentIds
+                      .map((id) => visibleMembers.find((m) => m.id === id))
+                      .filter(Boolean)
+                      .map((m) => `${m!.firstName} ${m!.lastName}`);
+                    if (names.length === 0) return null;
+                    return (
+                      <p className="text-[11px] text-[#60A5FA] mt-1.5">
+                        Present: {names.join(', ')}
+                      </p>
+                    );
+                  })()}
                   <div className="flex items-center gap-4 mt-2 flex-wrap">
                     <span className="flex items-center gap-1 text-xs text-[#FFFFFF]/78">
                       <Users className="w-3 h-3 text-[#FFFFFF]" />
@@ -265,6 +328,9 @@ export const CellMeetingsView: React.FC = () => {
                       title="Edit meeting"
                       onClick={() => {
                         setEditingId(mtg.id);
+                        const existingIds = getAttendeesForMeeting(mtg);
+                        setSelectedAttendeeIds(existingIds);
+                        setMemberSearch('');
                         setForm({
                           date: mtg.date,
                           topic: mtg.topic,
@@ -294,6 +360,49 @@ export const CellMeetingsView: React.FC = () => {
           </div>
         )}
       </div>
+
+      {/* Assigned Cell Members Roster */}
+      {!isPastor && (
+        <div className="rounded-2xl border border-white/25 bg-[#111D35] overflow-hidden">
+          <div className="px-5 py-4 flex items-center justify-between border-b border-white/15">
+            <div className="flex items-center gap-2">
+              <Users className="w-4 h-4 text-[#2563EB]" />
+              <span className="text-sm font-semibold text-[#FFFFFF]">
+                Assigned Members ({visibleMembers.length})
+              </span>
+            </div>
+            <span className="text-xs text-[#FFFFFF]/70">
+              {currentUser.assignedCell}
+            </span>
+          </div>
+          {visibleMembers.length === 0 ? (
+            <div className="p-6 text-center text-xs text-[#FFFFFF]/70">
+              No members assigned to this cell yet.
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 p-4">
+              {visibleMembers.map((m) => (
+                <div
+                  key={m.id}
+                  className="rounded-xl border border-white/15 bg-[#0F172A]/70 px-3.5 py-2.5 flex items-center justify-between gap-2"
+                >
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold text-[#FFFFFF] truncate">
+                      {m.firstName} {m.lastName}
+                    </p>
+                    <p className="text-[11px] text-[#FFFFFF]/65 font-mono truncate">
+                      {m.phone || 'No phone'}
+                    </p>
+                  </div>
+                  <span className="rounded border border-white/15 bg-[#17212D] px-2 py-0.5 text-[10px] text-[#FFFFFF]/80 shrink-0">
+                    {m.spiritualStage}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Record Meeting Modal */}
       {showForm && !isPastor && (
@@ -345,6 +454,87 @@ export const CellMeetingsView: React.FC = () => {
                   onChange={(e) => setForm({ ...form, topic: e.target.value })}
                 />
               </div>
+
+              {/* Member Attendance Checklist */}
+              {visibleMembers.length > 0 && (
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <label className={labelCls}>
+                      Member Attendance ({selectedAttendeeIds.length} present)
+                    </label>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const allIds = visibleMembers.map((m) => m.id);
+                          setSelectedAttendeeIds(allIds);
+                          setForm((f) => ({ ...f, attendeesCount: String(allIds.length) }));
+                        }}
+                        className="text-[11px] font-semibold text-[#60A5FA] hover:underline cursor-pointer"
+                      >
+                        Mark All Present
+                      </button>
+                      {selectedAttendeeIds.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedAttendeeIds([]);
+                            setForm((f) => ({ ...f, attendeesCount: '0' }));
+                          }}
+                          className="text-[11px] font-semibold text-[#FFFFFF]/70 hover:text-[#FFFFFF] cursor-pointer"
+                        >
+                          Clear
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                  <input
+                    type="text"
+                    value={memberSearch}
+                    onChange={(e) => setMemberSearch(e.target.value)}
+                    placeholder="Filter assigned members..."
+                    className={inputCls}
+                  />
+                  <div className="max-h-44 overflow-y-auto rounded-xl border border-white/15 bg-[#0F172A]/80 divide-y divide-white/10">
+                    {visibleMembers
+                      .filter((m) => {
+                        const q = memberSearch.trim().toLowerCase();
+                        if (!q) return true;
+                        return `${m.firstName} ${m.lastName}`.toLowerCase().includes(q);
+                      })
+                      .map((m) => {
+                        const isPresent = selectedAttendeeIds.includes(m.id);
+                        return (
+                          <label
+                            key={m.id}
+                            className="flex items-center justify-between gap-3 px-3 py-2 hover:bg-[#14223D]/70 cursor-pointer"
+                          >
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <input
+                                type="checkbox"
+                                checked={isPresent}
+                                onChange={() => toggleAttendee(m.id)}
+                                className="h-4 w-4 shrink-0 cursor-pointer"
+                              />
+                              <span className="text-xs font-semibold text-[#FFFFFF] truncate">
+                                {m.firstName} {m.lastName}
+                              </span>
+                            </div>
+                            <span
+                              className={`text-[10px] font-semibold px-2 py-0.5 rounded ${
+                                isPresent
+                                  ? 'bg-[#2563EB]/20 text-[#60A5FA]'
+                                  : 'bg-[#17212D] text-[#FFFFFF]/60'
+                              }`}
+                            >
+                              {isPresent ? 'Present' : 'Absent'}
+                            </span>
+                          </label>
+                        );
+                      })}
+                  </div>
+                </div>
+              )}
 
               {/* Attendees + Offering */}
               <div className="flex flex-col gap-4">

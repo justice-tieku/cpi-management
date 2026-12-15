@@ -63,6 +63,21 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
   const selectedSessionRecords = visibleAttendance.filter((record) =>
     isSameAttendanceSession(record, { serviceDate, serviceName, serviceCategory })
   );
+
+  // Build list of past recorded attendance sessions (excluding cell meeting logs)
+  const pastSessions = React.useMemo(() => {
+    const map = new Map<string, { serviceDate: string; serviceName: string; present: number; total: number }>();
+    visibleAttendance.forEach((rec) => {
+      if (rec.serviceCategory === 'cell') return;
+      const sName = (rec.serviceName || 'Sunday Service').trim();
+      const key = `${rec.serviceDate}__${sName.toLowerCase()}`;
+      const existing = map.get(key) || { serviceDate: rec.serviceDate, serviceName: sName, present: 0, total: 0 };
+      existing.total += 1;
+      if (rec.status === 'Present') existing.present += 1;
+      map.set(key, existing);
+    });
+    return Array.from(map.values()).sort((a, b) => b.serviceDate.localeCompare(a.serviceDate));
+  }, [visibleAttendance]);
   const [searchTerm, setSearchTerm] = useState('');
   const [cellFilter, setCellFilter] = useState('all');
   const [isSaving, setIsSaving] = useState(false);
@@ -349,16 +364,27 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
           </button>
           <button
             data-tour="attendance-save"
+            type="button"
             onClick={handleSave}
             disabled={isSaving || isClearing}
-            className="col-span-2 flex w-full items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-semibold text-[#FFFFFF] shadow-md shadow-black/40 transition-colors hover:bg-[#2563EB] disabled:opacity-50 cursor-pointer sm:col-span-1 sm:w-auto"
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-semibold text-[#FFFFFF] shadow-md shadow-black/40 transition-colors hover:bg-[#1D4ED8] disabled:opacity-50 cursor-pointer sm:w-auto"
           >
             {isSaving ? (
               <RefreshCw className="w-3.5 h-3.5 animate-spin" />
             ) : (
               <Save className="w-3.5 h-3.5" />
             )}
-            <span>{isSaving ? 'Saving Roster...' : isClearing ? 'Clearing...' : selectedSessionRecords.length > 0 ? (hasUnsavedChanges ? 'Update Attendance *' : 'Update Attendance') : hasUnsavedChanges ? 'Save Attendance *' : 'Save Attendance'}</span>
+            <span>{isSaving ? 'Saving...' : hasUnsavedChanges && selectedSessionRecords.length === 0 ? 'Save Attendance *' : 'Save Attendance'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={handleSave}
+            disabled={isSaving || isClearing || selectedSessionRecords.length === 0}
+            title={selectedSessionRecords.length === 0 ? 'Select a past recorded date to update' : 'Update this recorded attendance session'}
+            className="flex w-full items-center justify-center gap-2 rounded-lg border border-[#2563EB]/60 bg-[#17212D] hover:bg-[#2563EB] px-4 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer sm:w-auto"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${isSaving ? 'animate-spin' : ''}`} />
+            <span>{hasUnsavedChanges && selectedSessionRecords.length > 0 ? 'Update Attendance *' : 'Update Attendance'}</span>
           </button>
           {clearableSessionRecords.length > 0 && (
             <button
@@ -463,6 +489,55 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
           <div className="flex items-center gap-2 rounded-xl border border-white/20 bg-[#0F172A] p-4">
             <CalendarCheck className="w-5 h-5 text-[#2563EB]" />
             <span className="font-semibold text-[#FFFFFF]">{serviceName.trim() || 'Sunday Service'} Attendance</span>
+          </div>
+
+          {/* Past Recorded Attendance Dates */}
+          <div className="rounded-xl border border-white/20 bg-[#111D35] p-4 space-y-2.5">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <span className="text-xs font-bold text-[#FFFFFF] uppercase tracking-wider">
+                Past Recorded Attendance Dates ({pastSessions.length})
+              </span>
+              <span className="text-[11px] text-[#FFFFFF]/70">
+                Click any date to load and update that session
+              </span>
+            </div>
+            {pastSessions.length === 0 ? (
+              <p className="text-xs text-[#FFFFFF]/65">
+                No past attendance sessions recorded yet.
+              </p>
+            ) : (
+              <div className="flex flex-wrap gap-2 max-h-28 overflow-y-auto">
+                {pastSessions.map((session) => {
+                  const isCurrent = isSameAttendanceSession(
+                    { serviceDate: session.serviceDate, serviceName: session.serviceName, serviceCategory },
+                    { serviceDate, serviceName, serviceCategory }
+                  );
+                  return (
+                    <button
+                      key={`${session.serviceDate}-${session.serviceName}`}
+                      type="button"
+                      onClick={() => {
+                        setServiceDate(session.serviceDate);
+                        handleServiceNameChange(session.serviceName);
+                        setHasUnsavedChanges(false);
+                        setSaveNotice(null);
+                      }}
+                      className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer flex items-center gap-2 ${
+                        isCurrent
+                          ? 'border-[#2563EB] bg-[#2563EB] text-[#FFFFFF] shadow-sm'
+                          : 'border-white/20 bg-[#17212D] text-[#FFFFFF]/85 hover:border-white/40 hover:bg-white/10'
+                      }`}
+                    >
+                      <span className="font-mono">{session.serviceDate}</span>
+                      <span className="opacity-80">· {session.serviceName}</span>
+                      <span className={`rounded px-1.5 py-0.5 text-[10px] font-mono ${isCurrent ? 'bg-black/25 text-white' : 'bg-[#0F172A] text-[#60A5FA]'}`}>
+                        {session.present}/{session.total}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {/* Controls: Date, Service, Search, and optional Cell Filter */}

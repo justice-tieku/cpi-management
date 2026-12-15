@@ -8,11 +8,13 @@ import {
   Users,
   X,
   CheckCircle2,
-  AlertCircle
+  AlertCircle,
+  Download
 } from 'lucide-react';
 import { ServiceRole } from '../types/auth';
 import cpiLogo from '../assets/cpi-logo.png';
 import { supabase } from '../../backend/client';
+import { usePwaInstall } from '../hooks/usePwaInstall';
 
 interface UserProfile {
   id?: string;
@@ -27,6 +29,7 @@ interface MinisterialTerminalProps {
 }
 
 export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSuccess }) => {
+  const { canInstall, showIosHelp, setShowIosHelp, triggerInstall } = usePwaInstall();
   const [role, setRole] = useState<ServiceRole>('pastor');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -199,7 +202,29 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
 
   return (
     <div className="min-h-screen w-full bg-[#0F172A] text-[#FFFFFF] flex flex-col justify-between p-6 sm:p-12 selection:bg-[#2563EB] selection:text-[#FFFFFF]">
-      <div className="flex w-full justify-end">
+      <div className="flex w-full justify-end relative">
+        {canInstall && (
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => void triggerInstall()}
+              className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-[#17212D] hover:bg-white/10 px-3.5 py-2 text-xs font-semibold text-[#FFFFFF] shadow-md transition-colors cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5 text-[#3B82F6]" />
+              <span>Install App</span>
+            </button>
+            {showIosHelp && (
+              <div className="absolute right-0 top-11 z-40 w-64 rounded-xl border border-white/25 bg-[#14223D] p-3 text-xs text-[#FFFFFF]/90 shadow-2xl">
+                <div className="flex items-start justify-between gap-2">
+                  <span>Tap the Safari <strong>Share</strong> icon, then choose <strong>Add to Home Screen</strong>.</span>
+                  <button type="button" onClick={() => setShowIosHelp(false)} className="text-[#FFFFFF]/70 hover:text-[#FFFFFF]">
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Main Expansive Content Area */}

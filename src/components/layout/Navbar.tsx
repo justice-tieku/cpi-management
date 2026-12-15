@@ -1,7 +1,8 @@
 import React, { useRef, useState } from 'react';
-import { Bell, UserPlus, X, Menu, Lock, CheckCircle2, AlertCircle, HelpCircle, Camera, Trash2, ChevronDown, User as UserIcon } from 'lucide-react';
+import { Bell, UserPlus, X, Menu, Lock, CheckCircle2, AlertCircle, HelpCircle, Camera, Trash2, ChevronDown, User as UserIcon, Download } from 'lucide-react';
 import { useCMS } from '../../context/CMSContext';
 import { supabase } from '../../../backend/client';
+import { usePwaInstall } from '../../hooks/usePwaInstall';
 
 interface NavbarProps {
   title: string;
@@ -50,6 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   onStartTour
 }) => {
   const { currentUser, updateUserProfile, visibleNotifications, markNotificationRead } = useCMS();
+  const { canInstall, showIosHelp, setShowIosHelp, triggerInstall } = usePwaInstall();
   const [showNotifMenu, setShowNotifMenu] = useState(false);
 
   const unreadCount = visibleNotifications.filter((n) => !n.read).length;
@@ -184,6 +186,32 @@ export const Navbar: React.FC<NavbarProps> = ({
             <UserPlus className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Add New Person</span>
           </button>
+        )}
+
+        {/* Install App Button (shown when browser supports PWA install) */}
+        {canInstall && (
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => void triggerInstall()}
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/20 bg-[#17212D] hover:bg-white/10 px-3 text-xs font-semibold text-[#FFFFFF]/90 hover:text-[#FFFFFF] transition-colors cursor-pointer"
+              title="Install CPI Church App"
+              aria-label="Install CPI Church App"
+            >
+              <Download className="w-3.5 h-3.5 text-[#3B82F6]" />
+              <span className="hidden sm:inline">Install</span>
+            </button>
+            {showIosHelp && (
+              <div className="fixed inset-x-3 top-16 sm:absolute sm:inset-x-auto sm:right-0 sm:top-11 sm:w-64 rounded-xl border border-white/25 bg-[#14223D] p-3 text-xs text-[#FFFFFF]/90 shadow-2xl z-50">
+                <div className="flex items-start justify-between gap-2">
+                  <span>Tap the Safari <strong>Share</strong> icon, then choose <strong>Add to Home Screen</strong>.</span>
+                  <button type="button" onClick={() => setShowIosHelp(false)} className="text-[#FFFFFF]/70 hover:text-[#FFFFFF]">
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
         )}
 
         {/* Guided Tour Trigger */}

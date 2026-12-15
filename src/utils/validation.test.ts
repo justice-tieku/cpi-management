@@ -3,6 +3,8 @@ import { getPpitAbsenceStreaks, getPpitMobileError, getPpitRosterMembers } from 
 import { getGenderSummary } from './gender.ts';
 import { getConsecutiveSundayAttendance, isSundayDate } from './visitorAttendance.ts';
 import { isSameAttendanceSession } from './attendance.ts';
+import { isFutureDate, normalizeDate } from './date.ts';
+import { formatMemberId, nextMemberId } from './memberId.ts';
 
 const assert = (cond: boolean, msg: string) => { if (!cond) throw new Error(msg); };
 
@@ -99,5 +101,23 @@ const ppitContacts = [{ id: 'one', name: 'PPIT One', contact: '+233 24 123 4567'
 assert(getPpitMobileError('024 123 4567', ppitContacts) !== null, 'PPIT detects duplicate phone numbers in alternate formats');
 assert(getPpitMobileError('024123', ppitContacts) !== null, 'PPIT rejects a phone number that is too short');
 assert(getPpitMobileError('0241234567', ppitContacts, 'one') === null, 'PPIT allows a member to retain their own mobile number');
+
+// Date normalization & future date checks
+assert(normalizeDate('23/03/2007') === '2007-03-23', 'normalizeDate converts DD/MM/YYYY to ISO');
+assert(normalizeDate('2026-12-15') === '2026-12-15', 'normalizeDate preserves ISO YYYY-MM-DD');
+assert(normalizeDate('') === null, 'normalizeDate returns null for empty input');
+assert(isFutureDate('2099-01-01') === true, 'isFutureDate detects future dates');
+assert(isFutureDate('2020-01-01') === false, 'isFutureDate allows past dates');
+
+// Member ID formatting & sequencing
+assert(formatMemberId('CPI-M-007') === 'CPI007', 'formatMemberId normalizes legacy CPI-M- format');
+assert(nextMemberId(['CPI001', 'CPI002']) === 'CPI003', 'nextMemberId picks the next available ID');
+assert(nextMemberId([]) === 'CPI001', 'nextMemberId starts at CPI001 for empty list');
+
+// Custom service name session matching
+assert(!isSameAttendanceSession(
+  { serviceDate: '2026-12-15', serviceName: 'Sunday Service', serviceCategory: 'sunday' },
+  { serviceDate: '2026-12-15', serviceName: 'Thanksgiving Service', serviceCategory: 'sunday' }
+), 'custom service names are kept distinct on the same date');
 
 console.log('All validation tests passed.');

@@ -43,6 +43,7 @@ export interface CMSNotification {
 interface CMSContextType {
   currentUser: User;
   setCurrentUser: (user: User) => void;
+  updateUserProfile: (updates: { name?: string; avatar?: string | null }) => Promise<{ success: boolean; error?: string }>;
   isCloudConnected: boolean;
   members: Member[];
   visibleMembers: Member[];
@@ -592,10 +593,76 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           f.cellGroup === currentUser.assignedCell
       );
 
-  // 7. Notifications
-  const visibleNotifications = isPastor
+  // 7. Notifications (exclude direct chat messages; those show on Messages nav badge)
+  const isNonChatNotification = (n: CMSNotification) =>
+    !n.title.toLowerCase().includes('direct message') && !n.title.toLowerCase().includes('new message');
+  const visibleNotifications = (isPastor
     ? notifications
-    : notifications.filter((n) => n.recipientId === currentUser.id || n.recipientId === 'all');
+    : notifications.filter((n) => n.recipientId === currentUser.id || n.recipientId === 'all')
+  ).filter(isNonChatNotification);
+
+  const pushNotification = async (params: {
+    recipientId: string;
+    title: string;
+    message: string;
+    type: 'assignment' | 'report' | 'general';
+    memberId?: string;
+  }) => {
+    const newNotif: CMSNotification = {
+      id: `NTF-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      recipientId: params.recipientId,
+      title: params.title,
+      message: params.message,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      read: false,
+      type: params.type,
+      memberId: params.memberId
+    };
+    setNotifications((prev) => [newNotif, ...prev]);
+
+    if (isSupabaseConfigured) {
+      try {
+        const recipientUuid = params.recipientId === 'all' ? null : getProfileUUID(params.recipientId, true);
+        await (supabase.from('notifications') as any).insert({
+          id: newNotif.id,
+          recipient_id: recipientUuid,
+          title: newNotif.title,
+          message: newNotif.message,
+          notification_type: params.type,
+          member_id: params.memberId || null,
+          is_read: false
+        });
+      } catch (err) {
+        console.warn('[Supabase pushNotification] Error:', err);
+      }
+    }
+  };
+
+  const updateUserProfile = async (updates: { name?: string; avatar?: string | null }): Promise<{ success: boolean; error?: string }> => {
+    const nextName = updates.name !== undefined ? updates.name.trim() : currentUser.name;
+    if (!nextName) {
+      return { success: false, error: 'Display name cannot be empty.' };
+    }
+    const nextAvatar = updates.avatar === null ? undefined : (updates.avatar !== undefined ? updates.avatar : currentUser.avatar);
+    const updatedUser: User = { ...currentUser, name: nextName, avatar: nextAvatar };
+    setCurrentUser(updatedUser);
+
+    try {
+      const profileKey = `cpi_user_profile_${currentUser.id || currentUser.role}`;
+      localStorage.setItem(profileKey, JSON.stringify({ name: nextName, avatar: nextAvatar || null }));
+    } catch {
+      // Ignore storage errors
+    }
+
+    if (isSupabaseConfigured) {
+      try {
+        await supabase.auth.updateUser({ data: { full_name: nextName } });
+      } catch {
+        // Non-blocking
+      }
+    }
+    return { success: true };
+  };
 
   const getProfileUUID = (userIdOrShepherdId?: string, fallback = false): string | null => {
     if (!userIdOrShepherdId) return fallback ? 'a0000000-0000-0000-0000-000000000001' : null;
@@ -789,6 +856,12 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
 
     setAnnouncements((prev) => [newAnn, ...prev]);
+    void pushNotification({
+      recipientId: 'all',
+      title: `New Announcement: ${newAnn.title}`,
+      message: newAnn.content.slice(0, 120),
+      type: 'general'
+    });
     return { success: true };
   };
 
@@ -869,6 +942,12 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
 
     setChurchEvents((prev) => [newEvt, ...prev]);
+    void pushNotification({
+      recipientId: 'all',
+      title: `New Church Event: ${newEvt.title}`,
+      message: `${newEvt.date} • ${newEvt.location}`,
+      type: 'general'
+    });
     return { success: true };
   };
 
@@ -2335,6 +2414,12 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return [updatedReport, ...prev];
     });
 
+    void pushNotification({
+      recipientId: 'USR-PASTOR-01',
+      title: 'Monthly Report Submitted',
+      message: `${currentUser.name} (${targetCell}) submitted a monthly report.`,
+      type: 'report'
+    });
     return { success: true };
   };
 
@@ -2357,6 +2442,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       value={{
         currentUser,
         setCurrentUser,
+        updateUserProfile,
         isCloudConnected,
         members,
         visibleMembers,

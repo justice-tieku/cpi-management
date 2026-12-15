@@ -59,7 +59,21 @@ const CMSApp: React.FC = () => {
   useEffect(() => {
     const session = getStoredSession();
     if (session) {
-      setCurrentUser(session.user);
+      let hydratedUser = session.user;
+      try {
+        const saved = localStorage.getItem(`cpi_user_profile_${session.user.id || session.user.role}`);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          hydratedUser = {
+            ...hydratedUser,
+            name: parsed.name || hydratedUser.name,
+            avatar: parsed.avatar || undefined
+          };
+        }
+      } catch {
+        // Ignore storage errors
+      }
+      setCurrentUser(hydratedUser);
       setIsAuthenticated(true);
       try {
         const key = getTourStorageKey(session.user.id, session.user.role);
@@ -164,8 +178,22 @@ const CMSApp: React.FC = () => {
               };
             }
 
-            setCurrentUser(newUser);
-            saveStoredSession(newUser, role);
+            let hydratedUser = newUser;
+            try {
+              const saved = localStorage.getItem(`cpi_user_profile_${newUser.id || newUser.role}`);
+              if (saved) {
+                const parsed = JSON.parse(saved);
+                hydratedUser = {
+                  ...hydratedUser,
+                  name: parsed.name || hydratedUser.name,
+                  avatar: parsed.avatar || undefined
+                };
+              }
+            } catch {
+              // Ignore storage errors
+            }
+            setCurrentUser(hydratedUser);
+            saveStoredSession(hydratedUser, role);
             setIsAuthenticated(true);
             setActiveScreen('dashboard');
             try {

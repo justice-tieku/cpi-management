@@ -107,9 +107,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
       id: 'messages' as ActiveScreen,
       label: 'Messages',
       icon: MessageSquare,
-      badge: visibleMessages.filter((m) => !m.read && m.recipientId === currentUser.id).length > 0
-        ? String(visibleMessages.filter((m) => !m.read && m.recipientId === currentUser.id).length)
-        : undefined,
+      badge: (() => {
+        const unreadMsgs = visibleMessages.filter(
+          (m) => !m.read && (m.recipientId === currentUser.id || (isPastor && m.senderRole === 'shepherd'))
+        ).length;
+        return unreadMsgs > 0 ? String(unreadMsgs) : undefined;
+      })(),
       roles: ['pastor', 'shepherd']
     },
     {

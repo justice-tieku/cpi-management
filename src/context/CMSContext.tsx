@@ -53,6 +53,8 @@ interface CMSContextType {
   deleteShepherd: (shepherdId: string) => Promise<{ success: boolean; error?: string }>;
   setPpitShepherdPermission: (shepherdId: string, granted: boolean) => Promise<{ success: boolean; error?: string }>;
   reassignMember: (memberId: string, newShepherdId: string, reason: string) => Promise<{ success: boolean; error?: string }>;
+  batchReassignMembers: (memberIds: string[], newShepherdId: string, reason: string) => Promise<{ success: boolean; error?: string; count?: number }>;
+  unassignMembers: (memberIds: string[], reason?: string) => Promise<{ success: boolean; error?: string; count?: number }>;
   shepherds: { id: string; name: string; cell: string; assignedCount: number; maxCapacity: number; isPpitShepherd: boolean }[];
   assignmentsHistory: ShepherdAssignment[];
   attendanceRecords: AttendanceRecord[];
@@ -1765,6 +1767,217 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return { success: true };
   };
 
+  const batchReassignMembers = async (
+    memberIds: string[],
+    newShepherdId: string,
+    reason: string
+  ): Promise<{ success: boolean; error?: string; count?: number }> => {
+    if (currentUser.role !== 'pastor') {
+      return { success: false, error: 'Only a pastor can assign or reassign members.' };
+    }
+    const uniqueIds = Array.from(new Set(memberIds.filter(Boolean)));
+    if (uniqueIds.length === 0) {
+      return { success: false, error: 'Please select at least one member.' };
+    }
+    if (!newShepherdId) {
+      return { success: false, error: 'Please select a target shepherd.' };
+    }
+    const trimmedReason = reason?.trim() || 'Shepherd group assignment';
+    if (trimmedReason.length > 500) {
+      return { success: false, error: 'Reason must be 500 characters or fewer.' };
+    }
+
+    const targetShepherd = shepherds.find((s) => s.id === newShepherdId);
+    if (!targetShepherd) {
+      return { success: false, error: 'Target shepherd not found.' };
+    }
+
+    const membersToAssign = members.filter(
+      (m) => uniqueIds.includes(m.id) && m.currentShepherdId !== targetShepherd.id
+    );
+    if (membersToAssign.length === 0) {
+      return { success: false, error: `Selected members are already assigned to ${targetShepherd.name}.` };
+    }
+    if (targetShepherd.assignedCount + membersToAssign.length > targetShepherd.maxCapacity) {
+      const remaining = Math.max(0, targetShepherd.maxCapacity - targetShepherd.assignedCount);
+      return {
+        success: false,
+        error: `${targetShepherd.name} only has ${remaining} remaining slot${remaining === 1 ? '' : 's'} (max ${targetShepherd.maxCapacity}).`
+      };
+    }
+
+    const idsToUpdate = membersToAssign.map((m) => m.id);
+    const today = new Date().toISOString().split('T')[0];
+    const nowTs = Date.now();
+    const newAssignments: ShepherdAssignment[] = membersToAssign.map((m, idx) => ({
+      id: `ASN-${nowTs}-${idx}`,
+      memberId: m.id,
+      memberName: `${m.firstName} ${m.lastName}`,
+      shepherdId: targetShepherd.id,
+      shepherdName: targetShepherd.name,
+      cellGroup: targetShepherd.cell,
+      startDate: today,
+      status: 'Active',
+      assignedBy: currentUser.name,
+      reason: trimmedReason
+    }));
+
+    if (isSupabaseConfigured) {
+      try {
+        const shepherdUuid = getProfileUUID(targetShepherd.id);
+        if (!shepherdUuid) {
+          return { success: false, error: 'The selected shepherd profile is not valid. Refresh the page and try again.' };
+        }
+        const { error: memErr } = await (supabase.from('members') as any)
+          .update({
+            current_shepherd_id: shepherdUuid,
+            current_shepherd_name: targetShepherd.name,
+            cell_group: targetShepherd.cell
+          })
+          .in('id', idsToUpdate);
+
+        if (memErr) {
+          return { success: false, error: mapError(memErr).message };
+        }
+
+        const { error: asnErr } = await (supabase.from('shepherd_assignments') as any).insert(
+          newAssignments.map((a) => ({
+            id: a.id,
+            member_id: a.memberId,
+            member_name: a.memberName,
+            shepherd_id: shepherdUuid,
+            shepherd_name: a.shepherdName,
+            cell_group: a.cellGroup,
+            start_date: a.startDate,
+            status: 'Active',
+            assigned_by: a.assignedBy,
+            reason: a.reason
+          }))
+        );
+        if (asnErr) {
+          console.warn('[Supabase batchReassignMembers] History insert warning:', asnErr.message || asnErr);
+        }
+
+        await (supabase.from('notifications') as any).insert({
+          id: `NOTIF-${nowTs}`,
+          recipient_id: shepherdUuid,
+          title: `${membersToAssign.length} Member${membersToAssign.length === 1 ? '' : 's'} Assigned to Your Group`,
+          message: `${membersToAssign.length} member${membersToAssign.length === 1 ? '' : 's'} assigned to ${targetShepherd.cell}. Reason: ${trimmedReason}.`,
+          is_read: false,
+          notification_type: 'assignment',
+          member_id: idsToUpdate[0]
+        });
+      } catch (err: any) {
+        return { success: false, error: mapError(err).message };
+      }
+    }
+
+    const updatedMembers = members.map((m) =>
+      idsToUpdate.includes(m.id)
+        ? {
+            ...m,
+            currentShepherdId: targetShepherd.id,
+            currentShepherdName: targetShepherd.name,
+            cellGroup: targetShepherd.cell
+          }
+        : m
+    );
+    setMembers(updatedMembers);
+    setAssignmentsHistory((prev) => [...newAssignments, ...prev]);
+    setNotifications((prev) => [
+      {
+        id: `NOTIF-${nowTs}`,
+        recipientId: targetShepherd.id,
+        title: `${membersToAssign.length} Member${membersToAssign.length === 1 ? '' : 's'} Assigned to Your Group`,
+        message: `${membersToAssign.length} member${membersToAssign.length === 1 ? '' : 's'} assigned to ${targetShepherd.cell} by ${currentUser.name}.`,
+        timestamp: 'Just now',
+        read: false,
+        type: 'assignment',
+        memberId: idsToUpdate[0]
+      },
+      ...prev
+    ]);
+    setShepherds((prev) =>
+      prev.map((s) => ({
+        ...s,
+        assignedCount: updatedMembers.filter((m) => m.currentShepherdId === s.id).length
+      }))
+    );
+    return { success: true, count: membersToAssign.length };
+  };
+
+  const unassignMembers = async (
+    memberIds: string[],
+    reason?: string
+  ): Promise<{ success: boolean; error?: string; count?: number }> => {
+    if (currentUser.role !== 'pastor') {
+      return { success: false, error: 'Only a pastor can unassign members.' };
+    }
+    const uniqueIds = Array.from(new Set(memberIds.filter(Boolean)));
+    if (uniqueIds.length === 0) {
+      return { success: false, error: 'Please select at least one member to unassign.' };
+    }
+
+    const assignedTargets = members.filter(
+      (m) => uniqueIds.includes(m.id) && (!!m.currentShepherdId || (m.cellGroup && m.cellGroup !== 'Unassigned'))
+    );
+    if (assignedTargets.length === 0) {
+      return { success: false, error: 'Selected members are already unassigned.' };
+    }
+
+    const idsToUnassign = assignedTargets.map((m) => m.id);
+    if (isSupabaseConfigured) {
+      try {
+        const { error: memErr } = await (supabase.from('members') as any)
+          .update({
+            current_shepherd_id: null,
+            current_shepherd_name: null,
+            cell_group: 'Unassigned'
+          })
+          .in('id', idsToUnassign);
+
+        if (memErr) {
+          return { success: false, error: mapError(memErr).message };
+        }
+      } catch (err: any) {
+        return { success: false, error: mapError(err).message };
+      }
+    }
+
+    const updatedMembers = members.map((m) =>
+      idsToUnassign.includes(m.id)
+        ? {
+            ...m,
+            currentShepherdId: undefined,
+            currentShepherdName: undefined,
+            cellGroup: 'Unassigned'
+          }
+        : m
+    );
+    setMembers(updatedMembers);
+    setShepherds((prev) =>
+      prev.map((s) => ({
+        ...s,
+        assignedCount: updatedMembers.filter((m) => m.currentShepherdId === s.id).length
+      }))
+    );
+
+    const affectedShepherds = Array.from(
+      new Set(assignedTargets.map((m) => m.currentShepherdId).filter(Boolean) as string[])
+    );
+    affectedShepherds.forEach((shId) => {
+      const countForShepherd = assignedTargets.filter((m) => m.currentShepherdId === shId).length;
+      void pushNotification({
+        recipientId: shId,
+        title: 'Member Unassigned from Shepherd Group',
+        message: `${countForShepherd} member${countForShepherd === 1 ? '' : 's'} unassigned${reason?.trim() ? ` (${reason.trim()})` : ''}.`,
+        type: 'assignment'
+      });
+    });
+
+    return { success: true, count: idsToUnassign.length };
+  };
+
   const updateAttendance = (recordId: string, status: AttendanceStatus) => {
     setAttendanceRecords((prev) =>
       prev.map((r) =>
@@ -2452,6 +2665,8 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         deleteShepherd,
         setPpitShepherdPermission,
         reassignMember,
+        batchReassignMembers,
+        unassignMembers,
         shepherds,
         assignmentsHistory,
         attendanceRecords,

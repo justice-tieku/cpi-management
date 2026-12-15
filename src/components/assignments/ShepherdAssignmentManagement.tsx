@@ -22,7 +22,8 @@ import {
   Mail,
   Lock,
   X,
-  Trash2
+  Trash2,
+  UserMinus
 } from 'lucide-react';
 import { useCMS } from '../../context/CMSContext';
 import { apiClient } from '../../services/apiClient';
@@ -37,6 +38,8 @@ export const ShepherdAssignmentManagement: React.FC = () => {
     cellMeetings,
     followUpTasks,
     reassignMember,
+    batchReassignMembers,
+    unassignMembers,
     deleteShepherd,
     setPpitShepherdPermission,
     assignmentsHistory
@@ -46,13 +49,18 @@ export const ShepherdAssignmentManagement: React.FC = () => {
   const [viewMode, setViewMode] = useState<'categories' | 'deep-dive'>('categories');
   const [selectedShepherdId, setSelectedShepherdId] = useState<string>(shepherds[0]?.id || '');
 
-  // Reassignment Modal State
+  // Reassignment / Bulk Assignment Modal State
   const [showReassignModal, setShowReassignModal] = useState(false);
-  const [reassignMemberId, setReassignMemberId] = useState<string>('');
-  const [targetShepherdId, setTargetShepherdId] = useState<string>(shepherds[1]?.id || '');
-  const [transferReason, setTransferReason] = useState('Relocation');
+  const [selectedModalMemberIds, setSelectedModalMemberIds] = useState<string[]>([]);
+  const [modalMemberSearch, setModalMemberSearch] = useState('');
+  const [modalMemberFilter, setModalMemberFilter] = useState<'all' | 'unassigned' | 'assigned'>('all');
+  const [modalActionMode, setModalActionMode] = useState<'assign' | 'unassign'>('assign');
+  const [targetShepherdId, setTargetShepherdId] = useState<string>(shepherds[0]?.id || '');
+  const [transferReason, setTransferReason] = useState('Shepherd group assignment');
   const [isTransferring, setIsTransferring] = useState(false);
   const [reassignError, setReassignError] = useState<string | null>(null);
+  const [tableSelectedIds, setTableSelectedIds] = useState<string[]>([]);
+  const [isUnassigningId, setIsUnassigningId] = useState<string | null>(null);
   const [shepherdActionError, setShepherdActionError] = useState<string | null>(null);
   const [successNotice, setSuccessNotice] = useState('');
   const [isDeletingShepherd, setIsDeletingShepherd] = useState(false);
@@ -249,30 +257,72 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
     }
   };
 
-  const handleOpenTransfer = (memberId?: string) => {
-    if (memberId) {
-      setReassignMemberId(memberId);
-    } else if (members.length > 0) {
-      setReassignMemberId(members[0].id);
-    }
-    const selectedMember = members.find((member) => member.id === memberId) || members[0];
-    const nextShepherd = shepherds.find((shepherd) => shepherd.id !== selectedMember?.currentShepherdId) || shepherds[0];
+  const handleOpenTransfer = (memberIds?: string | string[], defaultMode: 'assign' | 'unassign' = 'assign') => {
+    const initialIds = Array.isArray(memberIds)
+      ? memberIds
+      : memberIds
+        ? [memberIds]
+        : [];
+    setSelectedModalMemberIds(initialIds);
+    setModalMemberSearch('');
+    setModalMemberFilter(initialIds.length > 0 ? 'all' : 'unassigned');
+    setModalActionMode(defaultMode);
+    const firstMember = initialIds.length > 0 ? members.find((m) => m.id === initialIds[0]) : undefined;
+    const nextShepherd =
+      shepherds.find((shepherd) => shepherd.id !== firstMember?.currentShepherdId) ||
+      shepherds[0];
     if (nextShepherd) setTargetShepherdId(nextShepherd.id);
     setReassignError(null);
     setShowReassignModal(true);
   };
 
+  const handleUnassignSingle = async (memberId: string, memberName: string) => {
+    setIsUnassigningId(memberId);
+    setShepherdActionError(null);
+    const res = await unassignMembers([memberId], 'Unassigned by Pastor');
+    setIsUnassigningId(null);
+    if (res.success) {
+      setTableSelectedIds((prev) => prev.filter((id) => id !== memberId));
+      setSuccessNotice(`${memberName} has been unassigned.`);
+      setTimeout(() => setSuccessNotice(''), 5000);
+    } else {
+      setShepherdActionError(res.error || 'Unable to unassign member.');
+    }
+  };
+
   const handleExecuteTransfer = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!reassignMemberId) {
-      setReassignError('Please select at least one record before proceeding.');
+    if (selectedModalMemberIds.length === 0) {
+      setReassignError('Please select at least one member.');
       return;
     }
+
+    if (modalActionMode === 'unassign') {
+      setReassignError(null);
+      setIsTransferring(true);
+      try {
+        const res = await unassignMembers(selectedModalMemberIds, transferReason);
+        if (res.success) {
+          setTableSelectedIds([]);
+          setSuccessNotice(`Unassigned ${res.count || selectedModalMemberIds.length} member(s) successfully.`);
+          setShowReassignModal(false);
+          setTimeout(() => setSuccessNotice(''), 5000);
+        } else {
+          setReassignError(res.error || 'Unable to unassign selected members.');
+        }
+      } catch {
+        setReassignError('Unable to unassign selected members. Please try again.');
+      } finally {
+        setIsTransferring(false);
+      }
+      return;
+    }
+
     if (!targetShepherdId) {
       setReassignError('Please select a target shepherd.');
       return;
     }
-    const reasonErr = validateText(transferReason, 'Transfer reason', 2, 500);
+    const reasonErr = validateText(transferReason, 'Assignment reason', 2, 500);
     if (reasonErr) {
       setReassignError(reasonErr);
       return;
@@ -282,16 +332,24 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
     setIsTransferring(true);
 
     try {
-      const res = await reassignMember(reassignMemberId, targetShepherdId, transferReason);
+      const res =
+        selectedModalMemberIds.length === 1
+          ? await reassignMember(selectedModalMemberIds[0], targetShepherdId, transferReason)
+          : await batchReassignMembers(selectedModalMemberIds, targetShepherdId, transferReason);
       if (res.success) {
-        setSuccessNotice('Changes updated successfully.');
+        setTableSelectedIds([]);
+        setSuccessNotice(
+          selectedModalMemberIds.length === 1
+            ? 'Member assigned successfully.'
+            : `${('count' in res && res.count) || selectedModalMemberIds.length} members assigned successfully.`
+        );
         setShowReassignModal(false);
         setTimeout(() => setSuccessNotice(''), 5000);
       } else {
-        setReassignError(res.error || 'Unable to add a new person. Please try again.');
+        setReassignError(res.error || 'Unable to assign selected members. Please try again.');
       }
-    } catch (err: any) {
-      setReassignError('Unable to add a new person. Please try again.');
+    } catch {
+      setReassignError('Unable to assign selected members. Please try again.');
     } finally {
       setIsTransferring(false);
     }
@@ -312,6 +370,15 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
 
         {/* Actions & View Mode Switcher */}
         <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => handleOpenTransfer()}
+            className="rounded-lg border border-white/25 px-3.5 py-2 bg-[#17212D] hover:bg-white/10 text-[#FFFFFF] text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5 shadow-sm"
+          >
+            <RefreshCw className="w-3.5 h-3.5 text-[#3B82F6]" />
+            <span>Assign / Unassign Members</span>
+          </button>
+
           <button
             data-tour="shepherds-add"
             onClick={() => {
@@ -638,14 +705,38 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
 
             {/* Section 1: Assigned Members in this Cell */}
             <div className="space-y-3 pt-2">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h4 className="text-xs font-bold text-[#FFFFFF] uppercase tracking-wider flex items-center gap-2">
                   <Users className="w-4 h-4 text-[#2563EB]" />
                   <span>Members Assigned to {activeShepherd.cell} ({activeMembers.length})</span>
                 </h4>
-                <span className="text-xs text-[#FFFFFF]/78">
-                  Pastor can reassign any member to another shepherd
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  {tableSelectedIds.length > 0 ? (
+                    <>
+                      <span className="text-xs font-semibold text-[#60A5FA]">
+                        {tableSelectedIds.length} selected
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleOpenTransfer(tableSelectedIds, 'assign')}
+                        className="rounded-lg border border-[#2563EB] bg-[#2563EB] hover:bg-[#1D4ED8] px-3 py-1.5 text-xs font-semibold text-[#FFFFFF] cursor-pointer"
+                      >
+                        Transfer Selected
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleOpenTransfer(tableSelectedIds, 'unassign')}
+                        className="rounded-lg border border-red-400/40 bg-red-950/30 hover:bg-red-950/50 px-3 py-1.5 text-xs font-semibold text-red-300 cursor-pointer"
+                      >
+                        Unassign Selected
+                      </button>
+                    </>
+                  ) : (
+                    <span className="text-xs text-[#FFFFFF]/78">
+                      Select members to transfer or unassign in bulk
+                    </span>
+                  )}
+                </div>
               </div>
 
               <div className="overflow-hidden rounded-xl border border-white/20 bg-[#0F172A]/70">
@@ -653,46 +744,90 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
                       <tr className="border-b border-white/20 text-[10px] uppercase tracking-wider text-[#FFFFFF]/85 font-semibold bg-[#14223D]">
+                        <th className="py-2.5 px-3 w-9">
+                          <input
+                            type="checkbox"
+                            aria-label="Select all assigned members"
+                            checked={activeMembers.length > 0 && activeMembers.every((m) => tableSelectedIds.includes(m.id))}
+                            onChange={(e) => {
+                              if (e.target.checked) {
+                                setTableSelectedIds(activeMembers.map((m) => m.id));
+                              } else {
+                                setTableSelectedIds([]);
+                              }
+                            }}
+                            className="h-4 w-4 cursor-pointer"
+                          />
+                        </th>
                         <th className="py-2.5 px-3">Member Name</th>
                         <th className="py-2.5 px-3">Telephone</th>
                         <th className="py-2.5 px-3">Stage</th>
                         <th className="py-2.5 px-3">Enrolled Date</th>
-                        <th className="py-2.5 px-3 text-right">Action</th>
+                        <th className="py-2.5 px-3 text-right">Actions</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-white/15">
                       {activeMembers.length === 0 ? (
                         <tr>
-                          <td colSpan={5} className="py-6 text-center text-[#FFFFFF]/78">
+                          <td colSpan={6} className="py-6 text-center text-[#FFFFFF]/78">
                             No data recorded yet
                           </td>
                         </tr>
                       ) : (
-                        activeMembers.map((m) => (
-                          <tr key={m.id} className="hover:bg-[#14223D]/60 transition-colors">
-                            <td className="py-2.5 px-3 font-semibold text-[#FFFFFF]">
-                              {m.firstName} {m.lastName}
-                            </td>
-                            <td className="py-2.5 px-3 text-[#FFFFFF]/78 font-mono">{formatGhanaianPhone(m.phone)}</td>
-                            <td className="py-2.5 px-3">
-                              <span className="rounded border border-white/15 px-2 py-0.5 text-[10px] bg-[#17212D] text-[#FFFFFF]/85">
-                                {m.spiritualStage}
-                              </span>
-                            </td>
-                            <td className="py-2.5 px-3 text-[#FFFFFF]/78 font-mono text-[11px]">
-                              {m.registeredAt}
-                            </td>
-                            <td className="py-2.5 px-3 text-right">
-                              <button
-                                type="button"
-                                onClick={() => handleOpenTransfer(m.id)}
-                                className="rounded-lg border border-white/20 px-2.5 py-1 bg-[#17212D] hover:bg-[#2563EB] hover:border-[#2563EB] text-[#FFFFFF]/90 hover:text-[#FFFFFF] text-xs font-medium cursor-pointer transition-colors"
-                              >
-                                Transfer Out
-                              </button>
-                            </td>
-                          </tr>
-                        ))
+                        activeMembers.map((m) => {
+                          const fullName = `${m.firstName} ${m.lastName}`;
+                          const isChecked = tableSelectedIds.includes(m.id);
+                          return (
+                            <tr key={m.id} className="hover:bg-[#14223D]/60 transition-colors">
+                              <td className="py-2.5 px-3">
+                                <input
+                                  type="checkbox"
+                                  aria-label={`Select ${fullName}`}
+                                  checked={isChecked}
+                                  onChange={(e) => {
+                                    if (e.target.checked) {
+                                      setTableSelectedIds((prev) => [...prev, m.id]);
+                                    } else {
+                                      setTableSelectedIds((prev) => prev.filter((id) => id !== m.id));
+                                    }
+                                  }}
+                                  className="h-4 w-4 cursor-pointer"
+                                />
+                              </td>
+                              <td className="py-2.5 px-3 font-semibold text-[#FFFFFF]">
+                                {fullName}
+                              </td>
+                              <td className="py-2.5 px-3 text-[#FFFFFF]/78 font-mono">{formatGhanaianPhone(m.phone)}</td>
+                              <td className="py-2.5 px-3">
+                                <span className="rounded border border-white/15 px-2 py-0.5 text-[10px] bg-[#17212D] text-[#FFFFFF]/85">
+                                  {m.spiritualStage}
+                                </span>
+                              </td>
+                              <td className="py-2.5 px-3 text-[#FFFFFF]/78 font-mono text-[11px]">
+                                {m.registeredAt}
+                              </td>
+                              <td className="py-2.5 px-3 text-right">
+                                <div className="inline-flex items-center justify-end gap-1.5">
+                                  <button
+                                    type="button"
+                                    onClick={() => handleOpenTransfer(m.id, 'assign')}
+                                    className="rounded-lg border border-white/20 px-2.5 py-1 bg-[#17212D] hover:bg-[#2563EB] hover:border-[#2563EB] text-[#FFFFFF]/90 hover:text-[#FFFFFF] text-xs font-medium cursor-pointer transition-colors"
+                                  >
+                                    Transfer
+                                  </button>
+                                  <button
+                                    type="button"
+                                    disabled={isUnassigningId === m.id}
+                                    onClick={() => void handleUnassignSingle(m.id, fullName)}
+                                    className="rounded-lg border border-red-400/40 bg-red-950/30 hover:bg-red-950/50 px-2.5 py-1 text-red-300 text-xs font-medium cursor-pointer transition-colors disabled:opacity-50"
+                                  >
+                                    {isUnassigningId === m.id ? 'Removing...' : 'Unassign'}
+                                  </button>
+                                </div>
+                              </td>
+                            </tr>
+                          );
+                        })
                       )}
                     </tbody>
                   </table>
@@ -774,100 +909,248 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
         </div>
       )}
 
-      {/* REASSIGNMENT / TRANSFER MODAL */}
-      {showReassignModal && (
-        <div className="fixed inset-0 z-50 bg-[#060B16]/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div role="dialog" aria-modal="true" className="w-full max-w-md rounded-2xl border border-white/25 bg-[#14223D] shadow-2xl overflow-hidden">
-            <div className="px-5 py-4 flex items-center justify-between border-b border-white/15">
-              <div className="flex items-center gap-2">
-                <RefreshCw className="w-4 h-4 text-[#2563EB]" />
-                <h3 className="text-sm font-bold text-[#FFFFFF]">
-                  Assign / Reassign Member
-                </h3>
-              </div>
-              <button
-                onClick={() => setShowReassignModal(false)}
-                className="text-[#FFFFFF]/78 hover:text-[#FFFFFF]"
-              >
-                ✕
-              </button>
-            </div>
+      {/* BULK ASSIGN / UNASSIGN MEMBERS MODAL */}
+      {showReassignModal && (() => {
+        const filteredModalMembers = members.filter((m) => {
+          const isAssigned = !!m.currentShepherdId || (!!m.cellGroup && m.cellGroup !== 'Unassigned');
+          if (modalMemberFilter === 'unassigned' && isAssigned) return false;
+          if (modalMemberFilter === 'assigned' && !isAssigned) return false;
+          const q = modalMemberSearch.trim().toLowerCase();
+          if (!q) return true;
+          const name = `${m.firstName} ${m.lastName}`.toLowerCase();
+          const cell = (m.cellGroup || '').toLowerCase();
+          return name.includes(q) || m.phone.includes(q) || cell.includes(q);
+        });
+        const allVisibleSelected =
+          filteredModalMembers.length > 0 &&
+          filteredModalMembers.every((m) => selectedModalMemberIds.includes(m.id));
 
-          <form onSubmit={handleExecuteTransfer} className="p-5 flex flex-col gap-4 text-sm">
-              <div>
-                <label className="text-[11px] font-semibold text-[#FFFFFF]/78 block mb-1">
-                  Select Member to Reassign
-                </label>
-                <select
-                  value={reassignMemberId}
-                  onChange={(e) => setReassignMemberId(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/78 focus:outline-none focus:ring-2 focus:ring-[#2563EB] cursor-pointer"
-                >
-                  {members.map((m) => (
-                    <option key={m.id} value={m.id}>
-                      {m.firstName} {m.lastName} (Currently: {m.cellGroup})
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="text-[11px] font-semibold text-[#FFFFFF]/78 block mb-1">
-                  Assign to Target Shepherd &amp; Cell
-                </label>
-                <select
-                  value={targetShepherdId}
-                  onChange={(e) => setTargetShepherdId(e.target.value)}
-                  className="w-full px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/78 focus:outline-none focus:ring-2 focus:ring-[#2563EB] cursor-pointer"
-                >
-                  {shepherds.map((s) => (
-                    <option key={s.id} value={s.id}>
-                      {s.name} — {s.cell} ({s.assignedCount}/{s.maxCapacity} full)
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="text-[11px] font-semibold text-[#FFFFFF]/78 block mb-1">
-                  Transfer Reason
-                </label>
-                <input
-                  type="text"
-                  value={transferReason}
-                  onChange={(e) => setTransferReason(e.target.value)}
-                  placeholder="e.g. Geographic relocation / Workload balance"
-                  className="w-full px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/78 placeholder-[#FFFFFF]/78 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
-                />
-              </div>
-
-              {reassignError && (
-                <div className="p-3 text-sm flex items-center gap-2 md:col-span-2" role="alert">
-                  <AlertCircle className="w-4 h-4 shrink-0" />
-                  <span>{reassignError}</span>
+        return (
+          <div className="fixed inset-0 z-50 bg-[#060B16]/80 backdrop-blur-sm flex items-center justify-center p-4">
+            <div role="dialog" aria-modal="true" className="w-full max-w-lg max-h-[92vh] rounded-2xl border border-white/25 bg-[#14223D] shadow-2xl overflow-hidden flex flex-col">
+              <div className="px-5 py-4 flex items-center justify-between border-b border-white/15">
+                <div className="flex items-center gap-2">
+                  <RefreshCw className="w-4 h-4 text-[#2563EB]" />
+                  <div>
+                    <h3 className="text-sm font-bold text-[#FFFFFF]">
+                      Assign or Unassign Members
+                    </h3>
+                    <p className="text-[11px] text-[#FFFFFF]/70">
+                      Select one or multiple members at once
+                    </p>
+                  </div>
                 </div>
-              )}
-
-              <div className="flex items-center justify-end gap-2.5 pt-3 md:col-span-2 sticky bottom-0 bg-[#0F172A]">
                 <button
                   type="button"
-                  onClick={() => { setShowReassignModal(false); setReassignError(null); }}
-                  className="px-3.5 py-2 bg-[#0F172A] hover:bg-[#0F172A] text-[#FFFFFF]/78 text-xs font-semibold cursor-pointer transition-colors"
+                  onClick={() => setShowReassignModal(false)}
+                  className="rounded-lg p-1.5 text-[#FFFFFF]/78 hover:bg-white/10 hover:text-[#FFFFFF] cursor-pointer"
+                  aria-label="Close modal"
                 >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={isTransferring}
-                  className="px-4 py-2 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-semibold shadow-md cursor-pointer transition-colors disabled:opacity-50"
-                >
-                  {isTransferring ? 'Transferring...' : 'Confirm Assignment'}
+                  <X className="w-4 h-4" />
                 </button>
               </div>
-            </form>
+
+              <form onSubmit={handleExecuteTransfer} className="p-5 flex flex-col gap-4 text-sm overflow-y-auto flex-1">
+                {/* Action Mode Toggle */}
+                <div className="grid grid-cols-2 gap-2 rounded-xl border border-white/15 bg-[#0F172A] p-1">
+                  <button
+                    type="button"
+                    onClick={() => { setModalActionMode('assign'); setReassignError(null); }}
+                    className={`rounded-lg py-2 px-3 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                      modalActionMode === 'assign'
+                        ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm'
+                        : 'text-[#FFFFFF]/75 hover:text-[#FFFFFF]'
+                    }`}
+                  >
+                    <UserCheck className="w-3.5 h-3.5" />
+                    <span>Assign to Shepherd</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => { setModalActionMode('unassign'); setModalMemberFilter('assigned'); setReassignError(null); }}
+                    className={`rounded-lg py-2 px-3 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                      modalActionMode === 'unassign'
+                        ? 'bg-[#EF4444] text-[#FFFFFF] shadow-sm'
+                        : 'text-[#FFFFFF]/75 hover:text-[#FFFFFF]'
+                    }`}
+                  >
+                    <UserMinus className="w-3.5 h-3.5" />
+                    <span>Unassign Members</span>
+                  </button>
+                </div>
+
+                {/* Multi-select Member Picker */}
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <label className="text-[11px] font-semibold text-[#FFFFFF]/85">
+                      Select Members ({selectedModalMemberIds.length} selected)
+                    </label>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (allVisibleSelected) {
+                            const visibleIds = new Set(filteredModalMembers.map((m) => m.id));
+                            setSelectedModalMemberIds((prev) => prev.filter((id) => !visibleIds.has(id)));
+                          } else {
+                            setSelectedModalMemberIds((prev) =>
+                              Array.from(new Set([...prev, ...filteredModalMembers.map((m) => m.id)]))
+                            );
+                          }
+                        }}
+                        className="text-[11px] font-semibold text-[#60A5FA] hover:underline cursor-pointer"
+                      >
+                        {allVisibleSelected ? 'Deselect visible' : 'Select all visible'}
+                      </button>
+                      {selectedModalMemberIds.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={() => setSelectedModalMemberIds([])}
+                          className="text-[11px] font-semibold text-[#FFFFFF]/65 hover:text-[#FFFFFF] cursor-pointer"
+                        >
+                          Clear
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  <input
+                    type="text"
+                    value={modalMemberSearch}
+                    onChange={(e) => setModalMemberSearch(e.target.value)}
+                    placeholder="Search by name, phone, or group..."
+                    className="w-full px-3 py-2 bg-[#17212D] text-xs text-[#FFFFFF] placeholder-[#FFFFFF]/60 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                  />
+
+                  <div className="flex flex-wrap gap-1.5">
+                    {([
+                      { id: 'all', label: 'All' },
+                      { id: 'unassigned', label: 'Unassigned Only' },
+                      { id: 'assigned', label: 'Assigned Only' }
+                    ] as const).map((chip) => (
+                      <button
+                        key={chip.id}
+                        type="button"
+                        onClick={() => setModalMemberFilter(chip.id)}
+                        className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold cursor-pointer transition-colors ${
+                          modalMemberFilter === chip.id
+                            ? 'border-[#2563EB] bg-[#2563EB]/20 text-[#60A5FA]'
+                            : 'border-white/15 bg-[#0F172A]/70 text-[#FFFFFF]/70 hover:text-[#FFFFFF]'
+                        }`}
+                      >
+                        {chip.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="max-h-48 overflow-y-auto rounded-xl border border-white/15 bg-[#0F172A]/80 divide-y divide-white/10">
+                    {filteredModalMembers.length === 0 ? (
+                      <p className="py-6 text-center text-xs text-[#FFFFFF]/65">
+                        No members match this filter.
+                      </p>
+                    ) : (
+                      filteredModalMembers.map((m) => {
+                        const checked = selectedModalMemberIds.includes(m.id);
+                        return (
+                          <label
+                            key={m.id}
+                            className="flex items-center justify-between gap-3 px-3 py-2.5 hover:bg-[#14223D]/70 cursor-pointer"
+                          >
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <input
+                                type="checkbox"
+                                checked={checked}
+                                onChange={(e) => {
+                                  if (e.target.checked) {
+                                    setSelectedModalMemberIds((prev) => [...prev, m.id]);
+                                  } else {
+                                    setSelectedModalMemberIds((prev) => prev.filter((id) => id !== m.id));
+                                  }
+                                }}
+                                className="h-4 w-4 shrink-0 cursor-pointer"
+                              />
+                              <span className="text-xs font-semibold text-[#FFFFFF] truncate">
+                                {m.firstName} {m.lastName}
+                              </span>
+                            </div>
+                            <span className="text-[10px] text-[#FFFFFF]/70 shrink-0 rounded border border-white/15 bg-[#17212D] px-2 py-0.5">
+                              {m.cellGroup || 'Unassigned'}
+                            </span>
+                          </label>
+                        );
+                      })
+                    )}
+                  </div>
+                </div>
+
+                {modalActionMode === 'assign' && (
+                  <div>
+                    <label className="text-[11px] font-semibold text-[#FFFFFF]/78 block mb-1">
+                      Assign to Target Shepherd &amp; Cell
+                    </label>
+                    <select
+                      value={targetShepherdId}
+                      onChange={(e) => setTargetShepherdId(e.target.value)}
+                      className="w-full px-3 py-2 bg-[#17212D] text-xs text-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#2563EB] cursor-pointer"
+                    >
+                      {shepherds.map((s) => (
+                        <option key={s.id} value={s.id}>
+                          {s.name} — {s.cell} ({s.assignedCount}/{s.maxCapacity} full)
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+
+                <div>
+                  <label className="text-[11px] font-semibold text-[#FFFFFF]/78 block mb-1">
+                    {modalActionMode === 'assign' ? 'Assignment Reason' : 'Unassignment Reason (optional)'}
+                  </label>
+                  <input
+                    type="text"
+                    value={transferReason}
+                    onChange={(e) => setTransferReason(e.target.value)}
+                    placeholder={modalActionMode === 'assign' ? 'e.g. Geographic relocation / Care balancing' : 'e.g. Pending group reassignment'}
+                    className="w-full px-3 py-2 bg-[#17212D] text-xs text-[#FFFFFF] placeholder-[#FFFFFF]/60 focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+                  />
+                </div>
+
+                {reassignError && (
+                  <div className="rounded-lg border p-3 text-xs font-semibold flex items-center gap-2" role="alert">
+                    <AlertCircle className="w-4 h-4 shrink-0" />
+                    <span>{reassignError}</span>
+                  </div>
+                )}
+
+                <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-white/15 sticky bottom-0 bg-[#14223D]">
+                  <button
+                    type="button"
+                    onClick={() => { setShowReassignModal(false); setReassignError(null); }}
+                    className="rounded-lg border border-white/20 px-3.5 py-2 bg-[#17212D] hover:bg-white/10 text-[#FFFFFF]/90 text-xs font-semibold cursor-pointer transition-colors"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={isTransferring || selectedModalMemberIds.length === 0}
+                    className={`rounded-lg px-4 py-2 text-[#FFFFFF] text-xs font-bold shadow-md cursor-pointer transition-colors disabled:opacity-50 ${
+                      modalActionMode === 'unassign'
+                        ? 'bg-[#EF4444] hover:bg-[#DC2626]'
+                        : 'bg-[#2563EB] hover:bg-[#1D4ED8]'
+                    }`}
+                  >
+                    {isTransferring
+                      ? 'Saving...'
+                      : modalActionMode === 'unassign'
+                        ? `Unassign (${selectedModalMemberIds.length})`
+                        : `Assign (${selectedModalMemberIds.length})`}
+                  </button>
+                </div>
+              </form>
+            </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
       {/* Invite / Add Shepherd Modal */}
       {showInviteModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#060B16]/80 backdrop-blur-sm">

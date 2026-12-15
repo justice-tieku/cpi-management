@@ -93,7 +93,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
         record.serviceDate <= endStr &&
         record.status === 'Present'
       );
-      const sunday = weekRecords.filter((record) => record.serviceName.toLowerCase().includes('sunday')).length;
+      const sunday = weekRecords.filter((record) => (record.serviceName || '').toLowerCase().includes('sunday')).length;
 
       const weekCells = cellMeetings.filter((cm) => cm.date >= startStr && cm.date <= endStr);
       const cellsAttendance = weekCells.reduce((sum, cm) => sum + (cm.attendeesCount || 0), 0);

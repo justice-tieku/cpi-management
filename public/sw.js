@@ -1,7 +1,5 @@
-const CACHE_NAME = 'cpi-church-shell-v1';
+const CACHE_NAME = 'cpi-church-shell-v2';
 const SHELL_ASSETS = [
-  '/',
-  '/index.html',
   '/manifest.webmanifest',
   '/assets/icon-192.png',
   '/assets/icon-512.png'
@@ -32,36 +30,16 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  // Never cache external API/Supabase requests
-  if (url.origin !== self.location.origin) return;
+  // Never intercept external API/Supabase requests or hashed Vite JS/CSS bundles
+  if (url.origin !== self.location.origin || url.pathname.startsWith('/assets/')) return;
 
-  // Network-first for page navigations
+  // Network-first for HTML page navigations so latest deploy is always served
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('/index.html', copy)).catch(() => {});
-          return response;
-        })
-        .catch(() => caches.match('/index.html'))
+      fetch(request).catch(async () => {
+        const cached = await caches.match('/index.html');
+        return cached || Response.error();
+      })
     );
-    return;
   }
-
-  // Stale-while-revalidate for local static assets
-  event.respondWith(
-    caches.match(request).then((cached) => {
-      const networkFetch = fetch(request)
-        .then((response) => {
-          if (response && response.status === 200) {
-            const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)).catch(() => {});
-          }
-          return response;
-        })
-        .catch(() => cached);
-      return cached || networkFetch;
-    })
-  );
 });

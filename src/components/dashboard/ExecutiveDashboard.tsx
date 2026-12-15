@@ -89,7 +89,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
   // Derive dynamic metrics
   const totalSouls = members.length;
   const sundayRecords = attendanceRecords.filter((record) => {
-    const service = record.serviceName.toLowerCase();
+    const service = (record.serviceName || '').toLowerCase();
     return service.includes('sunday');
   });
   const latestSundayDate = sundayRecords.reduce((latest, record) => record.serviceDate > latest ? record.serviceDate : latest, '');

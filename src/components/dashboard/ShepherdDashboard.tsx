@@ -89,7 +89,7 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
   );
 
   const getLatestSundayService = () => {
-    const records = visibleAttendance.filter((record) => record.serviceName.toLowerCase().includes('sunday'));
+    const records = visibleAttendance.filter((record) => (record.serviceName || '').toLowerCase().includes('sunday'));
     const latestDate = records.reduce((latest, record) =>
       record.serviceDate > latest ? record.serviceDate : latest, '');
     const latest = records.filter((record) => record.serviceDate === latestDate);
@@ -149,7 +149,7 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
     record.serviceDate === latestSunday.latestDate &&
     record.status !== 'Excused' &&
     record.status !== 'Not Recorded' &&
-    record.serviceName.toLowerCase().includes('sunday')
+    (record.serviceName || '').toLowerCase().includes('sunday')
   );
   const presentGender = getGenderSummary(sundayRecords
     .filter((record) => record.status === 'Present')

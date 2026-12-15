@@ -596,8 +596,10 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       );
 
   // 7. Notifications (exclude direct chat messages; those show on Messages nav badge)
-  const isNonChatNotification = (n: CMSNotification) =>
-    !n.title.toLowerCase().includes('direct message') && !n.title.toLowerCase().includes('new message');
+  const isNonChatNotification = (n: CMSNotification) => {
+    const title = (n.title || '').toLowerCase();
+    return !title.includes('direct message') && !title.includes('new message');
+  };
   const visibleNotifications = (isPastor
     ? notifications
     : notifications.filter((n) => n.recipientId === currentUser.id || n.recipientId === 'all')
@@ -2298,8 +2300,8 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const sundayAbsenceReports: SundayAbsenceReport[] = React.useMemo(() => {
     const sundayRecords = attendanceRecords.filter(
       (r) =>
-        r.serviceName.toLowerCase().includes('sunday') ||
-        r.serviceId.startsWith('SRV-SUN')
+        (r.serviceName || '').toLowerCase().includes('sunday') ||
+        (r.serviceId || '').startsWith('SRV-SUN')
     );
 
     const sundayDates = Array.from(

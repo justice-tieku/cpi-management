@@ -19,6 +19,7 @@ import { ChurchEventsBoard } from './components/events/ChurchEventsBoard';
 import { PPITManagement } from './components/ppit/PPITManagement';
 import { ArrowRight, HelpCircle, X } from 'lucide-react';
 import { GuidedTour, getTourSteps, getTourStorageKey } from './components/common/GuidedTour';
+import { ErrorBoundary } from './components/common/ErrorBoundary';
 import {
   getStoredSession,
   saveStoredSession,
@@ -400,9 +401,11 @@ const CMSApp: React.FC = () => {
 
 export const App: React.FC = () => {
   return (
-    <CMSProvider>
-      <CMSApp />
-    </CMSProvider>
+    <ErrorBoundary>
+      <CMSProvider>
+        <CMSApp />
+      </CMSProvider>
+    </ErrorBoundary>
   );
 };
 

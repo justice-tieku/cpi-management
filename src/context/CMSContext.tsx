@@ -558,13 +558,15 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             m.cellGroup === currentUser.assignedCell)
       );
 
+  const visibleMemberIdSet = new Set(visibleMembers.map((m) => m.id));
+
   // 2. Service Attendance:
   const visibleAttendance = isPastor
     ? attendanceRecords
     : attendanceRecords.filter(
         (r) =>
-          r.shepherdId === currentUser.id ||
-          r.cellGroup === currentUser.assignedCell
+          visibleMemberIdSet.has(r.memberId) &&
+          (r.shepherdId === currentUser.id || r.cellGroup === currentUser.assignedCell)
       );
 
   // 3. Cell Meetings & Cell Offerings:
@@ -579,7 +581,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // 4. Follow-Up Tasks:
   const visibleTasks = isPastor
     ? followUpTasks
-    : followUpTasks.filter((t) => t.shepherdId === currentUser.id);
+    : followUpTasks.filter((t) => visibleMemberIdSet.has(t.memberId) && t.shepherdId === currentUser.id);
 
   // 5. Visitors:
   const visibleVisitors = isPastor
@@ -1942,6 +1944,17 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (memErr) {
           return { success: false, error: mapError(memErr).message };
         }
+
+        await (supabase.from('attendance_records') as any)
+          .update({
+            shepherd_id: null,
+            cell_group: 'Unassigned'
+          })
+          .in('member_id', idsToUnassign);
+
+        await (supabase.from('follow_up_tasks') as any)
+          .update({ shepherd_id: null })
+          .in('member_id', idsToUnassign);
       } catch (err: any) {
         return { success: false, error: mapError(err).message };
       }
@@ -1958,6 +1971,20 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         : m
     );
     setMembers(updatedMembers);
+    setAttendanceRecords((prev) =>
+      prev.map((r) =>
+        idsToUnassign.includes(r.memberId)
+          ? { ...r, shepherdId: '', cellGroup: 'Unassigned' }
+          : r
+      )
+    );
+    setFollowUpTasks((prev) =>
+      prev.map((t) =>
+        idsToUnassign.includes(t.memberId)
+          ? { ...t, shepherdId: '' }
+          : t
+      )
+    );
     setShepherds((prev) =>
       prev.map((s) => ({
         ...s,
@@ -2371,10 +2398,13 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (currentUser.role === 'pastor') {
       return sundayAbsenceReports;
     }
+    const assignedIds = new Set(visibleMembers.map((m) => m.id));
     return sundayAbsenceReports.filter(
-      (r) => r.shepherdId === currentUser.id || r.cellGroup === currentUser.assignedCell
+      (r) =>
+        assignedIds.has(r.memberId) &&
+        (r.shepherdId === currentUser.id || r.cellGroup === currentUser.assignedCell)
     );
-  }, [sundayAbsenceReports, currentUser]);
+  }, [sundayAbsenceReports, currentUser, visibleMembers]);
 
   const redListMembers = React.useMemo(() => {
     return visibleSundayAbsenceReports.filter((r) => r.category === 'red_list');

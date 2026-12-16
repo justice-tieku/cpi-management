@@ -541,11 +541,15 @@ export const PPITManagement: React.FC = () => {
     setIsClearingSession(true);
     setNotice(null);
     try {
-      const { error: recErr } = await supabase
+      const { data: deletedRows, error: recErr } = await supabase
         .from('ppit_attendance_records')
         .delete()
-        .eq('session_date', sessionDate);
+        .eq('session_date', sessionDate)
+        .select('id');
       if (recErr) throw recErr;
+      if (!deletedRows || deletedRows.length === 0) {
+        throw new Error('Could not clear this PPIT session. Ensure your PPIT delete policy SQL has been applied in Supabase.');
+      }
 
       const { error: sumErr } = await supabase
         .from('ppit_summary')

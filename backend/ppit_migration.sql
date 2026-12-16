@@ -132,10 +132,15 @@ ON public.ppit_attendance_records FOR UPDATE TO authenticated
 USING (public.is_ppit_shepherd())
 WITH CHECK (public.is_ppit_shepherd() AND recorded_by = auth.uid());
 
+DROP POLICY IF EXISTS "PPIT attendance deletable by designated shepherd" ON public.ppit_attendance_records;
+CREATE POLICY "PPIT attendance deletable by designated shepherd"
+ON public.ppit_attendance_records FOR DELETE TO authenticated
+USING (public.is_ppit_shepherd());
+
 REVOKE ALL ON public.ppit_members, public.ppit_attendance_records FROM anon, authenticated;
 GRANT SELECT, INSERT, UPDATE ON public.ppit_members TO authenticated;
 GRANT DELETE ON public.ppit_members TO authenticated;
-GRANT SELECT, INSERT, UPDATE ON public.ppit_attendance_records TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.ppit_attendance_records TO authenticated;
 
 INSERT INTO public.ppit_members (id, name, branch) VALUES
   ('PPIT-001', 'REV FESTUS AGYEI SARFO', 'Legon'),

@@ -171,19 +171,6 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
   }));
   const maxAge = Math.max(...ageCounts.map(a => a.count), 1);
 
-  const stages = [
-    { label: 'New Convert',         color: '#FFFFFF' },
-    { label: 'Water Baptized',      color: '#2563EB' },
-    { label: 'Foundation Class',    color: '#2563EB' },
-    { label: 'Commissioned Worker', color: '#2563EB' },
-    { label: 'Deacon / Deaconess',  color: '#2563EB' },
-    { label: 'Minister / Elder',    color: '#FFFFFF' },
-  ];
-  const stageCounts = stages.map(s => ({
-    ...s,
-    count: members.filter(m => m.spiritualStage === s.label).length,
-  }));
-
   /* ── Cell stats (filtered to selected period) ── */
   const periodCellMeetings = cellMeetings.filter(
     (cm) => cm.date >= periodStartStr && cm.date <= periodEndStr
@@ -236,22 +223,86 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
     return totalCount > 0 ? Math.round((totalPresent / totalCount) * 100) : null;
   }, [periodPpitSessions]);
 
-  /* ── Chart helpers (safe for empty data — never crash) ── */
-  const maxOffering = Math.max(1, ...weeklyTrends.map(w => w.offerings));
-  const maxAttendance = Math.max(1, ...weeklyTrends.map((week) => week.sunday));
-  const chartMax = Math.ceil(maxAttendance / 4) * 4 || 4;
-  const chartPoints = (values: number[]) => values.map((value, index) => ({
-    x: 44 + (index / Math.max(weeklyTrends.length - 1, 1)) * 660,
-    y: 220 - (value / chartMax) * 190,
-  }));
-  const chartPath = (values: number[]) => chartPoints(values)
-    .map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x} ${point.y}`)
-    .join(' ');
-  const sundayPoints = chartPoints(weeklyTrends.map((week) => week.sunday));
-  const sundayArea = sundayPoints.length
-    ? `${chartPath(weeklyTrends.map((week) => week.sunday))} L ${sundayPoints[sundayPoints.length - 1].x} 222 L ${sundayPoints[0].x} 222 Z`
-    : '';
-  const chartTickIndexes = Array.from(new Set([0, Math.floor((weeklyTrends.length - 1) / 3), Math.floor(2 * (weeklyTrends.length - 1) / 3), weeklyTrends.length - 1]));
+  /* ── Reusable SVG Area Trend Chart (consistent across Attendance, Offerings, Cells, PPIT) ── */
+  const renderTrendAreaChart = ({
+    id,
+    values,
+    labels,
+    tooltips,
+    ariaLabel,
+    formatTick = (val: number) => String(val),
+  }: {
+    id: string;
+    values: number[];
+    labels: string[];
+    tooltips?: string[];
+    ariaLabel: string;
+    formatTick?: (val: number) => string;
+  }) => {
+    const rawMax = Math.max(1, ...values);
+    const yMax = Math.ceil(rawMax / 4) * 4 || 4;
+    const count = values.length;
+    const pts = values.map((val, idx) => ({
+      x: count === 1 ? 374 : 52 + (idx / Math.max(count - 1, 1)) * 650,
+      y: 220 - (val / yMax) * 190,
+    }));
+    const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+    const areaPath = pts.length > 1
+      ? `${linePath} L ${pts[pts.length - 1].x} 222 L ${pts[0].x} 222 Z`
+      : pts.length === 1
+        ? `M ${pts[0].x - 30} 222 L ${pts[0].x} ${pts[0].y} L ${pts[0].x + 30} 222 Z`
+        : '';
+    const tickIndexes = Array.from(
+      new Set([0, Math.floor((count - 1) / 3), Math.floor((2 * (count - 1)) / 3), count - 1].filter((i) => i >= 0 && i < count))
+    );
+
+    return (
+      <div className="rounded-xl border border-white/15 bg-[#0F172A] px-3 pt-4 pb-2 sm:px-5">
+        <svg viewBox="0 0 720 260" className="h-56 w-full sm:h-64" role="img" aria-label={ariaLabel}>
+          <defs>
+            <linearGradient id={`area-${id}`} x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stopColor="#2563EB" stopOpacity="0.3" />
+              <stop offset="100%" stopColor="#2563EB" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          {[0, 1, 2, 3, 4].map((tick) => {
+            const y = 30 + tick * 47.5;
+            const value = Math.round((yMax * (4 - tick)) / 4);
+            return (
+              <g key={tick}>
+                <line x1="50" x2="706" y1={y} y2={y} stroke="rgba(255,255,255,.1)" strokeDasharray="4 6" />
+                <text x="44" y={y + 4} textAnchor="end" fill="rgba(255,255,255,.65)" fontSize="10">
+                  {formatTick(value)}
+                </text>
+              </g>
+            );
+          })}
+          {areaPath && <path d={areaPath} fill={`url(#area-${id})`} />}
+          {pts.length > 1 && (
+            <path d={linePath} fill="none" stroke="#2563EB" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          )}
+          {pts.map((point, index) => (
+            <circle key={`${id}-${index}`} cx={point.x} cy={point.y} r="3.5" fill="#2563EB" stroke="#FFFFFF" strokeWidth="1">
+              <title>{tooltips?.[index] || `${labels[index] || ''}: ${values[index]}`}</title>
+            </circle>
+          ))}
+          {tickIndexes.map((index) => (
+            <text
+              key={index}
+              x={count === 1 ? 374 : 52 + (index / Math.max(count - 1, 1)) * 650}
+              y="250"
+              textAnchor="middle"
+              fill="rgba(255,255,255,.65)"
+              fontSize="10"
+            >
+              {labels[index]}
+            </text>
+          ))}
+        </svg>
+      </div>
+    );
+  };
+
   const firstWeek   = weeklyTrends[0] || { label: '', sunday: 0, offerings: 0 };
   const latestWeek  = weeklyTrends[weeklyTrends.length - 1] || { label: '', sunday: 0, offerings: 0 };
   const prevWeek    = weeklyTrends[weeklyTrends.length - 2] || latestWeek;
@@ -374,44 +425,13 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
           </div>
 
           {/* Attendance trend */}
-          <div className="rounded-xl  border-white/10 bg-[#0F172A] px-3 pt-4 pb-2 sm:px-5">
-            <svg viewBox="0 0 720 260" className="h-56 w-full sm:h-64" role="img" aria-label={`Weekly attendance trend for ${periodLabel}`}>
-              <defs>
-                <linearGradient id="sunday-area" x1="0" x2="0" y1="0" y2="1">
-                  <stop offset="0%" stopColor="#2563EB" stopOpacity="0.28" />
-                  <stop offset="100%" stopColor="#2563EB" stopOpacity="0" />
-                </linearGradient>
-              </defs>
-              {[0, 1, 2, 3, 4].map((tick) => {
-                const y = 30 + tick * 47.5;
-                const value = Math.round(chartMax * (4 - tick) / 4);
-                return (
-                  <g key={tick}>
-                    <line x1="42" x2="706" y1={y} y2={y} stroke="rgba(255,255,255,.1)" strokeDasharray="4 6" />
-                    <text x="34" y={y + 4} textAnchor="end" fill="rgba(255,255,255,.6)" fontSize="10">{value}</text>
-                  </g>
-                );
-              })}
-              <path d={sundayArea} fill="url(#sunday-area)" />
-              {[
-                { key: 'Sunday Service', values: weeklyTrends.map((week) => week.sunday), color: '#2563EB' },
-              ].map((series) => (
-                <g key={series.key}>
-                  <path d={chartPath(series.values)} fill="none" stroke={series.color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                  {chartPoints(series.values).map((point, index) => (
-                    <circle key={`${series.key}-${index}`} cx={point.x} cy={point.y} r="3" fill={series.color}>
-                      <title>{`${series.key}: ${series.values[index]} · ${weeklyTrends[index].weekDateLabel}`}</title>
-                    </circle>
-                  ))}
-                </g>
-              ))}
-              {chartTickIndexes.map((index) => (
-                <text key={index} x={44 + (index / Math.max(weeklyTrends.length - 1, 1)) * 660} y="250" textAnchor="middle" fill="rgba(255,255,255,.6)" fontSize="10">
-                  {weeklyTrends[index]?.label}
-                </text>
-              ))}
-            </svg>
-          </div>
+          {renderTrendAreaChart({
+            id: 'sunday-attendance',
+            values: weeklyTrends.map((w) => w.sunday),
+            labels: weeklyTrends.map((w) => w.label),
+            tooltips: weeklyTrends.map((w) => `Sunday Service: ${w.sunday} · ${w.weekDateLabel}`),
+            ariaLabel: `Weekly attendance trend for ${periodLabel}`,
+          })}
 
           {/* Summary row */}
           <div className="grid grid-cols-2 gap-3">
@@ -470,32 +490,15 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
             </span>
           </div>
 
-          {/* Offering Bar Chart */}
-          <div className="bg-[#0F172A] px-4 pt-5 pb-3">
-            <div className="flex items-end gap-2 sm:gap-4 h-32 justify-between">
-              {weeklyTrends.map((w, idx) => {
-                const h         = Math.round((w.offerings / maxOffering) * 112);
-                const isLatest  = idx === weeklyTrends.length - 1;
-                return (
-                  <div key={idx} className="flex-1 flex flex-col items-center gap-1 group">
-                    <div className="flex items-end h-28 w-full justify-center">
-                      <div
-                        style={{ height: `${h}px` }}
-                        className={`w-full max-w-[36px] relative transition-opacity ${isLatest ? 'bg-[#2563EB]' : 'bg-[#2563EB]/50 group-hover:bg-[#2563EB]/80'}`}
-                      >
-                        <div className="absolute -top-7 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-[#0F172A] text-[#FFFFFF] text-[9px] px-1.5 py-0.5 whitespace-nowrap z-20 font-mono font-bold">
-                          GH₵{w.offerings.toLocaleString()}
-                        </div>
-                      </div>
-                    </div>
-                    <span className={`text-[9px] font-mono text-center ${isLatest ? 'text-[#FFFFFF] font-bold' : 'text-[#FFFFFF]/78'}`}>
-                      {w.label}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+          {/* Offering Trend Area Chart */}
+          {renderTrendAreaChart({
+            id: 'weekly-offerings',
+            values: weeklyTrends.map((w) => w.offerings),
+            labels: weeklyTrends.map((w) => w.label),
+            tooltips: weeklyTrends.map((w) => `GH₵${w.offerings.toLocaleString()} · ${w.weekDateLabel}`),
+            ariaLabel: `Weekly offering collection trend for ${periodLabel}`,
+            formatTick: (val) => val >= 1000 ? `${Math.round(val / 1000)}k` : String(val),
+          })}
 
           {/* Category Breakdown */}
           <div>
@@ -579,22 +582,6 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
               })}
             </div>
           </div>
-
-          {/* Spiritual Stage */}
-          <div>
-            <p className="text-[11px] font-bold text-[#FFFFFF] uppercase tracking-wider mb-3">Spiritual Growth Stage</p>
-            <div className="grid grid-cols-2 gap-2">
-              {stageCounts.map(s => (
-                <div key={s.label} className="p-2.5 bg-[#0F172A] flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="w-2 h-2 shrink-0" style={{ backgroundColor: s.color }} />
-                    <span className="text-[10px] text-[#FFFFFF]/78 truncate">{s.label}</span>
-                  </div>
-                  <span className="text-xs font-extrabold font-mono shrink-0" style={{ color: s.color }}>{s.count}</span>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
       )}
 
@@ -605,6 +592,14 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
             <span className="font-bold text-[#FFFFFF]">Shepherd Group Performance — {periodLabel}</span>
             <span className="text-[#2563EB] font-bold font-mono">{shepherds.length} Active Groups</span>
           </div>
+
+          {renderTrendAreaChart({
+            id: 'cells-attendance',
+            values: weeklyTrends.map((w) => w.cellsAttendance),
+            labels: weeklyTrends.map((w) => w.label),
+            tooltips: weeklyTrends.map((w) => `Cell Attendance: ${w.cellsAttendance} (${w.cellsCount} meetings) · ${w.weekDateLabel}`),
+            ariaLabel: `Weekly cell attendance trend for ${periodLabel}`,
+          })}
 
           <div className="space-y-3">
             {cellStats.map((c, i) => (
@@ -714,6 +709,14 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
             </div>
           ) : (
             <>
+              {renderTrendAreaChart({
+                id: 'ppit-attendance',
+                values: periodPpitSessions.map((s) => s.presentCount),
+                labels: periodPpitSessions.map((s) => s.weekLabel),
+                tooltips: periodPpitSessions.map((s) => `${s.displayLabel}: ${s.presentCount}/${s.totalCount} (${s.pct}%)`),
+                ariaLabel: `PPIT attendance trend for ${periodLabel}`,
+              })}
+
               <div className="grid grid-cols-3 gap-3">
                 <div className="p-3 bg-[#0F172A] text-center">
                   <div className="text-xl font-extrabold text-[#2563EB] font-mono">{periodPpitSessions.length}</div>

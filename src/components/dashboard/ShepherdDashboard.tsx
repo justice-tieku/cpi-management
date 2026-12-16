@@ -117,17 +117,6 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
   const activeVisitors = visibleVisitors.filter((visitor) =>
     visitor.journeyStage !== 'Closed' && visitor.journeyStage !== 'Joined/Registered'
   ).length;
-  const stageCounts = [
-    'New Convert',
-    'Water Baptized',
-    'Foundation Class',
-    'Commissioned Worker',
-    'Deacon / Deaconess',
-    'Minister / Elder'
-  ].map((stage) => ({
-    stage,
-    count: visibleMembers.filter((member) => member.spiritualStage === stage).length
-  }));
 
   const recentActivity = [
     ...visibleCellMeetings.slice(0, 3).map((meeting) => ({
@@ -283,10 +272,10 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
       {/* Core operational KPI cards */}
       <div data-tour="shepherd-kpis" className="grid grid-cols-1 min-[380px]:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
         {/* 1. Cell Flock */}
-        <div className="p-5 bg-[#0F172A] shadow-xl space-y-2">
+        <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-xl space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs text-[#FFFFFF]/78 font-medium">Shepherd Group Size</span>
-            <div className="w-8 h-8 bg-[#0F172A] flex items-center justify-center text-[#2563EB]">
+            <div className="w-8 h-8 rounded-lg border border-white/15 bg-[#0F172A] flex items-center justify-center text-[#2563EB]">
               <Users className="w-4 h-4" />
             </div>
           </div>
@@ -297,10 +286,10 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
         </div>
 
         {/* 2. Sunday Service Attendance */}
-        <div className="p-5 bg-[#0F172A] shadow-xl space-y-2">
+        <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-xl space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs text-[#FFFFFF]/78 font-medium">Sunday Church Attendance</span>
-            <div className="w-8 h-8 bg-[#0F172A] flex items-center justify-center text-[#2563EB]">
+            <div className="w-8 h-8 rounded-lg border border-white/15 bg-[#0F172A] flex items-center justify-center text-[#2563EB]">
               <CalendarCheck className="w-4 h-4" />
             </div>
           </div>
@@ -313,10 +302,10 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
         </div>
 
         {/* 3. Cell Meetings Attendance */}
-        <div className="p-5 bg-[#0F172A] shadow-xl space-y-2">
+        <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-xl space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs text-[#FFFFFF]/78 font-medium">Cell Meetings Attendance</span>
-            <div className="w-8 h-8 bg-[#0F172A] flex items-center justify-center text-[#2563EB]">
+            <div className="w-8 h-8 rounded-lg border border-white/15 bg-[#0F172A] flex items-center justify-center text-[#2563EB]">
               <BookOpen className="w-4 h-4" />
             </div>
           </div>
@@ -329,10 +318,10 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
         </div>
 
         {/* 4. Cell Meeting Offerings ONLY */}
-        <div className="p-5 bg-[#0F172A] shadow-xl space-y-2">
+        <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-xl space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs text-[#FFFFFF]/78 font-medium">Cell Meeting Offerings</span>
-            <div className="w-8 h-8 bg-[#0F172A] flex items-center justify-center text-[#FFFFFF]">
+            <div className="w-8 h-8 rounded-lg border border-white/15 bg-[#0F172A] flex items-center justify-center text-[#FFFFFF]">
               <CircleDollarSign className="w-4 h-4" />
             </div>
           </div>
@@ -344,10 +333,10 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
           </p>
         </div>
 
-        <div className="p-5 bg-[#0F172A] shadow-xl space-y-2">
+        <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-xl space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs text-[#FFFFFF]/78 font-medium">Active First-Timers</span>
-            <div className="w-8 h-8 bg-[#0F172A] flex items-center justify-center text-[#2563EB]">
+            <div className="w-8 h-8 rounded-lg border border-white/15 bg-[#0F172A] flex items-center justify-center text-[#2563EB]">
               <Phone className="w-4 h-4" />
             </div>
           </div>
@@ -358,10 +347,10 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
         </div>
 
         {currentUser.isPpitShepherd && (
-          <div className="p-5 bg-[#0F172A] shadow-xl space-y-2">
+          <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-xl space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs text-[#FFFFFF]/78 font-medium">Latest PPIT Attendance</span>
-              <div className="w-8 h-8 bg-[#0F172A] flex items-center justify-center text-[#FFFFFF]">
+              <div className="w-8 h-8 rounded-lg border border-white/15 bg-[#0F172A] flex items-center justify-center text-[#FFFFFF]">
                 <CalendarCheck className="w-4 h-4" />
               </div>
             </div>
@@ -376,7 +365,7 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 rounded-2xl  border-white/10 bg-[#111D35] p-4 sm:p-6 shadow-lg space-y-4">
+        <div className="lg:col-span-7 rounded-2xl border border-white/20 bg-[#111D35] p-4 sm:p-6 shadow-lg space-y-4">
           <div>
             <h3 className="text-sm font-bold text-[#FFFFFF] uppercase tracking-wider">Service Attendance Overview</h3>
             <p className="text-xs text-[#FFFFFF]/78 mt-0.5">Latest Sunday Service attendance</p>
@@ -385,7 +374,7 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
             {[
               { label: 'Sunday Service', data: latestSunday, color: '#2563EB' }
             ].map((service) => (
-              <div key={service.label} className="rounded-xl  border-white/10 p-4 bg-[#0F172A]">
+              <div key={service.label} className="rounded-xl border border-white/15 p-4 bg-[#0F172A]/80">
                 <p className="text-[10px] font-bold uppercase" style={{ color: service.color }}>{service.label}</p>
                 <p className="text-xl font-bold text-[#FFFFFF] mt-1">
                   {service.data.present} Present
@@ -397,20 +386,9 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
               </div>
             ))}
           </div>
-          <div className="pt-2">
-            <p className="text-[10px] text-[#FFFFFF]/78 font-bold uppercase mb-2">Flock Spiritual Growth</p>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-              {stageCounts.map(({ stage, count }) => (
-                <div key={stage} className="rounded-lg  border-white/10 px-3 py-2 bg-[#0F172A]">
-                  <p className="text-[9px] text-[#FFFFFF]/78 truncate">{stage}</p>
-                  <p className="text-sm font-bold text-[#FFFFFF] mt-0.5">{count}</p>
-                </div>
-              ))}
-            </div>
-          </div>
         </div>
 
-        <div className="lg:col-span-5 rounded-2xl  border-white/10 bg-[#111D35] p-4 sm:p-6 shadow-lg space-y-3">
+        <div className="lg:col-span-5 rounded-2xl border border-white/20 bg-[#111D35] p-4 sm:p-6 shadow-lg space-y-3">
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-sm font-bold text-[#FFFFFF]">Live Queue</h3>
@@ -493,8 +471,8 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
           </div>
 
           {/* Sunday Service Attendance Roll for this Cell */}
-          <div className="rounded-2xl  border-white/10 bg-[#111D35] p-4 sm:p-6 shadow-lg space-y-3">
-            <div className="flex items-center justify-between">
+          <div className="rounded-2xl border border-white/20 bg-[#111D35] p-4 sm:p-6 shadow-lg space-y-3">
+            <div className="flex items-center justify-between flex-wrap gap-2">
               <div>
                 <h3 className="text-sm font-bold text-[#FFFFFF] uppercase tracking-wider flex items-center gap-2">
                   <CalendarCheck className="w-4 h-4 text-[#2563EB]" />
@@ -504,62 +482,58 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
                   Sunday roll &amp; absences
                 </p>
               </div>
-              <span className="text-xs font-bold text-[#2563EB] bg-[#0F172A] px-3 py-1">
+              <span className="rounded-lg border border-white/15 text-xs font-bold text-[#2563EB] bg-[#0F172A] px-3 py-1">
                 {sundayPresent} Present • {sundayAbsent} Absent
               </span>
             </div>
 
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr className="text-[10px] uppercase tracking-wider text-[#FFFFFF]/78 font-bold bg-[#0F172A]">
-                    <th className="py-2.5 px-3">Member Name</th>
-                    <th className="py-2.5 px-3">Telephone</th>
-                    <th className="py-2.5 px-3">Spiritual Stage</th>
-                    <th className="py-2.5 px-3 text-right">Sunday Status</th>
-                  </tr>
-                </thead>
-                <tbody className=" divide-[#0F172A]">
-                  {visibleMembers.length === 0 ? (
-                    <tr>
-                      <td colSpan={4} className="py-8 text-center text-[#FFFFFF]/78 text-xs" role="status" aria-live="polite">
-                        No attendance records are available for your flock yet.
-                      </td>
+            <div className="overflow-hidden rounded-xl border border-white/20 bg-[#0F172A]/70">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="border-b border-white/20 text-[10px] uppercase tracking-wider text-[#FFFFFF]/85 font-bold bg-[#14223D]">
+                      <th className="py-2.5 px-3">Member Name</th>
+                      <th className="py-2.5 px-3">Telephone</th>
+                      <th className="py-2.5 px-3 text-right">Sunday Status</th>
                     </tr>
-                  ) : (
-                    visibleMembers.map((m) => {
-                      const record = visibleAttendance.find((a) => a.memberId === m.id);
-                      const isPresent = record?.status === 'Present';
-                      return (
-                        <tr key={m.id} className="hover:bg-[#0F172A] transition-colors">
-                          <td className="py-2.5 px-3 font-bold text-[#FFFFFF]">
-                            {m.firstName} {m.lastName}
-                          </td>
-                          <td className="py-2.5 px-3 text-[#FFFFFF]/78 font-mono">
-                            {m.phone}
-                          </td>
-                          <td className="py-2.5 px-3">
-                            <span className="px-2 py-0.5 text-[10px] bg-[#0F172A] text-[#2563EB] font-semibold">
-                              {m.spiritualStage}
-                            </span>
-                          </td>
-                          <td className="py-2.5 px-3 text-right">
-                            <span
-                              className={`px-2 py-0.5  text-[10px] font-bold ${
-                                isPresent
-                                  ? 'bg-[#0F172A] text-[#2563EB]'
-                                  : 'bg-[#0F172A] text-[#FFFFFF]'
-                              }`}
-                            >
-                              {record?.status || 'Not Checked'}
-                            </span>
-                          </td>
-                        </tr>
-                      );
-                    })
-                  )}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-white/15">
+                    {visibleMembers.length === 0 ? (
+                      <tr>
+                        <td colSpan={3} className="py-8 text-center text-[#FFFFFF]/78 text-xs" role="status" aria-live="polite">
+                          No attendance records are available for your flock yet.
+                        </td>
+                      </tr>
+                    ) : (
+                      visibleMembers.map((m) => {
+                        const record = visibleAttendance.find((a) => a.memberId === m.id);
+                        const isPresent = record?.status === 'Present';
+                        return (
+                          <tr key={m.id} className="hover:bg-[#14223D]/60 transition-colors">
+                            <td className="py-2.5 px-3 font-bold text-[#FFFFFF]">
+                              {m.firstName} {m.lastName}
+                            </td>
+                            <td className="py-2.5 px-3 text-[#FFFFFF]/78 font-mono">
+                              {m.phone}
+                            </td>
+                            <td className="py-2.5 px-3 text-right">
+                              <span
+                                className={`rounded border border-white/15 px-2 py-0.5 text-[10px] font-bold ${
+                                  isPresent
+                                    ? 'bg-[#2563EB]/20 text-[#60A5FA]'
+                                    : 'bg-[#17212D] text-[#FFFFFF]/85'
+                                }`}
+                              >
+                                {record?.status || 'Not Checked'}
+                              </span>
+                            </td>
+                          </tr>
+                        );
+                      })
+                    )}
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>
@@ -567,7 +541,7 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
         {/* Right Column (4 cols): Care Alerts & Collated Notice */}
         <div className="lg:col-span-4 space-y-5">
           {onNavigate && (
-            <div className="p-5 bg-[#0F172A] shadow-xl space-y-3">
+            <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-xl space-y-3">
               <h3 className="text-xs font-bold text-[#FFFFFF] uppercase tracking-wider">Quick Actions</h3>
               <div className="grid grid-cols-2 gap-2">
                 {[
@@ -582,7 +556,7 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
                       key={action.label}
                       type="button"
                       onClick={() => onNavigate(action.screen)}
-                      className="p-3 bg-[#0F172A] hover:bg-[#0F172A] text-[#FFFFFF]/78 hover:text-[#FFFFFF] text-xs font-bold flex items-center gap-2 cursor-pointer transition-colors"
+                      className="rounded-xl border border-white/15 p-3 bg-[#17212D] hover:bg-white/10 text-[#FFFFFF]/90 hover:text-[#FFFFFF] text-xs font-bold flex items-center gap-2 cursor-pointer transition-colors"
                     >
                       <Icon className="w-4 h-4 text-[#2563EB]" />
                       {action.label}
@@ -594,7 +568,7 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
           )}
 
           {/* Pastor Collation Notice */}
-          <div className="p-5 bg-[#0F172A] space-y-2">
+          <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-lg space-y-2">
             <div className="flex items-center gap-2 text-[#2563EB] text-xs font-bold uppercase tracking-wider">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>Collation Status: Active</span>
@@ -612,7 +586,7 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
           />
 
           {/* Pending Follow-up Tasks */}
-          <div className="p-5 bg-[#0F172A] shadow-xl space-y-3">
+          <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-xl space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="text-xs font-bold text-[#FFFFFF] uppercase tracking-wider flex items-center gap-1.5">
                 <Clock className="w-3.5 h-3.5 text-[#FFFFFF]" />
@@ -629,7 +603,7 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
                 {openTasks.map((t) => (
                   <div
                     key={t.id}
-                    className="p-3.5 bg-[#0F172A] space-y-1 text-xs"
+                    className="rounded-xl border border-white/15 p-3.5 bg-[#0F172A]/80 space-y-1 text-xs"
                   >
                     <div className="flex items-center justify-between">
                       <span className="font-bold text-[#FFFFFF]">{t.memberName}</span>
@@ -644,7 +618,7 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
           </div>
 
           {/* Direct Member Reach */}
-          <div className="p-5 bg-[#0F172A] shadow-xl space-y-3">
+          <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-xl space-y-3">
             <h3 className="text-xs font-bold text-[#FFFFFF] uppercase tracking-wider">
               Quick Member Contact
             </h3>
@@ -657,7 +631,7 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
                 visibleMembers.map((m) => (
                 <div
                   key={m.id}
-                  className="p-3 bg-[#0F172A] flex items-center justify-between gap-2 text-xs"
+                  className="rounded-xl border border-white/15 p-3 bg-[#0F172A]/80 flex items-center justify-between gap-2 text-xs"
                 >
                   <div className="min-w-0">
                     <p className="font-bold text-[#FFFFFF] truncate">
@@ -665,17 +639,17 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
                     </p>
                     <p className="text-[10px] text-[#FFFFFF]/78 font-mono truncate">{m.phone}</p>
                   </div>
-                  <div className="flex items-center gap-1 shrink-0">
+                  <div className="flex items-center gap-1.5 shrink-0">
                     <a
                       href={`tel:${m.phone}`}
-                      className="p-2 bg-[#0F172A] hover:bg-[#2563EB] text-[#FFFFFF]/78 hover:text-[#FFFFFF] transition-colors"
+                      className="rounded-lg border border-white/15 p-2 bg-[#17212D] hover:bg-[#2563EB] text-[#FFFFFF]/85 hover:text-[#FFFFFF] transition-colors"
                       title="Voice Call"
                     >
                       <Phone className="w-3.5 h-3.5" />
                     </a>
                     <a
                       href={`sms:${m.phone}`}
-                      className="p-2 bg-[#0F172A] hover:bg-[#2563EB] text-[#FFFFFF]/78 hover:text-[#FFFFFF] transition-colors"
+                      className="rounded-lg border border-white/15 p-2 bg-[#17212D] hover:bg-[#2563EB] text-[#FFFFFF]/85 hover:text-[#FFFFFF] transition-colors"
                       title="SMS Message"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />

@@ -615,7 +615,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
                         </div>
                         <div className="text-right">
                           <span className="px-2 py-0.5 text-[10px] bg-[#0F172A] text-[#2563EB] font-semibold">
-                            {m.spiritualStage}
+                            {m.status}
                           </span>
                           <p className="text-[10px] text-[#FFFFFF]/78 mt-0.5">Enrolled: {m.registeredAt}</p>
                         </div>

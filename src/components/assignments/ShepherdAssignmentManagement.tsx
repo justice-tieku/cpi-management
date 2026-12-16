@@ -761,7 +761,6 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                         </th>
                         <th className="py-2.5 px-3">Member Name</th>
                         <th className="py-2.5 px-3">Telephone</th>
-                        <th className="py-2.5 px-3">Stage</th>
                         <th className="py-2.5 px-3">Enrolled Date</th>
                         <th className="py-2.5 px-3 text-right">Actions</th>
                       </tr>
@@ -769,7 +768,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                     <tbody className="divide-y divide-white/15">
                       {activeMembers.length === 0 ? (
                         <tr>
-                          <td colSpan={6} className="py-6 text-center text-[#FFFFFF]/78">
+                          <td colSpan={5} className="py-6 text-center text-[#FFFFFF]/78">
                             No data recorded yet
                           </td>
                         </tr>
@@ -798,11 +797,6 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                                 {fullName}
                               </td>
                               <td className="py-2.5 px-3 text-[#FFFFFF]/78 font-mono">{formatGhanaianPhone(m.phone)}</td>
-                              <td className="py-2.5 px-3">
-                                <span className="rounded border border-white/15 px-2 py-0.5 text-[10px] bg-[#17212D] text-[#FFFFFF]/85">
-                                  {m.spiritualStage}
-                                </span>
-                              </td>
                               <td className="py-2.5 px-3 text-[#FFFFFF]/78 font-mono text-[11px]">
                                 {m.registeredAt}
                               </td>

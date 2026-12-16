@@ -395,7 +395,7 @@ export const CellMeetingsView: React.FC = () => {
                     </p>
                   </div>
                   <span className="rounded border border-white/15 bg-[#17212D] px-2 py-0.5 text-[10px] text-[#FFFFFF]/80 shrink-0">
-                    {m.spiritualStage}
+                    {m.status}
                   </span>
                 </div>
               ))}

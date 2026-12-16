@@ -439,14 +439,6 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                     )}
                   </p>
                 </div>
-
-                <div className="p-3.5 bg-[#0F172A] rounded-xl  border-white/5 space-y-1">
-                  <span className="text-[10px] uppercase tracking-wider text-[#FFFFFF]/78 font-bold flex items-center gap-1.5">
-                    <Shield className="w-3 h-3 text-[#FFFFFF]" />
-                    Spiritual Stage
-                  </span>
-                  <p className="font-bold text-[#2563EB] uppercase">{member.spiritualStage}</p>
-                </div>
               </div>
 
               {/* Enrolled metadata */}
@@ -609,25 +601,6 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                     <option value="">Not specified</option>
                     <option value="Male">Male</option>
                     <option value="Female">Female</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-semibold text-[#FFFFFF]/78 mb-1">
-                    Spiritual Stage
-                  </label>
-                  <select
-                    value={form.spiritualStage}
-                    onChange={(e) =>
-                      setForm({ ...form, spiritualStage: e.target.value as SpiritualStage })
-                    }
-                    className="w-full px-3 py-2 bg-[#0F172A] text-[#FFFFFF] focus:outline-none cursor-pointer"
-                  >
-                    {spiritualStages.map((stg) => (
-                      <option key={stg} value={stg}>
-                        {stg}
-                      </option>
-                    ))}
                   </select>
                 </div>
 

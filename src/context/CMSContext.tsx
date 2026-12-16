@@ -87,6 +87,7 @@ interface CMSContextType {
   approveReport: (reportId: string) => void;
   financeRecords: FinanceRecord[];
   visibleFinance: FinanceRecord[];
+  clearFinanceRecords: () => Promise<{ success: boolean; error?: string }>;
   auditLogs: AuditLog[];
   notifications: CMSNotification[];
   visibleNotifications: CMSNotification[];
@@ -2638,6 +2639,18 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return { success: true };
   };
 
+  const clearFinanceRecords = async (): Promise<{ success: boolean; error?: string }> => {
+    if (currentUser.role !== 'pastor') {
+      return { success: false, error: 'Only a pastor can clear finance records.' };
+    }
+    if (isSupabaseConfigured) {
+      const { error } = await (supabase.from('finance_records') as any).delete().neq('id', '');
+      if (error) return { success: false, error: mapError(error).message };
+    }
+    setFinanceRecords([]);
+    return { success: true };
+  };
+
   const approveReport = (reportId: string) => {
     setShepherdReports((prev) =>
       prev.map((r) => (r.id === reportId ? { ...r, status: 'Approved' } : r))
@@ -2701,6 +2714,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         approveReport,
         financeRecords,
         visibleFinance,
+        clearFinanceRecords,
         auditLogs,
         notifications,
         visibleNotifications,

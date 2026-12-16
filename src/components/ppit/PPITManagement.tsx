@@ -26,6 +26,7 @@ import { mapError } from '../../utils/errors';
 import { getGenderSummary } from '../../utils/gender';
 import { exportReportExcel, exportReportPdf, ReportExport } from '../../utils/reportExport';
 import { formatPhone } from '../../utils/validation';
+import { UpdateAttendanceDropdown, PastAttendanceMonthlyList, PastAttendanceSession } from '../common/PastAttendancePicker';
 
 type PpitMember = Database['public']['Tables']['ppit_members']['Row'];
 type PpitAttendance = Database['public']['Tables']['ppit_attendance_records']['Row'];
@@ -304,6 +305,24 @@ export const PPITManagement: React.FC = () => {
       perfectCount,
     };
   }, [attendance, historyMonth, historyPeriod, rosterMembers]);
+
+  const ppitPastSessions: PastAttendanceSession[] = useMemo(() => {
+    const map = new Map<string, PastAttendanceSession>();
+    attendance.forEach((rec) => {
+      if (rec.ppit_member_id === PPIT_MEETING_LEADER_ID) return;
+      const existing = map.get(rec.session_date) || {
+        id: rec.session_date,
+        date: rec.session_date,
+        label: 'PPIT Session',
+        present: 0,
+        total: 0
+      };
+      existing.total += 1;
+      if (rec.status === 'Present') existing.present += 1;
+      map.set(rec.session_date, existing);
+    });
+    return Array.from(map.values()).sort((a, b) => b.date.localeCompare(a.date));
+  }, [attendance]);
   const activeReportMembers = activeTab === 'roster'
     ? filteredMembers
     : activeTab === 'attendance'
@@ -871,13 +890,26 @@ export const PPITManagement: React.FC = () => {
               <label htmlFor="ppit-session-date" className="mb-1 block text-xs font-semibold text-[#FFFFFF]/78">PPIT session date</label>
               <input id="ppit-session-date" type="date" value={sessionDate} onChange={(event) => handleSessionDateChange(event.target.value)} className="rounded-lg bg-[#0F172A] px-3 py-2 text-sm text-[#FFFFFF]" />
             </div>
-            {canManage && (
-              <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={() => markAll('Present')} className="rounded-lg bg-[#0F172A] px-3 py-2 text-xs font-semibold text-[#FFFFFF]">Mark all present</button>
-                <button type="button" onClick={() => markAll('Absent')} className="rounded-lg bg-[#0F172A] px-3 py-2 text-xs font-semibold text-[#FFFFFF]">Mark all absent</button>
-              </div>
-            )}
+            <div className="flex flex-wrap items-center gap-2">
+              <UpdateAttendanceDropdown
+                sessions={ppitPastSessions}
+                activeSessionId={ppitPastSessions.some((s) => s.date === sessionDate) ? sessionDate : undefined}
+                onSelectSession={(s) => handleSessionDateChange(s.date)}
+                disabled={isSaving}
+              />
+              {canManage && (
+                <>
+                  <button type="button" onClick={() => markAll('Present')} className="rounded-lg border border-white/20 bg-[#17212D] hover:bg-white/10 px-3 py-2 text-xs font-semibold text-[#FFFFFF]">Mark all present</button>
+                  <button type="button" onClick={() => markAll('Absent')} className="rounded-lg border border-white/20 bg-[#17212D] hover:bg-white/10 px-3 py-2 text-xs font-semibold text-[#FFFFFF]">Mark all absent</button>
+                </>
+              )}
+            </div>
           </div>
+          <PastAttendanceMonthlyList
+            sessions={ppitPastSessions}
+            activeSessionId={ppitPastSessions.some((s) => s.date === sessionDate) ? sessionDate : undefined}
+            onSelectSession={(s) => handleSessionDateChange(s.date)}
+          />
           {isFutureDate(sessionDate) && <p className="text-xs text-[#FFFFFF]">Choose today or an earlier date to record attendance.</p>}
           <div className=" divide-white/5">
             {rosterMembers.map((member) => {

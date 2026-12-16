@@ -2153,6 +2153,8 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       );
       const id = existing?.id || `ATT-${rec.date.replace(/-/g, '')}-${resolvedCategory}-${rec.memberId}`;
 
+      const memberShepherdUuid = member?.currentShepherdId ? getProfileUUID(member.currentShepherdId) : null;
+
       return {
         id,
         service_name: resolvedServiceName,
@@ -2161,7 +2163,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         member_id: rec.memberId,
         member_name: member ? `${member.firstName} ${member.lastName}` : 'Member',
         cell_group: member?.cellGroup || 'General',
-        shepherd_id: authUserId,
+        shepherd_id: memberShepherdUuid || authUserId,
         status: rec.status,
         recorded_by: currentUser.name,
         recorded_at: new Date().toISOString(),

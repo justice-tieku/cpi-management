@@ -61,9 +61,21 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
       // Ignore storage errors
     }
   };
-  const selectedSessionRecords = visibleAttendance.filter((record) =>
+  const exactSessionRecords = visibleAttendance.filter((record) =>
     isSameAttendanceSession(record, { serviceDate, serviceName, serviceCategory })
   );
+  // Also include Sunday records on the same date (e.g., marked by a shepherd under default 'Sunday Service')
+  // so shepherd attendance always appears against the same member on the pastor's admin page.
+  const dateSundayRecords = visibleAttendance.filter(
+    (record) => record.serviceDate === serviceDate && record.serviceCategory !== 'cell'
+  );
+  const selectedSessionRecords = exactSessionRecords.length > 0 ? exactSessionRecords : dateSundayRecords;
+  const sessionRecordByMemberId = React.useMemo(() => {
+    const map = new Map<string, (typeof selectedSessionRecords)[number]>();
+    dateSundayRecords.forEach((rec) => map.set(rec.memberId, rec));
+    exactSessionRecords.forEach((rec) => map.set(rec.memberId, rec));
+    return map;
+  }, [dateSundayRecords, exactSessionRecords]);
 
   // Build list of past recorded attendance sessions (excluding cell meeting logs)
   const pastSessions: PastAttendanceSession[] = React.useMemo(() => {
@@ -90,6 +102,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
   };
   const [searchTerm, setSearchTerm] = useState('');
   const [cellFilter, setCellFilter] = useState('all');
+  const [showUnmarkedOnly, setShowUnmarkedOnly] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [isClearing, setIsClearing] = useState(false);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
@@ -121,11 +134,11 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
 
   useEffect(() => {
     const initial: Record<string, boolean> = {};
-    selectedSessionRecords.forEach((rec) => {
-      initial[rec.memberId] = rec.status === 'Present';
+    sessionRecordByMemberId.forEach((rec, memberId) => {
+      initial[memberId] = rec.status === 'Present';
     });
     setPresentMembers(initial);
-  }, [serviceDate, serviceName, serviceCategory, visibleAttendance]);
+  }, [serviceDate, serviceName, serviceCategory, visibleAttendance, sessionRecordByMemberId]);
 
   const handlePresentChange = (memberId: string, isPresent: boolean) => {
     setPresentMembers((prev) => ({ ...prev, [memberId]: isPresent }));
@@ -202,8 +215,8 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
     setTimeout(() => setSaveNotice(null), 4000);
   };
 
-  // Filter members according to search and (if pastor) cell filter
-  const displayedMembers = visibleMembers.filter((m) => {
+  // Filter members according to search, cell filter, and optional unmarked-only filter
+  const baseDisplayedMembers = visibleMembers.filter((m) => {
     if (m.status === 'Pending Verification') return false;
     const matchesSearch =
       `${m.firstName} ${m.lastName}`.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -211,6 +224,10 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
     const matchesCell = cellFilter === 'all' || m.cellGroup === cellFilter;
     return matchesSearch && matchesCell;
   });
+  const unmarkedCount = baseDisplayedMembers.filter((m) => !sessionRecordByMemberId.has(m.id)).length;
+  const displayedMembers = showUnmarkedOnly
+    ? baseDisplayedMembers.filter((m) => !sessionRecordByMemberId.has(m.id))
+    : baseDisplayedMembers;
 
   const clearableSessionRecords = selectedSessionRecords.filter((record) =>
     cellFilter === 'all' ||
@@ -363,46 +380,65 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
           </p>
         </div>}
 
-        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:justify-end">
-          <button type="button" onClick={() => void handleExport('excel')} className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#111D35] px-3 py-2 text-xs font-semibold text-[#FFFFFF] cursor-pointer sm:w-auto">
-            <FileSpreadsheet className="w-3.5 h-3.5" />
-            <span>Export Excel</span>
-          </button>
-          <button type="button" onClick={() => void handleExport('pdf')} className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#111D35] px-3 py-2 text-xs font-semibold text-[#FFFFFF] cursor-pointer sm:w-auto">
-            <Download className="w-3.5 h-3.5" />
-            <span>Download PDF</span>
-          </button>
-          <button
-            data-tour="attendance-save"
-            type="button"
-            onClick={handleSave}
-            disabled={isSaving || isClearing}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2 text-xs font-semibold text-[#FFFFFF] shadow-md shadow-black/40 transition-colors hover:bg-[#1D4ED8] disabled:opacity-50 cursor-pointer sm:w-auto"
-          >
-            {isSaving ? (
-              <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-            ) : (
-              <Save className="w-3.5 h-3.5" />
-            )}
-            <span>{isSaving ? 'Saving...' : hasUnsavedChanges && selectedSessionRecords.length === 0 ? 'Save Attendance *' : 'Save Attendance'}</span>
-          </button>
-          <UpdateAttendanceDropdown
-            sessions={pastSessions}
-            activeSessionId={selectedSessionRecords.length > 0 ? activePastSessionId : undefined}
-            onSelectSession={handleSelectPastSession}
-            disabled={isSaving || isClearing}
-          />
-          {clearableSessionRecords.length > 0 && (
+        <div className="flex flex-wrap items-center justify-end gap-2.5 w-full sm:w-auto">
+          {/* Export Group */}
+          <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => void handleClearSession()}
-              disabled={isSaving || isClearing}
-              className="col-span-2 flex w-full items-center justify-center gap-2 rounded-lg  border-[#FFFFFF]/30 bg-[#0F172A] px-3 py-2 text-xs font-semibold text-[#FFFFFF] hover:bg-[#0F172A] cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 sm:col-span-1 sm:w-auto"
+              onClick={() => void handleExport('excel')}
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-[#17212D] hover:bg-white/10 px-3 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors cursor-pointer"
             >
-              <Trash2 className="h-4 w-4" />
-              {isClearing ? 'Clearing…' : 'Clear session'}
+              <FileSpreadsheet className="w-3.5 h-3.5 text-[#3B82F6]" />
+              <span>Export Excel</span>
             </button>
-          )}
+            <button
+              type="button"
+              onClick={() => void handleExport('pdf')}
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-[#17212D] hover:bg-white/10 px-3 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5 text-[#3B82F6]" />
+              <span>Download PDF</span>
+            </button>
+          </div>
+
+          <div className="hidden sm:block h-6 w-px bg-white/15" aria-hidden="true" />
+
+          {/* Attendance Action Group */}
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              data-tour="attendance-save"
+              type="button"
+              onClick={handleSave}
+              disabled={isSaving || isClearing}
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#2563EB] bg-[#2563EB] hover:bg-[#1D4ED8] px-4 py-2 text-xs font-bold text-[#FFFFFF] shadow-md transition-colors disabled:opacity-50 cursor-pointer"
+            >
+              {isSaving ? (
+                <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+              ) : (
+                <Save className="w-3.5 h-3.5" />
+              )}
+              <span>{isSaving ? 'Saving...' : hasUnsavedChanges ? 'Save Attendance *' : 'Save Attendance'}</span>
+            </button>
+
+            <UpdateAttendanceDropdown
+              sessions={pastSessions}
+              activeSessionId={selectedSessionRecords.length > 0 ? activePastSessionId : undefined}
+              onSelectSession={handleSelectPastSession}
+              disabled={isSaving || isClearing}
+            />
+
+            {clearableSessionRecords.length > 0 && (
+              <button
+                type="button"
+                onClick={() => void handleClearSession()}
+                disabled={isSaving || isClearing}
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-400/40 bg-red-950/30 hover:bg-red-950/50 px-3 py-2 text-xs font-semibold text-red-300 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+                <span>{isClearing ? 'Clearing…' : 'Clear Session'}</span>
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -571,18 +607,31 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
               <span className="text-xs font-bold uppercase tracking-wider text-[#FFFFFF]/78">
                 Attendance Roll ({displayedMembers.length})
               </span>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap items-center gap-2.5">
+                {unmarkedCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowUnmarkedOnly((prev) => !prev)}
+                    className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      showUnmarkedOnly
+                        ? 'border-amber-400/60 bg-amber-500/20 text-amber-200'
+                        : 'border-white/20 bg-[#17212D] text-[#FFFFFF]/85 hover:bg-white/10'
+                    }`}
+                  >
+                    {showUnmarkedOnly ? `Showing Unmarked (${unmarkedCount})` : `Unmarked Only (${unmarkedCount})`}
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={handleMarkAllPresent}
-                  className="rounded-lg bg-[#2563EB] px-3 py-1.5 text-xs font-semibold text-[#FFFFFF] cursor-pointer"
+                  className="rounded-lg border border-white/20 bg-[#17212D] hover:bg-[#2563EB] hover:border-[#2563EB] px-3 py-1.5 text-xs font-semibold text-[#FFFFFF] transition-colors cursor-pointer"
                 >
                   Mark All Present
                 </button>
                 <button
                   type="button"
                   onClick={handleMarkAllAbsent}
-                  className="rounded-lg  border-white/20 bg-[#0F172A] px-3 py-1.5 text-xs font-semibold text-[#FFFFFF]/78 hover:text-[#FFFFFF] cursor-pointer"
+                  className="rounded-lg border border-white/20 bg-[#17212D] hover:bg-white/10 px-3 py-1.5 text-xs font-semibold text-[#FFFFFF]/85 hover:text-[#FFFFFF] transition-colors cursor-pointer"
                 >
                   Mark All Absent
                 </button>
@@ -595,19 +644,31 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
               <div className=" divide-white/10">
                 {displayedMembers.map((member) => {
                   const isPresent = presentMembers[member.id] === true;
+                  const existingRec = sessionRecordByMemberId.get(member.id);
                   const fullName = member.lastName === '-' ? member.firstName : `${member.firstName} ${member.lastName}`;
                   return (
                     <div key={member.id} className="flex min-w-0 flex-nowrap items-center justify-between gap-3 py-3">
                       <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-semibold text-[#FFFFFF] uppercase">{fullName}</p>
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <p className="truncate text-sm font-semibold text-[#FFFFFF] uppercase">{fullName}</p>
+                          {!existingRec ? (
+                            <span className="rounded border border-amber-400/40 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-200">
+                              Not Marked
+                            </span>
+                          ) : (
+                            <span className="text-[10px] text-[#FFFFFF]/60">
+                              by {existingRec.recordedBy}
+                            </span>
+                          )}
+                        </div>
                         <p className="mt-0.5 truncate text-xs text-[#FFFFFF]/78">
                           {member.cellGroup !== 'Unassigned' ? member.cellGroup : (member.city || 'Unassigned')}
                         </p>
                       </div>
-                      <label className={`flex shrink-0 items-center gap-2.5 rounded-lg px-3 py-2 text-xs font-bold cursor-pointer ${
+                      <label className={`flex shrink-0 items-center gap-2.5 rounded-lg border px-3 py-2 text-xs font-bold cursor-pointer transition-colors ${
                         isPresent
-                          ? 'bg-[#2563EB] text-[#FFFFFF]'
-                          : ' border-white/20 bg-[#0F172A] text-[#FFFFFF]/78'
+                          ? 'border-[#2563EB] bg-[#2563EB] text-[#FFFFFF]'
+                          : 'border-white/20 bg-[#17212D] text-[#FFFFFF]/80 hover:bg-white/10'
                       }`}>
                         <input
                           type="checkbox"

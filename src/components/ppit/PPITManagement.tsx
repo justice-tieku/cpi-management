@@ -67,6 +67,7 @@ export const PPITManagement: React.FC = () => {
   const [branchFilter, setBranchFilter] = useState('all');
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
+  const [isClearingSession, setIsClearingSession] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState<{ message: string; isError: boolean } | null>(null);
   const [editingMember, setEditingMember] = useState<PpitMember | null>(null);
@@ -534,6 +535,37 @@ export const PPITManagement: React.FC = () => {
     setSessionDate(nextDate);
   };
 
+  const handleClearPpitSession = async () => {
+    if (!canManage) return;
+    if (!window.confirm(`Clear recorded PPIT attendance for ${sessionDate}? This cannot be undone.`)) return;
+    setIsClearingSession(true);
+    setNotice(null);
+    try {
+      const { error: recErr } = await supabase
+        .from('ppit_attendance_records')
+        .delete()
+        .eq('session_date', sessionDate);
+      if (recErr) throw recErr;
+
+      const { error: sumErr } = await supabase
+        .from('ppit_summary')
+        .delete()
+        .eq('session_date', sessionDate);
+      if (sumErr) {
+        console.warn('[PPIT clear session summary]', sumErr);
+      }
+
+      setDraftMarks({});
+      setHasUnsavedAttendance(false);
+      await loadData(true);
+      setNotice({ message: `Cleared PPIT attendance for ${sessionDate}.`, isError: false });
+    } catch (err) {
+      setNotice({ message: mapError(err).message, isError: true });
+    } finally {
+      setIsClearingSession(false);
+    }
+  };
+
   const handleSaveAttendance = async () => {
     if (!canManage) return;
     if (rosterMembers.length === 0) {
@@ -901,6 +933,17 @@ export const PPITManagement: React.FC = () => {
                 <>
                   <button type="button" onClick={() => markAll('Present')} className="rounded-lg border border-white/20 bg-[#17212D] hover:bg-white/10 px-3 py-2 text-xs font-semibold text-[#FFFFFF]">Mark all present</button>
                   <button type="button" onClick={() => markAll('Absent')} className="rounded-lg border border-white/20 bg-[#17212D] hover:bg-white/10 px-3 py-2 text-xs font-semibold text-[#FFFFFF]">Mark all absent</button>
+                  {ppitPastSessions.some((s) => s.date === sessionDate) && (
+                    <button
+                      type="button"
+                      onClick={() => void handleClearPpitSession()}
+                      disabled={isSaving || isClearingSession}
+                      className="flex items-center gap-2 rounded-lg border border-white/25 bg-[#17212D] hover:bg-red-950/40 hover:border-red-400/40 hover:text-red-200 px-3 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors cursor-pointer disabled:opacity-50"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                      <span>{isClearingSession ? 'Clearing…' : 'Clear session'}</span>
+                    </button>
+                  )}
                 </>
               )}
             </div>
@@ -945,11 +988,26 @@ export const PPITManagement: React.FC = () => {
           </div>
           {rosterMembers.length === 0 && <p className="py-6 text-center text-sm text-[#FFFFFF]/78">The PPIT roster is empty.</p>}
           {canManage && (
-            <div className="flex items-center justify-between  border-white/5 pt-4">
-              {hasUnsavedAttendance && <span className="text-xs text-[#FFFFFF]/78">Unsaved attendance changes</span>}
-              <button type="button" onClick={() => void handleSaveAttendance()} disabled={isSaving || isFutureDate(sessionDate) || rosterMembers.length === 0} className="flex items-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2.5 text-xs font-bold text-[#FFFFFF] disabled:opacity-50">
-                <Save className="h-4 w-4" /> {isSaving ? 'Saving…' : 'Save attendance'}
-              </button>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-4">
+              <div>
+                {hasUnsavedAttendance && <span className="text-xs text-[#FFFFFF]/78">Unsaved attendance changes</span>}
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                {ppitPastSessions.some((s) => s.date === sessionDate) && (
+                  <button
+                    type="button"
+                    onClick={() => void handleClearPpitSession()}
+                    disabled={isSaving || isClearingSession}
+                    className="flex items-center gap-2 rounded-lg border border-white/25 bg-[#17212D] hover:bg-red-950/40 hover:border-red-400/40 hover:text-red-200 px-3 py-2.5 text-xs font-semibold text-[#FFFFFF] transition-colors cursor-pointer disabled:opacity-50"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                    <span>{isClearingSession ? 'Clearing…' : 'Clear session'}</span>
+                  </button>
+                )}
+                <button type="button" onClick={() => void handleSaveAttendance()} disabled={isSaving || isClearingSession || isFutureDate(sessionDate) || rosterMembers.length === 0} className="flex items-center gap-2 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] px-4 py-2.5 text-xs font-bold text-[#FFFFFF] disabled:opacity-50 cursor-pointer">
+                  <Save className="h-4 w-4" /> {isSaving ? 'Saving…' : 'Save attendance'}
+                </button>
+              </div>
             </div>
           )}
         </section>

@@ -104,7 +104,7 @@ export const memberService = {
     if (!updatedMember) throw new Error('Member reassignment was not permitted.');
 
     // 2. Insert assignment audit history
-    await supabase.from('shepherd_assignments').insert({
+    const { error: asnErr } = await supabase.from('shepherd_assignments').insert({
       id: `ASN-${Date.now()}`,
       member_id: memberId,
       member_name: memberName,
@@ -116,9 +116,12 @@ export const memberService = {
       assigned_by: assignedBy,
       reason
     });
+    if (asnErr) {
+      console.warn('[memberService.reassignMember] History insert warning:', asnErr.message);
+    }
 
     // 3. Send automated notification to recipient Shepherd
-    await supabase.from('notifications').insert({
+    const { error: notifErr } = await supabase.from('notifications').insert({
       id: `NOTIF-${Date.now()}`,
       recipient_id: newShepherdId,
       title: 'New Member Assigned to Your Cell',
@@ -127,6 +130,38 @@ export const memberService = {
       member_id: memberId,
       is_read: false
     });
+    if (notifErr) {
+      console.warn('[memberService.reassignMember] Notification insert warning:', notifErr.message);
+    }
+  },
+
+  /**
+   * Pastor-only: Unassign members from their shepherd/cell and detach shepherd attendance/tasks.
+   */
+  async unassignMembers(memberIds: string[]): Promise<void> {
+    const uniqueIds = Array.from(new Set(memberIds.filter(Boolean)));
+    if (uniqueIds.length === 0) return;
+
+    const { error: memErr } = await supabase
+      .from('members')
+      .update({
+        current_shepherd_id: null,
+        current_shepherd_name: null,
+        cell_group: 'Unassigned',
+        updated_at: new Date().toISOString()
+      })
+      .in('id', uniqueIds);
+    if (memErr) throw memErr;
+
+    await supabase
+      .from('attendance_records')
+      .update({ shepherd_id: null, cell_group: 'Unassigned' })
+      .in('member_id', uniqueIds);
+
+    await supabase
+      .from('follow_up_tasks')
+      .update({ shepherd_id: null })
+      .in('member_id', uniqueIds);
   },
 
   /**

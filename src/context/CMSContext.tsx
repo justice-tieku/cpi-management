@@ -548,55 +548,79 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const isPastor = currentUser.role === 'pastor';
 
   // 1. Members / Flock:
-  const visibleMembers = isPastor
-    ? members
-    : members.filter(
-        (m) =>
-          m.currentShepherdId === currentUser.id ||
-          (Boolean(currentUser.assignedCell) &&
-            m.cellGroup !== 'Unassigned' &&
-            m.cellGroup === currentUser.assignedCell)
-      );
+  const visibleMembers = React.useMemo(
+    () =>
+      isPastor
+        ? members
+        : members.filter(
+            (m) =>
+              m.currentShepherdId === currentUser.id ||
+              (Boolean(currentUser.assignedCell) &&
+                m.cellGroup !== 'Unassigned' &&
+                m.cellGroup === currentUser.assignedCell)
+          ),
+    [isPastor, members, currentUser.id, currentUser.assignedCell]
+  );
 
-  const visibleMemberIdSet = new Set(visibleMembers.map((m) => m.id));
+  const visibleMemberIdSet = React.useMemo(
+    () => new Set(visibleMembers.map((m) => m.id)),
+    [visibleMembers]
+  );
 
   // 2. Service Attendance:
-  const visibleAttendance = isPastor
-    ? attendanceRecords
-    : attendanceRecords.filter(
-        (r) =>
-          visibleMemberIdSet.has(r.memberId) &&
-          (r.shepherdId === currentUser.id || r.cellGroup === currentUser.assignedCell)
-      );
+  const visibleAttendance = React.useMemo(
+    () =>
+      isPastor
+        ? attendanceRecords
+        : attendanceRecords.filter(
+            (r) =>
+              visibleMemberIdSet.has(r.memberId) &&
+              (r.shepherdId === currentUser.id || r.cellGroup === currentUser.assignedCell)
+          ),
+    [isPastor, attendanceRecords, visibleMemberIdSet, currentUser.id, currentUser.assignedCell]
+  );
 
   // 3. Cell Meetings & Cell Offerings:
-  const visibleCellMeetings = isPastor
-    ? cellMeetings
-    : cellMeetings.filter(
-        (cm) =>
-          cm.shepherdId === currentUser.id ||
-          cm.cellName === currentUser.assignedCell
-      );
+  const visibleCellMeetings = React.useMemo(
+    () =>
+      isPastor
+        ? cellMeetings
+        : cellMeetings.filter(
+            (cm) =>
+              cm.shepherdId === currentUser.id ||
+              cm.cellName === currentUser.assignedCell
+          ),
+    [isPastor, cellMeetings, currentUser.id, currentUser.assignedCell]
+  );
 
   // 4. Follow-Up Tasks:
-  const visibleTasks = isPastor
-    ? followUpTasks
-    : followUpTasks.filter((t) => visibleMemberIdSet.has(t.memberId) && t.shepherdId === currentUser.id);
+  const visibleTasks = React.useMemo(
+    () =>
+      isPastor
+        ? followUpTasks
+        : followUpTasks.filter((t) => visibleMemberIdSet.has(t.memberId) && t.shepherdId === currentUser.id),
+    [isPastor, followUpTasks, visibleMemberIdSet, currentUser.id]
+  );
 
   // 5. Visitors:
-  const visibleVisitors = isPastor
-    ? visitors
-    : visitors.filter((v) => v.assignedShepherdId === currentUser.id);
+  const visibleVisitors = React.useMemo(
+    () => (isPastor ? visitors : visitors.filter((v) => v.assignedShepherdId === currentUser.id)),
+    [isPastor, visitors, currentUser.id]
+  );
 
   // 6. Cell Offerings / Finance:
   // Cell leader sees ONLY cell fellowship offerings for their cell. Pastor sees all!
-  const visibleFinance = isPastor
-    ? financeRecords
-    : financeRecords.filter(
-        (f) =>
-          f.category === 'Cell Fellowship Offering' &&
-          f.cellGroup === currentUser.assignedCell
-      );
+  const visibleFinance = React.useMemo(
+    () =>
+      isPastor
+        ? financeRecords
+        : financeRecords.filter(
+            (f) =>
+              f.category === 'Cell Fellowship Offering' &&
+              f.cellGroup === currentUser.assignedCell
+          ),
+    [isPastor, financeRecords, currentUser.assignedCell]
+  );
 
   // 7. Notifications (exclude direct chat messages; those show on Messages nav badge)
   const isNonChatNotification = (n: CMSNotification) => {
@@ -2078,7 +2102,10 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           member_id: member.id,
           member_name: `${member.firstName} ${member.lastName}`,
           cell_group: member.cellGroup,
-          shepherd_id: (await supabase.auth.getUser()).data.user?.id || getProfileUUID(member.currentShepherdId),
+          shepherd_id:
+            (member.currentShepherdId ? getProfileUUID(member.currentShepherdId) : null) ||
+            (await supabase.auth.getUser()).data.user?.id ||
+            null,
           status,
           recorded_by: currentUser.name,
           recorded_at: new Date().toISOString(),
@@ -2172,11 +2199,14 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const existing = attendanceRecords.find(
         (a) =>
           a.memberId === rec.memberId &&
-          isSameAttendanceSession(a, {
+          (isSameAttendanceSession(a, {
             serviceDate: rec.date,
             serviceName: resolvedServiceName,
             serviceCategory: resolvedCategory
-          })
+          }) ||
+            (resolvedCategory === 'sunday' &&
+              a.serviceDate === rec.date &&
+              a.serviceCategory !== 'cell'))
       );
       const id = existing?.id || `ATT-${rec.date.replace(/-/g, '')}-${resolvedCategory}-${rec.memberId}`;
 

@@ -62,13 +62,21 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
       // Ignore storage errors
     }
   };
-  const exactSessionRecords = visibleAttendance.filter((record) =>
-    isSameAttendanceSession(record, { serviceDate, serviceName, serviceCategory })
+  const exactSessionRecords = React.useMemo(
+    () =>
+      visibleAttendance.filter((record) =>
+        isSameAttendanceSession(record, { serviceDate, serviceName, serviceCategory })
+      ),
+    [visibleAttendance, serviceDate, serviceName, serviceCategory]
   );
   // Also include Sunday records on the same date (e.g., marked by a shepherd under default 'Sunday Service')
   // so shepherd attendance always appears against the same member on the pastor's admin page.
-  const dateSundayRecords = visibleAttendance.filter(
-    (record) => record.serviceDate === serviceDate && record.serviceCategory !== 'cell'
+  const dateSundayRecords = React.useMemo(
+    () =>
+      visibleAttendance.filter(
+        (record) => record.serviceDate === serviceDate && record.serviceCategory !== 'cell'
+      ),
+    [visibleAttendance, serviceDate]
   );
   const selectedSessionRecords = exactSessionRecords.length > 0 ? exactSessionRecords : dateSundayRecords;
   const sessionRecordByMemberId = React.useMemo(() => {

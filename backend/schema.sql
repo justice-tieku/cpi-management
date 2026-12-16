@@ -343,15 +343,21 @@ CREATE TABLE IF NOT EXISTS public.audit_logs (
 CREATE INDEX IF NOT EXISTS idx_members_shepherd ON public.members(current_shepherd_id);
 CREATE INDEX IF NOT EXISTS idx_members_cell ON public.members(cell_group);
 CREATE INDEX IF NOT EXISTS idx_members_dob ON public.members(date_of_birth);
+CREATE INDEX IF NOT EXISTS idx_assignments_member ON public.shepherd_assignments(member_id);
+CREATE INDEX IF NOT EXISTS idx_assignments_shepherd ON public.shepherd_assignments(shepherd_id);
 CREATE INDEX IF NOT EXISTS idx_attendance_date ON public.attendance_records(service_date);
 CREATE INDEX IF NOT EXISTS idx_attendance_member ON public.attendance_records(member_id);
+CREATE INDEX IF NOT EXISTS idx_attendance_session ON public.attendance_records(member_id, service_date, service_category);
 CREATE INDEX IF NOT EXISTS idx_ppit_members_branch ON public.ppit_members(branch);
 CREATE INDEX IF NOT EXISTS idx_ppit_attendance_date ON public.ppit_attendance_records(session_date);
 CREATE INDEX IF NOT EXISTS idx_ppit_attendance_member ON public.ppit_attendance_records(ppit_member_id);
 CREATE INDEX IF NOT EXISTS idx_meetings_shepherd ON public.cell_meetings(shepherd_id);
 CREATE INDEX IF NOT EXISTS idx_tasks_shepherd ON public.follow_up_tasks(shepherd_id);
+CREATE INDEX IF NOT EXISTS idx_finance_date ON public.finance_records(transaction_date);
+CREATE INDEX IF NOT EXISTS idx_finance_source_meeting ON public.finance_records(source_meeting_id);
 CREATE INDEX IF NOT EXISTS idx_messages_participants ON public.chat_messages(sender_id, recipient_id);
 CREATE INDEX IF NOT EXISTS idx_notifications_recipient ON public.notifications(recipient_id);
+CREATE INDEX IF NOT EXISTS idx_notifications_unread ON public.notifications(recipient_id, is_read);
 
 -- 5. HELPER FUNCTIONS FOR SECURITY (RLS)
 CREATE OR REPLACE FUNCTION public.is_pastor()
@@ -416,20 +422,31 @@ ALTER TABLE public.audit_logs ENABLE ROW LEVEL SECURITY;
 -- Profiles Policies
 DROP POLICY IF EXISTS "Profiles viewable by authenticated users" ON public.profiles;
 CREATE POLICY "Profiles viewable by authenticated users"
-ON public.profiles FOR SELECT TO anon, authenticated USING (true);
+ON public.profiles FOR SELECT TO authenticated USING (true);
 
 DROP POLICY IF EXISTS "Users can update own profile" ON public.profiles;
 CREATE POLICY "Users can update own profile"
-ON public.profiles FOR UPDATE TO anon, authenticated USING (id = auth.uid());
+ON public.profiles FOR UPDATE TO authenticated
+USING (id = auth.uid())
+WITH CHECK (
+    id = auth.uid()
+    AND (
+        public.is_pastor()
+        OR (
+            role = (SELECT p.role FROM public.profiles p WHERE p.id = auth.uid())
+            AND is_ppit_shepherd = (SELECT p.is_ppit_shepherd FROM public.profiles p WHERE p.id = auth.uid())
+        )
+    )
+);
 
 DROP POLICY IF EXISTS "Pastor can manage all profiles" ON public.profiles;
 CREATE POLICY "Pastor can manage all profiles"
-ON public.profiles FOR ALL TO anon, authenticated USING (public.is_pastor());
+ON public.profiles FOR ALL TO authenticated USING (public.is_pastor()) WITH CHECK (public.is_pastor());
 
 -- Members Policies
 DROP POLICY IF EXISTS "Members viewable by pastor or cell shepherd" ON public.members;
 CREATE POLICY "Members viewable by pastor or cell shepherd"
-ON public.members FOR SELECT TO anon, authenticated
+ON public.members FOR SELECT TO authenticated
 USING (
     public.is_pastor() OR
     current_shepherd_id = auth.uid() OR
@@ -438,7 +455,7 @@ USING (
 
 DROP POLICY IF EXISTS "Members insertable by pastor or cell shepherd" ON public.members;
 CREATE POLICY "Members insertable by pastor or cell shepherd"
-ON public.members FOR INSERT TO anon, authenticated
+ON public.members FOR INSERT TO authenticated
 WITH CHECK (
     public.is_pastor() OR
     current_shepherd_id = auth.uid() OR
@@ -447,8 +464,13 @@ WITH CHECK (
 
 DROP POLICY IF EXISTS "Members updatable by pastor or cell shepherd" ON public.members;
 CREATE POLICY "Members updatable by pastor or cell shepherd"
-ON public.members FOR UPDATE TO anon, authenticated
+ON public.members FOR UPDATE TO authenticated
 USING (
+    public.is_pastor() OR
+    current_shepherd_id = auth.uid() OR
+    cell_group = public.get_assigned_cell()
+)
+WITH CHECK (
     public.is_pastor() OR
     current_shepherd_id = auth.uid() OR
     cell_group = public.get_assigned_cell()
@@ -457,7 +479,7 @@ USING (
 DROP POLICY IF EXISTS "Members deletable by pastor only" ON public.members;
 DROP POLICY IF EXISTS "Members deletable by pastor or cell shepherd" ON public.members;
 CREATE POLICY "Members deletable by pastor or cell shepherd"
-ON public.members FOR DELETE TO anon, authenticated
+ON public.members FOR DELETE TO authenticated
 USING (
     public.is_pastor() OR
     current_shepherd_id = auth.uid() OR
@@ -467,7 +489,7 @@ USING (
 -- Attendance Policies
 DROP POLICY IF EXISTS "Attendance viewable by pastor or cell shepherd" ON public.attendance_records;
 CREATE POLICY "Attendance viewable by pastor or cell shepherd"
-ON public.attendance_records FOR SELECT TO anon, authenticated
+ON public.attendance_records FOR SELECT TO authenticated
 USING (
     (service_category <> 'ppit' AND (public.is_pastor() OR shepherd_id = auth.uid() OR cell_group = public.get_assigned_cell()))
     OR
@@ -476,7 +498,7 @@ USING (
 
 DROP POLICY IF EXISTS "Attendance manageable by pastor or cell shepherd" ON public.attendance_records;
 CREATE POLICY "Attendance manageable by pastor or cell shepherd"
-ON public.attendance_records FOR ALL TO anon, authenticated
+ON public.attendance_records FOR ALL TO authenticated
 USING (
     (service_category <> 'ppit' AND (public.is_pastor() OR shepherd_id = auth.uid() OR cell_group = public.get_assigned_cell()))
     OR
@@ -490,12 +512,12 @@ WITH CHECK (
 
 DROP POLICY IF EXISTS "PPIT summary visible to pastor and designated shepherd" ON public.ppit_summary;
 CREATE POLICY "PPIT summary visible to pastor and designated shepherd"
-ON public.ppit_summary FOR SELECT TO anon, authenticated
+ON public.ppit_summary FOR SELECT TO authenticated
 USING (public.is_pastor() OR public.is_ppit_shepherd());
 
 DROP POLICY IF EXISTS "PPIT summary writable by designated shepherd" ON public.ppit_summary;
 CREATE POLICY "PPIT summary writable by designated shepherd"
-ON public.ppit_summary FOR ALL TO anon, authenticated
+ON public.ppit_summary FOR ALL TO authenticated
 USING (public.is_ppit_shepherd())
 WITH CHECK (public.is_ppit_shepherd());
 
@@ -536,16 +558,21 @@ ON public.ppit_attendance_records FOR UPDATE TO authenticated
 USING (public.is_ppit_shepherd())
 WITH CHECK (public.is_ppit_shepherd() AND recorded_by = auth.uid());
 
+DROP POLICY IF EXISTS "PPIT attendance deletable by designated shepherd" ON public.ppit_attendance_records;
+CREATE POLICY "PPIT attendance deletable by designated shepherd"
+ON public.ppit_attendance_records FOR DELETE TO authenticated
+USING (public.is_ppit_shepherd());
+
 REVOKE ALL ON public.ppit_members, public.ppit_attendance_records FROM anon, authenticated;
-GRANT SELECT, INSERT, UPDATE ON public.ppit_members TO authenticated;
-GRANT DELETE ON public.ppit_members TO authenticated;
-GRANT SELECT, INSERT, UPDATE ON public.ppit_attendance_records TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.ppit_members TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.ppit_attendance_records TO authenticated;
+GRANT DELETE ON public.ppit_summary TO authenticated;
 GRANT SELECT, INSERT, UPDATE ON public.visitor_attendance_records TO authenticated;
 
 -- Cell Meetings Policies
 DROP POLICY IF EXISTS "Cell meetings viewable by pastor or cell shepherd" ON public.cell_meetings;
 CREATE POLICY "Cell meetings viewable by pastor or cell shepherd"
-ON public.cell_meetings FOR SELECT TO anon, authenticated
+ON public.cell_meetings FOR SELECT TO authenticated
 USING (
     public.is_pastor() OR
     shepherd_id = auth.uid() OR
@@ -554,7 +581,7 @@ USING (
 
 DROP POLICY IF EXISTS "Cell meetings insertable by cell shepherd" ON public.cell_meetings;
 CREATE POLICY "Cell meetings insertable by cell shepherd"
-ON public.cell_meetings FOR INSERT TO anon, authenticated
+ON public.cell_meetings FOR INSERT TO authenticated
 WITH CHECK (
     public.is_pastor() OR
     shepherd_id = auth.uid()
@@ -562,8 +589,12 @@ WITH CHECK (
 
 DROP POLICY IF EXISTS "Cell meetings updatable by cell shepherd" ON public.cell_meetings;
 CREATE POLICY "Cell meetings updatable by cell shepherd"
-ON public.cell_meetings FOR UPDATE TO anon, authenticated
+ON public.cell_meetings FOR UPDATE TO authenticated
 USING (
+    public.is_pastor() OR
+    shepherd_id = auth.uid()
+)
+WITH CHECK (
     public.is_pastor() OR
     shepherd_id = auth.uid()
 );
@@ -580,7 +611,7 @@ GRANT DELETE ON public.cell_meetings TO authenticated;
 -- Follow-Up Tasks Policies
 DROP POLICY IF EXISTS "Tasks viewable by pastor or assigned shepherd" ON public.follow_up_tasks;
 CREATE POLICY "Tasks viewable by pastor or assigned shepherd"
-ON public.follow_up_tasks FOR SELECT TO anon, authenticated
+ON public.follow_up_tasks FOR SELECT TO authenticated
 USING (
     public.is_pastor() OR
     shepherd_id = auth.uid()
@@ -588,8 +619,12 @@ USING (
 
 DROP POLICY IF EXISTS "Tasks manageable by assigned shepherd or pastor" ON public.follow_up_tasks;
 CREATE POLICY "Tasks manageable by assigned shepherd or pastor"
-ON public.follow_up_tasks FOR ALL TO anon, authenticated
+ON public.follow_up_tasks FOR ALL TO authenticated
 USING (
+    public.is_pastor() OR
+    shepherd_id = auth.uid()
+)
+WITH CHECK (
     public.is_pastor() OR
     shepherd_id = auth.uid()
 );
@@ -597,14 +632,14 @@ USING (
 -- Shepherd assignments are controlled by pastors only.
 DROP POLICY IF EXISTS "Shepherd assignments manageable by pastor or shepherd" ON public.shepherd_assignments;
 CREATE POLICY "Shepherd assignments manageable by pastor or shepherd"
-ON public.shepherd_assignments FOR ALL TO anon, authenticated
+ON public.shepherd_assignments FOR ALL TO authenticated
 USING (public.is_pastor())
 WITH CHECK (public.is_pastor());
 
 -- Visitors Policies
 DROP POLICY IF EXISTS "Visitors viewable by pastor or assigned shepherd" ON public.visitors;
 CREATE POLICY "Visitors viewable by pastor or assigned shepherd"
-ON public.visitors FOR SELECT TO anon, authenticated
+ON public.visitors FOR SELECT TO authenticated
 USING (
     public.is_pastor() OR
     assigned_shepherd_id = auth.uid()
@@ -612,15 +647,19 @@ USING (
 
 DROP POLICY IF EXISTS "Visitors manageable by assigned shepherd or pastor" ON public.visitors;
 CREATE POLICY "Visitors manageable by assigned shepherd or pastor"
-ON public.visitors FOR ALL TO anon, authenticated
+ON public.visitors FOR ALL TO authenticated
 USING (
+    public.is_pastor() OR
+    assigned_shepherd_id = auth.uid()
+)
+WITH CHECK (
     public.is_pastor() OR
     assigned_shepherd_id = auth.uid()
 );
 
 DROP POLICY IF EXISTS "Visitor attendance viewable by pastor or assigned shepherd" ON public.visitor_attendance_records;
 CREATE POLICY "Visitor attendance viewable by pastor or assigned shepherd"
-ON public.visitor_attendance_records FOR SELECT TO anon, authenticated
+ON public.visitor_attendance_records FOR SELECT TO authenticated
 USING (
     public.is_pastor() OR EXISTS (
         SELECT 1 FROM public.visitors v
@@ -630,7 +669,7 @@ USING (
 
 DROP POLICY IF EXISTS "Visitor attendance manageable by assigned shepherd or pastor" ON public.visitor_attendance_records;
 CREATE POLICY "Visitor attendance manageable by assigned shepherd or pastor"
-ON public.visitor_attendance_records FOR ALL TO anon, authenticated
+ON public.visitor_attendance_records FOR ALL TO authenticated
 USING (
     public.is_pastor() OR EXISTS (
         SELECT 1 FROM public.visitors v
@@ -647,7 +686,7 @@ WITH CHECK (
 -- Finance Policies (Pastor sees all; Shepherd sees ONLY cell fellowship offerings for their cell)
 DROP POLICY IF EXISTS "Finance viewable by pastor or own cell fellowship offerings" ON public.finance_records;
 CREATE POLICY "Finance viewable by pastor or own cell fellowship offerings"
-ON public.finance_records FOR SELECT TO anon, authenticated
+ON public.finance_records FOR SELECT TO authenticated
 USING (
     public.is_pastor() OR
     (category = 'Cell Fellowship Offering' AND cell_group = public.get_assigned_cell())
@@ -655,7 +694,7 @@ USING (
 
 DROP POLICY IF EXISTS "Finance insertable by shepherd for cell offering or by pastor" ON public.finance_records;
 CREATE POLICY "Finance insertable by shepherd for cell offering or by pastor"
-ON public.finance_records FOR INSERT TO anon, authenticated
+ON public.finance_records FOR INSERT TO authenticated
 WITH CHECK (
     public.is_pastor() OR
     (category = 'Cell Fellowship Offering' AND cell_group = public.get_assigned_cell())
@@ -663,14 +702,15 @@ WITH CHECK (
 
 DROP POLICY IF EXISTS "Finance updatable/deletable by pastor only" ON public.finance_records;
 CREATE POLICY "Finance updatable/deletable by pastor only"
-ON public.finance_records FOR UPDATE TO anon, authenticated
-USING (public.is_pastor());
+ON public.finance_records FOR ALL TO authenticated
+USING (public.is_pastor())
+WITH CHECK (public.is_pastor());
 
 -- Chat Messages (Strict 1-on-1 Privacy)
 -- A shepherd CANNOT see any other shepherd's messages!
 DROP POLICY IF EXISTS "Messages viewable only by conversation participants" ON public.chat_messages;
 CREATE POLICY "Messages viewable only by conversation participants"
-ON public.chat_messages FOR SELECT TO anon, authenticated
+ON public.chat_messages FOR SELECT TO authenticated
 USING (
     sender_id = auth.uid() OR
     recipient_id = auth.uid() OR
@@ -679,13 +719,14 @@ USING (
 
 DROP POLICY IF EXISTS "Messages insertable by sender" ON public.chat_messages;
 CREATE POLICY "Messages insertable by sender"
-ON public.chat_messages FOR INSERT TO anon, authenticated
+ON public.chat_messages FOR INSERT TO authenticated
 WITH CHECK (sender_id = auth.uid());
 
 DROP POLICY IF EXISTS "Messages updatable by recipient (mark read)" ON public.chat_messages;
 CREATE POLICY "Messages updatable by recipient (mark read)"
-ON public.chat_messages FOR UPDATE TO anon, authenticated
-USING (recipient_id = auth.uid());
+ON public.chat_messages FOR UPDATE TO authenticated
+USING (recipient_id = auth.uid())
+WITH CHECK (recipient_id = auth.uid());
 
 DROP POLICY IF EXISTS "Messages editable by sender" ON public.chat_messages;
 CREATE POLICY "Messages editable by sender"
@@ -702,49 +743,58 @@ GRANT UPDATE, DELETE ON public.chat_messages TO authenticated;
 -- Announcements Policies (Pastor writes, all authenticated read)
 DROP POLICY IF EXISTS "Announcements viewable by all authenticated users" ON public.announcements;
 CREATE POLICY "Announcements viewable by all authenticated users"
-ON public.announcements FOR SELECT TO anon, authenticated USING (true);
+ON public.announcements FOR SELECT TO authenticated USING (true);
 
 DROP POLICY IF EXISTS "Announcements manageable by pastor only" ON public.announcements;
 CREATE POLICY "Announcements manageable by pastor only"
-ON public.announcements FOR ALL TO anon, authenticated
-USING (public.is_pastor());
+ON public.announcements FOR ALL TO authenticated
+USING (public.is_pastor())
+WITH CHECK (public.is_pastor());
 
 -- Events Policies (Pastor writes, all authenticated read)
 DROP POLICY IF EXISTS "Events viewable by all authenticated users" ON public.church_events;
 CREATE POLICY "Events viewable by all authenticated users"
-ON public.church_events FOR SELECT TO anon, authenticated USING (true);
+ON public.church_events FOR SELECT TO authenticated USING (true);
 
 DROP POLICY IF EXISTS "Events manageable by pastor only" ON public.church_events;
 CREATE POLICY "Events manageable by pastor only"
-ON public.church_events FOR ALL TO anon, authenticated
-USING (public.is_pastor());
+ON public.church_events FOR ALL TO authenticated
+USING (public.is_pastor())
+WITH CHECK (public.is_pastor());
 
 -- Notifications Policies
 DROP POLICY IF EXISTS "Notifications viewable only by recipient" ON public.notifications;
 CREATE POLICY "Notifications viewable only by recipient"
-ON public.notifications FOR SELECT TO anon, authenticated
+ON public.notifications FOR SELECT TO authenticated
 USING (recipient_id = auth.uid());
 
 DROP POLICY IF EXISTS "Notifications updatable only by recipient" ON public.notifications;
 CREATE POLICY "Notifications updatable only by recipient"
-ON public.notifications FOR UPDATE TO anon, authenticated
-USING (recipient_id = auth.uid());
+ON public.notifications FOR UPDATE TO authenticated
+USING (recipient_id = auth.uid())
+WITH CHECK (recipient_id = auth.uid());
 
 DROP POLICY IF EXISTS "Notifications insertable by pastor" ON public.notifications;
 CREATE POLICY "Notifications insertable by pastor"
-ON public.notifications FOR INSERT TO anon, authenticated
-WITH CHECK (public.is_pastor());
+ON public.notifications FOR INSERT TO authenticated
+WITH CHECK (
+    public.is_pastor() OR
+    EXISTS (
+        SELECT 1 FROM public.profiles p
+        WHERE p.id = recipient_id AND p.role = 'pastor'
+    )
+);
 
 -- Audit Logs Policies (Pastor only)
 DROP POLICY IF EXISTS "Audit logs viewable by pastor only" ON public.audit_logs;
 CREATE POLICY "Audit logs viewable by pastor only"
-ON public.audit_logs FOR SELECT TO anon, authenticated
+ON public.audit_logs FOR SELECT TO authenticated
 USING (public.is_pastor());
 
 DROP POLICY IF EXISTS "Audit logs insertable by all authenticated systems" ON public.audit_logs;
 CREATE POLICY "Audit logs insertable by all authenticated systems"
-ON public.audit_logs FOR INSERT TO anon, authenticated
-WITH CHECK (true);
+ON public.audit_logs FOR INSERT TO authenticated
+WITH CHECK (auth.uid() IS NOT NULL);
 
 -- 7. AUTOMATED TRIGGER: Sync new auth.users into profiles
 CREATE OR REPLACE FUNCTION public.handle_new_user()

@@ -43,7 +43,7 @@ export const cellMeetingService = {
 
     // 2. If offering collected, automatically credit to Finance ledger
     if (meeting.offering_amount && meeting.offering_amount > 0) {
-      await supabase.from('finance_records').insert({
+      const { error: finError } = await supabase.from('finance_records').insert({
         id: `FIN-${Date.now()}`,
         ref: `CELL-${Date.now().toString().slice(-4)}`,
         transaction_date: meeting.meeting_date,
@@ -52,9 +52,13 @@ export const cellMeetingService = {
         method: 'Cash / Envelope',
         amount: meeting.offering_amount,
         cell_group: meeting.cell_name,
+        source_meeting_id: savedMeeting.id,
         status: 'Submitted',
         recorded_by: recordedByName
       });
+      if (finError) {
+        console.error('[cellMeetingService.recordCellMeeting] Finance sync error:', finError.message);
+      }
     }
 
     return savedMeeting;

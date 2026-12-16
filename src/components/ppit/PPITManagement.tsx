@@ -26,7 +26,8 @@ import { mapError } from '../../utils/errors';
 import { getGenderSummary } from '../../utils/gender';
 import { exportReportExcel, exportReportPdf, ReportExport } from '../../utils/reportExport';
 import { formatPhone } from '../../utils/validation';
-import { UpdateAttendanceDropdown, PastAttendanceMonthlyList, PastAttendanceSession } from '../common/PastAttendancePicker';
+import { UpdateAttendanceDropdown, PastAttendanceSession } from '../common/PastAttendancePicker';
+import { ExportMenu } from '../common/ExportMenu';
 
 type PpitMember = Database['public']['Tables']['ppit_members']['Row'];
 type PpitAttendance = Database['public']['Tables']['ppit_attendance_records']['Row'];
@@ -724,12 +725,10 @@ export const PPITManagement: React.FC = () => {
           <h1 className="text-xl font-bold text-[#FFFFFF]">PPIT Full Membership</h1>
         </div>
         <div data-tour="ppit-controls" className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={() => void handleExport('excel')} className="flex items-center gap-2 rounded-lg bg-[#111D35] px-3 py-2 text-xs font-semibold text-[#FFFFFF]">
-            <FileSpreadsheet className="h-4 w-4" /> Excel
-          </button>
-          <button type="button" onClick={() => void handleExport('pdf')} className="flex items-center gap-2 rounded-lg bg-[#111D35] px-3 py-2 text-xs font-semibold text-[#FFFFFF]">
-            <Download className="h-4 w-4" /> PDF
-          </button>
+          <ExportMenu
+            onExportExcel={() => handleExport('excel')}
+            onExportPdf={() => handleExport('pdf')}
+          />
           {isPastor && (
             <button
               type="button"
@@ -851,11 +850,15 @@ export const PPITManagement: React.FC = () => {
         </div>
       </div>
 
-      <div className="flex flex-wrap gap-2">
-        {tabButton('roster', 'Roster', Users, rosterMembers.length)}
-        {tabButton('attendance', 'Attendance', CalendarCheck)}
-        {tabButton('red-list', 'Red List', AlertTriangle, redList.length + criticalAbsentees.length)}
-        {tabButton('history', 'Past Reports', Calendar)}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex items-center gap-1 rounded-xl border border-white/20 bg-[#111D35] p-1">
+          {tabButton('roster', 'Roster', Users, rosterMembers.length)}
+          {tabButton('attendance', 'Attendance', CalendarCheck)}
+        </div>
+        <div className="inline-flex items-center gap-1 rounded-xl border border-white/20 bg-[#111D35] p-1">
+          {tabButton('red-list', 'Red List', AlertTriangle, redList.length + criticalAbsentees.length)}
+          {tabButton('history', 'Past Reports', Calendar)}
+        </div>
       </div>
 
       {isLoading ? (
@@ -928,12 +931,17 @@ export const PPITManagement: React.FC = () => {
             </div>
             {canManage && (
               <div className="flex flex-wrap items-center gap-2">
-                <UpdateAttendanceDropdown
-                  sessions={ppitPastSessions}
-                  activeSessionId={ppitPastSessions.some((s) => s.date === sessionDate) ? sessionDate : undefined}
-                  onSelectSession={(s) => handleSessionDateChange(s.date)}
-                  disabled={isSaving}
-                />
+                <div className="inline-flex flex-wrap items-center gap-2 rounded-xl border border-white/15 bg-[#111D35] p-1">
+                  <button type="button" onClick={() => void handleSaveAttendance()} disabled={isSaving || isClearingSession || isFutureDate(sessionDate) || rosterMembers.length === 0} className="flex items-center gap-2 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] px-3.5 py-2 text-xs font-bold text-[#FFFFFF] disabled:opacity-50 cursor-pointer">
+                    <Save className="h-3.5 w-3.5" /> {isSaving ? 'Saving…' : 'Save Attendance'}
+                  </button>
+                  <UpdateAttendanceDropdown
+                    sessions={ppitPastSessions}
+                    activeSessionId={ppitPastSessions.some((s) => s.date === sessionDate) ? sessionDate : undefined}
+                    onSelectSession={(s) => handleSessionDateChange(s.date)}
+                    disabled={isSaving}
+                  />
+                </div>
                 <button type="button" onClick={() => markAll('Present')} className="rounded-lg border border-white/20 bg-[#17212D] hover:bg-white/10 px-3 py-2 text-xs font-semibold text-[#FFFFFF]">Mark all present</button>
                 <button type="button" onClick={() => markAll('Absent')} className="rounded-lg border border-white/20 bg-[#17212D] hover:bg-white/10 px-3 py-2 text-xs font-semibold text-[#FFFFFF]">Mark all absent</button>
                 {ppitPastSessions.some((s) => s.date === sessionDate) && (
@@ -941,7 +949,7 @@ export const PPITManagement: React.FC = () => {
                     type="button"
                     onClick={() => void handleClearPpitSession()}
                     disabled={isSaving || isClearingSession}
-                    className="flex items-center gap-2 rounded-lg border border-white/25 bg-[#17212D] hover:bg-red-950/40 hover:border-red-400/40 hover:text-red-200 px-3 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors cursor-pointer disabled:opacity-50"
+                    className="flex items-center gap-2 rounded-lg border border-red-400/40 bg-red-950/30 hover:bg-red-950/50 px-3 py-2 text-xs font-semibold text-red-300 transition-colors cursor-pointer disabled:opacity-50"
                   >
                     <Trash2 className="h-4 w-4" />
                     <span>{isClearingSession ? 'Clearing…' : 'Clear session'}</span>
@@ -950,13 +958,6 @@ export const PPITManagement: React.FC = () => {
               </div>
             )}
           </div>
-          {canManage && (
-            <PastAttendanceMonthlyList
-              sessions={ppitPastSessions}
-              activeSessionId={ppitPastSessions.some((s) => s.date === sessionDate) ? sessionDate : undefined}
-              onSelectSession={(s) => handleSessionDateChange(s.date)}
-            />
-          )}
           {isFutureDate(sessionDate) && <p className="text-xs text-[#FFFFFF]">Choose today or an earlier date to record attendance.</p>}
           <div className=" divide-white/5">
             {rosterMembers.map((member) => {

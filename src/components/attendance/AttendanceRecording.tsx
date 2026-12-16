@@ -26,7 +26,8 @@ import { isFutureDate } from '../../utils/date';
 import { getGenderSummary } from '../../utils/gender';
 import { isSameAttendanceSession } from '../../utils/attendance';
 import { exportReportExcel, exportReportPdf, ReportExport } from '../../utils/reportExport';
-import { UpdateAttendanceDropdown, PastAttendanceMonthlyList, PastAttendanceSession } from '../common/PastAttendancePicker';
+import { UpdateAttendanceDropdown, PastAttendanceSession } from '../common/PastAttendancePicker';
+import { ExportMenu } from '../common/ExportMenu';
 
 export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const {
@@ -380,37 +381,21 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
           </p>
         </div>}
 
-        <div className="flex flex-wrap items-center justify-end gap-2.5 w-full sm:w-auto">
-          {/* Export Group */}
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => void handleExport('excel')}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-[#17212D] hover:bg-white/10 px-3 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors cursor-pointer"
-            >
-              <FileSpreadsheet className="w-3.5 h-3.5 text-[#3B82F6]" />
-              <span>Export Excel</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => void handleExport('pdf')}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-[#17212D] hover:bg-white/10 px-3 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5 text-[#3B82F6]" />
-              <span>Download PDF</span>
-            </button>
-          </div>
+        <div className="flex flex-wrap items-center justify-end gap-3 w-full sm:w-auto">
+          {/* Export Dropdown (Excel & PDF) */}
+          <ExportMenu
+            onExportExcel={() => handleExport('excel')}
+            onExportPdf={() => handleExport('pdf')}
+          />
 
-          <div className="hidden sm:block h-6 w-px bg-white/15" aria-hidden="true" />
-
-          {/* Attendance Action Group */}
-          <div className="flex flex-wrap items-center gap-2">
+          {/* Grouped Save Attendance & Update Attendance */}
+          <div className="flex flex-wrap items-center gap-2 rounded-xl border border-white/15 bg-[#111D35] p-1">
             <button
               data-tour="attendance-save"
               type="button"
               onClick={handleSave}
               disabled={isSaving || isClearing}
-              className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#2563EB] bg-[#2563EB] hover:bg-[#1D4ED8] px-4 py-2 text-xs font-bold text-[#FFFFFF] shadow-md transition-colors disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#2563EB] bg-[#2563EB] hover:bg-[#1D4ED8] px-3.5 py-2 text-xs font-bold text-[#FFFFFF] shadow-sm transition-colors disabled:opacity-50 cursor-pointer"
             >
               {isSaving ? (
                 <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -426,19 +411,19 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
               onSelectSession={handleSelectPastSession}
               disabled={isSaving || isClearing}
             />
-
-            {clearableSessionRecords.length > 0 && (
-              <button
-                type="button"
-                onClick={() => void handleClearSession()}
-                disabled={isSaving || isClearing}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-400/40 bg-red-950/30 hover:bg-red-950/50 px-3 py-2 text-xs font-semibold text-red-300 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                <Trash2 className="h-3.5 w-3.5" />
-                <span>{isClearing ? 'Clearing…' : 'Clear Session'}</span>
-              </button>
-            )}
           </div>
+
+          {clearableSessionRecords.length > 0 && (
+            <button
+              type="button"
+              onClick={() => void handleClearSession()}
+              disabled={isSaving || isClearing}
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-400/40 bg-red-950/30 hover:bg-red-950/50 px-3 py-2 text-xs font-semibold text-red-300 transition-colors cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+              <span>{isClearing ? 'Clearing…' : 'Clear Session'}</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -451,51 +436,19 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
         </div>
       )}
 
-      {/* Primary Tab Switcher: Service Roster vs Red List vs Critical Absentee List */}
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
+      {/* Compact Sunday Service Tab Switcher */}
+      <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={() => setActiveTab('roster')}
-          className={`flex w-full items-center justify-start gap-2 rounded-lg px-4 py-2.5 text-left text-xs font-bold transition-colors cursor-pointer ${
+          className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-bold transition-colors cursor-pointer ${
             activeTab === 'roster'
-              ? 'bg-[#2563EB] text-[#FFFFFF]'
-                : 'bg-[#0F172A] text-[#FFFFFF]/78 hover:text-[#FFFFFF]'
+              ? 'border-[#2563EB] bg-[#2563EB] text-[#FFFFFF]'
+              : 'border-white/20 bg-[#17212D] text-[#FFFFFF]/80 hover:text-[#FFFFFF]'
           }`}
         >
-          <CalendarCheck className="w-4 h-4" />
-          <span className="min-w-0 flex-1">Sunday Service Roll ({displayedMembers.length})</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setActiveTab('red_list')}
-          className={`flex w-full items-center justify-start gap-2 rounded-lg px-4 py-2.5 text-left text-xs font-bold transition-colors cursor-pointer ${
-            activeTab === 'red_list'
-              ? 'bg-[#2563EB] text-[#FFFFFF]'
-                : 'bg-[#0F172A] text-[#FFFFFF]/78 hover:text-[#FFFFFF]'
-          }`}
-        >
-          <AlertTriangle className="w-4 h-4 text-[#FFFFFF]" />
-          <span className="min-w-0 flex-1">Red List — 1-2 Missed Sundays</span>
-          <span className="ml-auto px-2 py-0.5 text-[10px] font-mono font-black bg-[#2563EB] text-[#FFFFFF]">
-            {redListMembers.length}
-          </span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setActiveTab('critical_absentee')}
-          className={`flex w-full items-center justify-start gap-2 rounded-lg px-4 py-2.5 text-left text-xs font-bold transition-colors cursor-pointer ${
-            activeTab === 'critical_absentee'
-              ? 'bg-[#2563EB] text-[#FFFFFF]'
-                : 'bg-[#0F172A] text-[#FFFFFF]/78 hover:text-[#FFFFFF]'
-          }`}
-        >
-          <UserX className="w-4 h-4 text-[#FFFFFF]" />
-          <span className="min-w-0 flex-1">Critical Absentee — 3+ Missed</span>
-          <span className="ml-auto px-2 py-0.5 text-[10px] font-mono font-black bg-[#2563EB] text-[#FFFFFF]">
-            {criticalAbsenteeMembers.length}
-          </span>
+          <CalendarCheck className="w-3.5 h-3.5" />
+          <span>Sunday Service ({displayedMembers.length})</span>
         </button>
       </div>
 
@@ -532,12 +485,6 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
             <CalendarCheck className="w-5 h-5 text-[#2563EB]" />
             <span className="font-semibold text-[#FFFFFF]">{serviceName.trim() || 'Sunday Service'} Attendance</span>
           </div>
-
-          <PastAttendanceMonthlyList
-            sessions={pastSessions}
-            activeSessionId={selectedSessionRecords.length > 0 ? activePastSessionId : undefined}
-            onSelectSession={handleSelectPastSession}
-          />
 
           {/* Controls: Date, Service, Search, and optional Cell Filter */}
           <div data-tour="attendance-service-name" className="grid grid-cols-1 gap-3 rounded-xl  border-white/10 bg-[#0F172A] p-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -976,6 +923,46 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
           </div>
         </div>
       )}
+
+      {/* Red List Section at Bottom (Compact Buttons) */}
+      <div className="rounded-xl border border-white/20 bg-[#111D35] p-3.5 flex flex-wrap items-center justify-between gap-3">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-[#FFFFFF]/80">
+          Red List
+        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setActiveTab('red_list')}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+              activeTab === 'red_list'
+                ? 'border-[#2563EB] bg-[#2563EB] text-[#FFFFFF]'
+                : 'border-white/20 bg-[#17212D] text-[#FFFFFF]/85 hover:bg-white/10'
+            }`}
+          >
+            <AlertTriangle className="w-3.5 h-3.5" />
+            <span>Red List</span>
+            <span className="rounded bg-[#0F172A] px-1.5 py-0.5 text-[10px] font-mono text-[#60A5FA]">
+              {redListMembers.length}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab('critical_absentee')}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+              activeTab === 'critical_absentee'
+                ? 'border-[#2563EB] bg-[#2563EB] text-[#FFFFFF]'
+                : 'border-white/20 bg-[#17212D] text-[#FFFFFF]/85 hover:bg-white/10'
+            }`}
+          >
+            <UserX className="w-3.5 h-3.5" />
+            <span>Critical (3+)</span>
+            <span className="rounded bg-[#0F172A] px-1.5 py-0.5 text-[10px] font-mono text-[#60A5FA]">
+              {criticalAbsenteeMembers.length}
+            </span>
+          </button>
+        </div>
+      </div>
 
       {/* Direct Outreach Modal */}
       <DirectOutreachModal

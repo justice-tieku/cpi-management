@@ -8,6 +8,7 @@ import { DirectOutreachModal } from '../common/DirectOutreachModal';
 import { formatGhanaianPhone, getCleanDialPhone } from '../../utils/phone';
 import { getGenderSummary } from '../../utils/gender';
 import { exportReportExcel, exportReportPdf, ReportExport } from '../../utils/reportExport';
+import { ExportMenu } from '../common/ExportMenu';
 import { AttendanceRecording } from '../attendance/AttendanceRecording';
 
 type MembershipTab = 'roster' | 'attendance';
@@ -113,18 +114,14 @@ export const MemberDirectory: React.FC<{
           </p>
         </div>
 
-        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
+        <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
           {activeTab === 'roster' && (
             <>
-              <button type="button" onClick={() => void handleExport('excel')} className="flex min-h-11 w-full items-center justify-center rounded-lg bg-[#111D35] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF] sm:w-auto">
-                <FileSpreadsheet className="mr-2 h-4 w-4" />
-                Excel
-              </button>
-              <button type="button" onClick={() => void handleExport('pdf')} className="flex min-h-11 w-full items-center justify-center rounded-lg bg-[#111D35] px-4 py-2.5 text-xs font-semibold text-[#FFFFFF] sm:w-auto">
-                <Download className="mr-2 h-4 w-4" />
-                PDF
-              </button>
-              <button type="button" onClick={() => setIsModalOpen(true)} className="col-span-2 flex min-h-11 w-full items-center justify-center rounded-lg bg-[#2563EB] px-4 py-2.5 text-xs font-bold text-[#FFFFFF] sm:col-span-1 sm:w-auto">
+              <ExportMenu
+                onExportExcel={() => handleExport('excel')}
+                onExportPdf={() => handleExport('pdf')}
+              />
+              <button type="button" onClick={() => setIsModalOpen(true)} className="flex items-center justify-center rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] px-4 py-2 text-xs font-bold text-[#FFFFFF] cursor-pointer">
                 <UserPlus className="mr-2 h-4 w-4" />
                 Add member
               </button>
@@ -134,27 +131,27 @@ export const MemberDirectory: React.FC<{
       </div>
       {exportError && <p className="rounded-lg  border-[#FFFFFF]/20 bg-[#111D35] p-3 text-sm font-semibold text-[#FFFFFF]" role="alert">{exportError}</p>}
 
-      <div className="grid w-full grid-cols-2 gap-2 sm:w-fit">
+      <div className="inline-flex w-full sm:w-fit items-center gap-1 rounded-xl border border-white/20 bg-[#111D35] p-1">
         <button
           type="button"
           onClick={() => setActiveTab('roster')}
-          className={`flex min-h-11 w-full items-center justify-center gap-2 rounded-lg  border-white/10 px-3 py-2.5 text-xs font-bold transition-colors ${
+          className={`flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-colors cursor-pointer ${
             activeTab === 'roster'
-              ? 'bg-[#2563EB] text-[#FFFFFF]'
-              : 'bg-[#0F172A] text-[#FFFFFF]/78 hover:text-[#FFFFFF]'
+              ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm'
+              : 'text-[#FFFFFF]/78 hover:text-[#FFFFFF]'
           }`}
         >
           <Users className="h-4 w-4" />
           Roster
-          <span className="rounded-full bg-[#0F172A]/10 px-2 py-0.5">{visibleMembers.length}</span>
+          <span className="rounded-full bg-[#0F172A]/40 px-2 py-0.5">{visibleMembers.length}</span>
         </button>
         <button
           type="button"
           onClick={() => setActiveTab('attendance')}
-          className={`flex min-h-11 w-full items-center justify-center gap-2 rounded-lg  border-white/10 px-3 py-2.5 text-xs font-bold transition-colors ${
+          className={`flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-bold transition-colors cursor-pointer ${
             activeTab === 'attendance'
-              ? 'bg-[#2563EB] text-[#FFFFFF]'
-              : 'bg-[#0F172A] text-[#FFFFFF]/78 hover:text-[#FFFFFF]'
+              ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm'
+              : 'text-[#FFFFFF]/78 hover:text-[#FFFFFF]'
           }`}
         >
           <CalendarCheck className="h-4 w-4" />

@@ -689,15 +689,10 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [isPastor, financeRecords, currentUser.assignedCell]
   );
 
-  // 7. Notifications (exclude direct chat messages; those show on Messages nav badge)
-  const isNonChatNotification = (n: CMSNotification) => {
-    const title = (n.title || '').toLowerCase();
-    return !title.includes('direct message') && !title.includes('new message');
-  };
-  const visibleNotifications = (isPastor
+  // 7. Notifications (show all notifications: messages, announcements, events, assignments, reports)
+  const visibleNotifications = isPastor
     ? notifications
-    : notifications.filter((n) => n.recipientId === currentUser.id || n.recipientId === 'all')
-  ).filter(isNonChatNotification);
+    : notifications.filter((n) => n.recipientId === currentUser.id || n.recipientId === 'all');
 
   const pushNotification = async (params: {
     recipientId: string;
@@ -706,12 +701,76 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     type: 'assignment' | 'report' | 'general';
     memberId?: string;
   }) => {
+    const timestamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+    if (params.recipientId === 'all') {
+      const targetIds = Array.from(
+        new Set(
+          shepherds
+            .map((s) => s.id)
+            .filter(Boolean)
+        )
+      );
+      if (targetIds.length === 0) {
+        const localBroadcast: CMSNotification = {
+          id: `NTF-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          recipientId: 'all',
+          title: params.title,
+          message: params.message,
+          timestamp,
+          read: false,
+          type: params.type,
+          memberId: params.memberId
+        };
+        setNotifications((prev) => [localBroadcast, ...prev]);
+        return;
+      }
+
+      const created: CMSNotification[] = targetIds.map((rid, idx) => ({
+        id: `NTF-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 5)}`,
+        recipientId: rid,
+        title: params.title,
+        message: params.message,
+        timestamp,
+        read: false,
+        type: params.type,
+        memberId: params.memberId
+      }));
+      setNotifications((prev) => [...created, ...prev]);
+
+      if (isSupabaseConfigured) {
+        try {
+          const rows = created
+            .map((item) => {
+              const uuid = getProfileUUID(item.recipientId);
+              if (!uuid) return null;
+              return {
+                id: item.id,
+                recipient_id: uuid,
+                title: item.title,
+                message: item.message,
+                notification_type: item.type,
+                member_id: item.memberId || null,
+                is_read: false
+              };
+            })
+            .filter(Boolean);
+          if (rows.length > 0) {
+            await (supabase.from('notifications') as any).insert(rows);
+          }
+        } catch (err) {
+          console.warn('[Supabase pushNotification broadcast] Error:', err);
+        }
+      }
+      return;
+    }
+
     const newNotif: CMSNotification = {
       id: `NTF-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       recipientId: params.recipientId,
       title: params.title,
       message: params.message,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      timestamp,
       read: false,
       type: params.type,
       memberId: params.memberId
@@ -720,16 +779,18 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     if (isSupabaseConfigured) {
       try {
-        const recipientUuid = params.recipientId === 'all' ? null : getProfileUUID(params.recipientId, true);
-        await (supabase.from('notifications') as any).insert({
-          id: newNotif.id,
-          recipient_id: recipientUuid,
-          title: newNotif.title,
-          message: newNotif.message,
-          notification_type: params.type,
-          member_id: params.memberId || null,
-          is_read: false
-        });
+        const recipientUuid = getProfileUUID(params.recipientId, true);
+        if (recipientUuid) {
+          await (supabase.from('notifications') as any).insert({
+            id: newNotif.id,
+            recipient_id: recipientUuid,
+            title: newNotif.title,
+            message: newNotif.message,
+            notification_type: params.type,
+            member_id: params.memberId || null,
+            is_read: false
+          });
+        }
       } catch (err) {
         console.warn('[Supabase pushNotification] Error:', err);
       }
@@ -855,6 +916,15 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
 
     setMessages((prev) => [...prev, newMsg]);
+    const notifRecipient = isPastor
+      ? recipientId
+      : (pastorProfileId || 'USR-PASTOR-01');
+    void pushNotification({
+      recipientId: notifRecipient,
+      title: `New Message from ${currentUser.name}`,
+      message: trimmedContent.slice(0, 120),
+      type: 'general'
+    });
     return { success: true };
   };
 
@@ -915,8 +985,19 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
 
-  // 9. Announcements — all roles see all announcements
-  const visibleAnnouncements = announcements;
+  // 9. Announcements — Pastor sees all; Shepherd sees general ('all_shepherds' / 'church_wide') or targeted to them
+  const visibleAnnouncements = React.useMemo(
+    () =>
+      isPastor
+        ? announcements
+        : announcements.filter(
+            (a) =>
+              a.target === 'all_shepherds' ||
+              a.target === 'church_wide' ||
+              a.target === currentUser.id
+          ),
+    [isPastor, announcements, currentUser.id]
+  );
 
   const createAnnouncement = async (data: Omit<ChurchAnnouncement, 'id' | 'authorName' | 'date'>): Promise<{ success: boolean; error?: string }> => {
     if (!data || !data.title?.trim() || !data.content?.trim()) {
@@ -954,8 +1035,9 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
 
     setAnnouncements((prev) => [newAnn, ...prev]);
+    const isBroadcast = newAnn.target === 'all_shepherds' || newAnn.target === 'church_wide';
     void pushNotification({
-      recipientId: 'all',
+      recipientId: isBroadcast ? 'all' : newAnn.target,
       title: `New Announcement: ${newAnn.title}`,
       message: newAnn.content.slice(0, 120),
       type: 'general'

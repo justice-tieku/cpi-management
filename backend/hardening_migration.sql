@@ -208,6 +208,13 @@ DO $$ BEGIN ALTER PUBLICATION supabase_realtime ADD TABLE public.shepherd_report
 DO $$ BEGIN ALTER PUBLICATION supabase_realtime ADD TABLE public.care_notes; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 GRANT DELETE ON public.finance_records TO authenticated;
+GRANT DELETE ON public.announcements TO authenticated;
+GRANT DELETE ON public.church_events TO authenticated;
+
+-- Allow announcements.target to store individual shepherd UUIDs as well as 'all_shepherds' / 'church_wide'
+DO $$ BEGIN
+    ALTER TABLE public.announcements ALTER COLUMN target TYPE TEXT USING target::TEXT;
+EXCEPTION WHEN OTHERS THEN NULL; END $$;
 
 -- Reload Supabase PostgREST schema cache so new columns/tables are immediately available
 NOTIFY pgrst, 'reload schema';

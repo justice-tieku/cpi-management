@@ -26,10 +26,11 @@ const priorityConfig = {
 };
 
 export const AnnouncementsBoard: React.FC = () => {
-  const { currentUser, visibleAnnouncements, createAnnouncement, updateAnnouncement, deleteAnnouncement } = useCMS();
+  const { currentUser, shepherds, visibleAnnouncements, createAnnouncement, updateAnnouncement, deleteAnnouncement } = useCMS();
   const isPastor = currentUser.role === 'pastor';
 
   const [showModal, setShowModal] = useState(false);
+  const [viewingAnnouncement, setViewingAnnouncement] = useState<ChurchAnnouncement | null>(null);
   const [filterPriority, setFilterPriority] = useState<'All' | ChurchAnnouncement['priority']>('All');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -101,6 +102,13 @@ export const AnnouncementsBoard: React.FC = () => {
   };
 
   const urgentCount = visibleAnnouncements.filter((a) => a.priority === 'Urgent').length;
+
+  const getTargetLabel = (target: string) => {
+    if (target === 'all_shepherds') return 'All Shepherds';
+    if (target === 'church_wide') return 'Church-Wide';
+    const match = shepherds.find((s) => s.id === target);
+    return match ? `${match.name} (${match.cell})` : 'Selected Shepherd';
+  };
 
   return (
     <div className="p-4 sm:p-6 max-w-4xl mx-auto space-y-5">
@@ -176,7 +184,8 @@ export const AnnouncementsBoard: React.FC = () => {
             return (
               <article
                 key={ann.id}
-                className={`rounded-2xl border ${cfg.cardBorder} bg-[#111D35] p-5 shadow-md space-y-3`}
+                onClick={() => setViewingAnnouncement(ann)}
+                className={`rounded-2xl border ${cfg.cardBorder} bg-[#111D35] p-5 shadow-md space-y-3 cursor-pointer hover:bg-[#14223D] transition-colors`}
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="space-y-1 min-w-0">
@@ -187,7 +196,7 @@ export const AnnouncementsBoard: React.FC = () => {
                     </span>
                   </div>
                   {isPastor && (
-                    <div className="flex items-center gap-1.5 shrink-0">
+                    <div className="flex items-center gap-1.5 shrink-0" onClick={(e) => e.stopPropagation()}>
                       <button
                         type="button"
                         title="Edit announcement"
@@ -213,7 +222,7 @@ export const AnnouncementsBoard: React.FC = () => {
                   )}
                 </div>
 
-                <p className="text-xs text-[#FFFFFF]/90 leading-relaxed whitespace-pre-wrap">{ann.content}</p>
+                <p className="text-xs text-[#FFFFFF]/90 leading-relaxed line-clamp-3 whitespace-pre-wrap">{ann.content}</p>
 
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-3">
                   <div className="flex items-center gap-2">
@@ -224,7 +233,7 @@ export const AnnouncementsBoard: React.FC = () => {
                   </div>
                   <div className="flex items-center gap-2 text-[11px] text-[#FFFFFF]/75">
                     <span className="rounded border border-white/15 bg-[#0F172A] px-2 py-0.5 text-[10px] font-semibold text-[#FFFFFF]/85">
-                      {ann.target === 'all_shepherds' ? 'All Shepherds' : 'Church-Wide'}
+                      {getTargetLabel(ann.target)}
                     </span>
                     <span className="font-mono">{ann.date}</span>
                   </div>
@@ -299,11 +308,16 @@ export const AnnouncementsBoard: React.FC = () => {
                   <label className="block text-xs font-semibold text-[#FFFFFF]/78 mb-1.5">Send To</label>
                   <select
                     value={form.target}
-                    onChange={(e) => setForm({ ...form, target: e.target.value as ChurchAnnouncement['target'] })}
-                    className="w-full px-3 py-2.5 bg-[#0F172A] text-xs text-[#FFFFFF]/78 outline-none focus:ring-2 focus:ring-[#2563EB]/60 cursor-pointer"
+                    onChange={(e) => setForm({ ...form, target: e.target.value })}
+                    className="w-full rounded-lg border border-white/20 px-3 py-2.5 bg-[#0F172A] text-xs text-[#FFFFFF] outline-none focus:ring-2 focus:ring-[#2563EB]/60 cursor-pointer"
                   >
                     <option value="all_shepherds">All Shepherds</option>
                     <option value="church_wide">Church-Wide</option>
+                    {shepherds.map((s) => (
+                      <option key={s.id} value={s.id}>
+                        {s.name} ({s.cell})
+                      </option>
+                    ))}
                   </select>
                 </div>
               </div>
@@ -331,6 +345,52 @@ export const AnnouncementsBoard: React.FC = () => {
               >
                 {isSubmitting ? 'Saving...' : editingId ? 'Save Changes' : 'Post Announcement'}
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Full Announcement Detail Modal */}
+      {viewingAnnouncement && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#060B16]/85 backdrop-blur-sm"
+          onClick={() => setViewingAnnouncement(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl border border-white/25 bg-[#14223D] p-6 shadow-2xl space-y-4"
+          >
+            <div className="flex items-start justify-between gap-3 border-b border-white/15 pb-3">
+              <div className="space-y-1.5">
+                <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${priorityConfig[viewingAnnouncement.priority].badge}`}>
+                  <span className={`w-1.5 h-1.5 rounded-full ${priorityConfig[viewingAnnouncement.priority].dot}`} />
+                  {priorityConfig[viewingAnnouncement.priority].label}
+                </span>
+                <h2 className="text-base font-bold text-[#FFFFFF] leading-snug">{viewingAnnouncement.title}</h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setViewingAnnouncement(null)}
+                className="rounded-lg p-1.5 text-[#FFFFFF]/75 hover:text-[#FFFFFF] hover:bg-white/10 cursor-pointer"
+                aria-label="Close announcement details"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <p className="text-xs text-[#FFFFFF]/90 leading-relaxed whitespace-pre-wrap">
+              {viewingAnnouncement.content}
+            </p>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-3 text-[11px] text-[#FFFFFF]/75">
+              <span>From {viewingAnnouncement.authorName}</span>
+              <div className="flex items-center gap-2">
+                <span className="rounded border border-white/15 bg-[#0F172A] px-2 py-0.5 text-[10px] font-semibold text-[#FFFFFF]">
+                  {getTargetLabel(viewingAnnouncement.target)}
+                </span>
+                <span className="font-mono">{viewingAnnouncement.date}</span>
+              </div>
             </div>
           </div>
         </div>

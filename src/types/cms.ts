@@ -275,7 +275,7 @@ export interface ChurchAnnouncement {
   authorName: string;
   date: string;
   priority: 'Normal' | 'High' | 'Urgent';
-  target: 'all_shepherds' | 'church_wide';
+  target: string;
 }
 
 export interface ChurchEvent {

@@ -22,6 +22,7 @@ export const ChurchEventsBoard: React.FC = () => {
   const isPastor = currentUser.role === 'pastor';
 
   const [showModal, setShowModal] = useState(false);
+  const [viewingEvent, setViewingEvent] = useState<ChurchEvent | null>(null);
   const [filterCategory, setFilterCategory] = useState<'All' | ChurchEvent['category']>('All');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -88,12 +89,36 @@ export const ChurchEventsBoard: React.FC = () => {
     }
   };
 
+  const todayStr = new Date().toISOString().split('T')[0];
+
+  const validateEventDate = (dateValue: string): string | null => {
+    const trimmed = dateValue.trim();
+    if (!trimmed) return 'Event date is required.';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
+      return 'Enter a valid date in YYYY-MM-DD format (numbers only).';
+    }
+    const [year, month, day] = trimmed.split('-').map(Number);
+    const parsed = new Date(Date.UTC(year, month - 1, day));
+    if (
+      Number.isNaN(parsed.getTime()) ||
+      parsed.getUTCFullYear() !== year ||
+      parsed.getUTCMonth() + 1 !== month ||
+      parsed.getUTCDate() !== day
+    ) {
+      return 'Enter a valid calendar date.';
+    }
+    if (trimmed < todayStr) {
+      return 'Event date cannot be in the past. Please select another date.';
+    }
+    return null;
+  };
+
   const handleSubmit = async () => {
     const errs: Record<string, string> = {};
     const titleErr = validateText(form.title, 'Event title', 2, 120);
     if (titleErr) errs.title = titleErr;
-    if (!form.date.trim()) errs.date = 'Event date is required.';
-    else if (Number.isNaN(new Date(form.date).getTime())) errs.date = 'Enter a valid event date.';
+    const dateErr = validateEventDate(form.date);
+    if (dateErr) errs.date = dateErr;
     const locationErr = validateText(form.location, 'Location', 2, 160);
     if (locationErr) errs.location = locationErr;
     if (form.flyerUrl.trim() && !/^https?:\/\/.+/i.test(form.flyerUrl.trim())) {
@@ -232,14 +257,15 @@ export const ChurchEventsBoard: React.FC = () => {
             return (
               <article
                 key={event.id}
-                className={`rounded-2xl border border-white/20 bg-[#111D35] overflow-hidden shadow-md flex flex-col justify-between transition-all ${
+                onClick={() => setViewingEvent(event)}
+                className={`rounded-2xl border border-white/20 bg-[#111D35] overflow-hidden shadow-md flex flex-col justify-between transition-all cursor-pointer hover:border-white/40 hover:bg-[#14223D] ${
                   upcoming ? '' : 'opacity-75'
                 }`}
               >
                 <div>
-                  {/* Flyer Image */}
+                  {/* Compact Flyer / Header Banner */}
                   {event.flyerUrl ? (
-                    <div className="relative h-44 w-full overflow-hidden border-b border-white/15 bg-[#0F172A]">
+                    <div className="relative h-28 w-full overflow-hidden border-b border-white/15 bg-[#0F172A]">
                       <img
                         src={event.flyerUrl}
                         alt={event.title}
@@ -248,64 +274,57 @@ export const ChurchEventsBoard: React.FC = () => {
                           (e.target as HTMLImageElement).style.display = 'none';
                         }}
                       />
-                      <div className="absolute top-3 left-3">
-                        <span className={`rounded-full border border-white/20 px-2.5 py-1 text-[10px] font-bold ${catColor.bg} text-[#FFFFFF] backdrop-blur-sm`}>
+                      <div className="absolute top-2.5 left-2.5">
+                        <span className={`rounded-full border border-white/20 px-2.5 py-0.5 text-[10px] font-bold ${catColor.bg} text-[#FFFFFF] backdrop-blur-sm`}>
                           {event.category}
                         </span>
                       </div>
                       {!upcoming && (
-                        <div className="absolute top-3 right-3 rounded-full border border-white/20 px-2.5 py-1 bg-[#0F172A]/85 text-[#FFFFFF]/85 text-[10px] font-bold">
+                        <div className="absolute top-2.5 right-2.5 rounded-full border border-white/20 px-2.5 py-0.5 bg-[#0F172A]/85 text-[#FFFFFF]/85 text-[10px] font-bold">
                           Past Event
                         </div>
                       )}
                     </div>
                   ) : (
-                    <div className="relative h-24 w-full border-b border-white/15 bg-[#0F172A] flex items-center justify-center">
-                      <CalendarDays className="w-7 h-7 text-[#FFFFFF]/40" />
-                      <div className="absolute top-3 left-3">
-                        <span className="rounded-full border border-white/20 bg-[#111D35] px-2.5 py-1 text-[10px] font-bold text-[#FFFFFF]">
-                          {event.category}
-                        </span>
-                      </div>
+                    <div className="relative h-14 w-full border-b border-white/15 bg-[#0F172A] px-4 flex items-center justify-between">
+                      <span className="rounded-full border border-white/20 bg-[#111D35] px-2.5 py-0.5 text-[10px] font-bold text-[#FFFFFF]">
+                        {event.category}
+                      </span>
                       {!upcoming && (
-                        <div className="absolute top-3 right-3 rounded-full border border-white/20 px-2.5 py-1 bg-[#111D35] text-[#FFFFFF]/85 text-[10px] font-bold">
+                        <span className="rounded-full border border-white/20 px-2.5 py-0.5 bg-[#111D35] text-[#FFFFFF]/85 text-[10px] font-bold">
                           Past Event
-                        </div>
+                        </span>
                       )}
                     </div>
                   )}
 
-                  {/* Event Details */}
-                  <div className="p-5 space-y-3">
-                    <h3 className="text-base font-bold text-[#FFFFFF] leading-snug">{event.title}</h3>
+                  {/* Compact Event Details */}
+                  <div className="p-4 space-y-2.5">
+                    <h3 className="text-sm font-bold text-[#FFFFFF] leading-snug">{event.title}</h3>
 
-                    <div className="rounded-xl border border-white/10 bg-[#0F172A] p-3 space-y-2">
+                    <div className="rounded-xl border border-white/10 bg-[#0F172A] px-3 py-2 space-y-1.5">
                       <div className="flex items-center gap-2">
                         <CalendarDays className="w-3.5 h-3.5 text-[#FFFFFF]/80 shrink-0" />
-                        <span className="text-xs font-medium text-[#FFFFFF]">{formatDate(event.date)}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Clock className="w-3.5 h-3.5 text-[#FFFFFF]/80 shrink-0" />
-                        <span className="text-xs text-[#FFFFFF]/85">{event.time}</span>
+                        <span className="text-xs font-medium text-[#FFFFFF]">{formatDate(event.date)} • {event.time}</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <MapPin className="w-3.5 h-3.5 text-[#FFFFFF]/80 shrink-0" />
-                        <span className="text-xs text-[#FFFFFF]/85">{event.location}</span>
+                        <span className="text-xs text-[#FFFFFF]/85 truncate">{event.location}</span>
                       </div>
                     </div>
 
-                    <p className="text-xs text-[#FFFFFF]/85 leading-relaxed line-clamp-3">{event.description}</p>
+                    <p className="text-xs text-[#FFFFFF]/85 leading-relaxed line-clamp-2">{event.description}</p>
                   </div>
                 </div>
 
-                <div className="px-5 pb-4 pt-3 border-t border-white/15 flex items-center justify-between gap-2">
+                <div className="px-4 pb-3 pt-2.5 border-t border-white/15 flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 rounded-full border border-white/20 bg-[#0F172A] flex items-center justify-center text-[9px] font-bold text-[#FFFFFF]">
+                    <div className="w-5 h-5 rounded-full border border-white/20 bg-[#0F172A] flex items-center justify-center text-[8px] font-bold text-[#FFFFFF]">
                       {event.createdBy.split(' ').map((n) => n[0]).join('').slice(0, 2)}
                     </div>
                     <span className="text-[11px] font-semibold text-[#FFFFFF]/85">{event.createdBy}</span>
                   </div>
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
                     {isPastor && (
                       <>
                         <button
@@ -322,6 +341,8 @@ export const ChurchEventsBoard: React.FC = () => {
                               flyerUrl: event.flyerUrl || '',
                               category: event.category
                             });
+                            setErrors({});
+                            setFormError(null);
                             setShowModal(true);
                           }}
                           className="rounded-md border border-white/20 bg-[#0F172A] p-1.5 text-[#FFFFFF]/80 hover:text-[#FFFFFF] hover:bg-white/10 transition-colors cursor-pointer"
@@ -339,7 +360,7 @@ export const ChurchEventsBoard: React.FC = () => {
                         </button>
                       </>
                     )}
-                    <span className="text-[10px] font-mono text-[#FFFFFF]/70 ml-1">Posted {event.createdAt}</span>
+                    <span className="text-[10px] font-semibold text-[#FFFFFF]/75 ml-1">Click to view</span>
                   </div>
                 </div>
               </article>
@@ -387,11 +408,20 @@ export const ChurchEventsBoard: React.FC = () => {
                   <label className="block text-xs font-semibold text-[#FFFFFF]/78 mb-1.5">Event Date *</label>
                   <input
                     type="date"
+                    min={todayStr}
+                    pattern="\d{4}-\d{2}-\d{2}"
                     value={form.date}
-                    onChange={(e) => setForm({ ...form, date: e.target.value })}
-                    className={`w-full px-3 py-2.5 bg-[#0F172A]   text-xs text-[#FFFFFF]/78 outline-none focus:ring-2 focus:ring-[#2563EB]/60 cursor-pointer ${errors.date ? '' : ''}`}
+                    onChange={(e) => {
+                      const nextDate = e.target.value;
+                      setForm({ ...form, date: nextDate });
+                      const dateErr = validateEventDate(nextDate);
+                      setErrors((prev) => ({ ...prev, date: dateErr || '' }));
+                    }}
+                    className={`w-full rounded-lg border px-3 py-2.5 bg-[#0F172A] text-xs text-[#FFFFFF] outline-none focus:ring-2 focus:ring-[#2563EB]/60 cursor-pointer ${
+                      errors.date ? 'border-red-400/70' : 'border-white/20'
+                    }`}
                   />
-                  {errors.date && <p className="text-[#FFFFFF] text-[10px] mt-1">{errors.date}</p>}
+                  {errors.date && <p className="text-red-300 text-[11px] font-semibold mt-1">{errors.date}</p>}
                 </div>
                 <div>
                   <label className="block text-xs font-semibold text-[#FFFFFF]/78 mb-1.5">Time *</label>
@@ -522,6 +552,72 @@ export const ChurchEventsBoard: React.FC = () => {
               >
                 {isSubmitting ? 'Saving...' : editingId ? 'Save Changes' : 'Create Event'}
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Full Event & Flyer Detail Modal */}
+      {viewingEvent && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#060B16]/85 backdrop-blur-sm"
+          onClick={() => setViewingEvent(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl border border-white/25 bg-[#14223D] shadow-2xl"
+          >
+            {viewingEvent.flyerUrl && (
+              <div className="bg-[#0F172A] border-b border-white/15 flex items-center justify-center p-3">
+                <img
+                  src={viewingEvent.flyerUrl}
+                  alt={viewingEvent.title}
+                  className="max-h-[60vh] w-auto rounded-xl object-contain"
+                />
+              </div>
+            )}
+            <div className="p-6 space-y-4">
+              <div className="flex items-start justify-between gap-3">
+                <div className="space-y-1.5">
+                  <span className="inline-block rounded-full border border-white/20 bg-[#0F172A] px-2.5 py-0.5 text-[10px] font-bold text-[#FFFFFF]">
+                    {viewingEvent.category}
+                  </span>
+                  <h2 className="text-lg font-bold text-[#FFFFFF] leading-snug">{viewingEvent.title}</h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setViewingEvent(null)}
+                  className="rounded-lg p-1.5 text-[#FFFFFF]/75 hover:text-[#FFFFFF] hover:bg-white/10 cursor-pointer"
+                  aria-label="Close event details"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 rounded-xl border border-white/15 bg-[#0F172A] p-3.5 text-xs">
+                <div className="flex items-center gap-2 text-[#FFFFFF]">
+                  <CalendarDays className="w-4 h-4 shrink-0 text-[#FFFFFF]/75" />
+                  <span>{formatDate(viewingEvent.date)}</span>
+                </div>
+                <div className="flex items-center gap-2 text-[#FFFFFF]">
+                  <Clock className="w-4 h-4 shrink-0 text-[#FFFFFF]/75" />
+                  <span>{viewingEvent.time}</span>
+                </div>
+                <div className="flex items-center gap-2 text-[#FFFFFF]">
+                  <MapPin className="w-4 h-4 shrink-0 text-[#FFFFFF]/75" />
+                  <span>{viewingEvent.location}</span>
+                </div>
+              </div>
+
+              <p className="text-xs text-[#FFFFFF]/90 leading-relaxed whitespace-pre-wrap">
+                {viewingEvent.description}
+              </p>
+
+              <div className="flex items-center justify-between border-t border-white/15 pt-3 text-[11px] text-[#FFFFFF]/75">
+                <span>Posted by {viewingEvent.createdBy}</span>
+                <span className="font-mono">{viewingEvent.createdAt}</span>
+              </div>
             </div>
           </div>
         </div>

@@ -438,7 +438,7 @@ export const CellMeetingsView: React.FC = () => {
                 <label className={labelCls}>Meeting Topic / Bible Study *</label>
                 <input
                   type="text"
-                  placeholder="e.g. Walking in the Spirit — Romans 8"
+                  placeholder="e.g. Loyalty & Disloyalty"
                   className={inputCls}
                   value={form.topic}
                   onChange={(e) => setForm({ ...form, topic: e.target.value })}
@@ -511,11 +511,10 @@ export const CellMeetingsView: React.FC = () => {
                               </span>
                             </div>
                             <span
-                              className={`text-[10px] font-semibold px-2 py-0.5 rounded ${
-                                isPresent
+                              className={`text-[10px] font-semibold px-2 py-0.5 rounded ${isPresent
                                   ? 'bg-[#2563EB]/20 text-[#60A5FA]'
                                   : 'bg-[#17212D] text-[#FFFFFF]/60'
-                              }`}
+                                }`}
                             >
                               {isPresent ? 'Present' : 'Absent'}
                             </span>

@@ -33,7 +33,7 @@ export const DirectOutreachModal: React.FC<DirectOutreachModalProps> = ({
 
     if (category === 'red_list_1') {
       setMessage(
-        `Calvary greetings ${firstName}! We missed you at Sunday service. Praying God's peace and strength over you and your household this week. Let us know if you need prayer. — Cross Passion International`
+        `Greetings ${firstName}! We missed you at Sunday service. Praying God's peace and strength over you and your household this week. Let us know if there are any issues you would like to talk to us about. — Cross Passion International`
       );
     } else if (category === 'red_list_2') {
       setMessage(
@@ -45,7 +45,7 @@ export const DirectOutreachModal: React.FC<DirectOutreachModalProps> = ({
       );
     } else if (category === 'first_timer') {
       setMessage(
-        `Dear ${firstName}, thank you for worshipping with us at Cross Passion International this Sunday! We were blessed by your presence. You are always welcome in God's house. Please let us know if you have any prayer requests! — CPI Ministry`
+        `Dear ${firstName}, thank you for worshipping with us at Cross Passion International this Sunday! We were blessed by your presence. You are always welcome in God's house. Please let us know if you have any prayer requests! — CPI Church`
       );
     } else {
       setMessage(
@@ -149,7 +149,7 @@ export const DirectOutreachModal: React.FC<DirectOutreachModalProps> = ({
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
               <label className="text-xs font-semibold text-[#FFFFFF]/78">
-                Pastoral Message Preview
+                Message Preview
               </label>
               <button
                 type="button"
@@ -185,7 +185,7 @@ export const DirectOutreachModal: React.FC<DirectOutreachModalProps> = ({
             >
               {/* WhatsApp SVG Icon */}
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
-                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.072-2.18-.544-1.897-.788-3.109-2.73-3.204-2.856-.095-.127-.768-1.024-.768-1.953 0-.928.487-1.385.66-1.574.173-.189.377-.236.503-.236.126 0 .252.002.361.008.117.006.273-.044.428.328.156.377.534 1.302.58 1.396.047.095.078.205.016.329-.063.125-.094.204-.188.314-.094.111-.198.248-.282.333-.095.095-.194.198-.083.389.111.19.493.813 1.057 1.316.726.647 1.339.847 1.53.942.19.096.302.079.414-.047.111-.127.476-.554.603-.744.126-.19.253-.158.428-.095.174.064 1.109.523 1.3.618.19.095.317.142.364.222.048.079.048.459-.096.864z"/>
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.072-2.18-.544-1.897-.788-3.109-2.73-3.204-2.856-.095-.127-.768-1.024-.768-1.953 0-.928.487-1.385.66-1.574.173-.189.377-.236.503-.236.126 0 .252.002.361.008.117.006.273-.044.428.328.156.377.534 1.302.58 1.396.047.095.078.205.016.329-.063.125-.094.204-.188.314-.094.111-.198.248-.282.333-.095.095-.194.198-.083.389.111.19.493.813 1.057 1.316.726.647 1.339.847 1.53.942.19.096.302.079.414-.047.111-.127.476-.554.603-.744.126-.19.253-.158.428-.095.174.064 1.109.523 1.3.618.19.095.317.142.364.222.048.079.048.459-.096.864z" />
               </svg>
               <span>Send via WhatsApp</span>
             </button>

@@ -5,9 +5,24 @@ import { ChurchAnnouncement } from '../../types/cms';
 import { validateText } from '../../utils/validation';
 
 const priorityConfig = {
-  Normal: { label: 'Normal', bg: 'bg-[#0F172A]', text: 'text-[#FFFFFF]/78', dot: 'bg-[#FFFFFF]' },
-  High: { label: 'High Priority', bg: 'bg-[#0F172A]/30', text: 'text-[#FFFFFF]', dot: 'bg-[#2563EB]' },
-  Urgent: { label: 'Urgent', bg: 'bg-[#0F172A]/30', text: 'text-[#FFFFFF]', dot: 'bg-[#2563EB]' }
+  Normal: {
+    label: 'Normal',
+    cardBorder: 'border-white/20',
+    badge: 'border-white/20 bg-[#0F172A] text-[#FFFFFF]',
+    dot: 'bg-[#FFFFFF]'
+  },
+  High: {
+    label: 'High Priority',
+    cardBorder: 'border-white/25 border-l-4 border-l-amber-400',
+    badge: 'border-amber-400/40 bg-amber-500/15 text-amber-200',
+    dot: 'bg-amber-400'
+  },
+  Urgent: {
+    label: 'Urgent',
+    cardBorder: 'border-white/25 border-l-4 border-l-red-400',
+    badge: 'border-red-400/40 bg-red-500/15 text-red-200',
+    dot: 'bg-red-400'
+  }
 };
 
 export const AnnouncementsBoard: React.FC = () => {
@@ -88,18 +103,16 @@ export const AnnouncementsBoard: React.FC = () => {
   const urgentCount = visibleAnnouncements.filter((a) => a.priority === 'Urgent').length;
 
   return (
-    <div className="p-6 max-w-4xl mx-auto space-y-4">
+    <div className="p-4 sm:p-6 max-w-4xl mx-auto space-y-5">
       {bannerNotice && (
-        <div data-feedback={bannerNotice.isError ? 'error' : 'success'} className={`rounded-lg  p-4 text-xs font-semibold flex items-center gap-2 ${
-          bannerNotice.isError ? 'border-[#FFFFFF]/20 bg-[#111D35] text-[#FFFFFF]' : 'border-[#FFFFFF]/20 bg-[#111D35] text-[#2563EB]'
-        }`}>
-          {bannerNotice.isError ? <AlertCircle className="w-4 h-4 shrink-0 text-[#FFFFFF]" /> : <CheckCircle2 className="w-4 h-4 shrink-0 text-[#2563EB]" />}
+        <div data-feedback={bannerNotice.isError ? 'error' : 'success'} className="rounded-xl border border-white/20 bg-[#111D35] p-4 text-xs font-semibold text-[#FFFFFF] flex items-center gap-2">
+          {bannerNotice.isError ? <AlertCircle className="w-4 h-4 shrink-0 text-[#FFFFFF]" /> : <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-300" />}
           <span>{bannerNotice.message}</span>
         </div>
       )}
 
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+      <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <Megaphone className="w-5 h-5 text-[#2563EB]" />
@@ -107,7 +120,7 @@ export const AnnouncementsBoard: React.FC = () => {
               {isPastor ? 'Announcements' : 'Church Announcements'}
             </h1>
             {urgentCount > 0 && (
-              <span className="px-2 py-0.5 bg-[#2563EB]/20 text-[#FFFFFF] text-[10px] font-bold">
+              <span className="rounded-full border border-red-400/40 bg-red-500/15 px-2.5 py-0.5 text-[10px] font-bold text-red-200">
                 {urgentCount} urgent
               </span>
             )}
@@ -115,23 +128,23 @@ export const AnnouncementsBoard: React.FC = () => {
           <p className="text-xs text-[#FFFFFF]/78 mt-0.5">
             {isPastor
               ? 'Church announcements & directives'
-              : 'Messages from the Senior Pastor'}
+              : 'Official messages from the Senior Pastor'}
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           {/* Priority Filter */}
           <div className="relative">
             <select
               value={filterPriority}
               onChange={(e) => setFilterPriority(e.target.value as typeof filterPriority)}
-              className="appearance-none pl-3 pr-8 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/78 outline-none focus:ring-2 focus:ring-[#2563EB] cursor-pointer"
+              className="appearance-none rounded-lg border border-white/20 bg-[#0F172A] pl-3 pr-8 py-2 text-xs font-semibold text-[#FFFFFF] outline-none focus:ring-2 focus:ring-[#2563EB] cursor-pointer"
             >
               <option value="All">All Priorities</option>
               <option value="Urgent">Urgent</option>
               <option value="High">High</option>
               <option value="Normal">Normal</option>
             </select>
-            <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3 h-3 text-[#FFFFFF]/78 pointer-events-none" />
+            <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#FFFFFF]/78 pointer-events-none" />
           </div>
 
           {isPastor && (
@@ -141,7 +154,7 @@ export const AnnouncementsBoard: React.FC = () => {
                 setForm({ title: '', content: '', priority: 'Normal', target: 'all_shepherds' });
                 setShowModal(true);
               }}
-              className="flex items-center gap-2 px-4 py-2 bg-[#2563EB] hover:bg-[#2563EB] text-xs font-semibold text-[#FFFFFF] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               Post Announcement
@@ -152,68 +165,71 @@ export const AnnouncementsBoard: React.FC = () => {
 
       {/* Announcements List */}
       {filtered.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-20 text-center">
-          <Megaphone className="w-10 h-10 text-[#FFFFFF]/78 mb-3" />
-          <p className="text-[#FFFFFF]/78 text-sm font-medium">No data recorded yet</p>
+        <div className="rounded-2xl border border-white/20 bg-[#111D35] flex flex-col items-center justify-center py-16 text-center">
+          <Megaphone className="w-10 h-10 text-[#FFFFFF]/40 mb-3" />
+          <p className="text-[#FFFFFF]/78 text-sm font-medium">No announcements posted yet</p>
         </div>
       ) : (
         <div className="space-y-4">
           {filtered.map((ann) => {
             const cfg = priorityConfig[ann.priority];
             return (
-              <div
+              <article
                 key={ann.id}
-                className={`p-5 ${cfg.bg}`}
+                className={`rounded-2xl border ${cfg.cardBorder} bg-[#111D35] p-5 shadow-md space-y-3`}
               >
-                <div className="flex items-start justify-between gap-4 mb-3">
-                  <h3 className="text-sm font-bold text-[#FFFFFF] leading-snug">{ann.title}</h3>
-                  <div className="flex items-center gap-2 shrink-0">
-                    {isPastor && (
-                      <>
-                        <button
-                          type="button"
-                          title="Edit announcement"
-                          onClick={() => {
-                            setEditingId(ann.id);
-                            setForm({ title: ann.title, content: ann.content, priority: ann.priority, target: ann.target });
-                            setShowModal(true);
-                          }}
-                          className="p-1.5 text-[#FFFFFF]/78 hover:text-[#2563EB] hover:bg-[#0F172A]"
-                        >
-                          <Edit3 className="w-3.5 h-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          title="Delete announcement"
-                          disabled={deletingId === ann.id}
-                          onClick={() => handleDelete(ann)}
-                          className="p-1.5 text-[#FFFFFF] hover:text-[#FFFFFF] hover:bg-[#0F172A]/40 disabled:opacity-50"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </>
-                    )}
-                    <div className={`flex items-center gap-1.5 px-2.5 py-1 text-[10px] font-bold ${cfg.text}`}>
-                      <span className={`w-1.5 h-1.5 ${cfg.dot}`} />
+                <div className="flex items-start justify-between gap-4">
+                  <div className="space-y-1 min-w-0">
+                    <h3 className="text-sm font-bold text-[#FFFFFF] leading-snug">{ann.title}</h3>
+                    <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${cfg.badge}`}>
+                      <span className={`w-1.5 h-1.5 rounded-full ${cfg.dot}`} />
                       {cfg.label}
-                    </div>
+                    </span>
                   </div>
+                  {isPastor && (
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button
+                        type="button"
+                        title="Edit announcement"
+                        onClick={() => {
+                          setEditingId(ann.id);
+                          setForm({ title: ann.title, content: ann.content, priority: ann.priority, target: ann.target });
+                          setShowModal(true);
+                        }}
+                        className="rounded-md border border-white/20 bg-[#0F172A] p-1.5 text-[#FFFFFF]/80 hover:text-[#FFFFFF] hover:bg-white/10 transition-colors cursor-pointer"
+                      >
+                        <Edit3 className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        title="Delete announcement"
+                        disabled={deletingId === ann.id}
+                        onClick={() => handleDelete(ann)}
+                        className="rounded-md border border-white/20 bg-[#0F172A] p-1.5 text-[#FFFFFF]/80 hover:text-red-300 hover:bg-red-950/40 disabled:opacity-50 transition-colors cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  )}
                 </div>
-                <p className="text-xs text-[#FFFFFF]/78 leading-relaxed mb-4">{ann.content}</p>
-                <div className="flex items-center justify-between pt-3">
+
+                <p className="text-xs text-[#FFFFFF]/90 leading-relaxed whitespace-pre-wrap">{ann.content}</p>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/15 pt-3">
                   <div className="flex items-center gap-2">
-                    <div className="w-6 h-6 bg-[#0F172A] flex items-center justify-center text-[9px] font-bold text-[#2563EB]">
+                    <div className="w-6 h-6 rounded-full border border-white/20 bg-[#0F172A] flex items-center justify-center text-[9px] font-bold text-[#FFFFFF]">
                       {ann.authorName.split(' ').map((n) => n[0]).join('').slice(0, 2)}
                     </div>
-                    <span className="text-[10px] text-[#FFFFFF]/78">{ann.authorName}</span>
+                    <span className="text-[11px] font-semibold text-[#FFFFFF]/85">{ann.authorName}</span>
                   </div>
-                  <div className="flex items-center gap-2 text-[10px] text-[#FFFFFF]/78">
-                    <span>{ann.target === 'all_shepherds' ? '→ All Shepherds' : '→ Church-Wide'}</span>
-                    <span>·</span>
-                    <span>{ann.date}</span>
+                  <div className="flex items-center gap-2 text-[11px] text-[#FFFFFF]/75">
+                    <span className="rounded border border-white/15 bg-[#0F172A] px-2 py-0.5 text-[10px] font-semibold text-[#FFFFFF]/85">
+                      {ann.target === 'all_shepherds' ? 'All Shepherds' : 'Church-Wide'}
+                    </span>
+                    <span className="font-mono">{ann.date}</span>
                   </div>
                 </div>
-              </div>
+              </article>
             );
           })}
         </div>

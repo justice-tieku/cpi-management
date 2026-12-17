@@ -152,7 +152,7 @@ ALTER TABLE public.attendance_records
     DROP CONSTRAINT IF EXISTS attendance_category_check;
 ALTER TABLE public.attendance_records
     ADD CONSTRAINT attendance_category_check
-    CHECK (service_category IN ('sunday', 'midweek', 'vigil', 'ppit', 'cell')) NOT VALID;
+    CHECK (service_category IN ('sunday', 'midweek', 'ppit', 'cell')) NOT VALID;
 
 -- 5. Enable Realtime for new tables
 DO $$ BEGIN ALTER PUBLICATION supabase_realtime ADD TABLE public.shepherd_reports; EXCEPTION WHEN duplicate_object THEN NULL; END $$;

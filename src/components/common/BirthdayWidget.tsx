@@ -22,7 +22,7 @@ interface BirthdayPerson {
 export const BirthdayWidget: React.FC<BirthdayWidgetProps> = ({
   members,
   title = 'Birthdays & Celebrations',
-  subtitle = 'Upcoming celebrations across your flock'
+  subtitle = 'Upcoming birthday celebration'
 }) => {
   const [activeTab, setActiveTab] = useState<'week' | 'month' | 'all'>('week');
 
@@ -55,7 +55,7 @@ export const BirthdayWidget: React.FC<BirthdayWidgetProps> = ({
 
     let bdayThisYear = new Date(currentYear, birthMonth, birthDay);
     const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    
+
     let daysDiff = Math.round((bdayThisYear.getTime() - todayMidnight.getTime()) / (1000 * 60 * 60 * 24));
     if (daysDiff < 0) {
       bdayThisYear = new Date(currentYear + 1, birthMonth, birthDay);
@@ -118,27 +118,24 @@ export const BirthdayWidget: React.FC<BirthdayWidgetProps> = ({
           <button
             type="button"
             onClick={() => setActiveTab('week')}
-            className={`px-3 py-1.5  transition-colors font-bold cursor-pointer ${
-              activeTab === 'week' ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm' : 'text-[#FFFFFF]/78 hover:text-[#FFFFFF]'
-            }`}
+            className={`px-3 py-1.5  transition-colors font-bold cursor-pointer ${activeTab === 'week' ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm' : 'text-[#FFFFFF]/78 hover:text-[#FFFFFF]'
+              }`}
           >
             Next 7 Days
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('month')}
-            className={`px-3 py-1.5  transition-colors font-bold cursor-pointer ${
-              activeTab === 'month' ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm' : 'text-[#FFFFFF]/78 hover:text-[#FFFFFF]'
-            }`}
+            className={`px-3 py-1.5  transition-colors font-bold cursor-pointer ${activeTab === 'month' ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm' : 'text-[#FFFFFF]/78 hover:text-[#FFFFFF]'
+              }`}
           >
             This Month
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('all')}
-            className={`px-3 py-1.5  transition-colors font-bold cursor-pointer ${
-              activeTab === 'all' ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm' : 'text-[#FFFFFF]/78 hover:text-[#FFFFFF]'
-            }`}
+            className={`px-3 py-1.5  transition-colors font-bold cursor-pointer ${activeTab === 'all' ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm' : 'text-[#FFFFFF]/78 hover:text-[#FFFFFF]'
+              }`}
           >
             All ({birthdayList.length})
           </button>

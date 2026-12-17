@@ -166,36 +166,34 @@ export const ChurchEventsBoard: React.FC = () => {
   };
 
   return (
-    <div className="p-6 max-w-5xl mx-auto space-y-4">
+    <div className="p-4 sm:p-6 max-w-5xl mx-auto space-y-5">
       {bannerNotice && (
-        <div data-feedback={bannerNotice.isError ? 'error' : 'success'} className={`rounded-lg  p-4 text-xs font-semibold flex items-center gap-2 ${
-          bannerNotice.isError ? 'border-[#FFFFFF]/20 bg-[#111D35] text-[#FFFFFF]' : 'border-[#FFFFFF]/20 bg-[#111D35] text-[#2563EB]'
-        }`}>
-          {bannerNotice.isError ? <AlertCircle className="w-4 h-4 shrink-0 text-[#FFFFFF]" /> : <CheckCircle2 className="w-4 h-4 shrink-0 text-[#2563EB]" />}
+        <div data-feedback={bannerNotice.isError ? 'error' : 'success'} className="rounded-xl border border-white/20 bg-[#111D35] p-4 text-xs font-semibold text-[#FFFFFF] flex items-center gap-2">
+          {bannerNotice.isError ? <AlertCircle className="w-4 h-4 shrink-0 text-[#FFFFFF]" /> : <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-300" />}
           <span>{bannerNotice.message}</span>
         </div>
       )}
 
       {/* Page Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+      <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <CalendarDays className="w-5 h-5 text-[#2563EB]" />
             <h1 className="text-lg font-bold text-[#FFFFFF]">Church Events</h1>
-            <span className="px-2 py-0.5 bg-[#0F172A] text-[#2563EB] text-[10px] font-bold">
+            <span className="rounded-full border border-white/20 bg-[#0F172A] px-2.5 py-0.5 text-[10px] font-bold text-[#FFFFFF]">
               {sorted.filter((e) => isUpcoming(e.date)).length} upcoming
             </span>
           </div>
           <p className="text-xs text-[#FFFFFF]/78 mt-0.5">
-            {isPastor ? 'Church programs & flyers' : 'Upcoming church programs'}
+            {isPastor ? 'Church programs & flyers' : 'Upcoming church programs & activities'}
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           {/* Category Filter */}
           <select
             value={filterCategory}
             onChange={(e) => setFilterCategory(e.target.value as typeof filterCategory)}
-            className="appearance-none px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/78 outline-none focus:ring-2 focus:ring-[#2563EB] cursor-pointer"
+            className="rounded-lg border border-white/20 bg-[#0F172A] px-3 py-2 text-xs font-semibold text-[#FFFFFF] outline-none focus:ring-2 focus:ring-[#2563EB] cursor-pointer"
           >
             <option value="All">All Categories</option>
             {categories.map((cat) => (
@@ -210,7 +208,7 @@ export const ChurchEventsBoard: React.FC = () => {
                 setForm({ title: '', date: '', time: '', location: '', description: '', flyerUrl: '', category: 'Conference' });
                 setShowModal(true);
               }}
-              className="flex items-center gap-2 px-4 py-2 bg-[#2563EB] hover:bg-[#2563EB] text-xs font-semibold text-[#FFFFFF] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               Create Event
@@ -221,9 +219,9 @@ export const ChurchEventsBoard: React.FC = () => {
 
       {/* Events Grid */}
       {sorted.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-20 text-center">
-          <CalendarDays className="w-10 h-10 text-[#FFFFFF]/78 mb-3" />
-          <p className="text-[#FFFFFF]/78 text-sm font-medium">No data recorded yet</p>
+        <div className="rounded-2xl border border-white/20 bg-[#111D35] flex flex-col items-center justify-center py-16 text-center">
+          <CalendarDays className="w-10 h-10 text-[#FFFFFF]/40 mb-3" />
+          <p className="text-[#FFFFFF]/78 text-sm font-medium">No events scheduled yet</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -232,113 +230,119 @@ export const ChurchEventsBoard: React.FC = () => {
             const upcoming = isUpcoming(event.date);
 
             return (
-              <div
+              <article
                 key={event.id}
-                className={`  bg-[#0F172A] overflow-hidden transition-all  ${
-                  upcoming ? '' : ' opacity-70'
+                className={`rounded-2xl border border-white/20 bg-[#111D35] overflow-hidden shadow-md flex flex-col justify-between transition-all ${
+                  upcoming ? '' : 'opacity-75'
                 }`}
               >
-                {/* Flyer Image */}
-                {event.flyerUrl ? (
-                  <div className="relative h-44 w-full overflow-hidden bg-[#0F172A]">
-                    <img
-                      src={event.flyerUrl}
-                      alt={event.title}
-                      className="w-full h-full object-cover"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).style.display = 'none';
-                      }}
-                    />
-                    {/* Category Badge over flyer */}
-                    <div className="absolute top-3 left-3">
-                      <span className={`px-2.5 py-1 text-[10px] font-bold ${catColor.bg} ${catColor.text} backdrop-blur-sm`}>
-                        {event.category}
-                      </span>
-                    </div>
-                    {!upcoming && (
-                      <div className="absolute top-3 right-3 px-2.5 py-1 bg-[#0F172A]/80 text-[#FFFFFF]/78 text-[10px] font-bold">
-                        Past Event
+                <div>
+                  {/* Flyer Image */}
+                  {event.flyerUrl ? (
+                    <div className="relative h-44 w-full overflow-hidden border-b border-white/15 bg-[#0F172A]">
+                      <img
+                        src={event.flyerUrl}
+                        alt={event.title}
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).style.display = 'none';
+                        }}
+                      />
+                      <div className="absolute top-3 left-3">
+                        <span className={`rounded-full border border-white/20 px-2.5 py-1 text-[10px] font-bold ${catColor.bg} text-[#FFFFFF] backdrop-blur-sm`}>
+                          {event.category}
+                        </span>
                       </div>
-                    )}
-                  </div>
-                ) : (
-                  <div className="relative h-28 w-full bg-[#0F172A] flex items-center justify-center">
-                    <Image className="w-8 h-8 text-[#FFFFFF]/78" />
-                    <div className="absolute top-3 left-3">
-                      <span className={`px-2.5 py-1 text-[10px] font-bold ${catColor.bg} ${catColor.text}`}>
-                        {event.category}
-                      </span>
-                    </div>
-                  </div>
-                )}
-
-                {/* Event Details */}
-                <div className="p-5">
-                  <h3 className="text-sm font-bold text-[#FFFFFF] leading-snug mb-3">{event.title}</h3>
-
-                  <div className="space-y-2 mb-4">
-                    <div className="flex items-center gap-2">
-                      <CalendarDays className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
-                      <span className="text-xs text-[#FFFFFF]/78">{formatDate(event.date)}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Clock className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
-                      <span className="text-xs text-[#FFFFFF]/78">{event.time}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <MapPin className="w-3.5 h-3.5 text-[#2563EB] shrink-0" />
-                      <span className="text-xs text-[#FFFFFF]/78">{event.location}</span>
-                    </div>
-                  </div>
-
-                  <p className="text-xs text-[#FFFFFF]/78 leading-relaxed mb-4 line-clamp-3">{event.description}</p>
-
-                  <div className="flex items-center justify-between pt-3">
-                    <div className="flex items-center gap-2">
-                      <div className="w-5 h-5 bg-[#0F172A] flex items-center justify-center text-[8px] font-bold text-[#2563EB]">
-                        {event.createdBy.split(' ').map((n) => n[0]).join('').slice(0, 2)}
-                      </div>
-                      <span className="text-[10px] text-[#FFFFFF]/78">{event.createdBy}</span>
-                    </div>
-                    <div className="flex items-center gap-1">
-                      {isPastor && (
-                        <>
-                          <button
-                            type="button"
-                            title="Edit event"
-                            onClick={() => {
-                              setEditingId(event.id);
-                              setForm({
-                                title: event.title,
-                                date: event.date,
-                                time: event.time,
-                                location: event.location,
-                                description: event.description,
-                                flyerUrl: event.flyerUrl || '',
-                                category: event.category
-                              });
-                              setShowModal(true);
-                            }}
-                            className="p-1.5 text-[#FFFFFF]/78 hover:text-[#2563EB] hover:bg-[#0F172A]"
-                          >
-                            <Edit3 className="w-3.5 h-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            title="Delete event"
-                            disabled={deletingId === event.id}
-                            onClick={() => handleDelete(event)}
-                            className="p-1.5 text-[#FFFFFF] hover:text-[#FFFFFF] hover:bg-[#0F172A]/40 disabled:opacity-50"
-                          >
-                            <Trash2 className="w-3.5 h-3.5" />
-                          </button>
-                        </>
+                      {!upcoming && (
+                        <div className="absolute top-3 right-3 rounded-full border border-white/20 px-2.5 py-1 bg-[#0F172A]/85 text-[#FFFFFF]/85 text-[10px] font-bold">
+                          Past Event
+                        </div>
                       )}
-                      <span className="text-[10px] text-[#FFFFFF]/78 ml-1">Posted {event.createdAt}</span>
                     </div>
+                  ) : (
+                    <div className="relative h-24 w-full border-b border-white/15 bg-[#0F172A] flex items-center justify-center">
+                      <CalendarDays className="w-7 h-7 text-[#FFFFFF]/40" />
+                      <div className="absolute top-3 left-3">
+                        <span className="rounded-full border border-white/20 bg-[#111D35] px-2.5 py-1 text-[10px] font-bold text-[#FFFFFF]">
+                          {event.category}
+                        </span>
+                      </div>
+                      {!upcoming && (
+                        <div className="absolute top-3 right-3 rounded-full border border-white/20 px-2.5 py-1 bg-[#111D35] text-[#FFFFFF]/85 text-[10px] font-bold">
+                          Past Event
+                        </div>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Event Details */}
+                  <div className="p-5 space-y-3">
+                    <h3 className="text-base font-bold text-[#FFFFFF] leading-snug">{event.title}</h3>
+
+                    <div className="rounded-xl border border-white/10 bg-[#0F172A] p-3 space-y-2">
+                      <div className="flex items-center gap-2">
+                        <CalendarDays className="w-3.5 h-3.5 text-[#FFFFFF]/80 shrink-0" />
+                        <span className="text-xs font-medium text-[#FFFFFF]">{formatDate(event.date)}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Clock className="w-3.5 h-3.5 text-[#FFFFFF]/80 shrink-0" />
+                        <span className="text-xs text-[#FFFFFF]/85">{event.time}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <MapPin className="w-3.5 h-3.5 text-[#FFFFFF]/80 shrink-0" />
+                        <span className="text-xs text-[#FFFFFF]/85">{event.location}</span>
+                      </div>
+                    </div>
+
+                    <p className="text-xs text-[#FFFFFF]/85 leading-relaxed line-clamp-3">{event.description}</p>
                   </div>
                 </div>
-              </div>
+
+                <div className="px-5 pb-4 pt-3 border-t border-white/15 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <div className="w-6 h-6 rounded-full border border-white/20 bg-[#0F172A] flex items-center justify-center text-[9px] font-bold text-[#FFFFFF]">
+                      {event.createdBy.split(' ').map((n) => n[0]).join('').slice(0, 2)}
+                    </div>
+                    <span className="text-[11px] font-semibold text-[#FFFFFF]/85">{event.createdBy}</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    {isPastor && (
+                      <>
+                        <button
+                          type="button"
+                          title="Edit event"
+                          onClick={() => {
+                            setEditingId(event.id);
+                            setForm({
+                              title: event.title,
+                              date: event.date,
+                              time: event.time,
+                              location: event.location,
+                              description: event.description,
+                              flyerUrl: event.flyerUrl || '',
+                              category: event.category
+                            });
+                            setShowModal(true);
+                          }}
+                          className="rounded-md border border-white/20 bg-[#0F172A] p-1.5 text-[#FFFFFF]/80 hover:text-[#FFFFFF] hover:bg-white/10 transition-colors cursor-pointer"
+                        >
+                          <Edit3 className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          title="Delete event"
+                          disabled={deletingId === event.id}
+                          onClick={() => handleDelete(event)}
+                          className="rounded-md border border-white/20 bg-[#0F172A] p-1.5 text-[#FFFFFF]/80 hover:text-red-300 hover:bg-red-950/40 disabled:opacity-50 transition-colors cursor-pointer"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </>
+                    )}
+                    <span className="text-[10px] font-mono text-[#FFFFFF]/70 ml-1">Posted {event.createdAt}</span>
+                  </div>
+                </div>
+              </article>
             );
           })}
         </div>

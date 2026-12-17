@@ -470,7 +470,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
         >
           <AlertTriangle className="w-3.5 h-3.5" />
           <span>Red List</span>
-          <span className="rounded bg-[#0F172A] px-1.5 py-0.5 text-[10px] font-mono text-[#60A5FA]">
+          <span className="rounded bg-[#0F172A] px-1.5 py-0.5 text-[10px] font-mono text-[#FFFFFF]">
             {redListMembers.length}
           </span>
         </button>
@@ -486,7 +486,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
         >
           <UserX className="w-3.5 h-3.5" />
           <span>Critical (3+)</span>
-          <span className="rounded bg-[#0F172A] px-1.5 py-0.5 text-[10px] font-mono text-[#60A5FA]">
+          <span className="rounded bg-[#0F172A] px-1.5 py-0.5 text-[10px] font-mono text-[#FFFFFF]">
             {criticalAbsenteeMembers.length}
           </span>
         </button>
@@ -504,20 +504,20 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
           {/* KPI Cards */}
           <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
             <div className="rounded-xl  border-white/5 bg-[#0F172A] p-4">
-              <p className="text-[10px] text-[#FFFFFF]/78 uppercase tracking-wider">Total Members</p>
-              <p className="text-xl font-bold text-[#FFFFFF] mt-1">{totalCount}</p>
+              <p className="text-[10px] text-[#FFFFFF] uppercase tracking-wider">Total Members</p>
+              <p className="text-xl font-black text-[#FFFFFF] mt-1">{totalCount}</p>
             </div>
             <div className="rounded-xl  border-white/5 bg-[#0F172A] p-4">
-              <p className="text-[10px] text-[#FFFFFF]/78 uppercase tracking-wider">Present</p>
-              <p className="text-xl font-bold text-[#FFFFFF] mt-1">{presentCount}</p>
+              <p className="text-[10px] text-[#FFFFFF] uppercase tracking-wider">Present</p>
+              <p className="text-xl font-black text-[#FFFFFF] mt-1">{presentCount}</p>
             </div>
             <div className="rounded-xl  border-white/5 bg-[#0F172A] p-4">
               <p className="text-[10px] text-[#FFFFFF] uppercase tracking-wider">Absent Today</p>
-              <p className="text-xl font-bold text-[#FFFFFF] mt-1">{absentCount}</p>
+              <p className="text-xl font-black text-[#FFFFFF] mt-1">{absentCount}</p>
             </div>
             <div className="rounded-xl  border-white/5 bg-[#0F172A] p-4">
-              <p className="text-[10px] text-[#FFFFFF]/78 uppercase tracking-wider">Attendance Rate</p>
-              <p className="text-xl font-bold text-[#FFFFFF] mt-1">{rate}%</p>
+              <p className="text-[10px] text-[#FFFFFF] uppercase tracking-wider">Attendance Rate</p>
+              <p className="text-xl font-black text-[#FFFFFF] mt-1">{rate}%</p>
             </div>
           </div>
 

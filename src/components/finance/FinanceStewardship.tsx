@@ -108,7 +108,7 @@ export const FinanceStewardship: React.FC = () => {
                 className="bg-[#0F172A] p-4 space-y-2"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] text-[#FFFFFF]/78 uppercase tracking-wider">
+                  <span className="text-[10px] text-[#FFFFFF] uppercase tracking-wider">
                     {kpi.label}
                   </span>
                   <div
@@ -117,8 +117,8 @@ export const FinanceStewardship: React.FC = () => {
                     <Icon className="w-4 h-4" />
                   </div>
                 </div>
-                <div className="text-xl font-bold text-[#FFFFFF]">{kpi.value}</div>
-                <p className="text-[10px] text-[#FFFFFF]/78 pt-2">
+                <div className="text-xl font-black text-[#FFFFFF]">{kpi.value}</div>
+                <p className="text-[10px] text-[#FFFFFF] pt-2">
                   {kpi.sub}
                 </p>
               </div>
@@ -133,17 +133,17 @@ export const FinanceStewardship: React.FC = () => {
               <CircleDollarSign className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-[10px] text-[#FFFFFF]/78 uppercase tracking-wider">Total Submitted</p>
-              <p className="text-xl font-bold text-[#FFFFFF]">{fmt(totalOffering)}</p>
+              <p className="text-[10px] text-[#FFFFFF] uppercase tracking-wider">Total Submitted</p>
+              <p className="text-xl font-black text-[#FFFFFF]">{fmt(totalOffering)}</p>
             </div>
           </div>
           <div className="bg-[#0F172A] p-4 flex items-center gap-3">
-            <div className="w-10 h-10 flex items-center justify-center bg-[#0F172A] text-[#2563EB]">
+            <div className="w-10 h-10 flex items-center justify-center bg-[#0F172A] text-[#FFFFFF]">
               <TrendingUp className="w-5 h-5" />
             </div>
             <div>
-              <p className="text-[10px] text-[#FFFFFF]/78 uppercase tracking-wider">Submissions</p>
-              <p className="text-xl font-bold text-[#FFFFFF]">{visibleFinance.length}</p>
+              <p className="text-[10px] text-[#FFFFFF] uppercase tracking-wider">Submissions</p>
+              <p className="text-xl font-black text-[#FFFFFF]">{visibleFinance.length}</p>
             </div>
           </div>
         </div>

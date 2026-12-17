@@ -239,8 +239,8 @@ export const CellMeetingsView: React.FC = () => {
                 <Icon className="w-5 h-5" />
               </div>
               <div>
-                <p className="text-[10px] text-[#FFFFFF]/78 uppercase tracking-wider">{kpi.label}</p>
-                <p className="text-lg font-bold text-[#FFFFFF] mt-0.5">{kpi.value}</p>
+                <p className="text-[10px] text-[#FFFFFF] uppercase tracking-wider">{kpi.label}</p>
+                <p className="text-lg font-black text-[#FFFFFF] mt-0.5">{kpi.value}</p>
               </div>
             </div>
           );

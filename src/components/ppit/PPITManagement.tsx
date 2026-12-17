@@ -832,21 +832,21 @@ export const PPITManagement: React.FC = () => {
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-xl  border-white/5 bg-[#0F172A] p-4">
-          <div className="flex items-center gap-2 text-xs text-[#FFFFFF]/78"><Users className="h-4 w-4 text-[#2563EB]" /> Roster</div>
-          <p className="mt-2 text-2xl font-bold text-[#FFFFFF]">{rosterMembers.length}</p>
+          <div className="flex items-center gap-2 text-xs text-[#FFFFFF]"><Users className="h-4 w-4 text-[#FFFFFF]" /> Roster</div>
+          <p className="mt-2 text-2xl font-black text-[#FFFFFF]">{rosterMembers.length}</p>
         </div>
         <div className="rounded-xl  border-white/5 bg-[#0F172A] p-4">
-          <div className="flex items-center gap-2 text-xs text-[#FFFFFF]/78"><AlertTriangle className="h-4 w-4 text-[#FFFFFF]" /> Red List</div>
-          <p className="mt-2 text-2xl font-bold text-[#FFFFFF]">{redList.length}</p>
+          <div className="flex items-center gap-2 text-xs text-[#FFFFFF]"><AlertTriangle className="h-4 w-4 text-[#FFFFFF]" /> Red List</div>
+          <p className="mt-2 text-2xl font-black text-[#FFFFFF]">{redList.length}</p>
         </div>
         <div className="rounded-xl  border-white/5 bg-[#0F172A] p-4">
-          <div className="flex items-center gap-2 text-xs text-[#FFFFFF]/78"><AlertTriangle className="h-4 w-4 text-[#FFFFFF]" /> Critical (3+ missed)</div>
-          <p className="mt-2 text-2xl font-bold text-[#FFFFFF]">{criticalAbsentees.length}</p>
+          <div className="flex items-center gap-2 text-xs text-[#FFFFFF]"><AlertTriangle className="h-4 w-4 text-[#FFFFFF]" /> Critical (3+ missed)</div>
+          <p className="mt-2 text-2xl font-black text-[#FFFFFF]">{criticalAbsentees.length}</p>
         </div>
         <div className="rounded-xl  border-white/5 bg-[#0F172A] p-4">
-          <div className="text-xs text-[#FFFFFF]/78">Gender breakdown</div>
-          <p className="mt-2 text-sm font-bold text-[#FFFFFF]">{genderSummary.male} male · {genderSummary.female} female</p>
-          <p className="mt-1 text-xs text-[#FFFFFF]/78">M:F {genderSummary.maleToFemale} · {genderSummary.maleShare}/{genderSummary.femaleShare} · {genderSummary.unspecified} not specified</p>
+          <div className="text-xs text-[#FFFFFF]">Gender breakdown</div>
+          <p className="mt-2 text-sm font-black text-[#FFFFFF]">{genderSummary.male} male · {genderSummary.female} female</p>
+          <p className="mt-1 text-xs text-[#FFFFFF]">M:F {genderSummary.maleToFemale} · {genderSummary.maleShare}/{genderSummary.femaleShare} · {genderSummary.unspecified} not specified</p>
         </div>
       </div>
 
@@ -1090,14 +1090,12 @@ export const PPITManagement: React.FC = () => {
                     <Users className="h-4 w-4 text-[#2563EB]" /> Avg Attendance
                   </div>
                   <div className="mt-2 flex items-baseline gap-2">
-                    <p className={`text-2xl font-bold font-mono ${
-                      historyData.avgPct !== null && historyData.avgPct >= 75 ? 'text-[#2563EB]' : historyData.avgPct !== null && historyData.avgPct >= 50 ? 'text-[#FFFFFF]' : 'text-[#FFFFFF]'
-                    }`}>
+                    <p className="text-2xl font-bold font-mono text-[#FFFFFF]">
                       {historyData.avgPct !== null ? `${historyData.avgPct}%` : '—'}
                     </p>
                     {historyData.trendDelta !== null && (
                       <span className={`text-[11px] font-bold font-mono ${
-                        historyData.trendDelta > 0 ? 'text-[#2563EB]' : historyData.trendDelta < 0 ? 'text-[#FFFFFF]' : 'text-[#FFFFFF]/78'
+                        historyData.trendDelta !== 0 ? 'text-[#FFFFFF]' : 'text-[#FFFFFF]/78'
                       }`}>
                         {historyData.trendDelta > 0 ? `+${historyData.trendDelta}%` : historyData.trendDelta < 0 ? `${historyData.trendDelta}%` : '0%'} trend
                       </span>
@@ -1144,7 +1142,7 @@ export const PPITManagement: React.FC = () => {
                     <strong className="text-[#FFFFFF]">{historyData.sessionSummaries[historyData.sessionSummaries.length - 1].weekLabel}</strong>.{' '}
                   </>
                 )}
-                <strong className="text-[#2563EB]">{historyData.consistentCount}</strong> member{historyData.consistentCount === 1 ? '' : 's'} maintained ≥75% attendance
+                <strong className="text-[#FFFFFF]">{historyData.consistentCount}</strong> member{historyData.consistentCount === 1 ? '' : 's'} maintained ≥75% attendance
                 {historyData.atRiskCount > 0 ? `, while ${historyData.atRiskCount} member${historyData.atRiskCount === 1 ? '' : 's'} fell below 50% and may need pastoral follow-up.` : '.'}
               </div>
 
@@ -1166,13 +1164,11 @@ export const PPITManagement: React.FC = () => {
                       {historyData.sessionSummaries.map((s) => (
                         <tr key={s.date} className="text-[#FFFFFF]">
                           <td className="px-3 py-3 font-semibold whitespace-nowrap">{s.displayLabel}</td>
-                          <td className="px-3 py-3 font-mono text-[#2563EB] font-bold">{s.present}</td>
+                          <td className="px-3 py-3 font-mono text-[#FFFFFF] font-bold">{s.present}</td>
                           <td className="px-3 py-3 font-mono text-[#FFFFFF] font-bold">{s.absent}</td>
                           <td className="px-3 py-3">
                             <div className="flex items-center gap-2.5">
-                              <span className={`font-bold font-mono w-10 ${
-                                s.pct >= 75 ? 'text-[#2563EB]' : s.pct >= 50 ? 'text-[#FFFFFF]' : 'text-[#FFFFFF]'
-                              }`}>{s.pct}%</span>
+                              <span className="font-bold font-mono w-10 text-[#FFFFFF]">{s.pct}%</span>
                               <div className="h-2 w-24 rounded-full bg-[#0F172A] overflow-hidden hidden sm:block">
                                 <div
                                   className="h-full"
@@ -1188,7 +1184,7 @@ export const PPITManagement: React.FC = () => {
                             {s.delta === null ? (
                               <span className="text-[#FFFFFF]/78">Baseline</span>
                             ) : s.delta > 0 ? (
-                              <span className="text-[#2563EB] font-bold">+{s.delta}%</span>
+                              <span className="text-[#FFFFFF] font-bold">+{s.delta}%</span>
                             ) : s.delta < 0 ? (
                               <span className="text-[#FFFFFF] font-bold">{s.delta}%</span>
                             ) : (
@@ -1224,13 +1220,11 @@ export const PPITManagement: React.FC = () => {
                         <tr key={member.id} className="text-[#FFFFFF]">
                           <td className="px-3 py-3 font-semibold">{member.name}</td>
                           <td className="px-3 py-3 text-[#FFFFFF]/78 text-xs">{member.branch}</td>
-                          <td className="px-3 py-3 font-mono text-[#2563EB] font-bold">{present}</td>
+                          <td className="px-3 py-3 font-mono text-[#FFFFFF] font-bold">{present}</td>
                           <td className="px-3 py-3 font-mono text-[#FFFFFF] font-bold">{absent}</td>
                           <td className="px-3 py-3">
                             {pct !== null ? (
-                              <span className={`font-bold font-mono ${
-                                pct >= 75 ? 'text-[#2563EB]' : pct >= 50 ? 'text-[#FFFFFF]' : 'text-[#FFFFFF]'
-                              }`}>{pct}%</span>
+                              <span className="font-bold font-mono text-[#FFFFFF]">{pct}%</span>
                             ) : (
                               <span className="text-[#FFFFFF]/78 text-xs">Not recorded</span>
                             )}

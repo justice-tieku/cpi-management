@@ -445,10 +445,10 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                 </span>
                 <CalendarCheck className="w-4 h-4 text-[#FFFFFF]" />
               </div>
-              <p className="text-xl font-bold text-[#FFFFFF] font-mono">
+              <p className="text-xl font-black text-[#FFFFFF] font-mono">
                 {Math.round(cellStats.reduce((sum, s) => sum + s.sundayRate, 0) / cellStats.length)}% Avg
               </p>
-              <p className="text-[11px] text-[#FFFFFF]/78">
+              <p className="text-[11px] text-[#FFFFFF]">
                 Sunday attendance across {cellStats.length} groups
               </p>
             </div>
@@ -461,10 +461,10 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                 </span>
                 <CircleDollarSign className="w-4 h-4 text-[#FFFFFF]" />
               </div>
-              <p className="text-xl font-bold text-[#FFFFFF] font-mono">
+              <p className="text-xl font-black text-[#FFFFFF] font-mono">
                 GH₵ {cellStats.reduce((sum, s) => sum + s.totalOffering, 0).toFixed(2)}
               </p>
-              <p className="text-[11px] text-[#FFFFFF]/78">
+              <p className="text-[11px] text-[#FFFFFF]">
                 Total cell offerings
               </p>
             </div>
@@ -472,15 +472,15 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
             {/* Category C: Growth & Capacity */}
             <div className="rounded-2xl border border-white/25 bg-[#111D35] p-5 shadow-lg space-y-1.5">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold text-[#2563EB] uppercase tracking-wider">
+                <span className="text-[11px] font-semibold text-[#FFFFFF] uppercase tracking-wider">
                   Growth &amp; Capacity
                 </span>
-                <Users className="w-4 h-4 text-[#2563EB]" />
+                <Users className="w-4 h-4 text-[#FFFFFF]" />
               </div>
-              <p className="text-xl font-bold text-[#FFFFFF] font-mono">
+              <p className="text-xl font-black text-[#FFFFFF] font-mono">
                 {members.length} Members
               </p>
-              <p className="text-[11px] text-[#FFFFFF]/78">
+              <p className="text-[11px] text-[#FFFFFF]">
                 {cellStats.length} groups • {Math.round((members.length / 150) * 100)}% capacity
               </p>
             </div>
@@ -493,10 +493,10 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                 </span>
                 <BookOpen className="w-4 h-4 text-[#FFFFFF]" />
               </div>
-              <p className="text-xl font-bold text-[#FFFFFF] font-mono">
+              <p className="text-xl font-black text-[#FFFFFF] font-mono">
                 {cellMeetings.length} Held
               </p>
-              <p className="text-[11px] text-[#FFFFFF]/78">
+              <p className="text-[11px] text-[#FFFFFF]">
                 Reported by shepherds
               </p>
             </div>

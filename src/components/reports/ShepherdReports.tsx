@@ -168,31 +168,31 @@ export const ShepherdReports: React.FC = () => {
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div className="rounded-2xl border border-white/20 bg-[#111D35] p-4 shadow-md space-y-1">
           <div className="flex items-center gap-2">
-            <BookOpen className="w-4 h-4 text-[#2563EB]" />
-            <span className="text-[11px] font-semibold text-[#FFFFFF]/78 uppercase tracking-wider">Total Reports</span>
+            <BookOpen className="w-4 h-4 text-[#FFFFFF]" />
+            <span className="text-[11px] font-semibold text-[#FFFFFF] uppercase tracking-wider">Total Reports</span>
           </div>
-          <p className="text-2xl font-bold text-[#FFFFFF] font-mono">{filteredReports.length}</p>
+          <p className="text-2xl font-black text-[#FFFFFF] font-mono">{filteredReports.length}</p>
         </div>
         <div className="rounded-2xl border border-white/20 bg-[#111D35] p-4 shadow-md space-y-1">
           <div className="flex items-center gap-2">
             <Clock className="w-4 h-4 text-[#FFFFFF]" />
-            <span className="text-[11px] font-semibold text-[#FFFFFF]/78 uppercase tracking-wider">Pending Review</span>
+            <span className="text-[11px] font-semibold text-[#FFFFFF] uppercase tracking-wider">Pending Review</span>
           </div>
-          <p className="text-2xl font-bold text-[#FFFFFF] font-mono">{totalSubmitted}</p>
+          <p className="text-2xl font-black text-[#FFFFFF] font-mono">{totalSubmitted}</p>
         </div>
         <div className="rounded-2xl border border-white/20 bg-[#111D35] p-4 shadow-md space-y-1">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-[#FFFFFF]" />
-            <span className="text-[11px] font-semibold text-[#FFFFFF]/78 uppercase tracking-wider">Approved</span>
+            <span className="text-[11px] font-semibold text-[#FFFFFF] uppercase tracking-wider">Approved</span>
           </div>
-          <p className="text-2xl font-bold text-[#FFFFFF] font-mono">{totalApproved}</p>
+          <p className="text-2xl font-black text-[#FFFFFF] font-mono">{totalApproved}</p>
         </div>
         <div className="rounded-2xl border border-white/20 bg-[#111D35] p-4 shadow-md space-y-1">
           <div className="flex items-center gap-2">
-            <TrendingUp className="w-4 h-4 text-[#2563EB]" />
-            <span className="text-[11px] font-semibold text-[#FFFFFF]/78 uppercase tracking-wider">Avg Attendance</span>
+            <TrendingUp className="w-4 h-4 text-[#FFFFFF]" />
+            <span className="text-[11px] font-semibold text-[#FFFFFF] uppercase tracking-wider">Avg Attendance</span>
           </div>
-          <p className="text-2xl font-bold text-[#FFFFFF] font-mono">{avgAttendance}%</p>
+          <p className="text-2xl font-black text-[#FFFFFF] font-mono">{avgAttendance}%</p>
         </div>
       </div>
 
@@ -294,7 +294,7 @@ export const ShepherdReports: React.FC = () => {
                 </div>
                 <div className="p-3 bg-[#0F172A]">
                   <span className="text-[10px] text-[#FFFFFF]/78 block uppercase font-medium">Avg Attendance</span>
-                  <span className={`text-base font-bold font-mono ${rpt.attendanceAvgRate >= 75 ? 'text-[#2563EB]' : rpt.attendanceAvgRate >= 50 ? 'text-[#FFFFFF]' : 'text-[#FFFFFF]'}`}>
+                  <span className="text-base font-bold font-mono text-[#FFFFFF]">
                     {rpt.attendanceAvgRate}%
                   </span>
                 </div>

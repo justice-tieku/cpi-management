@@ -141,7 +141,7 @@ export const UpdateAttendanceDropdown: React.FC<UpdateAttendanceDropdownProps> =
                         <span className="font-mono shrink-0">{s.shortDate}</span>
                         <span className="truncate text-[#FFFFFF]/70">· {s.label}</span>
                       </div>
-                      <span className="rounded bg-[#0F172A] px-1.5 py-0.5 text-[10px] font-mono font-bold text-[#60A5FA] shrink-0">
+                      <span className="rounded bg-[#0F172A] px-1.5 py-0.5 text-[10px] font-mono font-bold text-[#FFFFFF] shrink-0">
                         {s.present}/{s.total}
                       </span>
                     </button>
@@ -205,7 +205,7 @@ export const PastAttendanceMonthlyList: React.FC<PastAttendanceMonthlyListProps>
                     >
                       <span className="font-mono font-bold">{s.weekLabel}</span>
                       <span className="font-mono opacity-85">{s.shortDate}</span>
-                      <span className={`rounded px-1 py-0.2 text-[10px] font-mono ${isActive ? 'bg-black/25 text-white' : 'bg-[#0F172A] text-[#60A5FA]'}`}>
+                      <span className={`rounded px-1 py-0.2 text-[10px] font-mono ${isActive ? 'bg-black/25 text-white' : 'bg-[#0F172A] text-[#FFFFFF]'}`}>
                         {s.present}/{s.total}
                       </span>
                     </button>

@@ -337,10 +337,10 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
           </div>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="flex items-center gap-1 px-2.5 py-1 bg-[#0F172A] text-[11px] font-bold text-[#2563EB]">
+          <span className="flex items-center gap-1 px-2.5 py-1 bg-[#0F172A] text-[11px] font-bold text-[#FFFFFF]">
             <Users className="w-3 h-3" /> {members.length} Members
           </span>
-          <span className="flex items-center gap-1 px-2.5 py-1 bg-[#0F172A] text-[11px] font-bold text-[#2563EB]">
+          <span className="flex items-center gap-1 px-2.5 py-1 bg-[#0F172A] text-[11px] font-bold text-[#FFFFFF]">
             {sundayGrowth >= 0 ? <ArrowUpRight className="w-3 h-3" /> : <ArrowDownRight className="w-3 h-3 text-[#FFFFFF]" />}
             {sundayGrowth >= 0 ? '+' : ''}{sundayGrowth} Sun
           </span>
@@ -418,7 +418,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
               ))}
             </div>
             <span className={`flex items-center gap-1 font-extrabold font-mono ${
-              sundayGrowthPct === null ? 'text-[#FFFFFF]/78' : sundayGrowthPct >= 0 ? 'text-[#2563EB]' : 'text-[#FFFFFF]'
+              sundayGrowthPct === null ? 'text-[#FFFFFF]/78' : 'text-[#FFFFFF]'
             }`}>
               {sundayGrowthPct === null
                 ? `${periodLabel} Overview`
@@ -438,12 +438,12 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
           {/* Summary row */}
           <div className="grid grid-cols-2 gap-3">
             {[
-              { label: 'Avg Sunday Service', val: Math.round(weeklyTrends.reduce((s,w)=>s+w.sunday,0)/Math.max(1, weeklyTrends.length)), color: '#2563EB' },
-              { label: 'Avg Cells',        val: Math.round(weeklyTrends.reduce((s,w)=>s+w.cellsAttendance,0)/Math.max(1, weeklyTrends.length)), color: '#2563EB' },
+              { label: 'Avg Sunday Service', val: Math.round(weeklyTrends.reduce((s,w)=>s+w.sunday,0)/Math.max(1, weeklyTrends.length)) },
+              { label: 'Avg Cells',        val: Math.round(weeklyTrends.reduce((s,w)=>s+w.cellsAttendance,0)/Math.max(1, weeklyTrends.length)) },
             ].map(s => (
               <div key={s.label} className="p-3 bg-[#0F172A] text-center">
-                <div className="text-xl font-extrabold font-mono" style={{ color: s.color }}>{s.val}</div>
-                <div className="text-[10px] text-[#FFFFFF]/78 mt-0.5">{s.label}</div>
+                <div className="text-xl font-black font-mono text-[#FFFFFF]">{s.val}</div>
+                <div className="text-[10px] text-[#FFFFFF] mt-0.5">{s.label}</div>
               </div>
             ))}
           </div>
@@ -466,8 +466,8 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
                 {weeklyTrends.map((w) => (
                   <tr key={w.weekNumber} className="text-[#FFFFFF]">
                     <td className="py-2 pr-3 font-semibold whitespace-nowrap">{w.weekDateLabel}</td>
-                    <td className="py-2 px-2 font-mono font-bold text-[#2563EB]">{w.sunday}</td>
-                    <td className="py-2 px-2 font-mono font-bold text-[#2563EB]">
+                    <td className="py-2 px-2 font-mono font-bold text-[#FFFFFF]">{w.sunday}</td>
+                    <td className="py-2 px-2 font-mono font-bold text-[#FFFFFF]">
                       {w.cellsAttendance}
                       {w.cellsCount > 0 && <span className="text-[10px] text-[#FFFFFF]/78 font-normal ml-1">({w.cellsCount}m)</span>}
                     </td>
@@ -610,7 +610,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
         <div className="p-5 space-y-5">
           <div className="flex items-center justify-between text-xs flex-wrap gap-2">
             <span className="font-bold text-[#FFFFFF]">Shepherd Group Performance — {periodLabel}</span>
-            <span className="text-[#2563EB] font-bold font-mono">{shepherds.length} Active Groups</span>
+            <span className="text-[#FFFFFF] font-bold font-mono">{shepherds.length} Active Groups</span>
           </div>
 
           {renderTrendAreaChart({
@@ -632,8 +632,8 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
                   <div className="flex items-center gap-4 text-right">
                     {[
                       { label: 'Flock',    val: `${c.flock}/${c.max}`, color: 'text-[#FFFFFF]' },
-                      { label: 'Meetings', val: String(c.meetings),    color: 'text-[#2563EB]' },
-                      { label: 'Avg Att',  val: String(c.avgAtt),      color: 'text-[#2563EB]' },
+                      { label: 'Meetings', val: String(c.meetings),    color: 'text-[#FFFFFF]' },
+                      { label: 'Avg Att',  val: String(c.avgAtt),      color: 'text-[#FFFFFF]' },
                       { label: 'Offering', val: `GH₵${c.totalOff}`,    color: 'text-[#FFFFFF]' },
                     ].map(d => (
                       <div key={d.label}>
@@ -647,10 +647,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
                 <div>
                   <div className="flex items-center justify-between text-[10px] mb-1">
                     <span className="text-[#FFFFFF]/78">Capacity</span>
-                    <span
-                      className="font-extrabold font-mono"
-                      style={{ color: c.capPct >= 90 ? '#FFFFFF' : c.capPct >= 70 ? '#2563EB' : '#2563EB' }}
-                    >
+                    <span className="font-extrabold font-mono text-[#FFFFFF]">
                       {c.capPct}%
                     </span>
                   </div>
@@ -687,7 +684,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
                   <tr key={w.weekNumber} className="text-[#FFFFFF]">
                     <td className="py-2 pr-3 font-semibold whitespace-nowrap">{w.weekDateLabel}</td>
                     <td className="py-2 px-2 font-mono">{w.cellsCount}</td>
-                    <td className="py-2 px-2 font-mono font-bold text-[#2563EB]">{w.cellsAttendance}</td>
+                    <td className="py-2 px-2 font-mono font-bold text-[#FFFFFF]">{w.cellsAttendance}</td>
                     <td className="py-2 pl-2 font-mono font-bold text-[#FFFFFF]">GH₵ {w.cellsOffering.toLocaleString()}</td>
                   </tr>
                 ))}
@@ -698,18 +695,18 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
           {/* Totals */}
           <div className="grid grid-cols-3 gap-3">
             <div className="p-3 bg-[#0F172A] text-center">
-              <div className="text-xl font-extrabold text-[#FFFFFF] font-mono">{members.length}</div>
-              <div className="text-[10px] text-[#FFFFFF]/78">Total Flock</div>
+              <div className="text-xl font-black text-[#FFFFFF] font-mono">{members.length}</div>
+              <div className="text-[10px] text-[#FFFFFF]">Total Flock</div>
             </div>
             <div className="p-3 bg-[#0F172A] text-center">
-              <div className="text-xl font-extrabold text-[#FFFFFF] font-mono">{periodCellMeetings.length}</div>
-              <div className="text-[10px] text-[#FFFFFF]/78">Meetings ({periodLabel})</div>
+              <div className="text-xl font-black text-[#FFFFFF] font-mono">{periodCellMeetings.length}</div>
+              <div className="text-[10px] text-[#FFFFFF]">Meetings ({periodLabel})</div>
             </div>
             <div className="p-3 bg-[#0F172A] text-center">
-              <div className="text-xl font-extrabold text-[#FFFFFF] font-mono">
+              <div className="text-xl font-black text-[#FFFFFF] font-mono">
                 GH₵{cellStats.reduce((s, c) => s + c.totalOff, 0).toLocaleString()}
               </div>
-              <div className="text-[10px] text-[#FFFFFF]/78">Offering ({periodLabel})</div>
+              <div className="text-[10px] text-[#FFFFFF]">Offering ({periodLabel})</div>
             </div>
           </div>
         </div>
@@ -720,7 +717,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
         <div className="p-5 space-y-5">
           <div className="flex items-center justify-between text-xs flex-wrap gap-2">
             <span className="font-bold text-[#FFFFFF]">PPIT Attendance Analysis — {periodLabel}</span>
-            <span className="text-[#2563EB] font-bold font-mono">{periodPpitSessions.length} Sessions</span>
+            <span className="text-[#FFFFFF] font-bold font-mono">{periodPpitSessions.length} Sessions</span>
           </div>
 
           {periodPpitSessions.length === 0 ? (
@@ -771,10 +768,10 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
                     {periodPpitSessions.map((s) => (
                       <tr key={s.sessionDate} className="text-[#FFFFFF]">
                         <td className="py-2.5 pr-3 font-semibold whitespace-nowrap">{s.displayLabel}</td>
-                        <td className="py-2.5 px-2 font-mono font-bold text-[#2563EB]">{s.presentCount}</td>
+                        <td className="py-2.5 px-2 font-mono font-bold text-[#FFFFFF]">{s.presentCount}</td>
                         <td className="py-2.5 px-2 font-mono font-bold text-[#FFFFFF]">{s.absentCount}</td>
                         <td className="py-2.5 px-2 font-mono font-bold">
-                          <span className={s.pct >= 75 ? 'text-[#2563EB]' : s.pct >= 50 ? 'text-[#FFFFFF]' : 'text-[#FFFFFF]'}>
+                          <span className="text-[#FFFFFF]">
                             {s.pct}%
                           </span>
                         </td>
@@ -782,7 +779,7 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
                           {s.delta === null ? (
                             <span className="text-[#FFFFFF]/78">Baseline</span>
                           ) : s.delta > 0 ? (
-                            <span className="text-[#2563EB] font-bold">+{s.delta}%</span>
+                            <span className="text-[#FFFFFF] font-bold">+{s.delta}%</span>
                           ) : s.delta < 0 ? (
                             <span className="text-[#FFFFFF] font-bold">{s.delta}%</span>
                           ) : (

@@ -266,22 +266,22 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
               className="rounded-2xl  border-white/10 bg-[#111D35] p-5 shadow-lg transition-shadow hover:shadow-xl"
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs text-[#FFFFFF]/78 font-medium">
+                <span className="text-xs text-[#FFFFFF] font-medium">
                   {kpi.title}
                 </span>
-                <div className="w-9 h-9 rounded-xl  border-white/10 bg-[#0F172A] flex items-center justify-center text-[#2563EB]">
+                <div className="w-9 h-9 rounded-xl  border-white/10 bg-[#0F172A] flex items-center justify-center text-[#FFFFFF]">
                   <Icon className="w-4 h-4" />
                 </div>
               </div>
-              <div className="flex items-baseline gap-2 text-[#2563EB]">
-                <span className="text-3xl font-extrabold tracking-tight tabular-nums">{kpi.value}</span>
-                <span className="text-xs font-semibold text-[#FFFFFF]/78">{kpi.unit}</span>
+              <div className="flex items-baseline gap-2 text-[#FFFFFF]">
+                <span className="text-3xl font-black tracking-tight tabular-nums">{kpi.value}</span>
+                <span className="text-xs font-semibold text-[#FFFFFF]">{kpi.unit}</span>
               </div>
-              <p className="text-xs text-[#2563EB] font-semibold mt-1">
+              <p className="text-xs text-[#FFFFFF] font-semibold mt-1">
                 {kpi.change}
               </p>
               {kpi.subtext && (
-                <p className="text-[11px] text-[#FFFFFF]/78 mt-1.5">
+                <p className="text-[11px] text-[#FFFFFF] mt-1.5">
                   {kpi.subtext}
                 </p>
               )}

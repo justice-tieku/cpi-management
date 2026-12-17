@@ -274,13 +274,13 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
         {/* 1. Cell Flock */}
         <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-xl space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[#FFFFFF]/78 font-medium">Shepherd Group Size</span>
-            <div className="w-8 h-8 rounded-lg border border-white/15 bg-[#0F172A] flex items-center justify-center text-[#2563EB]">
+            <span className="text-xs text-[#FFFFFF] font-medium">Shepherd Group Size</span>
+            <div className="w-8 h-8 rounded-lg border border-white/15 bg-[#0F172A] flex items-center justify-center text-[#FFFFFF]">
               <Users className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-extrabold text-[#FFFFFF] font-mono">{flockCount} Members</div>
-          <p className="text-xs text-[#FFFFFF]/78">
+          <div className="text-2xl font-black text-[#FFFFFF] font-mono">{flockCount} Members</div>
+          <p className="text-xs text-[#FFFFFF]">
             Assigned to <span className="text-[#FFFFFF] font-semibold">{currentUser.assignedCell}</span>
           </p>
         </div>
@@ -288,15 +288,15 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
         {/* 2. Sunday Service Attendance */}
         <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-xl space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[#FFFFFF]/78 font-medium">Sunday Church Attendance</span>
-            <div className="w-8 h-8 rounded-lg border border-white/15 bg-[#0F172A] flex items-center justify-center text-[#2563EB]">
+            <span className="text-xs text-[#FFFFFF] font-medium">Sunday Church Attendance</span>
+            <div className="w-8 h-8 rounded-lg border border-white/15 bg-[#0F172A] flex items-center justify-center text-[#FFFFFF]">
               <CalendarCheck className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-[#FFFFFF] font-mono">
+          <div className="text-2xl font-black text-[#FFFFFF] font-mono">
             {sundayPresent} / {flockCount}
           </div>
-          <p className="text-xs text-[#FFFFFF]/78">
+          <p className="text-xs text-[#FFFFFF]">
             <span className="text-[#FFFFFF] font-bold">{sundayRate}% attendance rate</span> • Sunday Service
           </p>
         </div>
@@ -304,15 +304,15 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
         {/* 3. Cell Meetings Attendance */}
         <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-xl space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[#FFFFFF]/78 font-medium">Cell Meetings Attendance</span>
-            <div className="w-8 h-8 rounded-lg border border-white/15 bg-[#0F172A] flex items-center justify-center text-[#2563EB]">
+            <span className="text-xs text-[#FFFFFF] font-medium">Cell Meetings Attendance</span>
+            <div className="w-8 h-8 rounded-lg border border-white/15 bg-[#0F172A] flex items-center justify-center text-[#FFFFFF]">
               <BookOpen className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-[#FFFFFF] font-mono">
+          <div className="text-2xl font-black text-[#FFFFFF] font-mono">
             {totalCellAttendees} Attendees
           </div>
-          <p className="text-xs text-[#FFFFFF]/78">
+          <p className="text-xs text-[#FFFFFF]">
             {totalCellMeetings} meetings held • Avg {avgCellAttendance} per meeting
           </p>
         </div>
@@ -320,28 +320,28 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
         {/* 4. Cell Meeting Offerings ONLY */}
         <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-xl space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[#FFFFFF]/78 font-medium">Cell Meeting Offerings</span>
+            <span className="text-xs text-[#FFFFFF] font-medium">Cell Meeting Offerings</span>
             <div className="w-8 h-8 rounded-lg border border-white/15 bg-[#0F172A] flex items-center justify-center text-[#FFFFFF]">
               <CircleDollarSign className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-[#FFFFFF] font-mono">
+          <div className="text-2xl font-black text-[#FFFFFF] font-mono">
             GH₵ {totalCellOfferings.toFixed(2)}
           </div>
-          <p className="text-[11px] text-[#FFFFFF]/78">
+          <p className="text-[11px] text-[#FFFFFF]">
             Cell fellowship offerings
           </p>
         </div>
 
         <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-xl space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[#FFFFFF]/78 font-medium">Active First-Timers</span>
-            <div className="w-8 h-8 rounded-lg border border-white/15 bg-[#0F172A] flex items-center justify-center text-[#2563EB]">
+            <span className="text-xs text-[#FFFFFF] font-medium">Active First-Timers</span>
+            <div className="w-8 h-8 rounded-lg border border-white/15 bg-[#0F172A] flex items-center justify-center text-[#FFFFFF]">
               <Phone className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-[#FFFFFF] font-mono">{activeVisitors}</div>
-          <p className="text-xs text-[#FFFFFF]/78">
+          <div className="text-2xl font-black text-[#FFFFFF] font-mono">{activeVisitors}</div>
+          <p className="text-xs text-[#FFFFFF]">
             {openTasks.length} open care tasks
           </p>
         </div>
@@ -349,15 +349,15 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
         {currentUser.isPpitShepherd && (
           <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-xl space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs text-[#FFFFFF]/78 font-medium">Latest PPIT Attendance</span>
+              <span className="text-xs text-[#FFFFFF] font-medium">Latest PPIT Attendance</span>
               <div className="w-8 h-8 rounded-lg border border-white/15 bg-[#0F172A] flex items-center justify-center text-[#FFFFFF]">
                 <CalendarCheck className="w-4 h-4" />
               </div>
             </div>
-            <div className="text-2xl font-bold text-[#FFFFFF] font-mono">
+            <div className="text-2xl font-black text-[#FFFFFF] font-mono">
               {ppitSummary ? `${ppitSummary.presentCount} / ${ppitSummary.totalCount}` : 'Not Recorded'}
             </div>
-            <p className="text-xs text-[#FFFFFF]/78">
+            <p className="text-xs text-[#FFFFFF]">
               {ppitSummary ? `${ppitSummary.sessionDate} • ${ppitSummary.absentCount} absent` : 'PPIT updates in real time'}
             </p>
           </div>

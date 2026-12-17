@@ -526,7 +526,8 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               narrative: r.narrative || '',
               status: (r.status as 'Draft' | 'Submitted' | 'Reviewed' | 'Approved') || 'Draft',
               submittedAt: r.submitted_at ? r.submitted_at.replace('T', ' ').slice(0, 19) : undefined,
-              deletedByShepherd: Boolean(r.deleted_by_shepherd)
+              deletedByShepherd: Boolean(r.deleted_by_shepherd),
+              deletedByPastor: Boolean(r.deleted_by_pastor)
             }))
           );
         }
@@ -2840,6 +2841,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           follow_ups_completed: followUpsCompleted,
           overdue_tasks: overdueTasks,
           deleted_by_shepherd: false,
+          deleted_by_pastor: existingReport?.deletedByPastor ?? false,
           submitted_at: new Date().toISOString()
         }, { onConflict: 'id' });
 
@@ -2873,7 +2875,8 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         narrative: narrative.trim(),
         status: 'Submitted',
         submittedAt: new Date().toISOString().replace('T', ' ').slice(0, 19),
-        deletedByShepherd: false
+        deletedByShepherd: false,
+        deletedByPastor: existingReport?.deletedByPastor ?? false
       };
 
       if (idx >= 0) {
@@ -2916,10 +2919,19 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return { success: false, error: 'You can only delete your own reports.' };
     }
 
+    const isPastorUser = currentUser.role === 'pastor';
     const isApproved = target.status === 'Approved';
 
     if (isSupabaseConfigured) {
-      if (isApproved && currentUser.role !== 'pastor') {
+      if (isPastorUser) {
+        const { error } = await (supabase.from('shepherd_reports') as any)
+          .update({ deleted_by_pastor: true })
+          .eq('id', reportId);
+        if (error) {
+          console.error('[Supabase deleteReport pastor soft] Error:', error);
+          return { success: false, error: mapError(error).message };
+        }
+      } else if (isApproved) {
         const { error } = await (supabase.from('shepherd_reports') as any)
           .update({ deleted_by_shepherd: true })
           .eq('id', reportId);
@@ -2938,7 +2950,11 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
     }
 
-    if (isApproved && currentUser.role !== 'pastor') {
+    if (isPastorUser) {
+      setShepherdReports((prev) =>
+        prev.map((r) => (r.id === reportId ? { ...r, deletedByPastor: true } : r))
+      );
+    } else if (isApproved) {
       setShepherdReports((prev) =>
         prev.map((r) => (r.id === reportId ? { ...r, deletedByShepherd: true } : r))
       );

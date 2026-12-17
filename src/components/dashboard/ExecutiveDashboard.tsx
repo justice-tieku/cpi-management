@@ -200,7 +200,9 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
     (cm) => cm.shepherdId === selectedShepherdId || cm.cellName === selectedShepherd?.cell
   );
   const selectedShepherdTasks = followUpTasks.filter((t) => t.shepherdId === selectedShepherdId);
-  const selectedShepherdReports = shepherdReports.filter((r) => r.shepherdId === selectedShepherdId);
+  const selectedShepherdReports = shepherdReports.filter(
+    (r) => r.shepherdId === selectedShepherdId && !r.deletedByPastor
+  );
 
   const recentActivity = [
     ...auditLogs.slice(0, 4).map((log) => ({
@@ -446,7 +448,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
                   (cm) => cm.shepherdId === sh.id || cm.cellName === sh.cell
                 );
                 const tasks = followUpTasks.filter((t) => t.shepherdId === sh.id);
-                const report = shepherdReports.find((r) => r.shepherdId === sh.id);
+                const report = shepherdReports.find((r) => r.shepherdId === sh.id && !r.deletedByPastor);
                 const latestMeeting = meetings[0];
                 const totalOffering = meetings.reduce((sum, m) => sum + (m.offeringAmount || 0), 0);
 

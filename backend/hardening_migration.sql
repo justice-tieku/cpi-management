@@ -120,6 +120,7 @@ CREATE TABLE IF NOT EXISTS public.shepherd_reports (
     narrative TEXT NOT NULL,
     status TEXT NOT NULL DEFAULT 'Submitted' CHECK (status IN ('Draft', 'Submitted', 'Reviewed', 'Approved')),
     deleted_by_shepherd BOOLEAN NOT NULL DEFAULT false,
+    deleted_by_pastor BOOLEAN NOT NULL DEFAULT false,
     submitted_at TIMESTAMPTZ DEFAULT timezone('utc', now()),
     created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc', now()),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc', now())
@@ -131,6 +132,8 @@ ALTER TABLE public.shepherd_reports
     ADD COLUMN IF NOT EXISTS cell_offerings_total NUMERIC(12, 2) NOT NULL DEFAULT 0;
 ALTER TABLE public.shepherd_reports
     ADD COLUMN IF NOT EXISTS deleted_by_shepherd BOOLEAN NOT NULL DEFAULT false;
+ALTER TABLE public.shepherd_reports
+    ADD COLUMN IF NOT EXISTS deleted_by_pastor BOOLEAN NOT NULL DEFAULT false;
 
 CREATE INDEX IF NOT EXISTS idx_shepherd_reports_shepherd ON public.shepherd_reports(shepherd_id, submitted_at DESC);
 ALTER TABLE public.shepherd_reports ENABLE ROW LEVEL SECURITY;

@@ -214,6 +214,7 @@ export interface ShepherdReport {
   status: 'Draft' | 'Submitted' | 'Reviewed' | 'Approved';
   submittedAt?: string;
   deletedByShepherd?: boolean;
+  deletedByPastor?: boolean;
 }
 
 export type FinanceCategory =

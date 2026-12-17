@@ -68,10 +68,10 @@ export const ShepherdReports: React.FC = () => {
   const isPastor = currentUser.role === 'pastor';
   const currentMonthLabel = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 
-  // Pastor sees all reports (including approved ones soft-deleted by a shepherd);
-  // Shepherd sees only their own non-deleted reports.
+  // Pastor sees non-deleted reports on pastor view (including approved ones soft-deleted by a shepherd);
+  // Shepherd sees only their own non-deleted reports (including ones soft-deleted by the pastor).
   const displayedReports = isPastor
-    ? shepherdReports
+    ? shepherdReports.filter((r) => !r.deletedByPastor)
     : shepherdReports.filter((r) => r.shepherdId === currentUser.id && !r.deletedByShepherd);
 
   const availablePeriods = Array.from(
@@ -116,8 +116,9 @@ export const ShepherdReports: React.FC = () => {
   };
 
   const handleDeleteReport = async (rpt: ShepherdReport) => {
-    const confirmMsg =
-      rpt.status === 'Approved'
+    const confirmMsg = isPastor
+      ? "Delete this report from your view? (It will remain visible on the shepherd's page.)"
+      : rpt.status === 'Approved'
         ? 'Remove this approved report from your view? (It will remain archived on the Pastor page.)'
         : 'Delete this report? Since it is not approved yet, it will also be removed from the Pastor page.';
     if (!window.confirm(confirmMsg)) return;
@@ -128,8 +129,9 @@ export const ShepherdReports: React.FC = () => {
     if (res.success) {
       if (viewingReport?.id === rpt.id) setViewingReport(null);
       setActionNotice({
-        message:
-          rpt.status === 'Approved'
+        message: isPastor
+          ? "Report deleted from your view. It remains on the shepherd's page."
+          : rpt.status === 'Approved'
             ? 'Report removed from your view.'
             : 'Report deleted.',
         isError: false
@@ -391,7 +393,7 @@ export const ShepherdReports: React.FC = () => {
               <tbody className="divide-y divide-white/10">
                 {filteredReports.map((rpt) => {
                   const canEdit = !isPastor && rpt.status !== 'Approved';
-                  const canDelete = !isPastor && rpt.shepherdId === currentUser.id;
+                  const canDelete = isPastor || rpt.shepherdId === currentUser.id;
                   return (
                     <tr key={rpt.id} className="hover:bg-[#0F172A]/60 transition-colors align-top">
                       <td className="py-3.5 px-4">
@@ -449,7 +451,13 @@ export const ShepherdReports: React.FC = () => {
                               disabled={deletingId === rpt.id}
                               onClick={() => void handleDeleteReport(rpt)}
                               className="rounded-md border border-white/20 bg-[#0F172A] hover:bg-red-950/50 p-1.5 text-[#FFFFFF] cursor-pointer disabled:opacity-50"
-                              title={rpt.status === 'Approved' ? 'Remove from my view' : 'Delete report'}
+                              title={
+                                isPastor
+                                  ? "Delete from Pastor view (keeps on shepherd's page)"
+                                  : rpt.status === 'Approved'
+                                    ? 'Remove from my view'
+                                    : 'Delete report'
+                              }
                               aria-label={`Delete ${rpt.period} report`}
                             >
                               <Trash2 className="w-3.5 h-3.5" />

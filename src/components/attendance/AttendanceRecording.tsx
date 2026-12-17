@@ -389,7 +389,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
           </p>
         </div>}
 
-        <div className="flex flex-wrap items-center justify-start sm:justify-end gap-2.5 w-full sm:w-auto">
+        <div data-tour="attendance-actions" className="flex flex-wrap items-center justify-start sm:justify-end gap-2.5 w-full sm:w-auto">
           {/* Export Dropdown (Excel & PDF) */}
           <ExportMenu
             onExportExcel={() => handleExport('excel')}
@@ -445,7 +445,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
       )}
 
       {/* Service & Red List Tab Switcher */}
-      <div className="grid grid-cols-3 sm:inline-flex items-center gap-1.5 sm:gap-2 rounded-xl border border-white/20 bg-[#111D35] p-1 w-full sm:w-fit">
+      <div data-tour="attendance-tabs" className="grid grid-cols-3 sm:inline-flex items-center gap-1.5 sm:gap-2 rounded-xl border border-white/20 bg-[#111D35] p-1 w-full sm:w-fit">
         <button
           type="button"
           onClick={() => setActiveTab('roster')}

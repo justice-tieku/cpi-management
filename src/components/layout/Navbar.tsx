@@ -297,6 +297,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Professional Clickable Profile Pill */}
         <button
           type="button"
+          data-tour="navbar-profile"
           onClick={openProfileModal}
           className="flex items-center gap-2.5 rounded-xl bg-transparent hover:bg-white/10 pl-1.5 pr-2.5 py-1 transition-colors cursor-pointer"
           title="View & update profile"

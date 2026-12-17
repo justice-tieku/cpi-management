@@ -92,7 +92,7 @@ export const BirthdayWidget: React.FC<BirthdayWidgetProps> = ({
   const todayCount = birthdayList.filter((b) => b.isToday).length;
 
   return (
-    <div className="p-6 bg-[#0F172A] shadow-xl space-y-4">
+    <div data-tour="birthday-roster" className="p-6 bg-[#0F172A] shadow-xl space-y-4">
       {/* Widget Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3">
         <div className="flex items-center gap-3">

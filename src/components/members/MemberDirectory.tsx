@@ -131,7 +131,7 @@ export const MemberDirectory: React.FC<{
       </div>
       {exportError && <p className="rounded-lg  border-[#FFFFFF]/20 bg-[#111D35] p-3 text-sm font-semibold text-[#FFFFFF]" role="alert">{exportError}</p>}
 
-      <div className="inline-flex w-full sm:w-fit items-center gap-1 rounded-xl border border-white/20 bg-[#111D35] p-1">
+      <div data-tour="members-tabs" className="inline-flex w-full sm:w-fit items-center gap-1 rounded-xl border border-white/20 bg-[#111D35] p-1">
         <button
           type="button"
           onClick={() => setActiveTab('roster')}

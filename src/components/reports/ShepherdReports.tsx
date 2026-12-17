@@ -310,7 +310,7 @@ export const ShepherdReports: React.FC = () => {
 
       {/* Filters */}
       {(displayedReports.length > 0 || isPastor) && (
-        <div className="rounded-2xl border border-white/20 bg-[#111D35] p-4 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div data-tour="reports-filters" className="rounded-2xl border border-white/20 bg-[#111D35] p-4 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <Filter className="w-3.5 h-3.5 text-[#FFFFFF]" />
             <span className="text-xs font-semibold text-[#FFFFFF] uppercase tracking-wider">Filter Reports</span>
@@ -353,7 +353,7 @@ export const ShepherdReports: React.FC = () => {
       )}
 
       {/* Reports Table */}
-      <div className="overflow-hidden rounded-2xl border border-white/20 bg-[#111D35] shadow-lg">
+      <div data-tour="reports-table" className="overflow-hidden rounded-2xl border border-white/20 bg-[#111D35] shadow-lg">
         {filteredReports.length === 0 ? (
           <div className="p-12 text-center space-y-3">
             <BookOpen className="w-10 h-10 text-[#FFFFFF]/40 mx-auto" />

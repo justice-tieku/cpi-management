@@ -49,6 +49,26 @@ export const getTourSteps = (isPastor: boolean): TourStep[] => {
         preferredPlacement: 'top'
       },
       {
+        id: 'birthday-roster',
+        screen: 'dashboard',
+        pageLabel: 'Dashboard',
+        target: 'birthday-roster',
+        title: 'Church Birthday Roster',
+        description:
+          'View upcoming member birthdays organized in a clean table with countdown badges and shepherd group details. You can call or send a birthday SMS directly from each row.',
+        preferredPlacement: 'top'
+      },
+      {
+        id: 'members-tabs',
+        screen: 'members',
+        pageLabel: 'Members',
+        target: 'members-tabs',
+        title: 'Switch Between Roster & Attendance',
+        description:
+          'Use this grouped bar to switch seamlessly between the full Church Membership roster and the Sunday Service Attendance roll without losing your place.',
+        preferredPlacement: 'bottom'
+      },
+      {
         id: 'members-search',
         screen: 'members',
         pageLabel: 'Members',
@@ -69,6 +89,26 @@ export const getTourSteps = (isPastor: boolean): TourStep[] => {
         preferredPlacement: 'top'
       },
       {
+        id: 'attendance-actions',
+        screen: 'attendance',
+        pageLabel: 'Attendance',
+        target: 'attendance-actions',
+        title: 'Export, Save & Update Past Attendance',
+        description:
+          'Export the roll as Excel or PDF from the Export menu, save today’s marks with Save Attendance, or open Update Attendance to load and correct any past session grouped by month and week.',
+        preferredPlacement: 'bottom'
+      },
+      {
+        id: 'attendance-tabs',
+        screen: 'attendance',
+        pageLabel: 'Attendance',
+        target: 'attendance-tabs',
+        title: 'Sunday Service, Red List & Critical Absentees',
+        description:
+          'Switch between the main Sunday Service roll, the Red List (1–2 missed Sundays), and Critical Absentees (3+ consecutive misses) to spot members who need immediate pastoral outreach.',
+        preferredPlacement: 'bottom'
+      },
+      {
         id: 'attendance-service-name',
         screen: 'attendance',
         pageLabel: 'Attendance',
@@ -85,7 +125,7 @@ export const getTourSteps = (isPastor: boolean): TourStep[] => {
         target: 'attendance-save',
         title: 'Fast Roll Call & Attendance Saving',
         description:
-          'Mark individual members present or use Mark All Present / Mark All Absent for rapid check-ins, then save the session to the database. Absences automatically update the Red List and Critical Absentee alerts.',
+          'Mark individual members present or use Mark All Present / Mark All Absent for rapid check-ins, then save the session to the database. Shepherd marks and pastor updates sync automatically across both views.',
         preferredPlacement: 'bottom'
       },
       {
@@ -105,7 +145,7 @@ export const getTourSteps = (isPastor: boolean): TourStep[] => {
         target: 'shepherds-mode',
         title: 'All Cells vs. Individual Shepherd View',
         description:
-          'Toggle between All Cells for a church-wide comparison or Individual Shepherd to inspect a single shepherd’s flock, attendance, cell meetings, and PPIT permissions. You can also transfer members between groups here.',
+          'Toggle between All Cells for a church-wide comparison or Individual Shepherd to inspect a single shepherd’s flock, attendance, cell meetings, and PPIT permissions. You can also assign, transfer, or unassign multiple members at once.',
         preferredPlacement: 'bottom'
       },
       {
@@ -115,7 +155,7 @@ export const getTourSteps = (isPastor: boolean): TourStep[] => {
         target: 'ppit-controls',
         title: 'PPIT Membership & Responsibility',
         description:
-          'Review the PPIT membership roster, export attendance sheets, and assign which shepherd is authorized to manage PPIT records. This keeps specialized ministry tracking organized and accountable.',
+          'Review the PPIT membership roster, export attendance sheets to Excel or PDF, and assign which shepherd is authorized to manage PPIT records. This keeps specialized ministry tracking organized and accountable.',
         preferredPlacement: 'bottom'
       },
       {
@@ -123,10 +163,20 @@ export const getTourSteps = (isPastor: boolean): TourStep[] => {
         screen: 'first-timers',
         pageLabel: 'First Timers',
         target: 'visitors-add',
-        title: 'Register & Track First-Time Guests',
+        title: 'Register First-Time Guests',
         description:
           'Add new visitors right after service so they enter the pastoral follow-up pipeline immediately. Guests who attend three consecutive Sundays are automatically promoted toward full church membership.',
         preferredPlacement: 'bottom'
+      },
+      {
+        id: 'visitors-table',
+        screen: 'first-timers',
+        pageLabel: 'First Timers',
+        target: 'visitors-table',
+        title: 'Organized Guest Attendance & Follow-Up',
+        description:
+          'Track each guest’s name, phone, email, Sunday attendance streak, and journey stage in structured columns. Send WhatsApp welcomes, log contact attempts, or advance their stage right from the table.',
+        preferredPlacement: 'top'
       },
       {
         id: 'care-tabs',
@@ -135,27 +185,47 @@ export const getTourSteps = (isPastor: boolean): TourStep[] => {
         target: 'care-tabs',
         title: 'Follow-Up Tasks & Pastoral Care Notes',
         description:
-          'Switch between pending follow-up tasks and care touchpoints across all shepherd groups. This ensures missed-service alerts, home visits, and prayer requests are never forgotten.',
+          'Switch between pending follow-up tasks and persistent Care Notes & Touchpoints across all shepherd groups. Every phone call, home visit, and prayer point stays saved for the team.',
         preferredPlacement: 'bottom'
       },
       {
-        id: 'reports-header',
+        id: 'reports-filters',
         screen: 'reports',
         pageLabel: 'Weekly Reports',
-        target: 'reports-header',
-        title: 'Review & Export Shepherd Reports',
+        target: 'reports-filters',
+        title: 'Filter Shepherd Reports by Period & Shepherd',
         description:
-          'Monitor monthly and weekly shepherd submissions, check approval statuses, and download compiled Excel or PDF summaries. Reviewing reports keeps leadership aligned with every cell group.',
+          'Filter all submitted reports by month or by a specific shepherd to inspect their cell attendance, cell offerings, follow-ups, and pastoral narrative.',
         preferredPlacement: 'bottom'
       },
       {
-        id: 'navbar-help',
+        id: 'reports-table',
+        screen: 'reports',
+        pageLabel: 'Weekly Reports',
+        target: 'reports-table',
+        title: 'Review, Approve & Export Shepherd Reports',
+        description:
+          'Inspect every shepherd submission in an organized table. Click View for full details, Approve to archive a report, or delete it from your view while keeping the shepherd’s copy intact.',
+        preferredPlacement: 'top'
+      },
+      {
+        id: 'navbar-notifications',
         screen: 'dashboard',
         pageLabel: 'Header Tools',
-        target: 'navbar-help',
-        title: 'Notifications, Security & Tour Replay',
+        target: 'navbar-notifications',
+        title: 'Real-Time Pastoral Notifications',
         description:
-          'From the top bar you can check real-time notifications, update your password, or click this Help button anytime to replay the guided tour. You are ready to lead with clarity!',
+          'The notification bell alerts you in real time whenever shepherds submit monthly reports or member assignments change, keeping you informed without checking every page.',
+        preferredPlacement: 'bottom'
+      },
+      {
+        id: 'navbar-profile',
+        screen: 'dashboard',
+        pageLabel: 'Header Tools',
+        target: 'navbar-profile',
+        title: 'Profile, Photo & Tour Replay',
+        description:
+          'Click your profile pill anytime to update your display name, upload a profile photo, or change your password. You can also click Tour in the header whenever you want to replay this walkthrough.',
         preferredPlacement: 'bottom'
       }
     ];
@@ -179,7 +249,37 @@ export const getTourSteps = (isPastor: boolean): TourStep[] => {
       target: 'shepherd-kpis',
       title: 'Flock Health & Weekly Metrics',
       description:
-        'Track your assigned members, latest Sunday attendance rate, cell meeting count, and pending follow-up tasks in one place. These cards update automatically as you care for your flock.',
+        'Track your assigned members, latest Sunday attendance rate, cell meeting attendees, cell offerings, and pending follow-up tasks in one place. These cards update automatically as you care for your flock.',
+      preferredPlacement: 'bottom'
+    },
+    {
+      id: 'shepherd-trends',
+      screen: 'dashboard',
+      pageLabel: 'Shepherd Dashboard',
+      target: 'shepherd-trends',
+      title: 'Cell & Church Trend Analysis',
+      description:
+        'Switch between Cell Attendance, Church Attendance, and Cell Offerings to monitor your flock’s 6-week momentum at a glance and spot weeks that need extra care.',
+      preferredPlacement: 'top'
+    },
+    {
+      id: 'birthday-roster',
+      screen: 'dashboard',
+      pageLabel: 'Shepherd Dashboard',
+      target: 'birthday-roster',
+      title: 'Flock Birthday Table',
+      description:
+        'See upcoming birthdays for your assigned members in an organized table and reach out with a quick birthday call or SMS in one tap.',
+      preferredPlacement: 'top'
+    },
+    {
+      id: 'members-tabs',
+      screen: 'members',
+      pageLabel: 'My Flock Members',
+      target: 'members-tabs',
+      title: 'Switch Between Roster & Attendance',
+      description:
+        'Toggle between your assigned flock Roster and the Sunday Attendance roll anytime from this grouped bar.',
       preferredPlacement: 'bottom'
     },
     {
@@ -193,13 +293,23 @@ export const getTourSteps = (isPastor: boolean): TourStep[] => {
       preferredPlacement: 'bottom'
     },
     {
-      id: 'attendance-service-name',
+      id: 'attendance-actions',
       screen: 'attendance',
       pageLabel: 'Attendance',
-      target: 'attendance-service-name',
-      title: 'Select Date & Customize Service Name',
+      target: 'attendance-actions',
+      title: 'Export, Save & Update Past Attendance',
       description:
-        'Pick the service date and edit the service name if you are recording a special gathering. Your custom session name is remembered automatically for convenience.',
+        'Save today’s attendance, export your flock’s sheet as Excel or PDF, or click Update Attendance to load any past session by month and week and make corrections.',
+      preferredPlacement: 'bottom'
+    },
+    {
+      id: 'attendance-tabs',
+      screen: 'attendance',
+      pageLabel: 'Attendance',
+      target: 'attendance-tabs',
+      title: 'Sunday Service, Red List & Critical Absentees',
+      description:
+        'Switch between your Sunday Service roll, Red List (1–2 missed Sundays), and Critical Absentees (3+ consecutive misses) so no sheep slips through the cracks.',
       preferredPlacement: 'bottom'
     },
     {
@@ -209,18 +319,18 @@ export const getTourSteps = (isPastor: boolean): TourStep[] => {
       target: 'attendance-save',
       title: 'Mark & Save Flock Attendance',
       description:
-        'Use Mark All Present or toggle individual members, then click Save Attendance to record the session. Any member who misses Sunday service is flagged for timely follow-up.',
+        'Tick Present or Absent for each member, or use Mark All Present / Mark All Absent, then click Save Attendance. Your marks sync automatically to the Pastor’s dashboard.',
       preferredPlacement: 'bottom'
     },
     {
-      id: 'visitors-add',
+      id: 'visitors-table',
       screen: 'first-timers',
       pageLabel: 'First Timers',
-      target: 'visitors-add',
-      title: 'Welcome & Follow Up with Guests',
+      target: 'visitors-table',
+      title: 'Welcome & Track Guest Attendance',
       description:
-        'Register first-time visitors assigned to you and record their attendance each Sunday. Consistent follow-up helps new guests feel welcomed and integrated into your cell.',
-      preferredPlacement: 'bottom'
+        'View first-time visitors assigned to you in columns for Names, Contact, and Attendance. Mark Sunday attendance, log contact attempts, and send WhatsApp welcomes right from the table.',
+      preferredPlacement: 'top'
     },
     {
       id: 'care-tabs',
@@ -229,7 +339,7 @@ export const getTourSteps = (isPastor: boolean): TourStep[] => {
       target: 'care-tabs',
       title: 'Manage Tasks & Care Touchpoints',
       description:
-        'Switch between Follow-Up Tasks and Care Notes & Touchpoints to log calls, visits, and prayer points. You can also message members directly on WhatsApp from your care list.',
+        'Switch between Follow-Up Tasks and Care Notes & Touchpoints to log phone calls, home visits, prayer points, and welfare checks—saved permanently across sessions.',
       preferredPlacement: 'bottom'
     },
     {
@@ -237,9 +347,9 @@ export const getTourSteps = (isPastor: boolean): TourStep[] => {
       screen: 'cell-meetings',
       pageLabel: 'Shepherd Meetings',
       target: 'cell-meetings-main',
-      title: 'Record Cell Meetings & Offerings',
+      title: 'Record Cell Meetings, Attendance & Offerings',
       description:
-        'Log each weekly cell fellowship with the Bible study topic, number of attendees, and offering amount. Recorded offerings are automatically synced to the church finance ledger.',
+        'Click Record Meeting to log your weekly fellowship topic, tick which assigned members attended, and record the cell offering. Offerings sync automatically to the church finance ledger.',
       preferredPlacement: 'bottom'
     },
     {
@@ -247,19 +357,29 @@ export const getTourSteps = (isPastor: boolean): TourStep[] => {
       screen: 'reports',
       pageLabel: 'Submit Report',
       target: 'reports-header',
-      title: 'Submit Your Monthly Report',
+      title: 'Submit & Export Monthly Reports',
       description:
-        'Click Submit Report to send your monthly pastoral care summary to the Senior Pastor, or export your report history to Excel and PDF for your personal records.',
+        'Click Submit Report to send your monthly summary—including flock attendance, cell attendance, cell offerings, and follow-ups—to the Senior Pastor, or export your history to Excel or PDF.',
       preferredPlacement: 'bottom'
     },
     {
-      id: 'navbar-help',
+      id: 'reports-table',
+      screen: 'reports',
+      pageLabel: 'Submit Report',
+      target: 'reports-table',
+      title: 'Edit, View & Manage Submitted Reports',
+      description:
+        'Track approval status in your reports table. You can view full details, edit or delete unapproved reports, or clear approved reports from your personal list.',
+      preferredPlacement: 'top'
+    },
+    {
+      id: 'navbar-profile',
       screen: 'dashboard',
       pageLabel: 'Header Tools',
-      target: 'navbar-help',
-      title: 'Need a Refresher Anytime?',
+      target: 'navbar-profile',
+      title: 'Profile Settings & Tour Replay',
       description:
-        'Check notifications, change your password, or click this Help button in the top bar whenever you want to revisit this walkthrough. God bless your ministry!',
+        'Click your profile pill to update your name, upload a photo, or change your password. Click Tour in the header anytime you want to revisit this walkthrough. God bless your ministry!',
       preferredPlacement: 'bottom'
     }
   ];

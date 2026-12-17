@@ -280,7 +280,7 @@ export const FirstTimersTracking: React.FC = () => {
       </div>
 
       {/* Visitors Table (Organized by Names, Contact, Attendance, Actions) */}
-      <div className="overflow-hidden rounded-2xl border border-white/20 bg-[#111D35] shadow-lg">
+      <div data-tour="visitors-table" className="overflow-hidden rounded-2xl border border-white/20 bg-[#111D35] shadow-lg">
         {filteredVisitors.length === 0 ? (
           <div className="p-10 text-center text-[#FFFFFF]/78 text-xs">
             No data recorded yet

@@ -397,18 +397,18 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
           />
 
           {/* Grouped Save Attendance & Update Attendance */}
-          <div className="inline-flex flex-wrap items-center gap-2 rounded-xl border border-white/15 bg-[#111D35] p-1">
+          <div className="grid grid-cols-2 sm:inline-flex items-center gap-1.5 sm:gap-2 rounded-xl border border-white/15 bg-[#111D35] p-1 w-full sm:w-auto">
             <button
               data-tour="attendance-save"
               type="button"
               onClick={handleSave}
               disabled={isSaving || isClearing}
-              className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[#2563EB] bg-[#2563EB] hover:bg-[#1D4ED8] px-3.5 text-xs font-bold text-[#FFFFFF] shadow-sm transition-colors disabled:opacity-50 cursor-pointer"
+              className="inline-flex h-9 w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg border border-[#2563EB] bg-[#2563EB] hover:bg-[#1D4ED8] px-2.5 sm:px-3.5 text-[11px] sm:text-xs font-bold text-[#FFFFFF] whitespace-nowrap shadow-sm transition-colors disabled:opacity-50 cursor-pointer"
             >
               {isSaving ? (
-                <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                <RefreshCw className="w-3.5 h-3.5 animate-spin shrink-0" />
               ) : (
-                <Save className="w-3.5 h-3.5" />
+                <Save className="w-3.5 h-3.5 shrink-0" />
               )}
               <span>{isSaving ? 'Saving...' : hasUnsavedChanges ? 'Save Attendance *' : 'Save Attendance'}</span>
             </button>
@@ -445,30 +445,31 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
       )}
 
       {/* Service & Red List Tab Switcher */}
-      <div className="inline-flex flex-wrap items-center gap-2 rounded-xl border border-white/20 bg-[#111D35] p-1 w-full sm:w-fit">
+      <div className="grid grid-cols-3 sm:inline-flex items-center gap-1.5 sm:gap-2 rounded-xl border border-white/20 bg-[#111D35] p-1 w-full sm:w-fit">
         <button
           type="button"
           onClick={() => setActiveTab('roster')}
-          className={`inline-flex h-9 flex-1 sm:flex-initial items-center justify-center gap-2 rounded-lg px-3.5 text-xs font-bold transition-colors cursor-pointer ${
+          className={`inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg px-2 sm:px-3.5 py-1.5 text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
             activeTab === 'roster'
               ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm'
               : 'text-[#FFFFFF]/80 hover:text-[#FFFFFF]'
           }`}
         >
-          <CalendarCheck className="w-3.5 h-3.5" />
-          <span>Sunday Service ({displayedMembers.length})</span>
+          <CalendarCheck className="w-3.5 h-3.5 shrink-0" />
+          <span className="sm:hidden">Sunday ({displayedMembers.length})</span>
+          <span className="hidden sm:inline">Sunday Service ({displayedMembers.length})</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab('red_list')}
-          className={`inline-flex h-9 flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-lg px-3 text-xs font-bold transition-colors cursor-pointer ${
+          className={`inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
             activeTab === 'red_list'
               ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm'
               : 'text-[#FFFFFF]/85 hover:bg-white/10'
           }`}
         >
-          <AlertTriangle className="w-3.5 h-3.5" />
+          <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
           <span>Red List</span>
           <span className="rounded bg-[#0F172A] px-1.5 py-0.5 text-[10px] font-mono text-[#FFFFFF]">
             {redListMembers.length}
@@ -478,14 +479,15 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
         <button
           type="button"
           onClick={() => setActiveTab('critical_absentee')}
-          className={`inline-flex h-9 flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-lg px-3 text-xs font-bold transition-colors cursor-pointer ${
+          className={`inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg px-2 sm:px-3 py-1.5 text-[11px] sm:text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
             activeTab === 'critical_absentee'
               ? 'bg-[#2563EB] text-[#FFFFFF] shadow-sm'
               : 'text-[#FFFFFF]/85 hover:bg-white/10'
           }`}
         >
-          <UserX className="w-3.5 h-3.5" />
-          <span>Critical (3+)</span>
+          <UserX className="w-3.5 h-3.5 shrink-0" />
+          <span className="sm:hidden">Critical</span>
+          <span className="hidden sm:inline">Critical (3+)</span>
           <span className="rounded bg-[#0F172A] px-1.5 py-0.5 text-[10px] font-mono text-[#FFFFFF]">
             {criticalAbsenteeMembers.length}
           </span>

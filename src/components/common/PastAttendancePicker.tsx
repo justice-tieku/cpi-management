@@ -95,7 +95,7 @@ export const UpdateAttendanceDropdown: React.FC<UpdateAttendanceDropdownProps> =
         disabled={disabled || sessions.length === 0}
         onClick={() => setOpen((prev) => !prev)}
         title={sessions.length === 0 ? 'No past attendance recorded yet' : 'Select a past attendance to edit'}
-        className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/25 bg-[#17212D] hover:bg-white/10 px-3.5 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer sm:w-auto"
+        className="flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border border-white/25 bg-[#17212D] hover:bg-white/10 px-2.5 sm:px-3.5 text-[11px] sm:text-xs font-semibold text-[#FFFFFF] whitespace-nowrap transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer sm:w-auto"
       >
         <History className="w-3.5 h-3.5 text-[#3B82F6]" />
         <span>Update Attendance</span>

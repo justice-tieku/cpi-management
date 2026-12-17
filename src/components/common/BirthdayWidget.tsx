@@ -145,83 +145,77 @@ export const BirthdayWidget: React.FC<BirthdayWidgetProps> = ({
         </div>
       </div>
 
-      {/* Birthday Cards List */}
+      {/* Birthday Roster Table */}
       {filteredList.length === 0 ? (
         <div className="py-8 text-center text-[#FFFFFF]/78 text-xs">
           <Cake className="w-8 h-8 mx-auto mb-2 text-[#FFFFFF]/78 opacity-50" />
           No data recorded yet
         </div>
       ) : (
-        <div className="space-y-2.5 max-h-72 overflow-y-auto pr-1">
-          {filteredList.map(({ member, daysUntil, isToday, age, formattedDate }) => (
-            <div
-              key={member.id}
-              className={`p-3.5  transition-all flex items-center justify-between gap-3 text-xs ${
-                isToday
-                  ? 'bg-[#0F172A] shadow-sm'
-                  : 'bg-[#0F172A] hover:bg-[#0F172A]'
-              }`}
-            >
-              <div className="flex items-center gap-3 min-w-0">
-                <div
-                  className={`w-9 h-9  flex items-center justify-center font-bold text-xs shrink-0 ${
-                    isToday
-                      ? 'bg-[#FFFFFF] text-[#FFFFFF] shadow-md'
-                      : 'bg-[#0F172A] text-[#2563EB]'
-                  }`}
-                >
-                  {isToday ? '🎂' : formattedDate.slice(0, 3)}
-                </div>
-
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <p className="font-bold text-[#FFFFFF] truncate">
+        <div className="overflow-x-auto max-h-80 overflow-y-auto rounded-xl border border-white/15 bg-[#0F172A]">
+          <table className="w-full min-w-[520px] text-left border-collapse text-xs">
+            <thead>
+              <tr className="border-b border-white/15 bg-[#111D35] text-[10px] uppercase tracking-wider text-[#FFFFFF]/80 font-bold sticky top-0">
+                <th className="py-2.5 px-3">Name</th>
+                <th className="py-2.5 px-3">Shepherd Group</th>
+                <th className="py-2.5 px-3">Birthday</th>
+                <th className="py-2.5 px-3">Countdown</th>
+                <th className="py-2.5 px-3 text-right">Reach Out</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-white/10">
+              {filteredList.map(({ member, daysUntil, isToday, age, formattedDate }) => (
+                <tr key={member.id} className="hover:bg-[#111D35]/60 transition-colors">
+                  <td className="py-2.5 px-3">
+                    <p className="font-bold text-[#FFFFFF] uppercase">
                       {member.firstName} {member.lastName}
                     </p>
+                    <p className="text-[10px] text-[#FFFFFF]/70 font-mono">{member.phone}</p>
+                  </td>
+                  <td className="py-2.5 px-3 text-[#FFFFFF]/85">
+                    <p>{member.cellGroup}</p>
+                    {member.currentShepherdName && (
+                      <p className="text-[10px] text-[#FFFFFF]/65">{member.currentShepherdName}</p>
+                    )}
+                  </td>
+                  <td className="py-2.5 px-3 font-mono font-semibold text-[#FFFFFF]">
+                    {formattedDate}{age ? ` (${age} yrs)` : ''}
+                  </td>
+                  <td className="py-2.5 px-3">
                     {isToday ? (
-                      <span className="px-2 py-0.5 bg-[#FFFFFF] text-[#FFFFFF] text-[9px] font-extrabold uppercase tracking-wider">
-                        Today!
+                      <span className="inline-flex items-center rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-300">
+                        Today
                       </span>
                     ) : daysUntil === 1 ? (
-                      <span className="px-1.5 py-0.5 text-[#FFFFFF] bg-[#0F172A] text-[10px] font-bold">
+                      <span className="inline-flex items-center rounded-full border border-[#2563EB]/50 bg-[#2563EB]/20 px-2 py-0.5 text-[10px] font-bold text-[#FFFFFF]">
                         Tomorrow
                       </span>
                     ) : (
-                      <span className="text-[10px] text-[#FFFFFF]/78">
-                        In {daysUntil} days
-                      </span>
+                      <span className="text-[11px] text-[#FFFFFF]/80">In {daysUntil} days</span>
                     )}
-                  </div>
-                  <p className="text-[10px] text-[#FFFFFF]/78 truncate mt-0.5">
-                    {member.cellGroup} {member.currentShepherdName ? `• ${member.currentShepherdName}` : ''}
-                  </p>
-                </div>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="flex items-center gap-1.5 shrink-0">
-                <span className="text-[10px] font-mono text-[#2563EB] font-bold bg-[#0F172A] px-2.5 py-1 hidden sm:inline-block">
-                  {formattedDate} {age ? `(${age} yrs)` : ''}
-                </span>
-
-                <a
-                  href={`tel:${getCleanDialPhone(member.phone)}`}
-                  className="p-2 bg-[#0F172A] hover:bg-[#2563EB] text-[#FFFFFF]/78 hover:text-[#FFFFFF] transition-colors cursor-pointer"
-                  title={`Call ${member.firstName}`}
-                >
-                  <Phone className="w-3.5 h-3.5" />
-                </a>
-
-                <a
-                  href={`sms:${getCleanDialPhone(member.phone)}?body=Happy Birthday ${member.firstName}! May God bless you abundantly from Cross Passion International!`}
-                  className="p-2 bg-[#0F172A] hover:bg-[#2563EB] text-[#FFFFFF]/78 hover:text-[#FFFFFF] transition-colors cursor-pointer"
-                  title={`Send Birthday SMS to ${member.firstName}`}
-                >
-                  <MessageSquare className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </div>
-          ))}
+                  </td>
+                  <td className="py-2.5 px-3 text-right">
+                    <div className="inline-flex items-center justify-end gap-1.5">
+                      <a
+                        href={`tel:${getCleanDialPhone(member.phone)}`}
+                        className="rounded-md border border-white/15 p-1.5 bg-[#17212D] hover:bg-[#2563EB] text-[#FFFFFF] transition-colors cursor-pointer"
+                        title={`Call ${member.firstName}`}
+                      >
+                        <Phone className="w-3.5 h-3.5" />
+                      </a>
+                      <a
+                        href={`sms:${getCleanDialPhone(member.phone)}?body=Happy Birthday ${member.firstName}! May God bless you abundantly from Cross Passion International!`}
+                        className="rounded-md border border-white/15 p-1.5 bg-[#17212D] hover:bg-[#2563EB] text-[#FFFFFF] transition-colors cursor-pointer"
+                        title={`Send Birthday SMS to ${member.firstName}`}
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
     </div>

@@ -158,7 +158,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={onToggleMobileMenu}
-            className="md:hidden rounded-lg border border-white/20 p-2 bg-[#17212D] hover:bg-white/10 text-[#FFFFFF]/85 hover:text-[#FFFFFF] transition-colors cursor-pointer shrink-0"
+            className="md:hidden rounded-lg p-2 bg-transparent hover:bg-white/10 text-[#FFFFFF] transition-colors cursor-pointer shrink-0"
             title="Open navigation menu"
             aria-label="Open navigation menu"
           >
@@ -194,7 +194,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => void triggerInstall()}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/20 bg-[#17212D] hover:bg-white/10 px-3 text-xs font-semibold text-[#FFFFFF]/90 hover:text-[#FFFFFF] transition-colors cursor-pointer"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-transparent hover:bg-white/10 px-3 text-xs font-semibold text-[#FFFFFF] transition-colors cursor-pointer"
               title="Install CPI Church App"
               aria-label="Install CPI Church App"
             >
@@ -220,7 +220,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             type="button"
             data-tour="navbar-help"
             onClick={onStartTour}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/20 bg-[#17212D] hover:bg-white/10 px-3 text-xs font-semibold text-[#FFFFFF]/90 hover:text-[#FFFFFF] transition-colors cursor-pointer"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-transparent hover:bg-white/10 px-3 text-xs font-semibold text-[#FFFFFF] transition-colors cursor-pointer"
             title="Start guided workspace tour"
             aria-label="Start guided workspace tour"
           >
@@ -235,7 +235,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             type="button"
             data-tour="navbar-notifications"
             onClick={() => setShowNotifMenu(!showNotifMenu)}
-            className="relative h-9 w-9 rounded-lg border border-white/20 bg-[#17212D] hover:bg-white/10 flex items-center justify-center text-[#FFFFFF]/85 hover:text-[#FFFFFF] transition-colors cursor-pointer"
+            className="relative h-9 w-9 rounded-lg bg-transparent hover:bg-white/10 flex items-center justify-center text-[#FFFFFF] transition-colors cursor-pointer"
             title="Notifications"
             aria-label={`Notifications (${unreadCount} unread)`}
           >
@@ -298,7 +298,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         <button
           type="button"
           onClick={openProfileModal}
-          className="flex items-center gap-2.5 rounded-xl border border-white/20 bg-[#17212D] hover:bg-white/10 pl-1.5 pr-2.5 py-1 transition-colors cursor-pointer"
+          className="flex items-center gap-2.5 rounded-xl bg-transparent hover:bg-white/10 pl-1.5 pr-2.5 py-1 transition-colors cursor-pointer"
           title="View & update profile"
           aria-label="Open profile settings"
         >

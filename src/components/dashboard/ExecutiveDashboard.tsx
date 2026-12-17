@@ -266,7 +266,7 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
               className="rounded-2xl  border-white/10 bg-[#111D35] p-5 shadow-lg transition-shadow hover:shadow-xl"
             >
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs text-[#FFFFFF] font-medium">
+                <span className="text-xs text-[#FFFFFF] font-light">
                   {kpi.title}
                 </span>
                 <div className="w-9 h-9 rounded-xl  border-white/10 bg-[#0F172A] flex items-center justify-center text-[#FFFFFF]">
@@ -275,13 +275,13 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
               </div>
               <div className="flex items-baseline gap-2 text-[#FFFFFF]">
                 <span className="text-3xl font-black tracking-tight tabular-nums">{kpi.value}</span>
-                <span className="text-xs font-semibold text-[#FFFFFF]">{kpi.unit}</span>
+                <span className="text-xs font-light text-[#FFFFFF]">{kpi.unit}</span>
               </div>
-              <p className="text-xs text-[#FFFFFF] font-semibold mt-1">
+              <p className="text-xs text-[#FFFFFF] font-light mt-1">
                 {kpi.change}
               </p>
               {kpi.subtext && (
-                <p className="text-[11px] text-[#FFFFFF] mt-1.5">
+                <p className="text-[11px] text-[#FFFFFF] font-light mt-1.5">
                   {kpi.subtext}
                 </p>
               )}
@@ -454,7 +454,6 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
                   <tr key={sh.id} className="hover:bg-[#0F172A] transition-colors">
                     <td className="py-3 px-3">
                       <p className="font-bold text-[#FFFFFF]">{sh.name}</p>
-                      <p className="text-[10px] text-[#FFFFFF]/78 font-mono">{sh.id}</p>
                     </td>
                     <td className="py-3 px-3">
                       <span className="text-[#FFFFFF]/78">{sh.cell}</span>

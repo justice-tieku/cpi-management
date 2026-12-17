@@ -398,11 +398,8 @@ export const ShepherdReports: React.FC = () => {
                         <p className="font-bold text-[#FFFFFF] text-sm">{rpt.shepherdName}</p>
                         <p className="text-[11px] text-[#FFFFFF]/75">{rpt.cellName}</p>
                       </td>
-                      <td className="py-3.5 px-4">
+                      <td className="py-3.5 px-4 whitespace-nowrap">
                         <p className="font-semibold text-[#FFFFFF]">{rpt.period}</p>
-                        {rpt.submittedAt && (
-                          <p className="text-[10px] font-mono text-[#FFFFFF]/70 mt-0.5">{rpt.submittedAt}</p>
-                        )}
                       </td>
                       <td className="py-3.5 px-4 font-mono">
                         <p className="font-bold text-[#FFFFFF]">{rpt.assignedSoulsCount} Souls</p>

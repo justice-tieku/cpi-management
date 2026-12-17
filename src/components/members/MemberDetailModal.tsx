@@ -598,7 +598,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                     onChange={(e) => setForm({ ...form, gender: e.target.value as '' | 'Male' | 'Female' })}
                     className="w-full px-3 py-2 bg-[#0F172A] text-[#FFFFFF] focus:outline-none"
                   >
-                    <option value="">Not specified</option>
+                    <option value="">Select gender</option>
                     <option value="Male">Male</option>
                     <option value="Female">Female</option>
                   </select>

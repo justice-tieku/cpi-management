@@ -8,8 +8,7 @@ import {
   Activity,
   ArrowUpRight,
   ArrowDownRight,
-  CalendarCheck,
-  Trash2
+  CalendarCheck
 } from 'lucide-react';
 import { useCMS } from '../../context/CMSContext';
 
@@ -27,8 +26,7 @@ interface AttendanceGrowthChartsProps {
 type DashboardPeriod = '2w' | '3w' | 'month' | '3m' | '6m' | '12m';
 
 export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ ppitSummaries = [] }) => {
-  const { currentUser, members, shepherds, cellMeetings, attendanceRecords, financeRecords, clearFinanceRecords, isCloudConnected } = useCMS();
-  const [isClearingFinance, setIsClearingFinance] = useState(false);
+  const { members, shepherds, cellMeetings, attendanceRecords, financeRecords, isCloudConnected } = useCMS();
   const [activeTab, setActiveTab] = useState<'attendance' | 'offering' | 'demographics' | 'cells' | 'ppit'>('attendance');
   const [period, setPeriod] = useState<DashboardPeriod>('month');
   const [selectedMonth, setSelectedMonth] = useState(() => {
@@ -508,29 +506,13 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
               <p className="text-[11px] font-bold text-[#FFFFFF] uppercase tracking-wider">
                 Finance — GH₵{totalOffering.toLocaleString()} MTD
               </p>
-              {currentUser.role === 'pastor' && financeRecords.length > 0 && (
-                <button
-                  type="button"
-                  disabled={isClearingFinance}
-                  onClick={async () => {
-                    if (!window.confirm('Clear all non-real/sample offering records from Finance? This cannot be undone.')) return;
-                    setIsClearingFinance(true);
-                    await clearFinanceRecords();
-                    setIsClearingFinance(false);
-                  }}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-red-400/40 bg-red-950/30 hover:bg-red-950/50 px-2.5 py-1 text-[11px] font-semibold text-red-300 cursor-pointer disabled:opacity-50"
-                >
-                  <Trash2 className="w-3 h-3" />
-                  <span>{isClearingFinance ? 'Clearing...' : 'Clear Offerings'}</span>
-                </button>
-              )}
             </div>
             <div className="space-y-2.5">
               {offeringCategories.map(cat => (
                 <div key={cat.label}>
                   <div className="flex items-center justify-between text-xs mb-1">
                     <span className="font-semibold text-[#FFFFFF]">{cat.label}</span>
-                    <span className="font-mono font-bold" style={{ color: cat.color }}>
+                    <span className="font-mono font-bold text-[#FFFFFF]">
                       GH₵{cat.amount.toLocaleString()} <span className="text-[#FFFFFF]/78">({cat.pct}%)</span>
                     </span>
                   </div>

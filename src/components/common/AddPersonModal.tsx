@@ -284,7 +284,7 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
             <div>
               <label className="text-[11px] font-semibold text-[#FFFFFF]/78 block mb-1">Gender (optional)</label>
               <select value={gender} onChange={(e) => setGender(e.target.value as '' | 'Male' | 'Female')} className="w-full px-3 py-2 bg-[#0F172A] text-xs text-[#FFFFFF]/78 focus:outline-none focus:ring-2 focus:ring-[#2563EB]">
-                <option value="">Not specified</option>
+                <option value="">Select gender</option>
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
               </select>

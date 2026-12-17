@@ -1303,7 +1303,7 @@ export const PPITManagement: React.FC = () => {
             <label className="block text-xs text-[#FFFFFF]/78">
               Gender (optional)
               <select value={memberForm.gender} onChange={(event) => setMemberForm((form) => ({ ...form, gender: event.target.value as '' | 'Male' | 'Female' }))} className="mt-1 w-full rounded-lg bg-[#17212D] px-3 py-2.5 text-sm text-[#FFFFFF]">
-                <option value="">Not specified</option>
+                <option value="">Select gender</option>
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
               </select>

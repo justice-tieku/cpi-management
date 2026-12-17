@@ -157,19 +157,9 @@ export const CellMeetingsView: React.FC = () => {
 
   return (
     <div className="p-6 space-y-6">
-      {/* Page header row */}
-      <div className="flex items-center justify-between">
-        <div>
-          <h2 className="text-lg font-bold text-[#FFFFFF]">
-            {isPastor ? 'All Shepherd Meetings' : 'My Shepherd Meetings'}
-          </h2>
-          <p className="text-xs text-[#FFFFFF]/78 mt-0.5">
-            {isPastor
-              ? 'Weekly shepherd fellowship logs & offerings'
-              : `${currentUser.assignedCell} meetings & offerings`}
-          </p>
-        </div>
-        {!isPastor && (
+      {/* Page action row */}
+      {!isPastor && (
+        <div className="flex items-center justify-end">
           <button
             onClick={() => {
               setEditingId(null);
@@ -184,8 +174,8 @@ export const CellMeetingsView: React.FC = () => {
             <Plus className="w-4 h-4" />
             Record Meeting
           </button>
-        )}
-      </div>
+        </div>
+      )}
 
       {/* Success banner */}
       {submitted && (

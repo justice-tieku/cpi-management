@@ -46,6 +46,7 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
 
   const flockCount = visibleMembers.length;
   const [exportError, setExportError] = useState('');
+  const [trendTab, setTrendTab] = useState<'cell_attendance' | 'church_attendance' | 'cell_offering'>('cell_attendance');
   const [ppitSummary, setPpitSummary] = useState<{
     sessionDate: string;
     presentCount: number;
@@ -274,45 +275,45 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
         {/* 1. Cell Flock */}
         <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-xl space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[#FFFFFF] font-medium">Shepherd Group Size</span>
+            <span className="text-xs text-[#FFFFFF] font-light">Shepherd Group Size</span>
             <div className="w-8 h-8 rounded-lg border border-white/15 bg-[#0F172A] flex items-center justify-center text-[#FFFFFF]">
               <Users className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-black text-[#FFFFFF] font-mono">{flockCount} Members</div>
-          <p className="text-xs text-[#FFFFFF]">
-            Assigned to <span className="text-[#FFFFFF] font-semibold">{currentUser.assignedCell}</span>
+          <div className="text-2xl font-black text-[#FFFFFF] tabular-nums">{flockCount} Members</div>
+          <p className="text-xs text-[#FFFFFF] font-light">
+            Assigned to <span className="text-[#FFFFFF] font-normal">{currentUser.assignedCell}</span>
           </p>
         </div>
 
         {/* 2. Sunday Service Attendance */}
         <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-xl space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[#FFFFFF] font-medium">Sunday Church Attendance</span>
+            <span className="text-xs text-[#FFFFFF] font-light">Sunday Church Attendance</span>
             <div className="w-8 h-8 rounded-lg border border-white/15 bg-[#0F172A] flex items-center justify-center text-[#FFFFFF]">
               <CalendarCheck className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-black text-[#FFFFFF] font-mono">
+          <div className="text-2xl font-black text-[#FFFFFF] tabular-nums">
             {sundayPresent} / {flockCount}
           </div>
-          <p className="text-xs text-[#FFFFFF]">
-            <span className="text-[#FFFFFF] font-bold">{sundayRate}% attendance rate</span> • Sunday Service
+          <p className="text-xs text-[#FFFFFF] font-light">
+            <span className="text-[#FFFFFF] font-normal">{sundayRate}% attendance rate</span> • Sunday Service
           </p>
         </div>
 
         {/* 3. Cell Meetings Attendance */}
         <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-xl space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[#FFFFFF] font-medium">Cell Meetings Attendance</span>
+            <span className="text-xs text-[#FFFFFF] font-light">Cell Meetings Attendance</span>
             <div className="w-8 h-8 rounded-lg border border-white/15 bg-[#0F172A] flex items-center justify-center text-[#FFFFFF]">
               <BookOpen className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-black text-[#FFFFFF] font-mono">
+          <div className="text-2xl font-black text-[#FFFFFF] tabular-nums">
             {totalCellAttendees} Attendees
           </div>
-          <p className="text-xs text-[#FFFFFF]">
+          <p className="text-xs text-[#FFFFFF] font-light">
             {totalCellMeetings} meetings held • Avg {avgCellAttendance} per meeting
           </p>
         </div>
@@ -320,28 +321,28 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
         {/* 4. Cell Meeting Offerings ONLY */}
         <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-xl space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[#FFFFFF] font-medium">Cell Meeting Offerings</span>
+            <span className="text-xs text-[#FFFFFF] font-light">Cell Meeting Offerings</span>
             <div className="w-8 h-8 rounded-lg border border-white/15 bg-[#0F172A] flex items-center justify-center text-[#FFFFFF]">
               <CircleDollarSign className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-black text-[#FFFFFF] font-mono">
+          <div className="text-2xl font-black text-[#FFFFFF] tabular-nums">
             GH₵ {totalCellOfferings.toFixed(2)}
           </div>
-          <p className="text-[11px] text-[#FFFFFF]">
+          <p className="text-[11px] text-[#FFFFFF] font-light">
             Cell fellowship offerings
           </p>
         </div>
 
         <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-xl space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[#FFFFFF] font-medium">Active First-Timers</span>
+            <span className="text-xs text-[#FFFFFF] font-light">Active First-Timers</span>
             <div className="w-8 h-8 rounded-lg border border-white/15 bg-[#0F172A] flex items-center justify-center text-[#FFFFFF]">
               <Phone className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-black text-[#FFFFFF] font-mono">{activeVisitors}</div>
-          <p className="text-xs text-[#FFFFFF]">
+          <div className="text-2xl font-black text-[#FFFFFF] tabular-nums">{activeVisitors}</div>
+          <p className="text-xs text-[#FFFFFF] font-light">
             {openTasks.length} open care tasks
           </p>
         </div>
@@ -349,20 +350,143 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
         {currentUser.isPpitShepherd && (
           <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-xl space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs text-[#FFFFFF] font-medium">Latest PPIT Attendance</span>
+              <span className="text-xs text-[#FFFFFF] font-light">Latest PPIT Attendance</span>
               <div className="w-8 h-8 rounded-lg border border-white/15 bg-[#0F172A] flex items-center justify-center text-[#FFFFFF]">
                 <CalendarCheck className="w-4 h-4" />
               </div>
             </div>
-            <div className="text-2xl font-black text-[#FFFFFF] font-mono">
+            <div className="text-2xl font-black text-[#FFFFFF] tabular-nums">
               {ppitSummary ? `${ppitSummary.presentCount} / ${ppitSummary.totalCount}` : 'Not Recorded'}
             </div>
-            <p className="text-xs text-[#FFFFFF]">
+            <p className="text-xs text-[#FFFFFF] font-light">
               {ppitSummary ? `${ppitSummary.sessionDate} • ${ppitSummary.absentCount} absent` : 'PPIT updates in real time'}
             </p>
           </div>
         )}
       </div>
+
+      {/* Shepherd Trend Analysis (Cell Meetings Attendance, Church Attendance, Cell Offerings) */}
+      {(() => {
+        const now = new Date();
+        const weeks = Array.from({ length: 6 }, (_, idx) => {
+          const offset = 5 - idx;
+          const end = new Date(now);
+          end.setDate(now.getDate() - offset * 7);
+          const start = new Date(end);
+          start.setDate(end.getDate() - 6);
+          const startStr = start.toISOString().split('T')[0];
+          const endStr = end.toISOString().split('T')[0];
+          const label = end.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+
+          const weekMeetings = visibleCellMeetings.filter((cm) => cm.date >= startStr && cm.date <= endStr);
+          const cellAtt = weekMeetings.reduce((sum, cm) => sum + (cm.attendeesCount || 0), 0);
+          const cellOff = weekMeetings.reduce((sum, cm) => sum + (cm.offeringAmount || 0), 0);
+
+          const churchAtt = visibleAttendance.filter(
+            (a) =>
+              a.serviceDate >= startStr &&
+              a.serviceDate <= endStr &&
+              a.serviceCategory !== 'cell' &&
+              a.status === 'Present'
+          ).length;
+
+          return { label, cellAtt, churchAtt, cellOff, meetingsCount: weekMeetings.length };
+        });
+
+        const activeValues = weeks.map((w) =>
+          trendTab === 'cell_attendance'
+            ? w.cellAtt
+            : trendTab === 'church_attendance'
+            ? w.churchAtt
+            : w.cellOff
+        );
+        const rawMax = Math.max(1, ...activeValues);
+        const yMax = Math.ceil(rawMax / 4) * 4 || 4;
+        const pts = activeValues.map((val, idx) => ({
+          x: 52 + (idx / Math.max(activeValues.length - 1, 1)) * 650,
+          y: 220 - (val / yMax) * 190
+        }));
+        const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+        const areaPath = `${linePath} L ${pts[pts.length - 1].x.toFixed(1)} 220 L ${pts[0].x.toFixed(1)} 220 Z`;
+        const gradId = `shepherd-trend-${trendTab}`;
+
+        return (
+          <div className="rounded-2xl border border-white/20 bg-[#111D35] p-5 shadow-lg space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-xl border border-white/15 bg-[#0F172A] flex items-center justify-center text-[#FFFFFF]">
+                  <TrendingUp className="w-4 h-4" />
+                </div>
+                <div>
+                  <h3 className="text-sm font-bold text-[#FFFFFF]">Trend Analysis</h3>
+                  <p className="text-[11px] font-light text-[#FFFFFF]/80">Last 6 weeks • {currentUser.assignedCell}</p>
+                </div>
+              </div>
+
+              <div className="inline-flex flex-wrap items-center gap-1 rounded-xl border border-white/20 bg-[#0F172A] p-1">
+                {[
+                  { id: 'cell_attendance' as const, label: 'Cell Attendance' },
+                  { id: 'church_attendance' as const, label: 'Church Attendance' },
+                  { id: 'cell_offering' as const, label: 'Cell Offerings' }
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setTrendTab(tab.id)}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      trendTab === tab.id
+                        ? 'bg-[#2563EB] text-[#FFFFFF]'
+                        : 'text-[#FFFFFF]/80 hover:text-[#FFFFFF]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="w-full overflow-x-auto">
+              <svg viewBox="0 0 740 255" className="w-full min-w-[460px] h-52" role="img" aria-label="Shepherd weekly trend analysis">
+                <defs>
+                  <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#2563EB" stopOpacity="0.38" />
+                    <stop offset="100%" stopColor="#2563EB" stopOpacity="0.02" />
+                  </linearGradient>
+                </defs>
+                {[0, 0.25, 0.5, 0.75, 1].map((t, i) => {
+                  const y = 220 - t * 190;
+                  const val = Math.round(t * yMax);
+                  const tickLabel = trendTab === 'cell_offering' && val >= 1000 ? `${Math.round(val / 1000)}k` : String(val);
+                  return (
+                    <g key={i}>
+                      <line x1="52" y1={y} x2="710" y2={y} stroke="rgba(255,255,255,0.1)" strokeDasharray="4 4" />
+                      <text x="44" y={y + 4} textAnchor="end" fontSize="10" fill="rgba(255,255,255,0.75)">
+                        {tickLabel}
+                      </text>
+                    </g>
+                  );
+                })}
+                <path d={areaPath} fill={`url(#${gradId})`} />
+                <path d={linePath} fill="none" stroke="#2563EB" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                {pts.map((p, idx) => (
+                  <g key={idx}>
+                    <circle cx={p.x} cy={p.y} r="4" fill="#3B82F6" stroke="#0F172A" strokeWidth="1.5">
+                      <title>
+                        {trendTab === 'cell_offering'
+                          ? `${weeks[idx].label}: GH₵ ${activeValues[idx].toFixed(2)}`
+                          : `${weeks[idx].label}: ${activeValues[idx]}`}
+                      </title>
+                    </circle>
+                    <text x={p.x} y="242" textAnchor="middle" fontSize="10" fill="rgba(255,255,255,0.78)">
+                      W{idx + 1} · {weeks[idx].label}
+                    </text>
+                  </g>
+                ))}
+              </svg>
+            </div>
+          </div>
+        );
+      })()}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div className="lg:col-span-7 rounded-2xl border border-white/20 bg-[#111D35] p-4 sm:p-6 shadow-lg space-y-4">

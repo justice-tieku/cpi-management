@@ -203,3 +203,5 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON public.care_notes TO authenticated;
 
 DO $$ BEGIN ALTER PUBLICATION supabase_realtime ADD TABLE public.shepherd_reports; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 DO $$ BEGIN ALTER PUBLICATION supabase_realtime ADD TABLE public.care_notes; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+
+GRANT DELETE ON public.finance_records TO authenticated;

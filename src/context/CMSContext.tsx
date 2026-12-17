@@ -2826,7 +2826,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           return { success: false, error: 'Your session has expired. Please log in again.' };
         }
         resolvedShepherdId = authUserId;
-        const { error } = await (supabase.from('shepherd_reports') as any).upsert({
+        const corePayload = {
           id,
           shepherd_id: authUserId,
           shepherd_name: currentUser.name,
@@ -2836,21 +2836,31 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           period,
           assigned_souls_count: assignedSoulsCount,
           attendance_avg_rate: attendanceAvgRate,
-          cell_attendance_count: cellAttendanceCount,
-          cell_offerings_total: cellOfferingsTotal,
           follow_ups_completed: followUpsCompleted,
           overdue_tasks: overdueTasks,
-          deleted_by_shepherd: false,
-          deleted_by_pastor: existingReport?.deletedByPastor ?? false,
           submitted_at: new Date().toISOString()
+        };
+
+        let { error } = await (supabase.from('shepherd_reports') as any).upsert({
+          ...corePayload,
+          cell_attendance_count: cellAttendanceCount,
+          cell_offerings_total: cellOfferingsTotal,
+          deleted_by_shepherd: false,
+          deleted_by_pastor: existingReport?.deletedByPastor ?? false
         }, { onConflict: 'id' });
+
+        // Fallback if PostgREST schema cache hasn't picked up newly added columns yet
+        if (error && (error.code === 'PGRST204' || error.message?.includes('column') || error.message?.includes('schema cache'))) {
+          const retry = await (supabase.from('shepherd_reports') as any).upsert(corePayload, { onConflict: 'id' });
+          error = retry.error;
+        }
 
         if (error) {
           console.error('[Supabase submitReport] Error:', error);
-          if (error.code === '42P01' || error.message?.includes('shepherd_reports')) {
-            return { success: false, error: 'Monthly reports table is not initialized in Supabase. Run backend/shepherd_reports_and_care_migration.sql in your Supabase SQL Editor.' };
+          if (error.code === '42P01' || error.code === 'PGRST205') {
+            return { success: false, error: 'Monthly reports table is not initialized in Supabase. Run backend/hardening_migration.sql in your Supabase SQL Editor.' };
           }
-          return { success: false, error: mapError(error).message };
+          return { success: false, error: error.message || mapError(error).message };
         }
       } catch (err: any) {
         console.error('[Supabase submitReport] Catch:', err);

@@ -208,3 +208,6 @@ DO $$ BEGIN ALTER PUBLICATION supabase_realtime ADD TABLE public.shepherd_report
 DO $$ BEGIN ALTER PUBLICATION supabase_realtime ADD TABLE public.care_notes; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
 
 GRANT DELETE ON public.finance_records TO authenticated;
+
+-- Reload Supabase PostgREST schema cache so new columns/tables are immediately available
+NOTIFY pgrst, 'reload schema';

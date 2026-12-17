@@ -486,17 +486,20 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
                       </span>
                     </td>
                     <td className="py-3 px-3">
-                      <span
-                        className={`px-2 py-0.5  text-[10px] font-bold ${
-                          report?.status === 'Approved'
-                            ? 'bg-[#0F172A] text-[#2563EB]'
-                            : report?.status === 'Submitted'
-                            ? 'bg-[#0F172A] text-[#2563EB]'
-                            : 'bg-[#0F172A] text-[#FFFFFF]/78'
-                        }`}
-                      >
-                        {report?.status || 'Pending'}
-                      </span>
+                      {report?.status === 'Approved' ? (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                          <CheckCircle2 className="w-3 h-3 shrink-0" />
+                          <span>Approved</span>
+                        </span>
+                      ) : report?.status === 'Submitted' ? (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-[#2563EB]/50 bg-[#2563EB]/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FFFFFF]">
+                          <span>Submitted</span>
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center rounded-full border border-white/20 bg-[#0F172A] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FFFFFF]/78">
+                          {report?.status || 'Pending'}
+                        </span>
+                      )}
                     </td>
                     <td className="py-3 px-3 text-right">
                       <button
@@ -691,27 +694,58 @@ export const ExecutiveDashboard: React.FC<ExecutiveDashboardProps> = ({ onNaviga
                 </div>
               </div>
 
-              {/* Section 4: Submitted Reports */}
+              {/* Section 4: Submitted Reports Table */}
               {selectedShepherdReports.length > 0 && (
                 <div className="space-y-2">
                   <h4 className="text-xs font-bold text-[#FFFFFF] uppercase tracking-wider flex items-center gap-1.5">
-                    <FileText className="w-3.5 h-3.5 text-[#2563EB]" />
-                    <span>Monthly / Weekly Shepherd Report</span>
+                    <FileText className="w-3.5 h-3.5 text-[#FFFFFF]" />
+                    <span>Monthly / Weekly Shepherd Reports ({selectedShepherdReports.length})</span>
                   </h4>
-                  {selectedShepherdReports.map((rpt) => (
-                    <div key={rpt.id} className="p-4 bg-[#0F172A] text-xs space-y-1">
-                      <div className="flex items-center justify-between">
-                        <span className="font-bold text-[#FFFFFF]">{rpt.period}</span>
-                        <span className="text-[#2563EB] font-bold">{rpt.status}</span>
-                      </div>
-                      <p className="text-[#FFFFFF]/78 text-[11px]">{rpt.narrative}</p>
-                      <div className="flex gap-4 text-[10px] text-[#FFFFFF]/78 pt-1">
-                        <span>Attendance: {rpt.attendanceAvgRate}%</span>
-                        <span>Follow-ups: {rpt.followUpsCompleted}</span>
-                        <span>Souls in care: {rpt.assignedSoulsCount}</span>
-                      </div>
-                    </div>
-                  ))}
+                  <div className="overflow-x-auto rounded-xl border border-white/15 bg-[#0F172A]/80">
+                    <table className="w-full text-left border-collapse text-xs">
+                      <thead>
+                        <tr className="border-b border-white/15 bg-[#0F172A] text-[10px] uppercase tracking-wider text-[#FFFFFF]/75 font-bold">
+                          <th className="py-2.5 px-3">Period</th>
+                          <th className="py-2.5 px-3">Status</th>
+                          <th className="py-2.5 px-3">Cell Att. &amp; Offering</th>
+                          <th className="py-2.5 px-3">Follow-ups</th>
+                          <th className="py-2.5 px-3">Narrative</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-white/10">
+                        {selectedShepherdReports.map((rpt) => (
+                          <tr key={rpt.id} className="align-top">
+                            <td className="py-2.5 px-3 font-bold text-[#FFFFFF] whitespace-nowrap">
+                              <p>{rpt.period}</p>
+                              <p className="text-[10px] font-normal text-[#FFFFFF]/70">{rpt.attendanceAvgRate}% Att.</p>
+                            </td>
+                            <td className="py-2.5 px-3">
+                              {rpt.status === 'Approved' ? (
+                                <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                                  <CheckCircle2 className="w-3 h-3 shrink-0" />
+                                  <span>Approved</span>
+                                </span>
+                              ) : (
+                                <span className="inline-flex items-center rounded-full border border-[#2563EB]/50 bg-[#2563EB]/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#FFFFFF]">
+                                  {rpt.status}
+                                </span>
+                              )}
+                            </td>
+                            <td className="py-2.5 px-3 font-mono text-[#FFFFFF] whitespace-nowrap">
+                              <p>{rpt.cellAttendanceCount ?? 0} Att.</p>
+                              <p className="text-[10px] text-[#FFFFFF]/80">GH₵ {(rpt.cellOfferingsTotal ?? 0).toFixed(2)}</p>
+                            </td>
+                            <td className="py-2.5 px-3 font-mono text-[#FFFFFF] whitespace-nowrap">
+                              {rpt.followUpsCompleted} / {rpt.assignedSoulsCount}
+                            </td>
+                            <td className="py-2.5 px-3 text-[#FFFFFF]/85 max-w-[260px]">
+                              {rpt.narrative}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               )}
             </div>

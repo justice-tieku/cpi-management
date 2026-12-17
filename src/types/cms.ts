@@ -206,11 +206,14 @@ export interface ShepherdReport {
   period: string;
   assignedSoulsCount: number;
   attendanceAvgRate: number;
+  cellAttendanceCount?: number;
+  cellOfferingsTotal?: number;
   followUpsCompleted: number;
   overdueTasks: number;
   narrative: string;
   status: 'Draft' | 'Submitted' | 'Reviewed' | 'Approved';
   submittedAt?: string;
+  deletedByShepherd?: boolean;
 }
 
 export type FinanceCategory =

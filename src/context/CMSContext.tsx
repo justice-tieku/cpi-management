@@ -90,6 +90,7 @@ interface CMSContextType {
   deleteVisitor: (visitorId: string) => Promise<{ success: boolean; error?: string }>;
   shepherdReports: ShepherdReport[];
   submitReport: (reportId: string, narrative: string) => Promise<{ success: boolean; error?: string }>;
+  deleteReport: (reportId: string) => Promise<{ success: boolean; error?: string }>;
   approveReport: (reportId: string) => void;
   financeRecords: FinanceRecord[];
   visibleFinance: FinanceRecord[];
@@ -518,11 +519,14 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               period: r.period || new Date(r.submitted_at || Date.now()).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
               assignedSoulsCount: r.assigned_souls_count || 0,
               attendanceAvgRate: r.attendance_avg_rate || 0,
+              cellAttendanceCount: r.cell_attendance_count || 0,
+              cellOfferingsTotal: Number(r.cell_offerings_total) || 0,
               followUpsCompleted: r.follow_ups_completed || 0,
               overdueTasks: r.overdue_tasks || 0,
               narrative: r.narrative || '',
               status: (r.status as 'Draft' | 'Submitted' | 'Reviewed' | 'Approved') || 'Draft',
-              submittedAt: r.submitted_at ? r.submitted_at.replace('T', ' ').slice(0, 19) : undefined
+              submittedAt: r.submitted_at ? r.submitted_at.replace('T', ' ').slice(0, 19) : undefined,
+              deletedByShepherd: Boolean(r.deleted_by_shepherd)
             }))
           );
         }
@@ -2789,11 +2793,17 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
 
     const id = reportId || `RPT-${Date.now()}`;
+    const existingReport = shepherdReports.find((r) => r.id === id);
+    if (existingReport && existingReport.status === 'Approved') {
+      return { success: false, error: 'Approved reports cannot be edited.' };
+    }
     const targetCell = currentUser.assignedCell || 'Cell Fellowship';
     const assignedSoulsCount = visibleMembers.length;
     const followUpsCompleted = followUpTasks.filter((t) => t.shepherdId === currentUser.id && t.status === 'Completed').length;
     const overdueTasks = followUpTasks.filter((t) => t.shepherdId === currentUser.id && t.status !== 'Completed' && t.status !== 'Cancelled' && t.dueDate ? t.dueDate < new Date().toISOString().split('T')[0] : false).length;
-    const period = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    const cellAttendanceCount = visibleCellMeetings.reduce((sum, m) => sum + (m.attendeesCount || 0), 0);
+    const cellOfferingsTotal = visibleCellMeetings.reduce((sum, m) => sum + (m.offeringAmount || 0), 0);
+    const period = existingReport?.period || new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
     const attendanceAvgRate = (() => {
       const thirtyDaysAgo = new Date();
       thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
@@ -2825,8 +2835,11 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           period,
           assigned_souls_count: assignedSoulsCount,
           attendance_avg_rate: attendanceAvgRate,
+          cell_attendance_count: cellAttendanceCount,
+          cell_offerings_total: cellOfferingsTotal,
           follow_ups_completed: followUpsCompleted,
           overdue_tasks: overdueTasks,
+          deleted_by_shepherd: false,
           submitted_at: new Date().toISOString()
         }, { onConflict: 'id' });
 
@@ -2853,22 +2866,37 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         period,
         assignedSoulsCount,
         attendanceAvgRate,
+        cellAttendanceCount,
+        cellOfferingsTotal,
         followUpsCompleted,
         overdueTasks,
         narrative: narrative.trim(),
         status: 'Submitted',
-        submittedAt: new Date().toISOString().replace('T', ' ').slice(0, 19)
+        submittedAt: new Date().toISOString().replace('T', ' ').slice(0, 19),
+        deletedByShepherd: false
       };
 
       if (idx >= 0) {
         const copy = [...prev];
-        copy[idx] = { ...copy[idx], narrative: narrative.trim(), status: 'Submitted', submittedAt: updatedReport.submittedAt };
+        copy[idx] = {
+          ...copy[idx],
+          assignedSoulsCount,
+          attendanceAvgRate,
+          cellAttendanceCount,
+          cellOfferingsTotal,
+          followUpsCompleted,
+          overdueTasks,
+          narrative: narrative.trim(),
+          status: 'Submitted',
+          submittedAt: updatedReport.submittedAt,
+          deletedByShepherd: false
+        };
         return copy;
       }
       return [updatedReport, ...prev];
     });
 
-    if (pastorProfileId || !isSupabaseConfigured) {
+    if (!existingReport && (pastorProfileId || !isSupabaseConfigured)) {
       void pushNotification({
         recipientId: pastorProfileId || 'USR-PASTOR-01',
         title: 'Monthly Report Submitted',
@@ -2876,6 +2904,48 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         type: 'report'
       });
     }
+    return { success: true };
+  };
+
+  const deleteReport = async (reportId: string): Promise<{ success: boolean; error?: string }> => {
+    const target = shepherdReports.find((r) => r.id === reportId);
+    if (!target) {
+      return { success: false, error: 'Report not found.' };
+    }
+    if (currentUser.role !== 'pastor' && target.shepherdId !== currentUser.id) {
+      return { success: false, error: 'You can only delete your own reports.' };
+    }
+
+    const isApproved = target.status === 'Approved';
+
+    if (isSupabaseConfigured) {
+      if (isApproved && currentUser.role !== 'pastor') {
+        const { error } = await (supabase.from('shepherd_reports') as any)
+          .update({ deleted_by_shepherd: true })
+          .eq('id', reportId);
+        if (error) {
+          console.error('[Supabase deleteReport soft] Error:', error);
+          return { success: false, error: mapError(error).message };
+        }
+      } else {
+        const { error } = await (supabase.from('shepherd_reports') as any)
+          .delete()
+          .eq('id', reportId);
+        if (error) {
+          console.error('[Supabase deleteReport hard] Error:', error);
+          return { success: false, error: mapError(error).message };
+        }
+      }
+    }
+
+    if (isApproved && currentUser.role !== 'pastor') {
+      setShepherdReports((prev) =>
+        prev.map((r) => (r.id === reportId ? { ...r, deletedByShepherd: true } : r))
+      );
+    } else {
+      setShepherdReports((prev) => prev.filter((r) => r.id !== reportId));
+    }
+
     return { success: true };
   };
 
@@ -2955,6 +3025,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         recordVisitorAttendance,
         shepherdReports,
         submitReport,
+        deleteReport,
         approveReport,
         financeRecords,
         visibleFinance,

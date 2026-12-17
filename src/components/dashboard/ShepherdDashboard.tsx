@@ -279,7 +279,7 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
               <Users className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-extrabold text-[#2563EB] font-mono">{flockCount} Members</div>
+          <div className="text-2xl font-extrabold text-[#FFFFFF] font-mono">{flockCount} Members</div>
           <p className="text-xs text-[#FFFFFF]/78">
             Assigned to <span className="text-[#FFFFFF] font-semibold">{currentUser.assignedCell}</span>
           </p>
@@ -293,11 +293,11 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
               <CalendarCheck className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-[#2563EB] font-mono">
+          <div className="text-2xl font-bold text-[#FFFFFF] font-mono">
             {sundayPresent} / {flockCount}
           </div>
           <p className="text-xs text-[#FFFFFF]/78">
-            <span className="text-[#2563EB] font-bold">{sundayRate}% attendance rate</span> • Sunday Service
+            <span className="text-[#FFFFFF] font-bold">{sundayRate}% attendance rate</span> • Sunday Service
           </p>
         </div>
 
@@ -309,7 +309,7 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
               <BookOpen className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-[#2563EB] font-mono">
+          <div className="text-2xl font-bold text-[#FFFFFF] font-mono">
             {totalCellAttendees} Attendees
           </div>
           <p className="text-xs text-[#FFFFFF]/78">
@@ -340,7 +340,7 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
               <Phone className="w-4 h-4" />
             </div>
           </div>
-          <div className="text-2xl font-bold text-[#2563EB] font-mono">{activeVisitors}</div>
+          <div className="text-2xl font-bold text-[#FFFFFF] font-mono">{activeVisitors}</div>
           <p className="text-xs text-[#FFFFFF]/78">
             {openTasks.length} open care tasks
           </p>

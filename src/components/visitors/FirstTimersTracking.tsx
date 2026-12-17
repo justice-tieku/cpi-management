@@ -279,134 +279,167 @@ export const FirstTimersTracking: React.FC = () => {
         </div>
       </div>
 
-      {/* Visitors List */}
-      <div className="space-y-3">
+      {/* Visitors Table (Organized by Names, Contact, Attendance, Actions) */}
+      <div className="overflow-hidden rounded-2xl border border-white/20 bg-[#111D35] shadow-lg">
         {filteredVisitors.length === 0 ? (
-          <div className="p-8 text-center text-[#FFFFFF]/78 text-xs bg-[#0F172A]">
+          <div className="p-10 text-center text-[#FFFFFF]/78 text-xs">
             No data recorded yet
           </div>
         ) : (
-          filteredVisitors.map((v) => {
-            const attendanceMark = visitorAttendanceRecords.find((record) =>
-              record.visitorId === v.id && record.attendanceDate === attendanceDate
-            )?.status;
-            const attendanceStreak = getConsecutiveSundayAttendance(visitorAttendanceRecords, v.id);
-            return (
-            <div
-              key={v.id}
-              className="p-4 bg-[#0F172A] flex flex-col md:flex-row items-start md:items-center justify-between gap-4 transition-all"
-            >
-              <div className="space-y-1.5 flex-1 min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <h4 className="font-bold text-[#FFFFFF] text-sm uppercase">{v.name}</h4>
-                  <span className="px-2.5 py-0.5 text-[10px] font-semibold bg-[#0F172A] text-[#2563EB]">
-                    {v.journeyStage}
-                  </span>
-                  <span className="text-[10px] text-[#FFFFFF]/78">{v.visitDate}</span>
-                </div>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[780px] text-left border-collapse text-xs">
+              <thead>
+                <tr className="border-b border-white/15 bg-[#0F172A] text-[10px] uppercase tracking-wider text-[#FFFFFF]/78 font-bold">
+                  <th className="py-3.5 px-4">Names</th>
+                  <th className="py-3.5 px-4">Contact</th>
+                  <th className="py-3.5 px-4">Attendance</th>
+                  <th className="py-3.5 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10">
+                {filteredVisitors.map((v) => {
+                  const attendanceMark = visitorAttendanceRecords.find((record) =>
+                    record.visitorId === v.id && record.attendanceDate === attendanceDate
+                  )?.status;
+                  const attendanceStreak = getConsecutiveSundayAttendance(visitorAttendanceRecords, v.id);
+                  return (
+                    <tr key={v.id} className="hover:bg-[#0F172A]/60 transition-colors align-top">
+                      {/* Names Column */}
+                      <td className="py-3.5 px-4">
+                        <p className="font-bold text-[#FFFFFF] text-sm uppercase">{v.name}</p>
+                        <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px]">
+                          <span className="rounded border border-white/15 bg-[#0F172A] px-2 py-0.5 text-[10px] font-semibold text-[#FFFFFF]">
+                            {v.journeyStage}
+                          </span>
+                          <span className="text-[#FFFFFF]/70 font-mono">{v.visitDate}</span>
+                        </div>
+                        <p className="mt-1 flex items-center gap-1 text-[11px] text-[#FFFFFF]/75">
+                          <Shield className="w-3 h-3 text-[#2563EB]" />
+                          <span>{v.assignedShepherdName || 'Unassigned'}</span>
+                        </p>
+                        {v.notes && (
+                          <p className="mt-1 text-[11px] text-[#FFFFFF]/70 italic line-clamp-2">
+                            {v.notes}
+                          </p>
+                        )}
+                      </td>
 
-                <div className="flex flex-wrap items-center gap-4 text-xs text-[#FFFFFF]/78 pt-0.5">
-                  <span className="flex items-center gap-1.5">
-                    <Phone className="w-3.5 h-3.5 text-[#FFFFFF]/78" />
-                    <span className="font-mono text-[#FFFFFF]/78">{formatGhanaianPhone(v.phone)}</span>
-                  </span>
-                  {v.email && (
-                    <span className="flex items-center gap-1.5">
-                      <Mail className="w-3.5 h-3.5 text-[#FFFFFF]/78" />
-                      {v.email}
-                    </span>
-                  )}
-                  <span className="flex items-center gap-1.5 text-[#2563EB]">
-                    <Shield className="w-3.5 h-3.5" />
-                    {v.assignedShepherdName || 'Unassigned'}
-                  </span>
-                </div>
+                      {/* Contact Column */}
+                      <td className="py-3.5 px-4">
+                        <div className="space-y-1.5">
+                          <div className="flex items-center gap-1.5 font-mono text-[#FFFFFF]">
+                            <Phone className="w-3.5 h-3.5 text-[#FFFFFF]/70 shrink-0" />
+                            <span>{formatGhanaianPhone(v.phone)}</span>
+                          </div>
+                          {v.email && (
+                            <div className="flex items-center gap-1.5 text-[#FFFFFF]/78">
+                              <Mail className="w-3.5 h-3.5 text-[#FFFFFF]/70 shrink-0" />
+                              <span className="truncate max-w-[200px]">{v.email}</span>
+                            </div>
+                          )}
+                          <div className="flex items-center gap-1.5 pt-1">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setOutreachGuest({
+                                  isOpen: true,
+                                  name: v.name,
+                                  phone: formatGhanaianPhone(v.phone),
+                                  shepherd: v.assignedShepherdName
+                                })
+                              }
+                              className="rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] px-2.5 py-1 text-[11px] font-semibold text-[#FFFFFF] cursor-pointer transition-colors inline-flex items-center gap-1"
+                              title="Send WhatsApp welcome message"
+                            >
+                              <MessageSquare className="w-3 h-3" />
+                              <span>WhatsApp</span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => void handleLogContact(v)}
+                              className="rounded-md border border-white/20 bg-[#0F172A] hover:bg-white/10 px-2.5 py-1 text-[11px] font-medium text-[#FFFFFF] cursor-pointer transition-colors"
+                            >
+                              Contacted ({v.contactAttempts})
+                            </button>
+                          </div>
+                        </div>
+                      </td>
 
-                <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
-                  <span className="text-[#FFFFFF]/78 font-mono text-[11px]">
-                    Streak: {attendanceStreak}/3
-                  </span>
-                  <button
-                    type="button"
-                    disabled={!isSundayDate(attendanceDate) || savingVisitorId === v.id}
-                    onClick={() => void handleVisitorAttendance(v, 'Present')}
-                    aria-pressed={attendanceMark === 'Present'}
-                    className={`rounded px-2.5 py-1 font-semibold disabled:opacity-40 cursor-pointer ${attendanceMark === 'Present' ? 'bg-[#111D35] text-[#FFFFFF]' : 'bg-[#0F172A] text-[#FFFFFF]'}`}
-                  >
-                    <Check className="mr-1 inline h-3.5 w-3.5" /> Present
-                  </button>
-                  <button
-                    type="button"
-                    disabled={!isSundayDate(attendanceDate) || savingVisitorId === v.id}
-                    onClick={() => void handleVisitorAttendance(v, 'Absent')}
-                    aria-pressed={attendanceMark === 'Absent'}
-                    className={`rounded px-2.5 py-1 font-semibold disabled:opacity-40 cursor-pointer ${attendanceMark === 'Absent' ? 'bg-[#111D35] text-[#FFFFFF]' : 'bg-[#0F172A] text-[#FFFFFF]'}`}
-                  >
-                    Absent
-                  </button>
-                </div>
+                      {/* Attendance Column */}
+                      <td className="py-3.5 px-4">
+                        <div className="space-y-2">
+                          <span className="inline-block rounded border border-white/15 bg-[#0F172A] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#FFFFFF]">
+                            Streak: {attendanceStreak}/3
+                          </span>
+                          <div className="flex items-center gap-1.5">
+                            <button
+                              type="button"
+                              disabled={!isSundayDate(attendanceDate) || savingVisitorId === v.id}
+                              onClick={() => void handleVisitorAttendance(v, 'Present')}
+                              aria-pressed={attendanceMark === 'Present'}
+                              className={`rounded-md border px-2.5 py-1 text-[11px] font-semibold disabled:opacity-40 cursor-pointer transition-colors ${
+                                attendanceMark === 'Present'
+                                  ? 'border-[#2563EB] bg-[#2563EB] text-[#FFFFFF]'
+                                  : 'border-white/20 bg-[#0F172A] text-[#FFFFFF]/85 hover:bg-white/10'
+                              }`}
+                            >
+                              <Check className="mr-1 inline h-3 w-3" /> Present
+                            </button>
+                            <button
+                              type="button"
+                              disabled={!isSundayDate(attendanceDate) || savingVisitorId === v.id}
+                              onClick={() => void handleVisitorAttendance(v, 'Absent')}
+                              aria-pressed={attendanceMark === 'Absent'}
+                              className={`rounded-md border px-2.5 py-1 text-[11px] font-semibold disabled:opacity-40 cursor-pointer transition-colors ${
+                                attendanceMark === 'Absent'
+                                  ? 'border-red-400/60 bg-red-950/50 text-[#FFFFFF]'
+                                  : 'border-white/20 bg-[#0F172A] text-[#FFFFFF]/85 hover:bg-white/10'
+                              }`}
+                            >
+                              Absent
+                            </button>
+                          </div>
+                        </div>
+                      </td>
 
-                {v.notes && (
-                  <p className="text-[11px] text-[#FFFFFF]/78 italic pt-1">
-                    {v.notes}
-                  </p>
-                )}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => openEditModal(v)}
-                  className="p-2 bg-[#0F172A] hover:bg-[#0F172A] text-[#2563EB] cursor-pointer transition-colors"
-                  title="Edit visitor details"
-                  aria-label={`Edit ${v.name}`}
-                >
-                  <Pencil className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  disabled={deletingVisitorId === v.id}
-                  onClick={() => void handleDeleteVisitor(v)}
-                  className="p-2 bg-[#0F172A] hover:bg-[#0F172A] text-[#FFFFFF] cursor-pointer transition-colors disabled:opacity-50"
-                  title="Delete visitor"
-                  aria-label={`Delete ${v.name}`}
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setOutreachGuest({
-                      isOpen: true,
-                      name: v.name,
-                      phone: formatGhanaianPhone(v.phone),
-                      shepherd: v.assignedShepherdName
-                    })
-                  }
-                  className="px-3 py-1.5 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-bold cursor-pointer transition-colors flex items-center gap-1 shadow-sm"
-                  title="Send WhatsApp welcome message"
-                >
-                  <MessageSquare className="w-3.5 h-3.5" />
-                  <span>WhatsApp</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void handleLogContact(v)}
-                  className="px-3 py-1.5 bg-[#0F172A] hover:bg-[#0F172A] text-[#2563EB] text-xs font-medium cursor-pointer transition-colors"
-                >
-                  Contacted ({v.contactAttempts})
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void handleAdvanceStage(v)}
-                  className="px-3 py-1.5 bg-[#2563EB] hover:bg-[#2563EB] text-[#FFFFFF] text-xs font-semibold shadow-sm cursor-pointer transition-colors flex items-center gap-1"
-                >
-                  <span>Next Stage</span>
-                  <ArrowRight className="w-3 h-3" />
-                </button>
-              </div>
-            </div>
-          )})
+                      {/* Actions Column */}
+                      <td className="py-3.5 px-4 text-right">
+                        <div className="inline-flex items-center justify-end gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => openEditModal(v)}
+                            className="rounded-md border border-white/20 bg-[#0F172A] hover:bg-white/10 p-2 text-[#FFFFFF] cursor-pointer transition-colors"
+                            title="Edit visitor details"
+                            aria-label={`Edit ${v.name}`}
+                          >
+                            <Pencil className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            disabled={deletingVisitorId === v.id}
+                            onClick={() => void handleDeleteVisitor(v)}
+                            className="rounded-md border border-white/20 bg-[#0F172A] hover:bg-red-950/50 p-2 text-[#FFFFFF] cursor-pointer transition-colors disabled:opacity-50"
+                            title="Delete visitor"
+                            aria-label={`Delete ${v.name}`}
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => void handleAdvanceStage(v)}
+                            className="rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] px-3 py-1.5 text-[11px] font-semibold text-[#FFFFFF] cursor-pointer transition-colors inline-flex items-center gap-1"
+                          >
+                            <span>Next Stage</span>
+                            <ArrowRight className="w-3 h-3" />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 

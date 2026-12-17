@@ -698,11 +698,11 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
           {/* Totals */}
           <div className="grid grid-cols-3 gap-3">
             <div className="p-3 bg-[#0F172A] text-center">
-              <div className="text-xl font-extrabold text-[#2563EB] font-mono">{members.length}</div>
+              <div className="text-xl font-extrabold text-[#FFFFFF] font-mono">{members.length}</div>
               <div className="text-[10px] text-[#FFFFFF]/78">Total Flock</div>
             </div>
             <div className="p-3 bg-[#0F172A] text-center">
-              <div className="text-xl font-extrabold text-[#2563EB] font-mono">{periodCellMeetings.length}</div>
+              <div className="text-xl font-extrabold text-[#FFFFFF] font-mono">{periodCellMeetings.length}</div>
               <div className="text-[10px] text-[#FFFFFF]/78">Meetings ({periodLabel})</div>
             </div>
             <div className="p-3 bg-[#0F172A] text-center">
@@ -739,13 +739,11 @@ export const AttendanceGrowthCharts: React.FC<AttendanceGrowthChartsProps> = ({ 
 
               <div className="grid grid-cols-3 gap-3">
                 <div className="p-3 bg-[#0F172A] text-center">
-                  <div className="text-xl font-extrabold text-[#2563EB] font-mono">{periodPpitSessions.length}</div>
+                  <div className="text-xl font-extrabold text-[#FFFFFF] font-mono">{periodPpitSessions.length}</div>
                   <div className="text-[10px] text-[#FFFFFF]/78 mt-0.5">Sessions Held</div>
                 </div>
                 <div className="p-3 bg-[#0F172A] text-center">
-                  <div className={`text-xl font-extrabold font-mono ${
-                    ppitPeriodAvgPct !== null && ppitPeriodAvgPct >= 75 ? 'text-[#2563EB]' : 'text-[#FFFFFF]'
-                  }`}>
+                  <div className="text-xl font-extrabold text-[#FFFFFF] font-mono">
                     {ppitPeriodAvgPct !== null ? `${ppitPeriodAvgPct}%` : '—'}
                   </div>
                   <div className="text-[10px] text-[#FFFFFF]/78 mt-0.5">Avg Attendance</div>

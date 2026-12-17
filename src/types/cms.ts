@@ -144,6 +144,28 @@ export interface FollowUpTask {
   completedAt?: string;
 }
 
+export type CareTouchpointType =
+  | 'Phone Call'
+  | 'Home Visit'
+  | 'Prayer Request'
+  | 'Welfare Check'
+  | 'Counseling'
+  | 'General Care Note';
+
+export interface CareNote {
+  id: string;
+  memberId: string;
+  memberName: string;
+  cellGroup: string;
+  shepherdId: string;
+  shepherdName: string;
+  touchpointType: CareTouchpointType;
+  noteDate: string;
+  content: string;
+  followUpNeeded?: boolean;
+  createdAt?: string;
+}
+
 export type VisitorJourney =
   | 'First Visit'
   | 'Contact Attempted'

@@ -103,3 +103,93 @@ DROP POLICY IF EXISTS "Audit logs insertable by all authenticated systems" ON pu
 CREATE POLICY "Audit logs insertable by all authenticated systems"
 ON public.audit_logs FOR INSERT TO authenticated
 WITH CHECK (auth.uid() IS NOT NULL);
+
+-- 7. Ensure shepherd_reports & care_notes tables exist with full RLS
+CREATE TABLE IF NOT EXISTS public.shepherd_reports (
+    id TEXT PRIMARY KEY,
+    shepherd_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
+    shepherd_name TEXT NOT NULL,
+    cell_name TEXT NOT NULL,
+    period TEXT NOT NULL,
+    assigned_souls_count INTEGER NOT NULL DEFAULT 0,
+    attendance_avg_rate INTEGER NOT NULL DEFAULT 0,
+    follow_ups_completed INTEGER NOT NULL DEFAULT 0,
+    overdue_tasks INTEGER NOT NULL DEFAULT 0,
+    narrative TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'Submitted' CHECK (status IN ('Draft', 'Submitted', 'Reviewed', 'Approved')),
+    submitted_at TIMESTAMPTZ DEFAULT timezone('utc', now()),
+    created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc', now()),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc', now())
+);
+
+CREATE INDEX IF NOT EXISTS idx_shepherd_reports_shepherd ON public.shepherd_reports(shepherd_id, submitted_at DESC);
+ALTER TABLE public.shepherd_reports ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Shepherd reports viewable by pastor or author" ON public.shepherd_reports;
+CREATE POLICY "Shepherd reports viewable by pastor or author"
+ON public.shepherd_reports FOR SELECT TO authenticated
+USING (public.is_pastor() OR shepherd_id = auth.uid());
+
+DROP POLICY IF EXISTS "Shepherd reports insertable by pastor or author" ON public.shepherd_reports;
+CREATE POLICY "Shepherd reports insertable by pastor or author"
+ON public.shepherd_reports FOR INSERT TO authenticated
+WITH CHECK (public.is_pastor() OR shepherd_id = auth.uid());
+
+DROP POLICY IF EXISTS "Shepherd reports updatable by pastor or author" ON public.shepherd_reports;
+CREATE POLICY "Shepherd reports updatable by pastor or author"
+ON public.shepherd_reports FOR UPDATE TO authenticated
+USING (public.is_pastor() OR shepherd_id = auth.uid())
+WITH CHECK (public.is_pastor() OR shepherd_id = auth.uid());
+
+DROP POLICY IF EXISTS "Shepherd reports deletable by pastor or author" ON public.shepherd_reports;
+CREATE POLICY "Shepherd reports deletable by pastor or author"
+ON public.shepherd_reports FOR DELETE TO authenticated
+USING (public.is_pastor() OR shepherd_id = auth.uid());
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.shepherd_reports TO authenticated;
+
+CREATE TABLE IF NOT EXISTS public.care_notes (
+    id TEXT PRIMARY KEY,
+    member_id TEXT NOT NULL REFERENCES public.members(id) ON DELETE CASCADE,
+    member_name TEXT NOT NULL,
+    cell_group TEXT NOT NULL DEFAULT '',
+    shepherd_id UUID NOT NULL REFERENCES public.profiles(id) ON DELETE CASCADE,
+    shepherd_name TEXT NOT NULL,
+    touchpoint_type TEXT NOT NULL DEFAULT 'General Care Note'
+        CHECK (touchpoint_type IN ('Phone Call', 'Home Visit', 'Prayer Request', 'Welfare Check', 'Counseling', 'General Care Note')),
+    note_date DATE NOT NULL DEFAULT CURRENT_DATE,
+    content TEXT NOT NULL,
+    follow_up_needed BOOLEAN NOT NULL DEFAULT false,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc', now()),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT timezone('utc', now())
+);
+
+CREATE INDEX IF NOT EXISTS idx_care_notes_member ON public.care_notes(member_id);
+CREATE INDEX IF NOT EXISTS idx_care_notes_shepherd ON public.care_notes(shepherd_id, note_date DESC);
+ALTER TABLE public.care_notes ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "Care notes viewable by pastor or cell shepherd" ON public.care_notes;
+CREATE POLICY "Care notes viewable by pastor or cell shepherd"
+ON public.care_notes FOR SELECT TO authenticated
+USING (public.is_pastor() OR shepherd_id = auth.uid() OR cell_group = public.get_assigned_cell());
+
+DROP POLICY IF EXISTS "Care notes insertable by pastor or shepherd" ON public.care_notes;
+CREATE POLICY "Care notes insertable by pastor or shepherd"
+ON public.care_notes FOR INSERT TO authenticated
+WITH CHECK (public.is_pastor() OR shepherd_id = auth.uid());
+
+DROP POLICY IF EXISTS "Care notes updatable by pastor or author" ON public.care_notes;
+CREATE POLICY "Care notes updatable by pastor or author"
+ON public.care_notes FOR UPDATE TO authenticated
+USING (public.is_pastor() OR shepherd_id = auth.uid())
+WITH CHECK (public.is_pastor() OR shepherd_id = auth.uid());
+
+DROP POLICY IF EXISTS "Care notes deletable by pastor or author" ON public.care_notes;
+CREATE POLICY "Care notes deletable by pastor or author"
+ON public.care_notes FOR DELETE TO authenticated
+USING (public.is_pastor() OR shepherd_id = auth.uid());
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.care_notes TO authenticated;
+
+DO $$ BEGIN ALTER PUBLICATION supabase_realtime ADD TABLE public.shepherd_reports; EXCEPTION WHEN duplicate_object THEN NULL; END $$;
+DO $$ BEGIN ALTER PUBLICATION supabase_realtime ADD TABLE public.care_notes; EXCEPTION WHEN duplicate_object THEN NULL; END $$;

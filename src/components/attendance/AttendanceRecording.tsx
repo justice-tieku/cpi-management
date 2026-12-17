@@ -508,16 +508,16 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
               <p className="text-xl font-bold text-[#FFFFFF] mt-1">{totalCount}</p>
             </div>
             <div className="rounded-xl  border-white/5 bg-[#0F172A] p-4">
-              <p className="text-[10px] text-[#2563EB] uppercase tracking-wider">Present</p>
-              <p className="text-xl font-bold text-[#2563EB] mt-1">{presentCount}</p>
+              <p className="text-[10px] text-[#FFFFFF]/78 uppercase tracking-wider">Present</p>
+              <p className="text-xl font-bold text-[#FFFFFF] mt-1">{presentCount}</p>
             </div>
             <div className="rounded-xl  border-white/5 bg-[#0F172A] p-4">
               <p className="text-[10px] text-[#FFFFFF] uppercase tracking-wider">Absent Today</p>
               <p className="text-xl font-bold text-[#FFFFFF] mt-1">{absentCount}</p>
             </div>
             <div className="rounded-xl  border-white/5 bg-[#0F172A] p-4">
-              <p className="text-[10px] text-[#2563EB] uppercase tracking-wider">Attendance Rate</p>
-              <p className="text-xl font-bold text-[#2563EB] mt-1">{rate}%</p>
+              <p className="text-[10px] text-[#FFFFFF]/78 uppercase tracking-wider">Attendance Rate</p>
+              <p className="text-xl font-bold text-[#FFFFFF] mt-1">{rate}%</p>
             </div>
           </div>
 

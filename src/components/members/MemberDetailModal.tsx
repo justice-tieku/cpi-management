@@ -665,7 +665,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                   <span className="text-[10px] uppercase text-[#FFFFFF]/78 block font-semibold">
                     Attendance Rate
                   </span>
-                  <span className="text-lg font-bold text-[#2563EB] font-mono">
+                  <span className="text-lg font-bold text-[#FFFFFF] font-mono">
                     {attendanceRate}%
                   </span>
                 </div>

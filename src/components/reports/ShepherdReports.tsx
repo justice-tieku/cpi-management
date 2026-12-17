@@ -192,7 +192,7 @@ export const ShepherdReports: React.FC = () => {
             <TrendingUp className="w-4 h-4 text-[#2563EB]" />
             <span className="text-[11px] font-semibold text-[#FFFFFF]/78 uppercase tracking-wider">Avg Attendance</span>
           </div>
-          <p className="text-2xl font-bold text-[#2563EB] font-mono">{avgAttendance}%</p>
+          <p className="text-2xl font-bold text-[#FFFFFF] font-mono">{avgAttendance}%</p>
         </div>
       </div>
 

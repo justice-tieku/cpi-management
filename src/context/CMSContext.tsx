@@ -6,6 +6,8 @@ import {
   AttendanceRecord,
   CellMeeting,
   FollowUpTask,
+  CareNote,
+  CareTouchpointType,
   VisitorRecord,
   ShepherdReport,
   FinanceRecord,
@@ -75,6 +77,10 @@ interface CMSContextType {
   followUpTasks: FollowUpTask[];
   visibleTasks: FollowUpTask[];
   updateTaskStatus: (taskId: string, status: FollowUpStatus, note?: string) => Promise<{ success: boolean; error?: string }>;
+  careNotes: CareNote[];
+  visibleCareNotes: CareNote[];
+  addCareNote: (note: { memberId: string; touchpointType: CareTouchpointType; noteDate: string; content: string; followUpNeeded?: boolean }) => Promise<{ success: boolean; error?: string }>;
+  deleteCareNote: (noteId: string) => Promise<{ success: boolean; error?: string }>;
   visitors: VisitorRecord[];
   visibleVisitors: VisitorRecord[];
   visitorAttendanceRecords: VisitorAttendanceRecord[];
@@ -143,6 +149,17 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Follow-Up Tasks
   const [followUpTasks, setFollowUpTasks] = useState<FollowUpTask[]>([]);
+
+  // Care Notes & Touchpoints (persisted in Supabase + localStorage cache)
+  const [careNotes, setCareNotes] = useState<CareNote[]>(() => {
+    try {
+      const saved = localStorage.getItem('cpi_care_notes');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [pastorProfileId, setPastorProfileId] = useState<string | null>(null);
 
   // Visitors
   const [visitors, setVisitors] = useState<VisitorRecord[]>([]);
@@ -351,9 +368,14 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           })));
         }
 
-        // 8. Shepherds (from profiles)
-        const { data: dbShepherds } = await supabase.from('profiles').select('*').eq('role', 'shepherd');
-        if (dbShepherds && isMounted) {
+        // 8. Shepherds & Pastor profile ID (from profiles)
+        const { data: dbProfiles } = await supabase.from('profiles').select('*');
+        const dbShepherds = (dbProfiles || []).filter((p: any) => p.role === 'shepherd');
+        const dbPastor = (dbProfiles || []).find((p: any) => p.role === 'pastor');
+        if (dbPastor && isMounted) {
+          setPastorProfileId(dbPastor.id);
+        }
+        if (dbProfiles && isMounted) {
           setShepherds(
             dbShepherds.map((s: any) => ({
               id: s.id,
@@ -394,6 +416,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         const { data: dbTasks } = await supabase.from('follow_up_tasks').select('*');
         if (dbTasks && isMounted) {
           setFollowUpTasks(dbTasks.map((task: any) => ({
+            id: task.id,
             memberId: task.member_id,
             memberName: task.member_name,
             shepherdId: task.shepherd_id,
@@ -407,6 +430,31 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             contactAttempts: task.contact_attempts || 0,
             completedAt: task.completed_at || undefined
           })) as FollowUpTask[]);
+        }
+
+        const { data: dbCareNotes, error: careNotesErr } = await (supabase.from('care_notes') as any)
+          .select('*')
+          .order('note_date', { ascending: false });
+        if (!careNotesErr && dbCareNotes && isMounted) {
+          const mappedNotes: CareNote[] = (dbCareNotes as any[]).map((n: any) => ({
+            id: n.id,
+            memberId: n.member_id,
+            memberName: n.member_name,
+            cellGroup: n.cell_group || '',
+            shepherdId: n.shepherd_id || '',
+            shepherdName: n.shepherd_name || '',
+            touchpointType: n.touchpoint_type || 'General Care Note',
+            noteDate: n.note_date,
+            content: n.content,
+            followUpNeeded: Boolean(n.follow_up_needed),
+            createdAt: n.created_at || undefined
+          }));
+          setCareNotes(mappedNotes);
+          try {
+            localStorage.setItem('cpi_care_notes', JSON.stringify(mappedNotes));
+          } catch {
+            // Ignore storage errors
+          }
         }
 
         const { data: dbMessages } = await supabase.from('chat_messages').select('*');
@@ -515,6 +563,7 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       .on('postgres_changes', { event: '*', schema: 'public', table: 'announcements' }, scheduleSync)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'audit_logs' }, scheduleSync)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'follow_up_tasks' }, scheduleSync)
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'care_notes' }, scheduleSync)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'chat_messages' }, scheduleSync)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'notifications' }, scheduleSync)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'shepherd_assignments' }, scheduleSync)
@@ -593,13 +642,26 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [isPastor, cellMeetings, currentUser.id, currentUser.assignedCell]
   );
 
-  // 4. Follow-Up Tasks:
+  // 4. Follow-Up Tasks & Care Notes:
   const visibleTasks = React.useMemo(
     () =>
       isPastor
         ? followUpTasks
         : followUpTasks.filter((t) => visibleMemberIdSet.has(t.memberId) && t.shepherdId === currentUser.id),
     [isPastor, followUpTasks, visibleMemberIdSet, currentUser.id]
+  );
+
+  const visibleCareNotes = React.useMemo(
+    () =>
+      isPastor
+        ? careNotes
+        : careNotes.filter(
+            (n) =>
+              visibleMemberIdSet.has(n.memberId) ||
+              n.shepherdId === currentUser.id ||
+              (Boolean(currentUser.assignedCell) && n.cellGroup === currentUser.assignedCell)
+          ),
+    [isPastor, careNotes, visibleMemberIdSet, currentUser.id, currentUser.assignedCell]
   );
 
   // 5. Visitors:
@@ -700,14 +762,14 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const isUUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(userIdOrShepherdId);
     if (isUUID) return userIdOrShepherdId;
     const idMap: Record<string, string> = {
-      'USR-PASTOR-01': 'a0000000-0000-0000-0000-000000000001',
+      'USR-PASTOR-01': pastorProfileId || 'a0000000-0000-0000-0000-000000000001',
       'SH-01': 'a0000000-0000-0000-0000-000000000002',
       'SH-02': 'a0000000-0000-0000-0000-000000000003',
       'SH-03': 'a0000000-0000-0000-0000-000000000004',
       'SH-04': 'a0000000-0000-0000-0000-000000000005',
       'SH-05': 'a0000000-0000-0000-0000-000000000006'
     };
-    return idMap[userIdOrShepherdId] || (fallback ? 'a0000000-0000-0000-0000-000000000001' : null);
+    return idMap[userIdOrShepherdId] || (fallback ? (pastorProfileId || 'a0000000-0000-0000-0000-000000000001') : null);
   };
 
   const markNotificationRead = (id: string) => {
@@ -2620,6 +2682,104 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return { success: true };
   };
 
+  const addCareNote = async (note: {
+    memberId: string;
+    touchpointType: CareTouchpointType;
+    noteDate: string;
+    content: string;
+    followUpNeeded?: boolean;
+  }): Promise<{ success: boolean; error?: string }> => {
+    if (!note.memberId) {
+      return { success: false, error: 'Select a member before adding a note.' };
+    }
+    const trimmedContent = note.content?.trim() || '';
+    if (!trimmedContent) {
+      return { success: false, error: 'Note cannot be empty. Type what you want to record.' };
+    }
+    if (trimmedContent.length > 2000) {
+      return { success: false, error: 'Note is too long. Keep it under 2000 characters.' };
+    }
+
+    const member = members.find((m) => m.id === note.memberId);
+    const memberName = member ? `${member.firstName} ${member.lastName}`.trim() : 'Flock Member';
+    const cellGroup = member?.cellGroup || currentUser.assignedCell || '';
+    const noteDate = note.noteDate || new Date().toISOString().split('T')[0];
+    const id = `CN-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+
+    let shepherdUuid = currentUser.id;
+    if (isSupabaseConfigured) {
+      const { data: userData } = await supabase.auth.getUser();
+      const authUserId = userData?.user?.id || getProfileUUID(currentUser.id);
+      if (!authUserId) {
+        return { success: false, error: 'Your session has expired. Please log in again.' };
+      }
+      shepherdUuid = authUserId;
+      const { error } = await (supabase.from('care_notes') as any).insert({
+        id,
+        member_id: note.memberId,
+        member_name: memberName,
+        cell_group: cellGroup,
+        shepherd_id: authUserId,
+        shepherd_name: currentUser.name,
+        touchpoint_type: note.touchpointType || 'General Care Note',
+        note_date: noteDate,
+        content: trimmedContent,
+        follow_up_needed: Boolean(note.followUpNeeded)
+      });
+      if (error) {
+        console.error('[Supabase addCareNote] Error:', error);
+        return { success: false, error: mapError(error).message };
+      }
+    }
+
+    const newNote: CareNote = {
+      id,
+      memberId: note.memberId,
+      memberName,
+      cellGroup,
+      shepherdId: shepherdUuid,
+      shepherdName: currentUser.name,
+      touchpointType: note.touchpointType || 'General Care Note',
+      noteDate,
+      content: trimmedContent,
+      followUpNeeded: Boolean(note.followUpNeeded),
+      createdAt: new Date().toISOString()
+    };
+
+    setCareNotes((prev) => {
+      const next = [newNote, ...prev];
+      try {
+        localStorage.setItem('cpi_care_notes', JSON.stringify(next));
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+
+    return { success: true };
+  };
+
+  const deleteCareNote = async (noteId: string): Promise<{ success: boolean; error?: string }> => {
+    if (!noteId) return { success: false, error: 'Invalid note selected.' };
+    if (isSupabaseConfigured) {
+      const { error } = await (supabase.from('care_notes') as any).delete().eq('id', noteId);
+      if (error) {
+        console.error('[Supabase deleteCareNote] Error:', error);
+        return { success: false, error: mapError(error).message };
+      }
+    }
+    setCareNotes((prev) => {
+      const next = prev.filter((n) => n.id !== noteId);
+      try {
+        localStorage.setItem('cpi_care_notes', JSON.stringify(next));
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
+    return { success: true };
+  };
+
   const submitReport = async (
     reportId: string,
     narrative: string
@@ -2630,25 +2790,51 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     const id = reportId || `RPT-${Date.now()}`;
     const targetCell = currentUser.assignedCell || 'Cell Fellowship';
+    const assignedSoulsCount = visibleMembers.length;
+    const followUpsCompleted = followUpTasks.filter((t) => t.shepherdId === currentUser.id && t.status === 'Completed').length;
+    const overdueTasks = followUpTasks.filter((t) => t.shepherdId === currentUser.id && t.status !== 'Completed' && t.status !== 'Cancelled' && t.dueDate ? t.dueDate < new Date().toISOString().split('T')[0] : false).length;
+    const period = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    const attendanceAvgRate = (() => {
+      const thirtyDaysAgo = new Date();
+      thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+      const cutoff = thirtyDaysAgo.toISOString().split('T')[0];
+      const myRecords = attendanceRecords.filter(
+        (a) => (a.shepherdId === currentUser.id || a.cellGroup === currentUser.assignedCell) && a.serviceDate >= cutoff
+      );
+      if (myRecords.length === 0) return 0;
+      const present = myRecords.filter((a) => a.status === 'Present').length;
+      return Math.round((present / myRecords.length) * 100);
+    })();
 
+    let resolvedShepherdId = currentUser.id;
     if (isSupabaseConfigured) {
       try {
+        const { data: userData } = await supabase.auth.getUser();
+        const authUserId = userData?.user?.id || getProfileUUID(currentUser.id);
+        if (!authUserId) {
+          return { success: false, error: 'Your session has expired. Please log in again.' };
+        }
+        resolvedShepherdId = authUserId;
         const { error } = await (supabase.from('shepherd_reports') as any).upsert({
           id,
-          shepherd_id: (await supabase.auth.getUser()).data.user?.id || getProfileUUID(currentUser.id),
+          shepherd_id: authUserId,
           shepherd_name: currentUser.name,
           cell_name: targetCell,
           narrative: narrative.trim(),
           status: 'Submitted',
-          period: new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
-          assigned_souls_count: members.filter((m) => m.currentShepherdId === currentUser.id).length,
-          follow_ups_completed: followUpTasks.filter((t) => t.shepherdId === currentUser.id && t.status === 'Completed').length,
-          overdue_tasks: followUpTasks.filter((t) => t.shepherdId === currentUser.id && t.status !== 'Completed' && t.status !== 'Cancelled' && t.dueDate ? t.dueDate < new Date().toISOString().split('T')[0] : false).length,
+          period,
+          assigned_souls_count: assignedSoulsCount,
+          attendance_avg_rate: attendanceAvgRate,
+          follow_ups_completed: followUpsCompleted,
+          overdue_tasks: overdueTasks,
           submitted_at: new Date().toISOString()
-        });
+        }, { onConflict: 'id' });
 
         if (error) {
           console.error('[Supabase submitReport] Error:', error);
+          if (error.code === '42P01' || error.message?.includes('shepherd_reports')) {
+            return { success: false, error: 'Monthly reports table is not initialized in Supabase. Run backend/shepherd_reports_and_care_migration.sql in your Supabase SQL Editor.' };
+          }
           return { success: false, error: mapError(error).message };
         }
       } catch (err: any) {
@@ -2661,24 +2847,14 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const idx = prev.findIndex((r) => r.id === id);
       const updatedReport: ShepherdReport = {
         id,
-        shepherdId: currentUser.id,
+        shepherdId: resolvedShepherdId,
         shepherdName: currentUser.name,
         cellName: targetCell,
-        period: new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
-        assignedSoulsCount: members.filter((m) => m.currentShepherdId === currentUser.id).length,
-        attendanceAvgRate: (() => {
-          const thirtyDaysAgo = new Date();
-          thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-          const cutoff = thirtyDaysAgo.toISOString().split('T')[0];
-          const myRecords = attendanceRecords.filter(
-            (a) => (a.shepherdId === currentUser.id || a.cellGroup === currentUser.assignedCell) && a.serviceDate >= cutoff
-          );
-          if (myRecords.length === 0) return 0;
-          const present = myRecords.filter((a) => a.status === 'Present').length;
-          return Math.round((present / myRecords.length) * 100);
-        })(),
-        followUpsCompleted: followUpTasks.filter((t) => t.shepherdId === currentUser.id && t.status === 'Completed').length,
-        overdueTasks: followUpTasks.filter((t) => t.shepherdId === currentUser.id && t.status !== 'Completed' && t.status !== 'Cancelled' && t.dueDate ? t.dueDate < new Date().toISOString().split('T')[0] : false).length,
+        period,
+        assignedSoulsCount,
+        attendanceAvgRate,
+        followUpsCompleted,
+        overdueTasks,
         narrative: narrative.trim(),
         status: 'Submitted',
         submittedAt: new Date().toISOString().replace('T', ' ').slice(0, 19)
@@ -2692,12 +2868,14 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return [updatedReport, ...prev];
     });
 
-    void pushNotification({
-      recipientId: 'USR-PASTOR-01',
-      title: 'Monthly Report Submitted',
-      message: `${currentUser.name} (${targetCell}) submitted a monthly report.`,
-      type: 'report'
-    });
+    if (pastorProfileId || !isSupabaseConfigured) {
+      void pushNotification({
+        recipientId: pastorProfileId || 'USR-PASTOR-01',
+        title: 'Monthly Report Submitted',
+        message: `${currentUser.name} (${targetCell}) submitted a monthly report.`,
+        type: 'report'
+      });
+    }
     return { success: true };
   };
 
@@ -2764,6 +2942,10 @@ export const CMSProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         followUpTasks,
         visibleTasks,
         updateTaskStatus,
+        careNotes,
+        visibleCareNotes,
+        addCareNote,
+        deleteCareNote,
         visitors,
         visibleVisitors,
         registerVisitor,

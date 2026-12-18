@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import {
   Lock,
   Eye,
@@ -34,7 +34,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [rememberMe, setRememberMe] = useState(true);
+  const [rememberMe, setRememberMe] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
 
@@ -201,14 +201,14 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#0F172A] text-[#FFFFFF] flex flex-col justify-between p-6 sm:p-12 selection:bg-[#2563EB] selection:text-[#FFFFFF]">
-      <div className="flex w-full justify-end relative">
+    <div className="min-h-screen w-full bg-[#0F172A] text-[#FFFFFF] flex flex-col px-4 py-4 sm:px-8 sm:py-6 lg:px-12 selection:bg-[#2563EB] selection:text-[#FFFFFF]">
+      <div className="flex w-full max-w-6xl mx-auto justify-end relative min-h-10">
         {canInstall && (
           <div className="relative">
             <button
               type="button"
               onClick={() => void triggerInstall()}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-[#17212D] hover:bg-white/10 px-3.5 py-2 text-xs font-semibold text-[#FFFFFF] shadow-md transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-[#111D35] hover:bg-white/10 px-3.5 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors cursor-pointer"
             >
               <Download className="w-3.5 h-3.5 text-[#3B82F6]" />
               <span>Install App</span>
@@ -228,30 +228,31 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
       </div>
 
       {/* Main Expansive Content Area */}
-      <main className="w-full max-w-6xl mx-auto my-auto py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+      <main className="w-full max-w-5xl mx-auto flex-1 flex items-center py-5 sm:py-8">
+        <div className="grid w-full grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10 lg:gap-14 items-center">
           {/* Left Column: CPI Logo and Slogan */}
-          <div className="lg:col-span-6 flex flex-col space-y-6">
+          <div className="flex flex-col items-center text-center lg:items-start lg:text-left space-y-3 sm:space-y-5 lg:space-y-6">
             <img
               src={cpiLogo}
               alt="Cross Passion International"
-              className="w-28 h-28 sm:w-32 sm:h-32 object-contain drop-shadow-xl"
+              className="w-16 h-16 sm:w-20 sm:h-20 lg:w-28 lg:h-28 object-contain drop-shadow-xl"
             />
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#FFFFFF] leading-tight tracking-tight">
+            <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#FFFFFF]/65">Cross Passion International</p>
+            <h1 className="max-w-xl text-xl sm:text-2xl lg:text-4xl font-bold text-[#FFFFFF] leading-tight tracking-tight">
               Extending God&apos;s Kingdom to the ends of the earth.
             </h1>
           </div>
 
           {/* Right Column: Clean Solid Sign In Card */}
-          <div className="lg:col-span-6 w-full max-w-xl mx-auto lg:ml-auto">
-            <div className="rounded-2xl border border-white/25 bg-[#111D35] p-8 sm:p-10 shadow-2xl space-y-6">
+          <div className="w-full max-w-md mx-auto lg:ml-auto">
+            <div className="rounded-2xl border border-white/15 bg-[#111D35] p-5 sm:p-8 lg:p-9 shadow-xl space-y-5 sm:space-y-6">
               {/* Card Title */}
               <div>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-[#FFFFFF] tracking-tight">
                   Sign In
                 </h2>
-                <p className="text-xs text-[#FFFFFF]/78 mt-1">
+                <p className="text-sm text-[#FFFFFF]/70 mt-1.5 leading-relaxed">
                   Access ministerial records, attendance & follow-up care
                 </p>
               </div>
@@ -261,7 +262,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                 <button
                   type="button"
                   onClick={() => handleRoleToggle('pastor')}
-                  className={`py-2.5 px-4 text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 ${
+                  className={`rounded-lg py-3 px-4 text-sm font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2 ${
                     role === 'pastor'
                       ? 'border-[#2563EB] bg-[#2563EB] text-[#FFFFFF] shadow-sm'
                       : 'border-transparent bg-transparent text-[#FFFFFF]/78 hover:border-white/10 hover:text-[#FFFFFF]'
@@ -273,7 +274,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                 <button
                   type="button"
                   onClick={() => handleRoleToggle('shepherd')}
-                  className={`py-2.5 px-4 text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2 ${
+                  className={`rounded-lg py-3 px-4 text-sm font-semibold transition-colors cursor-pointer flex items-center justify-center gap-2 ${
                     role === 'shepherd'
                       ? 'border-[#2563EB] bg-[#2563EB] text-[#FFFFFF] shadow-sm'
                       : 'border-transparent bg-transparent text-[#FFFFFF]/78 hover:border-white/10 hover:text-[#FFFFFF]'
@@ -285,10 +286,10 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
               </div>
 
               {/* Login Form */}
-              <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+              <form onSubmit={handleSubmit} className="flex flex-col gap-5">
                 {/* Email Input */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-[#FFFFFF]/78 block">
+                  <label className="text-sm font-medium text-[#FFFFFF]/80 block">
                     Email
                   </label>
                   <div className="relative flex items-center">
@@ -297,7 +298,8 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Enter your email"
-                      className="w-full bg-[#0F172A] text-[#FFFFFF] text-sm font-medium px-4 py-3.5 outline-none placeholder:text-[#FFFFFF]/78 focus:ring-2 focus:ring-[#2563EB] transition-all"
+                      autoComplete="username"
+                      className="w-full rounded-xl border border-white/20 bg-[#0F172A] text-[#FFFFFF] text-base sm:text-sm font-medium px-4 py-3.5 outline-none placeholder:text-[#FFFFFF]/50 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/40 transition-all"
                     />
                   </div>
                 </div>
@@ -305,7 +307,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                 {/* Password Input */}
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-semibold text-[#FFFFFF]/78">
+                    <label className="text-sm font-medium text-[#FFFFFF]/80">
                       Password
                     </label>
                     <button
@@ -315,7 +317,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                         setForgotStatus(null);
                         setShowForgotModal(true);
                       }}
-                      className="text-[11px] font-semibold text-[#2563EB] hover:underline cursor-pointer"
+                      className="text-sm font-semibold text-[#3B82F6] hover:underline cursor-pointer"
                     >
                       Forgot?
                     </button>
@@ -326,12 +328,14 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Enter your password"
-                      className="w-full bg-[#0F172A] text-[#FFFFFF] text-sm font-medium pl-4 pr-12 py-3.5 outline-none placeholder:text-[#FFFFFF]/78 focus:ring-2 focus:ring-[#2563EB] transition-all"
+                      autoComplete="current-password"
+                      className="w-full rounded-xl border border-white/20 bg-[#0F172A] text-[#FFFFFF] text-base sm:text-sm font-medium pl-4 pr-12 py-3.5 outline-none placeholder:text-[#FFFFFF]/50 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/40 transition-all"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-4 text-[#FFFFFF]/78 hover:text-[#FFFFFF] cursor-pointer transition-colors"
+                      aria-label={showPassword ? 'Hide password' : 'Show password'}
+                      className="absolute right-3 rounded-md p-2 text-[#FFFFFF]/70 hover:text-[#FFFFFF] cursor-pointer transition-colors"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -339,19 +343,19 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                 </div>
 
                 {/* Session Checkbox */}
-                <div className="flex items-center gap-2 pt-1">
+                <div className="flex items-start gap-2 pt-0.5">
                   <input
                     type="checkbox"
                     id="remember"
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
-                    className="w-4 h-4 bg-[#0F172A] text-[#2563EB] focus:ring-[#2563EB] cursor-pointer"
+                    className="mt-0.5 w-4 h-4 shrink-0 rounded border-white/30 bg-[#0F172A] text-[#2563EB] focus:ring-[#2563EB] cursor-pointer"
                   />
                   <label
                     htmlFor="remember"
-                    className="text-xs text-[#FFFFFF]/78 cursor-pointer select-none"
+                    className="text-sm leading-snug text-[#FFFFFF]/70 cursor-pointer select-none"
                   >
-                    Keep session active on this workstation
+                    Keep me signed in on this device
                   </label>
                 </div>
 
@@ -367,7 +371,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-[#2563EB] hover:bg-[#1D4ED8] active:bg-[#1E40AF] text-[#FFFFFF] text-sm font-extrabold py-3.5 px-6 shadow-xl flex items-center justify-center gap-2 cursor-pointer transition-colors duration-150 disabled:opacity-60"
+                  className="w-full rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] active:bg-[#1E40AF] text-[#FFFFFF] text-base font-bold py-3.5 px-6 shadow-lg shadow-[#2563EB]/20 flex items-center justify-center gap-2 cursor-pointer transition-colors duration-150 disabled:opacity-60"
                 >
                   {isSubmitting ? (
                     <div className="flex items-center gap-2">
@@ -463,7 +467,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
       )}
 
       {/* Footer */}
-      <footer className="w-full max-w-6xl mx-auto text-center text-xs text-[#FFFFFF]/78/60 py-4 font-mono">
+      <footer className="w-full max-w-5xl mx-auto text-center text-[11px] sm:text-xs text-[#FFFFFF]/45 py-3">
         © 2026 Cross Passion International. All rights reserved.
       </footer>
     </div>

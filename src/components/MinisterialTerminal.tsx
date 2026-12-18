@@ -58,7 +58,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
   useEffect(() => {
     const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
     if (hashParams.get('type') === 'signup' || new URLSearchParams(window.location.search).get('verified') === '1') {
-      setVerificationStatus('Email verified. You can now sign in to your portal.');
+      setVerificationStatus('Verification successful, please login.');
     }
   }, []);
 
@@ -110,7 +110,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
         const unverified = authRes.error.code === 'email_not_confirmed' || authRes.error.message.toLowerCase().includes('email not confirmed');
         setRequiresEmailVerification(unverified && role === 'shepherd');
         setError(unverified && role === 'shepherd'
-          ? 'Verify your email address before signing in. Check your inbox and spam folder.'
+          ? 'Please verify your email, check your inbox or spam.'
           : 'Invalid login credentials.');
         setIsSubmitting(false);
         return;

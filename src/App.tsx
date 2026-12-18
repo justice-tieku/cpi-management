@@ -408,12 +408,13 @@ const WelcomeScreen: React.FC<{ onSignIn: () => void }> = ({ onSignIn }) => (
   <div className="relative flex min-h-screen flex-col overflow-hidden bg-[#0F172A] px-5 py-5 text-[#FFFFFF] sm:px-8 sm:py-7 lg:px-12">
     <div aria-hidden="true" className="welcome-glow welcome-glow-top pointer-events-none absolute -right-32 -top-40 h-[28rem] w-[28rem] rounded-full bg-[#2563EB]/10 blur-3xl" />
     <div aria-hidden="true" className="welcome-glow welcome-glow-bottom pointer-events-none absolute -bottom-48 -left-32 h-[28rem] w-[28rem] rounded-full bg-[#2563EB]/10 blur-3xl" />
-    <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center">
+    <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-4">
       <img src={cpiLogo} alt="Cross Passion International logo" className="welcome-logo h-11 w-11 object-contain sm:h-12 sm:w-12" />
-      <div className="welcome-brand ml-3">
-        <p className="text-sm font-bold tracking-wide sm:text-base">Cross Passion International</p>
-        <p className="text-[10px] uppercase tracking-[0.16em] text-white sm:text-xs">Church Management Portal</p>
+      <div className="welcome-brand ml-3 mr-auto">
+        <p className="text-base font-bold tracking-wide sm:text-lg">CPI</p>
+        <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-white sm:text-xs">Church Management Portal</p>
       </div>
+      <button type="button" onClick={onSignIn} className="welcome-button inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#2563EB] px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-[#2563EB]/20 transition-colors hover:bg-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#60A5FA] focus:ring-offset-2 focus:ring-offset-[#0F172A]">Sign In <ArrowRight className="h-4 w-4" /></button>
     </header>
     <main className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 items-center py-12 sm:py-16">
       <div className="grid w-full items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">

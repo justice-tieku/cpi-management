@@ -30,7 +30,8 @@ interface MinisterialTerminalProps {
 }
 
 export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSuccess, onBack }) => {
-  const { canInstall, showIosHelp, setShowIosHelp, triggerInstall } = usePwaInstall();
+  const { canInstall, showIosHelp, triggerInstall } = usePwaInstall();
+  const [dismissInstallNotice, setDismissInstallNotice] = useState(false);
   const [role, setRole] = useState<ServiceRole>('pastor');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -203,63 +204,55 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
 
   return (
     <div className="min-h-screen w-full bg-[#0F172A] text-[#FFFFFF] flex flex-col px-4 py-4 sm:px-8 sm:py-6 lg:px-12 selection:bg-[#2563EB] selection:text-[#FFFFFF]">
-      <div className="flex w-full max-w-6xl mx-auto items-center justify-between relative min-h-10">
+      <div className="flex w-full max-w-6xl mx-auto items-center justify-between relative min-h-9">
         {onBack ? (
           <button type="button" onClick={onBack} className="inline-flex items-center gap-2 rounded-lg px-2 py-2 text-sm font-medium text-white/65 transition-colors hover:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]">
             <ArrowRight className="h-4 w-4 rotate-180" /> Back to welcome
           </button>
         ) : <span />}
-        {canInstall && (
-          <div className="relative">
-            <button
-              type="button"
-              onClick={() => void triggerInstall()}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-[#111D35] hover:bg-white/10 px-3.5 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors cursor-pointer"
-            >
-              <Download className="w-3.5 h-3.5 text-[#3B82F6]" />
-              <span>Install App</span>
-            </button>
-            {showIosHelp && (
-              <div className="absolute right-0 top-11 z-40 w-64 rounded-xl border border-white/25 bg-[#14223D] p-3 text-xs text-[#FFFFFF]/90 shadow-2xl">
-                <div className="flex items-start justify-between gap-2">
-                  <span>Tap the Safari <strong>Share</strong> icon, then choose <strong>Add to Home Screen</strong>.</span>
-                  <button type="button" onClick={() => setShowIosHelp(false)} className="text-[#FFFFFF]/70 hover:text-[#FFFFFF]">
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
+        <span className="sr-only">CPI sign in</span>
       </div>
 
+      {canInstall && !dismissInstallNotice && (
+        <div role="status" className="relative z-20 mx-auto mt-3 flex w-full max-w-6xl items-center gap-3 rounded-xl border border-[#2563EB]/35 bg-[#111D35] px-3.5 py-3 shadow-lg shadow-black/10 sm:px-4">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#2563EB]/15 text-[#60A5FA]"><Download className="h-4 w-4" /></span>
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-semibold text-white">Install the CPI app</p>
+            <p className="text-xs text-white/65">Add the portal to your device for quicker access.</p>
+          </div>
+          <button type="button" onClick={() => void triggerInstall()} className="shrink-0 rounded-lg bg-[#2563EB] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1D4ED8]">Install</button>
+          <button type="button" aria-label="Dismiss install suggestion" onClick={() => setDismissInstallNotice(true)} className="shrink-0 rounded-md p-1.5 text-white/55 transition-colors hover:bg-white/10 hover:text-white"><X className="h-4 w-4" /></button>
+          {showIosHelp && <p className="absolute right-2 top-full z-30 mt-2 w-64 rounded-xl border border-white/15 bg-[#14223D] p-3 text-xs leading-5 text-white shadow-xl">In Safari, tap <strong>Share</strong>, then choose <strong>Add to Home Screen</strong>.</p>}
+        </div>
+      )}
+
       {/* Main Expansive Content Area */}
-      <main className="w-full max-w-5xl mx-auto flex-1 flex items-center py-5 sm:py-8">
-        <div className="grid w-full grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10 lg:gap-14 items-center">
+      <main className="w-full max-w-5xl mx-auto flex-1 flex items-center py-2 sm:py-8">
+        <div className="grid w-full grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-10 lg:gap-14 items-center">
           {/* Left Column: CPI Logo and Slogan */}
-          <div className="flex flex-col items-center text-center lg:items-start lg:text-left space-y-3 sm:space-y-5 lg:space-y-6">
+          <div className="flex flex-col items-center text-center lg:items-start lg:text-left space-y-1 sm:space-y-5 lg:space-y-6">
             <img
               src={cpiLogo}
               alt="Cross Passion International"
-              className="w-16 h-16 sm:w-20 sm:h-20 lg:w-28 lg:h-28 object-contain drop-shadow-xl"
+              className="w-12 h-12 sm:w-20 sm:h-20 lg:w-28 lg:h-28 object-contain drop-shadow-xl"
             />
 
-            <p className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#FFFFFF]/65">Cross Passion International</p>
-            <h1 className="max-w-xl text-xl sm:text-2xl lg:text-4xl font-bold text-[#FFFFFF] leading-tight tracking-tight">
+            <p className="hidden text-[10px] sm:block sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#FFFFFF]/65">CPI</p>
+            <h1 className="hidden max-w-xl text-xl font-bold leading-tight tracking-tight text-[#FFFFFF] sm:block sm:text-2xl lg:text-4xl">
               Extending God&apos;s Kingdom to the ends of the earth.
             </h1>
           </div>
 
           {/* Right Column: Clean Solid Sign In Card */}
           <div className="w-full max-w-md mx-auto lg:ml-auto">
-            <div className="rounded-2xl border border-white/15 bg-[#111D35] p-5 sm:p-8 lg:p-9 shadow-xl space-y-5 sm:space-y-6">
+            <div className="rounded-2xl border border-white/15 bg-[#111D35] p-4 sm:p-8 lg:p-9 shadow-xl space-y-3 sm:space-y-6">
               {/* Card Title */}
               <div>
                 <h2 className="text-2xl sm:text-3xl font-extrabold text-[#FFFFFF] tracking-tight">
-                  Sign In
+                  Welcome back
                 </h2>
-                <p className="text-sm text-[#FFFFFF]/70 mt-1.5 leading-relaxed">
-                  Access ministerial records, attendance & follow-up care
+                <p className="text-sm text-[#FFFFFF]/75 mt-1 leading-relaxed">
+                  Sign in to access your portal.
                 </p>
               </div>
 
@@ -292,9 +285,9 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
               </div>
 
               {/* Login Form */}
-              <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+              <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:gap-5">
                 {/* Email Input */}
-                <div className="space-y-1.5">
+                <div className="space-y-1 sm:space-y-1.5">
                   <label className="text-sm font-medium text-[#FFFFFF]/80 block">
                     Email
                   </label>
@@ -305,13 +298,13 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="Enter your email"
                       autoComplete="username"
-                      className="w-full rounded-xl border border-white/20 bg-[#0F172A] text-[#FFFFFF] text-base sm:text-sm font-medium px-4 py-3.5 outline-none placeholder:text-[#FFFFFF]/50 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/40 transition-all"
+                      className="w-full rounded-xl border border-white/20 bg-[#0F172A] text-base sm:text-sm font-medium px-4 py-3 sm:py-3.5 outline-none placeholder:text-[#FFFFFF]/50 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/40 transition-all"
                     />
                   </div>
                 </div>
 
                 {/* Password Input */}
-                <div className="space-y-1.5">
+                <div className="space-y-1 sm:space-y-1.5">
                   <div className="flex items-center justify-between">
                     <label className="text-sm font-medium text-[#FFFFFF]/80">
                       Password
@@ -335,7 +328,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                       onChange={(e) => setPassword(e.target.value)}
                       placeholder="Enter your password"
                       autoComplete="current-password"
-                      className="w-full rounded-xl border border-white/20 bg-[#0F172A] text-[#FFFFFF] text-base sm:text-sm font-medium pl-4 pr-12 py-3.5 outline-none placeholder:text-[#FFFFFF]/50 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/40 transition-all"
+                      className="w-full rounded-xl border border-white/20 bg-[#0F172A] text-base sm:text-sm font-medium pl-4 pr-12 py-3 sm:py-3.5 outline-none placeholder:text-[#FFFFFF]/50 focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/40 transition-all"
                     />
                     <button
                       type="button"
@@ -349,7 +342,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                 </div>
 
                 {/* Session Checkbox */}
-                <div className="flex items-start gap-2 pt-0.5">
+                <div className="flex items-start gap-2 pt-0 sm:pt-0.5">
                   <input
                     type="checkbox"
                     id="remember"
@@ -359,7 +352,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                   />
                   <label
                     htmlFor="remember"
-                    className="text-sm leading-snug text-[#FFFFFF]/70 cursor-pointer select-none"
+                    className="text-xs leading-snug text-[#FFFFFF]/70 cursor-pointer select-none sm:text-sm"
                   >
                     Keep me signed in on this device
                   </label>
@@ -377,7 +370,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] active:bg-[#1E40AF] text-[#FFFFFF] text-base font-bold py-3.5 px-6 shadow-lg shadow-[#2563EB]/20 flex items-center justify-center gap-2 cursor-pointer transition-colors duration-150 disabled:opacity-60"
+                  className="w-full rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] active:bg-[#1E40AF] text-[#FFFFFF] text-sm sm:text-base font-bold py-3 sm:py-3.5 px-6 shadow-lg shadow-[#2563EB]/20 flex items-center justify-center gap-2 cursor-pointer transition-colors duration-150 disabled:opacity-60"
                 >
                   {isSubmitting ? (
                     <div className="flex items-center gap-2">

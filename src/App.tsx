@@ -17,7 +17,7 @@ import { MessagingCenter } from './components/communications/MessagingCenter';
 import { AnnouncementsBoard } from './components/communications/AnnouncementsBoard';
 import { ChurchEventsBoard } from './components/events/ChurchEventsBoard';
 import { PPITManagement } from './components/ppit/PPITManagement';
-import { ArrowRight, HelpCircle, X, ShieldCheck, UsersRound, HeartHandshake } from 'lucide-react';
+import { ArrowRight, HelpCircle, X } from 'lucide-react';
 import { GuidedTour, getTourSteps, getTourStorageKey } from './components/common/GuidedTour';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import {
@@ -28,7 +28,6 @@ import {
 } from './utils/session';
 import { supabase } from '../backend/client';
 import { User } from './types/cms';
-import cpiLogo from './assets/cpi-logo.png';
 
 const CMSApp: React.FC = () => {
   const { currentUser, setCurrentUser } = useCMS();
@@ -36,7 +35,6 @@ const CMSApp: React.FC = () => {
     const session = getStoredSession();
     return !!session;
   });
-  const [showLogin, setShowLogin] = useState(false);
   const [isPasswordRecovery, setIsPasswordRecovery] = useState(() =>
     typeof window !== 'undefined' && (window.location.hash.includes('type=recovery') || new URLSearchParams(window.location.search).get('type') === 'recovery')
   );
@@ -156,12 +154,9 @@ const CMSApp: React.FC = () => {
   }
 
   if (!isAuthenticated) {
-    if (!showLogin) return <WelcomeScreen onSignIn={() => setShowLogin(true)} />;
-
     return (
       <div className="w-full min-h-screen bg-[#0F172A]">
         <MinisterialTerminal
-          onBack={() => setShowLogin(false)}
           onSuccess={(role, profile) => {
             let newUser: User;
             if (role === 'pastor') {
@@ -404,81 +399,13 @@ const CMSApp: React.FC = () => {
   );
 };
 
-const WelcomeScreen: React.FC<{ onSignIn: () => void }> = ({ onSignIn }) => (
-  <div className="relative flex min-h-screen min-h-[100svh] flex-col overflow-x-hidden bg-[#0F172A] px-3 pt-[calc(env(safe-area-inset-top)+0.75rem)] pb-[calc(env(safe-area-inset-bottom)+0.75rem)] text-[#FFFFFF] sm:px-8 sm:py-7 lg:px-12">
-    <div aria-hidden="true" className="welcome-glow welcome-glow-top pointer-events-none absolute -right-32 -top-40 h-[28rem] w-[28rem] rounded-full bg-[#2563EB]/10 blur-3xl" />
-    <div aria-hidden="true" className="welcome-glow welcome-glow-bottom pointer-events-none absolute -bottom-48 -left-32 h-[28rem] w-[28rem] rounded-full bg-[#2563EB]/10 blur-3xl" />
-    <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center gap-2 sm:gap-4">
-      <img src={cpiLogo} alt="Cross Passion International logo" className="welcome-logo h-9 w-9 shrink-0 object-contain sm:h-12 sm:w-12" />
-      <div className="welcome-brand mr-auto min-w-0">
-        <p className="text-sm font-bold leading-5 tracking-wide sm:text-lg">CPI</p>
-        <p className="whitespace-nowrap text-[9px] font-medium uppercase leading-4 tracking-[0.1em] text-white sm:text-xs sm:tracking-[0.14em]">Church Management Portal</p>
-      </div>
-      <button type="button" onClick={onSignIn} className="welcome-button inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#2563EB] px-3 py-2 text-xs font-semibold text-white shadow-lg shadow-[#2563EB]/20 transition-colors hover:bg-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#60A5FA] focus:ring-offset-2 focus:ring-offset-[#0F172A] sm:gap-2 sm:px-4 sm:text-sm">Sign In <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" /></button>
-    </header>
-    <main className="relative z-10 mx-auto flex w-full min-w-0 max-w-6xl flex-1 items-center py-7 sm:py-12 lg:py-16">
-      <div className="grid w-full min-w-0 grid-cols-1 items-center gap-7 sm:gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
-        <section className="welcome-hero mx-auto w-full min-w-0 max-w-2xl text-center lg:mx-0 lg:text-left">
-          <h1 className="mx-auto w-full min-w-0 max-w-[16ch] text-[clamp(2rem,8vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.035em] text-white sm:mx-0 sm:max-w-none sm:text-5xl sm:leading-tight sm:tracking-tight lg:text-6xl">Welcome to Cross Passion International</h1>
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-white/80 sm:mt-5 sm:text-lg sm:leading-8 lg:mx-0">A dedicated space for pastors and shepherds to care for members, coordinate ministry, and keep church records in one place.</p>
-          <div className="mt-5 flex flex-col items-center gap-3 sm:mt-8 sm:flex-row sm:justify-center sm:gap-4 lg:justify-start">
-            <button type="button" onClick={onSignIn} className="welcome-button inline-flex min-h-12 w-full max-w-sm items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-[#2563EB]/25 transition-colors hover:bg-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#60A5FA] focus:ring-offset-2 focus:ring-offset-[#0F172A] sm:w-auto">Sign in to your account <ArrowRight className="h-4 w-4 shrink-0" /></button>
-            <span className="text-xs text-white/60">For authorized pastors and shepherds</span>
-          </div>
-        </section>
-        <section aria-label="Portal features" className="welcome-features mx-auto grid w-full min-w-0 max-w-md gap-2.5 sm:gap-3">
-          <FeatureCard icon={<HeartHandshake className="h-4 w-4 sm:h-5 sm:w-5" />} title="Member care" description="Keep pastoral follow-up and member care organized." />
-          <FeatureCard icon={<UsersRound className="h-4 w-4 sm:h-5 sm:w-5" />} title="Ministry coordination" description="Keep shepherds and ministry activity connected." />
-          <FeatureCard icon={<ShieldCheck className="h-4 w-4 sm:h-5 sm:w-5" />} title="Secure team workspace" description="Access church records through your authorized account." />
-        </section>
-      </div>
-    </main>
-    <footer className="relative z-10 mx-auto w-full max-w-6xl border-t border-white/10 pt-3 text-center text-[11px] leading-5 text-white/65 sm:flex sm:items-center sm:justify-between sm:pt-4 sm:text-left sm:text-xs"><span>{'©'} 2026 Cross Passion International</span><span className="block">Extending God&apos;s Kingdom to the ends of the earth.</span></footer>
-  </div>
-);
-
-const FeatureCard: React.FC<{ icon: React.ReactNode; title: string; description: string }> = ({ icon, title, description }) => (
-  <div className="welcome-feature-card flex min-h-[4.5rem] items-center gap-3 rounded-xl border border-white/10 bg-[#111D35]/85 p-3.5 shadow-lg shadow-black/10 sm:min-h-[5.25rem] sm:gap-4 sm:rounded-2xl sm:p-5">
-    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#2563EB]/15 text-[#60A5FA] sm:h-10 sm:w-10 sm:rounded-xl">{icon}</div>
-    <div className="min-w-0"><h2 className="text-[13px] font-semibold leading-5 text-white sm:text-sm">{title}</h2><p className="mt-0.5 text-xs leading-[1.35rem] text-white/65 sm:mt-1 sm:text-sm sm:leading-6">{description}</p></div>
-  </div>
-);
-
-const welcomeMotionStyles = `
-  @keyframes welcome-rise-in {
-    from { opacity: 0; transform: translateY(18px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes welcome-drift {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-    50% { transform: translate3d(12px, 10px, 0) scale(1.05); }
-  }
-  @keyframes install-notice-in {
-    from { opacity: 0; transform: translateY(-10px) scale(.98); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
-  .install-notice { animation: install-notice-in 240ms ease-out both; }
-  .welcome-brand, .welcome-hero, .welcome-features { animation: welcome-rise-in 650ms cubic-bezier(.2,.75,.25,1) both; }
-  .welcome-brand { animation-delay: 80ms; }
-  .welcome-hero { animation-delay: 140ms; }
-  .welcome-features { animation-delay: 260ms; }
-  .welcome-glow { animation: welcome-drift 9s ease-in-out infinite; }
-  .welcome-glow-bottom { animation-delay: -4s; }
-  .welcome-feature-card { transition: transform 220ms ease, border-color 220ms ease, background-color 220ms ease; }
-  .welcome-feature-card:hover { transform: translateY(-4px); border-color: rgb(59 130 246 / .38); background-color: rgb(17 29 53 / .98); }
-  .welcome-button { transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease; }
-  .welcome-button:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgb(37 99 235 / .28); }
-  @media (prefers-reduced-motion: reduce) {
-    .welcome-brand, .welcome-hero, .welcome-features, .welcome-glow, .install-notice { animation: none; }
-    .welcome-feature-card, .welcome-button { transition: none; }
-  }
-`;
+const installNoticeStyles = "@keyframes install-notice-in { from { opacity: 0; transform: translateY(-10px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } } .install-notice { animation: install-notice-in 240ms ease-out both; } @media (prefers-reduced-motion: reduce) { .install-notice { animation: none; } }";
 
 export const App: React.FC = () => {
   return (
     <ErrorBoundary>
       <CMSProvider>
-        <style>{welcomeMotionStyles}</style>
+        <style>{installNoticeStyles}</style>
         <CMSApp />
       </CMSProvider>
     </ErrorBoundary>

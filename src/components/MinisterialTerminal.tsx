@@ -26,10 +26,9 @@ interface UserProfile {
 
 interface MinisterialTerminalProps {
   onSuccess?: (role: ServiceRole, profile: UserProfile) => void;
-  onBack?: () => void;
 }
 
-export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSuccess, onBack }) => {
+export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSuccess }) => {
   const { canInstall, showIosHelp, triggerInstall } = usePwaInstall();
   const [showInstallNotice, setShowInstallNotice] = useState(false);
   const [role, setRole] = useState<ServiceRole>('pastor');
@@ -211,12 +210,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
 
   return (
     <div className="min-h-screen w-full bg-[#0F172A] text-[#FFFFFF] flex flex-col px-4 py-4 sm:px-8 sm:py-6 lg:px-12 selection:bg-[#2563EB] selection:text-[#FFFFFF]">
-      <div className="flex w-full max-w-6xl mx-auto items-center justify-between relative min-h-9">
-        {onBack ? (
-          <button type="button" onClick={onBack} className="inline-flex items-center gap-2 rounded-lg px-2 py-2 text-sm font-medium text-white/65 transition-colors hover:text-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]">
-            <ArrowRight className="h-4 w-4 rotate-180" /> Back to welcome
-          </button>
-        ) : <span />}
+      <div className="flex w-full max-w-6xl mx-auto items-center relative min-h-9">
         <span className="sr-only">CPI sign in</span>
       </div>
 

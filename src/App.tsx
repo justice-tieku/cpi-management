@@ -28,6 +28,7 @@ import {
 } from './utils/session';
 import { supabase } from '../backend/client';
 import { User } from './types/cms';
+import cpiLogo from './assets/cpi-logo.png';
 
 const CMSApp: React.FC = () => {
   const { currentUser, setCurrentUser } = useCMS();
@@ -405,48 +406,73 @@ const CMSApp: React.FC = () => {
 
 const WelcomeScreen: React.FC<{ onSignIn: () => void }> = ({ onSignIn }) => (
   <div className="relative flex min-h-screen flex-col overflow-hidden bg-[#0F172A] px-5 py-5 text-[#FFFFFF] sm:px-8 sm:py-7 lg:px-12">
-    <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-40 h-[28rem] w-[28rem] rounded-full bg-[#2563EB]/10 blur-3xl" />
-    <div aria-hidden="true" className="pointer-events-none absolute -bottom-48 -left-32 h-[28rem] w-[28rem] rounded-full bg-[#2563EB]/10 blur-3xl" />
+    <div aria-hidden="true" className="welcome-glow welcome-glow-top pointer-events-none absolute -right-32 -top-40 h-[28rem] w-[28rem] rounded-full bg-[#2563EB]/10 blur-3xl" />
+    <div aria-hidden="true" className="welcome-glow welcome-glow-bottom pointer-events-none absolute -bottom-48 -left-32 h-[28rem] w-[28rem] rounded-full bg-[#2563EB]/10 blur-3xl" />
     <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center">
-      <img src="/cpi-logo.png" alt="" className="h-11 w-11 object-contain sm:h-12 sm:w-12" />
-      <div className="ml-3">
+      <img src={cpiLogo} alt="Cross Passion International logo" className="welcome-logo h-11 w-11 object-contain sm:h-12 sm:w-12" />
+      <div className="welcome-brand ml-3">
         <p className="text-sm font-bold tracking-wide sm:text-base">Cross Passion International</p>
-        <p className="text-[10px] uppercase tracking-[0.16em] text-white/55 sm:text-xs">Church Management Portal</p>
+        <p className="text-[10px] uppercase tracking-[0.16em] text-white sm:text-xs">Church Management Portal</p>
       </div>
     </header>
     <main className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 items-center py-12 sm:py-16">
       <div className="grid w-full items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
-        <section className="max-w-2xl text-center lg:text-left">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#111D35] px-3.5 py-2 text-xs font-medium text-white/75"><span className="h-2 w-2 rounded-full bg-[#3B82F6]" />A connected church community</span>
-          <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">Welcome to <span className="text-[#60A5FA]">Cross Passion International</span></h1>
-          <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8 lg:mx-0">A dedicated space for pastors and shepherds to care for members, coordinate ministry, and keep church records in one place.</p>
+        <section className="welcome-hero max-w-2xl text-center lg:text-left">
+          <h1 className="mt-6 text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">Welcome to Cross Passion International</h1>
+          <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-white sm:text-lg sm:leading-8 lg:mx-0">A dedicated space for pastors and shepherds to care for members, coordinate ministry, and keep church records in one place.</p>
           <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
-            <button type="button" onClick={onSignIn} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-7 py-3 text-sm font-bold text-white shadow-lg shadow-[#2563EB]/25 transition-colors hover:bg-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#60A5FA] focus:ring-offset-2 focus:ring-offset-[#0F172A] sm:w-auto">Sign in to your account <ArrowRight className="h-4 w-4" /></button>
+            <button type="button" onClick={onSignIn} className="welcome-button inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-7 py-3 text-sm font-bold text-white shadow-lg shadow-[#2563EB]/25 transition-colors hover:bg-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#60A5FA] focus:ring-offset-2 focus:ring-offset-[#0F172A] sm:w-auto">Sign in to your account <ArrowRight className="h-4 w-4" /></button>
             <span className="text-xs text-white/50">For authorized pastors and shepherds</span>
           </div>
         </section>
-        <section aria-label="Portal features" className="mx-auto grid w-full max-w-md gap-3">
+        <section aria-label="Portal features" className="welcome-features mx-auto grid w-full max-w-md gap-3">
           <FeatureCard icon={<HeartHandshake className="h-5 w-5" />} title="Member care" description="Support thoughtful follow-up and pastoral care." />
           <FeatureCard icon={<UsersRound className="h-5 w-5" />} title="Ministry coordination" description="Keep shepherds and ministry activity connected." />
           <FeatureCard icon={<ShieldCheck className="h-5 w-5" />} title="A secure team workspace" description="Access church records through your authorized account." />
         </section>
       </div>
     </main>
-    <footer className="relative z-10 mx-auto w-full max-w-6xl border-t border-white/10 pt-4 text-center text-xs text-white/45 sm:flex sm:items-center sm:justify-between sm:text-left"><span>© 2026 Cross Passion International</span><span className="mt-1 block sm:mt-0">Extending God&apos;s Kingdom to the ends of the earth.</span></footer>
+    <footer className="relative z-10 mx-auto w-full max-w-6xl border-t border-white/10 pt-4 text-center text-xs text-white sm:flex sm:items-center sm:justify-between sm:text-left"><span>© 2026 Cross Passion International</span><span className="mt-1 block sm:mt-0">Extending God&apos;s Kingdom to the ends of the earth.</span></footer>
   </div>
 );
 
 const FeatureCard: React.FC<{ icon: React.ReactNode; title: string; description: string }> = ({ icon, title, description }) => (
-  <div className="flex items-start gap-4 rounded-2xl border border-white/10 bg-[#111D35]/85 p-5 shadow-lg shadow-black/10">
+  <div className="welcome-feature-card flex items-start gap-4 rounded-2xl border border-white/10 bg-[#111D35]/85 p-5 shadow-lg shadow-black/10">
     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#2563EB]/15 text-[#60A5FA]">{icon}</div>
     <div><h2 className="text-sm font-semibold text-white">{title}</h2><p className="mt-1 text-sm leading-6 text-white/60">{description}</p></div>
   </div>
 );
 
+const welcomeMotionStyles = `
+  @keyframes welcome-rise-in {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes welcome-drift {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(12px, 10px, 0) scale(1.05); }
+  }
+  .welcome-logo, .welcome-brand, .welcome-hero, .welcome-features { animation: welcome-rise-in 650ms cubic-bezier(.2,.75,.25,1) both; }
+  .welcome-brand { animation-delay: 80ms; }
+  .welcome-hero { animation-delay: 140ms; }
+  .welcome-features { animation-delay: 260ms; }
+  .welcome-glow { animation: welcome-drift 9s ease-in-out infinite; }
+  .welcome-glow-bottom { animation-delay: -4s; }
+  .welcome-feature-card { transition: transform 220ms ease, border-color 220ms ease, background-color 220ms ease; }
+  .welcome-feature-card:hover { transform: translateY(-4px); border-color: rgb(59 130 246 / .38); background-color: rgb(17 29 53 / .98); }
+  .welcome-button { transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease; }
+  .welcome-button:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgb(37 99 235 / .28); }
+  @media (prefers-reduced-motion: reduce) {
+    .welcome-logo, .welcome-brand, .welcome-hero, .welcome-features, .welcome-glow { animation: none; }
+    .welcome-feature-card, .welcome-button { transition: none; }
+  }
+`;
+
 export const App: React.FC = () => {
   return (
     <ErrorBoundary>
       <CMSProvider>
+        <style>{welcomeMotionStyles}</style>
         <CMSApp />
       </CMSProvider>
     </ErrorBoundary>

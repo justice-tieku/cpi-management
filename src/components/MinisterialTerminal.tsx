@@ -38,6 +38,9 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
   const [rememberMe, setRememberMe] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [requiresEmailVerification, setRequiresEmailVerification] = useState(false);
+  const [verificationStatus, setVerificationStatus] = useState('');
+  const [isResendingVerification, setIsResendingVerification] = useState(false);
 
   // Forgot password modal
   const [showForgotModal, setShowForgotModal] = useState(false);
@@ -52,9 +55,24 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
     return () => window.clearTimeout(timeout);
   }, [canInstall]);
 
+  useEffect(() => {
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    if (hashParams.get('type') === 'signup' || new URLSearchParams(window.location.search).get('verified') === '1') {
+      setVerificationStatus('Email verified. You can now sign in to your portal.');
+    }
+  }, []);
+
+  const getAuthRedirectUrl = () => {
+    const configuredAppUrl = import.meta.env.VITE_APP_URL?.trim();
+    const localHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+    return configuredAppUrl || (localHost ? 'https://onlinecpi.live' : window.location.origin);
+  };
+
   const handleRoleToggle = (selectedRole: ServiceRole) => {
     setRole(selectedRole);
     setError('');
+    setRequiresEmailVerification(false);
+    setVerificationStatus('');
     setEmail('');
     setPassword('');
   };
@@ -77,6 +95,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
     }
 
     setError('');
+    setRequiresEmailVerification(false);
     setIsSubmitting(true);
 
     try {
@@ -88,7 +107,11 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
       });
 
       if (authRes.error) {
-        setError('Invalid login credentials.');
+        const unverified = authRes.error.code === 'email_not_confirmed' || authRes.error.message.toLowerCase().includes('email not confirmed');
+        setRequiresEmailVerification(unverified && role === 'shepherd');
+        setError(unverified && role === 'shepherd'
+          ? 'Verify your email address before signing in. Check your inbox and spam folder.'
+          : 'Invalid login credentials.');
         setIsSubmitting(false);
         return;
       }
@@ -155,6 +178,29 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
     }
   };
 
+  const handleResendVerification = async () => {
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanEmail) return;
+    setIsResendingVerification(true);
+    setVerificationStatus('');
+    try {
+      const { error: resendError } = await supabase.auth.resend({
+        type: 'signup',
+        email: cleanEmail,
+        options: { emailRedirectTo: getAuthRedirectUrl() }
+      });
+      if (resendError) throw resendError;
+      setVerificationStatus('A new verification link has been sent. Check your inbox and spam folder.');
+    } catch (resendError: any) {
+      const message = String(resendError?.message || '').toLowerCase();
+      setVerificationStatus(message.includes('rate') || resendError?.status === 429
+        ? 'Please wait a few minutes before requesting another verification email.'
+        : 'We could not send the verification email. Please contact your pastor.');
+    } finally {
+      setIsResendingVerification(false);
+    }
+  };
+
   const handleSendReset = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!forgotEmail.trim()) {
@@ -170,9 +216,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
     setForgotStatus(null);
 
     try {
-      const configuredAppUrl = import.meta.env.VITE_APP_URL?.trim();
-      const localHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
-      const redirectTo = configuredAppUrl || (localHost ? 'https://onlinecpi.live' : window.location.origin);
+      const redirectTo = getAuthRedirectUrl();
       const { error } = await supabase.auth.resetPasswordForEmail(forgotEmail.trim(), {
         redirectTo
       });
@@ -359,11 +403,21 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
                 </div>
 
                 {/* Error Banner */}
+                {verificationStatus && (
+                  <div className="rounded-lg border border-emerald-400/35 bg-emerald-950/25 px-3 py-2.5 text-sm text-emerald-200" role="status">
+                    {verificationStatus}
+                  </div>
+                )}
                 {error && (
-                  <div className="rounded-lg border border-red-400/40 bg-red-950/30 text-red-300 text-sm font-semibold p-3 flex items-center gap-2" role="alert">
-                    <AlertCircle className="w-4 h-4 flex-shrink-0 text-red-300" />
+                  <div className={`rounded-lg border text-sm font-semibold p-3 flex items-center gap-2 ${requiresEmailVerification ? 'border-amber-400/40 bg-amber-950/25 text-amber-100' : 'border-red-400/40 bg-red-950/30 text-red-300'}`} role="alert">
+                    <AlertCircle className={`w-4 h-4 flex-shrink-0 ${requiresEmailVerification ? 'text-amber-200' : 'text-red-300'}`} />
                     <span>{error}</span>
                   </div>
+                )}
+                {requiresEmailVerification && (
+                  <button type="button" onClick={() => void handleResendVerification()} disabled={isResendingVerification || !email.trim()} className="self-start text-sm font-semibold text-[#60A5FA] hover:text-white disabled:opacity-60">
+                    {isResendingVerification ? 'Sending verification link…' : 'Resend verification email'}
+                  </button>
                 )}
 
                 {/* Primary Action Button */}

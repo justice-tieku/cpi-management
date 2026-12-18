@@ -82,6 +82,8 @@ export const ShepherdAssignmentManagement: React.FC = () => {
     email: string;
     cell: string;
     password: string;
+    requiresEmailVerification: boolean;
+    verificationEmailSent: boolean;
   } | null>(null);
   const [copiedNotice, setCopiedNotice] = useState(false);
 
@@ -130,7 +132,9 @@ export const ShepherdAssignmentManagement: React.FC = () => {
         name: newShepherdName.trim(),
         email: newShepherdEmail.trim(),
         cell: newShepherdCell.trim(),
-        password: newShepherdPassword.trim()
+        password: newShepherdPassword.trim(),
+        requiresEmailVerification: res.requiresEmailVerification === true,
+        verificationEmailSent: res.requiresEmailVerification === true && res.confirmationEmailSent === true
       });
 
       setNewShepherdName('');
@@ -159,6 +163,8 @@ Your Shepherd portal access for Cross Passion International is ready:
 • Email: ${createdCredentials.email}
 • Password: ${createdCredentials.password}
 • Assigned Cell: ${createdCredentials.cell}
+
+${createdCredentials.requiresEmailVerification ? 'New shepherd accounts must first verify their email using the separate verification link sent to their inbox.' : ''}
 
 Please sign in and lead your flock in prayer and discipleship. God bless you!`;
 
@@ -1172,10 +1178,14 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
 
             {createdCredentials ? (
               <div className="space-y-4 py-2">
-                <div className="p-4 bg-[#0F172A] text-[#2563EB] flex items-center gap-2">
+                <div className={`p-4 flex items-start gap-2 rounded-lg ${!createdCredentials.requiresEmailVerification || createdCredentials.verificationEmailSent ? 'bg-[#0F172A] text-[#93C5FD]' : 'bg-amber-950/30 text-amber-200 border border-amber-400/30'}`} role="status">
                   <CheckCircle2 className="w-5 h-5 shrink-0" />
-                  <span className="text-xs font-bold">
-                  Account successfully created for {createdCredentials.name}.
+                  <span className="text-xs font-bold leading-relaxed">
+                    {!createdCredentials.requiresEmailVerification
+                      ? `Account updated for ${createdCredentials.name}. Existing email verification status is unchanged.`
+                      : createdCredentials.verificationEmailSent
+                      ? `Account created for ${createdCredentials.name}. A verification link was sent to their email; they must verify before signing in.`
+                      : `Account created for ${createdCredentials.name}, but the verification email could not be sent. Check Supabase email settings; the shepherd can request another link from the login page.`}
                   </span>
                 </div>
 

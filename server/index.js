@@ -510,6 +510,7 @@ app.post('/api/shepherds/create', async (req, res) => {
     const existing = existingUsers?.users?.find(u => u.email?.toLowerCase() === cleanEmail);
 
     let userId;
+    let createdNewAccount = false;
     if (existing) {
       const { data: updated, error } = await supabase.auth.admin.updateUserById(existing.id, {
         password: shepherdPassword,
@@ -525,7 +526,7 @@ app.post('/api/shepherds/create', async (req, res) => {
       const { data: created, error } = await supabase.auth.admin.createUser({
         email: cleanEmail,
         password: shepherdPassword,
-        email_confirm: true,
+        email_confirm: false,
         user_metadata: { name: name.trim(), role: 'shepherd', assigned_cell: cellName.trim(), phone: normalizedPhone, is_ppit_shepherd: Boolean(isPpitShepherd) }
       });
 
@@ -546,6 +547,7 @@ app.post('/api/shepherds/create', async (req, res) => {
         }
       } else {
         userId = created.user.id;
+        createdNewAccount = true;
       }
     }
 
@@ -579,9 +581,30 @@ app.post('/api/shepherds/create', async (req, res) => {
     }, { onConflict: 'name' });
     if (cellError) throw cellError;
 
+    // Only newly provisioned shepherds need to verify their email. Existing accounts
+    // updated by this endpoint keep their current verification state.
+    let confirmationEmailSent = false;
+    if (createdNewAccount) {
+      const appUrl = process.env.APP_URL || process.env.VITE_APP_URL || 'https://onlinecpi.live';
+      const { error: confirmationError } = await supabase.auth.resend({
+        type: 'signup',
+        email: cleanEmail,
+        options: { emailRedirectTo: appUrl }
+      });
+      if (confirmationError) {
+        console.error('[CREATE SHEPHERD EMAIL ERROR] Could not send verification email:', confirmationError);
+      } else {
+        confirmationEmailSent = true;
+      }
+    }
+
     res.status(201).json({
       success: true,
-      message: `Shepherd account successfully created for ${name}`,
+      message: createdNewAccount
+        ? `Shepherd account created for ${name}. Email verification is required before sign-in.`
+        : `Shepherd account successfully updated for ${name}`,
+      requiresEmailVerification: createdNewAccount,
+      confirmationEmailSent,
       shepherd: {
         id: userId,
         name: name.trim(),

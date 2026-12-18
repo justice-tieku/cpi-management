@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Lock,
   Eye,
@@ -31,7 +31,7 @@ interface MinisterialTerminalProps {
 
 export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSuccess, onBack }) => {
   const { canInstall, showIosHelp, triggerInstall } = usePwaInstall();
-  const [dismissInstallNotice, setDismissInstallNotice] = useState(false);
+  const [showInstallNotice, setShowInstallNotice] = useState(false);
   const [role, setRole] = useState<ServiceRole>('pastor');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -45,6 +45,13 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
   const [forgotEmail, setForgotEmail] = useState('');
   const [forgotStatus, setForgotStatus] = useState<{ message: string; isError: boolean } | null>(null);
   const [isSendingReset, setIsSendingReset] = useState(false);
+
+  useEffect(() => {
+    if (!canInstall) return;
+    setShowInstallNotice(true);
+    const timeout = window.setTimeout(() => setShowInstallNotice(false), 5000);
+    return () => window.clearTimeout(timeout);
+  }, [canInstall]);
 
   const handleRoleToggle = (selectedRole: ServiceRole) => {
     setRole(selectedRole);
@@ -213,15 +220,15 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
         <span className="sr-only">CPI sign in</span>
       </div>
 
-      {canInstall && !dismissInstallNotice && (
-        <div role="status" className="relative z-20 mx-auto mt-3 flex w-full max-w-6xl items-center gap-3 rounded-xl border border-[#2563EB]/35 bg-[#111D35] px-3.5 py-3 shadow-lg shadow-black/10 sm:px-4">
+      {canInstall && showInstallNotice && (
+        <div role="status" className="install-notice fixed right-4 top-4 z-50 flex w-[calc(100%-2rem)] max-w-sm items-center gap-3 rounded-xl border border-[#2563EB]/35 bg-[#111D35] px-3.5 py-3 shadow-xl shadow-black/30 sm:right-6 sm:top-6 sm:px-4">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#2563EB]/15 text-[#60A5FA]"><Download className="h-4 w-4" /></span>
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold text-white">Install the CPI app</p>
             <p className="text-xs text-white/65">Add the portal to your device for quicker access.</p>
           </div>
           <button type="button" onClick={() => void triggerInstall()} className="shrink-0 rounded-lg bg-[#2563EB] px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1D4ED8]">Install</button>
-          <button type="button" aria-label="Dismiss install suggestion" onClick={() => setDismissInstallNotice(true)} className="shrink-0 rounded-md p-1.5 text-white/55 transition-colors hover:bg-white/10 hover:text-white"><X className="h-4 w-4" /></button>
+          <button type="button" aria-label="Dismiss install suggestion" onClick={() => setShowInstallNotice(false)} className="shrink-0 rounded-md p-1.5 text-white/55 transition-colors hover:bg-white/10 hover:text-white"><X className="h-4 w-4" /></button>
           {showIosHelp && <p className="absolute right-2 top-full z-30 mt-2 w-64 rounded-xl border border-white/15 bg-[#14223D] p-3 text-xs leading-5 text-white shadow-xl">In Safari, tap <strong>Share</strong>, then choose <strong>Add to Home Screen</strong>.</p>}
         </div>
       )}
@@ -234,7 +241,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
             <img
               src={cpiLogo}
               alt="Cross Passion International"
-              className="w-12 h-12 sm:w-20 sm:h-20 lg:w-28 lg:h-28 object-contain drop-shadow-xl"
+              className="w-16 h-16 sm:w-20 sm:h-20 lg:w-28 lg:h-28 object-contain drop-shadow-xl"
             />
 
             <p className="hidden text-[10px] sm:block sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#FFFFFF]/65">CPI</p>

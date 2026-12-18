@@ -19,6 +19,12 @@ import { validateText, validateAmount, validateCount, validateDateNotFuture } fr
 const inputCls =
   'w-full bg-[#0F172A]    px-3 py-2 text-sm text-[#FFFFFF]/78 placeholder-[#FFFFFF]/78 focus:outline-none focus:ring-2 focus:ring-[#2563EB] transition-colors';
 const labelCls = 'block text-xs text-[#FFFFFF]/78 mb-1 font-medium';
+const getLocalDateKey = (date = new Date()) => {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+};
 
 export const CellMeetingsView: React.FC = () => {
   const {
@@ -41,7 +47,7 @@ export const CellMeetingsView: React.FC = () => {
   const [selectedAttendeeIds, setSelectedAttendeeIds] = useState<string[]>([]);
   const [memberSearch, setMemberSearch] = useState('');
   const [form, setForm] = useState({
-    date: new Date().toISOString().split('T')[0],
+    date: getLocalDateKey(),
     topic: '',
     attendeesCount: '',
     offeringAmount: '',
@@ -133,7 +139,7 @@ export const CellMeetingsView: React.FC = () => {
           await batchSaveAttendance(attendancePayload, 'Cell Meeting', 'cell');
         }
         setForm({
-          date: new Date().toISOString().split('T')[0],
+          date: getLocalDateKey(),
           topic: '',
           attendeesCount: '',
           offeringAmount: '',
@@ -165,7 +171,7 @@ export const CellMeetingsView: React.FC = () => {
               setEditingId(null);
               setSelectedAttendeeIds([]);
               setMemberSearch('');
-              setForm({ date: new Date().toISOString().split('T')[0], topic: '', attendeesCount: '0', offeringAmount: '', notes: '' });
+              setForm({ date: getLocalDateKey(), topic: '', attendeesCount: '0', offeringAmount: '', notes: '' });
               setShowForm(true);
               setSubmitted(false);
             }}

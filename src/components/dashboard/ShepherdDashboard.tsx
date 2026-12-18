@@ -46,13 +46,14 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
 
   const flockCount = visibleMembers.length;
   const [exportError, setExportError] = useState('');
-  const [trendTab, setTrendTab] = useState<'cell_attendance' | 'church_attendance' | 'cell_offering'>('cell_attendance');
-  const [ppitSummary, setPpitSummary] = useState<{
+  const [trendTab, setTrendTab] = useState<'cell_attendance' | 'church_attendance' | 'cell_offering' | 'ppit_attendance'>('cell_attendance');
+  const [ppitSummaries, setPpitSummaries] = useState<{
     sessionDate: string;
     presentCount: number;
     absentCount: number;
     totalCount: number;
-  } | null>(null);
+  }[]>([]);
+  const ppitSummary = ppitSummaries[ppitSummaries.length - 1] || null;
 
   useEffect(() => {
     if (!isSupabaseConfigured || !currentUser.isPpitShepherd) return;
@@ -60,17 +61,15 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
     const loadPpitSummary = async () => {
       const { data } = await (supabase.from('ppit_summary') as any)
         .select('*')
-        .order('session_date', { ascending: false })
-        .limit(1)
-        .maybeSingle();
+        .order('session_date', { ascending: true });
 
-      if (data) {
-        setPpitSummary({
-          sessionDate: data.session_date,
-          presentCount: data.present_count,
-          absentCount: data.absent_count,
-          totalCount: data.total_count
-        });
+      if (Array.isArray(data)) {
+        setPpitSummaries(data.map((summary: any) => ({
+          sessionDate: summary.session_date,
+          presentCount: summary.present_count,
+          absentCount: summary.absent_count,
+          totalCount: summary.total_count
+        })));
       }
     };
 
@@ -367,30 +366,78 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
 
       {/* Shepherd Trend Analysis (Cell Meetings Attendance, Church Attendance, Cell Offerings) */}
       {(() => {
-        const now = new Date();
+        const dateKey = (date: Date) => {
+          const year = date.getFullYear();
+          const month = String(date.getMonth() + 1).padStart(2, '0');
+          const day = String(date.getDate()).padStart(2, '0');
+          return `${year}-${month}-${day}`;
+        };
+        const formatDateLabel = (dateKeyValue: string) => {
+          const [year, month, day] = dateKeyValue.slice(0, 10).split('-').map(Number);
+          return new Date(year, month - 1, day).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+        };
+        const today = new Date();
+        today.setHours(12, 0, 0, 0);
         const weeks = Array.from({ length: 6 }, (_, idx) => {
           const offset = 5 - idx;
-          const end = new Date(now);
-          end.setDate(now.getDate() - offset * 7);
+          const end = new Date(today);
+          end.setDate(today.getDate() - offset * 7);
           const start = new Date(end);
           start.setDate(end.getDate() - 6);
-          const startStr = start.toISOString().split('T')[0];
-          const endStr = end.toISOString().split('T')[0];
-          const label = end.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+          const startStr = dateKey(start);
+          const endStr = dateKey(end);
+          const weekEndLabel = formatDateLabel(endStr);
 
-          const weekMeetings = visibleCellMeetings.filter((cm) => cm.date >= startStr && cm.date <= endStr);
+          const weekMeetings = visibleCellMeetings.filter((cm) => {
+            const meetingDate = cm.date.slice(0, 10);
+            return meetingDate >= startStr && meetingDate <= endStr;
+          });
           const cellAtt = weekMeetings.reduce((sum, cm) => sum + (cm.attendeesCount || 0), 0);
           const cellOff = weekMeetings.reduce((sum, cm) => sum + (cm.offeringAmount || 0), 0);
+          const latestCellDate = weekMeetings
+            .map((meeting) => meeting.date.slice(0, 10))
+            .sort()
+            .slice(-1)[0];
 
-          const churchAtt = visibleAttendance.filter(
-            (a) =>
-              a.serviceDate >= startStr &&
-              a.serviceDate <= endStr &&
-              a.serviceCategory !== 'cell' &&
-              a.status === 'Present'
-          ).length;
+          const weekChurchAttendance = visibleAttendance.filter((record) => {
+            const serviceDate = record.serviceDate.slice(0, 10);
+            return serviceDate >= startStr &&
+              serviceDate <= endStr &&
+              record.serviceCategory !== 'cell' &&
+              record.status === 'Present';
+          });
+          const churchAtt = weekChurchAttendance.length;
+          const latestChurchDate = weekChurchAttendance
+            .map((record) => record.serviceDate.slice(0, 10))
+            .sort()
+            .slice(-1)[0];
+          const weekPpitSessions = ppitSummaries.filter((summary) => {
+            const sessionDate = summary.sessionDate.slice(0, 10);
+            return sessionDate >= startStr && sessionDate <= endStr;
+          });
+          const ppitPresent = weekPpitSessions.reduce((sum, session) => sum + session.presentCount, 0);
+          const ppitTotal = weekPpitSessions.reduce((sum, session) => sum + session.totalCount, 0);
+          const ppitRate = ppitTotal > 0 ? Math.round((ppitPresent / ppitTotal) * 100) : 0;
+          const latestPpitDate = weekPpitSessions
+            .map((session) => session.sessionDate.slice(0, 10))
+            .sort()
+            .slice(-1)[0];
 
-          return { label, cellAtt, churchAtt, cellOff, meetingsCount: weekMeetings.length };
+          return {
+            label: trendTab === 'church_attendance'
+              ? (latestChurchDate ? formatDateLabel(latestChurchDate) : weekEndLabel)
+              : trendTab === 'ppit_attendance'
+                ? (latestPpitDate ? formatDateLabel(latestPpitDate) : weekEndLabel)
+                : (latestCellDate ? formatDateLabel(latestCellDate) : weekEndLabel),
+            churchLabel: latestChurchDate ? formatDateLabel(latestChurchDate) : weekEndLabel,
+            ppitPresent,
+            ppitTotal,
+            ppitRate,
+            cellAtt,
+            churchAtt,
+            cellOff,
+            meetingsCount: weekMeetings.length
+          };
         });
 
         const activeValues = weeks.map((w) =>
@@ -398,7 +445,9 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
             ? w.cellAtt
             : trendTab === 'church_attendance'
             ? w.churchAtt
-            : w.cellOff
+            : trendTab === 'ppit_attendance'
+              ? w.ppitPresent
+              : w.cellOff
         );
         const rawMax = Math.max(1, ...activeValues);
         const yMax = Math.ceil(rawMax / 4) * 4 || 4;
@@ -427,7 +476,10 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
                 {[
                   { id: 'cell_attendance' as const, label: 'Cell Attendance' },
                   { id: 'church_attendance' as const, label: 'Church Attendance' },
-                  { id: 'cell_offering' as const, label: 'Cell Offerings' }
+                  { id: 'cell_offering' as const, label: 'Cell Offerings' },
+                  ...(currentUser.isPpitShepherd
+                    ? [{ id: 'ppit_attendance' as const, label: 'PPIT Attendance' }]
+                    : [])
                 ].map((tab) => (
                   <button
                     key={tab.id}
@@ -446,6 +498,11 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
             </div>
 
             <div className="w-full overflow-x-auto">
+              {trendTab === 'ppit_attendance' && ppitSummaries.length === 0 ? (
+                <div className="flex min-h-52 items-center justify-center rounded-xl border border-white/10 bg-[#0F172A] px-5 text-center text-sm text-white/65">
+                  No PPIT attendance sessions have been recorded yet. Saved sessions will appear here.
+                </div>
+              ) : (
               <svg viewBox="0 0 740 255" className="w-full min-w-[460px] h-52" role="img" aria-label="Shepherd weekly trend analysis">
                 <defs>
                   <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
@@ -474,7 +531,9 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
                       <title>
                         {trendTab === 'cell_offering'
                           ? `${weeks[idx].label}: GH₵ ${activeValues[idx].toFixed(2)}`
-                          : `${weeks[idx].label}: ${activeValues[idx]}`}
+                          : trendTab === 'ppit_attendance'
+                            ? `${weeks[idx].label}: ${weeks[idx].ppitPresent}/${weeks[idx].ppitTotal} present (${weeks[idx].ppitRate}%)`
+                            : `${trendTab === 'church_attendance' ? weeks[idx].churchLabel : weeks[idx].label}: ${activeValues[idx]}`}
                       </title>
                     </circle>
                     <text x={p.x} y="242" textAnchor="middle" fontSize="10" fill="rgba(255,255,255,0.78)">
@@ -483,6 +542,7 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
                   </g>
                 ))}
               </svg>
+              )}
             </div>
           </div>
         );

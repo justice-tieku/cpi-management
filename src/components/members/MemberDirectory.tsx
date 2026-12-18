@@ -129,7 +129,7 @@ export const MemberDirectory: React.FC<{
           )}
         </div>
       </div>
-      {exportError && <p className="rounded-lg  border-[#FFFFFF]/20 bg-[#111D35] p-3 text-sm font-semibold text-[#FFFFFF]" role="alert">{exportError}</p>}
+      {exportError && <p key={exportError} data-feedback="error" className="rounded-lg  border-[#FFFFFF]/20 bg-[#111D35] p-3 text-sm font-semibold text-[#FFFFFF]" role="alert">{exportError}</p>}
 
       <div data-tour="members-tabs" className="inline-flex w-full sm:w-fit items-center gap-1 rounded-xl border border-white/20 bg-[#111D35] p-1">
         <button

@@ -415,6 +415,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               {profileStatus && (
                 <div
+                  key={profileStatus.message}
                   data-feedback={profileStatus.isError ? 'error' : 'success'}
                   className="rounded-lg border p-2.5 text-xs font-semibold flex items-center gap-2"
                 >
@@ -490,6 +491,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                   {passwordStatus && (
                     <div
+                      key={passwordStatus.message}
                       data-feedback={passwordStatus.isError ? 'error' : 'success'}
                       className="rounded-lg border p-2.5 text-xs font-semibold flex items-center gap-2"
                     >

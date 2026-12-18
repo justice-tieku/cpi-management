@@ -694,7 +694,7 @@ export const PPITManagement: React.FC = () => {
       setTimeout(() => {
         setShowTransferModal(false);
         setTransferSuccess('');
-      }, 2500);
+      }, 3000);
     } else {
       setTransferError(result.error || 'Unable to transfer PPIT role. Please try again.');
     }
@@ -791,8 +791,8 @@ export const PPITManagement: React.FC = () => {
                     ))}
                   </select>
                 </label>
-                {transferError && <p className="rounded-lg  border-[#FFFFFF]/20 bg-[#111D35] p-3 text-sm font-semibold text-[#FFFFFF]" role="alert">{transferError}</p>}
-                {transferSuccess && <p className="rounded-lg  border-[#FFFFFF]/20 bg-[#111D35] p-3 text-sm font-semibold text-[#2563EB]" role="status">{transferSuccess}</p>}
+                {transferError && <p key={transferError} data-feedback="error" className="rounded-lg  border-[#FFFFFF]/20 bg-[#111D35] p-3 text-sm font-semibold text-[#FFFFFF]" role="alert">{transferError}</p>}
+                {transferSuccess && <p key={transferSuccess} data-feedback="success" className="rounded-lg  border-[#FFFFFF]/20 bg-[#111D35] p-3 text-sm font-semibold text-[#2563EB]" role="status">{transferSuccess}</p>}
                 {shepherds.length === 0 && <p className="text-sm text-[#FFFFFF]">Create a shepherd account before assigning PPIT responsibility.</p>}
                 <div className="flex justify-end gap-2">
                   <button
@@ -825,7 +825,7 @@ export const PPITManagement: React.FC = () => {
       </p>
       {error && <div className="rounded-lg  border-[#FFFFFF]/20 bg-[#111D35] p-3 text-sm font-semibold text-[#FFFFFF]" role="alert">{error}</div>}
       {notice && (
-        <div data-feedback={notice.isError ? 'error' : 'success'} className={`rounded-lg p-3 text-sm font-semibold ${notice.isError ? 'border-[#FFFFFF]/20 bg-[#111D35] text-[#FFFFFF]' : 'border-[#FFFFFF]/20 bg-[#111D35] text-[#2563EB]'}`} role={notice.isError ? 'alert' : 'status'}>
+        <div key={notice.message} data-feedback={notice.isError ? 'error' : 'success'} className={`rounded-lg p-3 text-sm font-semibold ${notice.isError ? 'border-[#FFFFFF]/20 bg-[#111D35] text-[#FFFFFF]' : 'border-[#FFFFFF]/20 bg-[#111D35] text-[#2563EB]'}`} role={notice.isError ? 'alert' : 'status'}>
           {notice.message}
         </div>
       )}
@@ -1049,7 +1049,7 @@ export const PPITManagement: React.FC = () => {
             </div>
             {(canManage || isPastor) && (
               <div className="flex items-center gap-2">
-                {exportError && <span className="text-xs text-[#FFFFFF]">{exportError}</span>}
+                {exportError && <span key={exportError} data-feedback="error" className="text-xs text-[#FFFFFF]">{exportError}</span>}
                 <button
                   type="button"
                   onClick={() => void handleHistoryExport('excel')}
@@ -1287,7 +1287,7 @@ export const PPITManagement: React.FC = () => {
               <h2 id="ppit-member-modal-title" className="text-base font-bold text-[#FFFFFF]">{editingMember ? 'Edit PPIT member' : 'Add PPIT member'}</h2>
               <button type="button" onClick={() => setIsCreatingMember(false)} aria-label="Close dialog" className="rounded-lg p-2 text-[#FFFFFF]/78 hover:bg-white/10"><X className="h-4 w-4" /></button>
             </div>
-            {memberFormError && <div className="rounded-lg border p-3 text-sm font-semibold" role="alert">{memberFormError}</div>}
+            {memberFormError && <div key={memberFormError} data-feedback="error" className="rounded-lg border p-3 text-sm font-semibold" role="alert">{memberFormError}</div>}
             <label className="block text-xs text-[#FFFFFF]/78">
               Full name
               <input required minLength={2} maxLength={120} value={memberForm.name} onChange={(event) => { setMemberForm((form) => ({ ...form, name: event.target.value })); setMemberFormError(''); }} className="mt-1 w-full rounded-lg bg-[#17212D] px-3 py-2.5 text-sm text-[#FFFFFF] outline-none focus:ring-2 focus:ring-[#2563EB]" />

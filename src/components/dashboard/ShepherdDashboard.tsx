@@ -219,7 +219,7 @@ export const ShepherdDashboard: React.FC<ShepherdDashboardProps> = ({ onNavigate
         </div>
       </div>
 
-      {exportError && <p className="rounded-lg  border-[#FFFFFF]/20 bg-[#111D35] p-3 text-sm font-semibold text-[#FFFFFF]" role="alert">{exportError}</p>}
+      {exportError && <p key={exportError} data-feedback="error" className="rounded-lg  border-[#FFFFFF]/20 bg-[#111D35] p-3 text-sm font-semibold text-[#FFFFFF]" role="alert">{exportError}</p>}
 
       {/* Red List Alert Banner for Shepherd */}
       {redListMembers.length > 0 && (

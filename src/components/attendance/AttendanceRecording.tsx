@@ -188,7 +188,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
   const handleSave = async () => {
     if (displayedMembers.length === 0) {
       setSaveNotice({ message: 'There is no data to save.', isError: true });
-      setTimeout(() => setSaveNotice(null), 4000);
+      setTimeout(() => setSaveNotice(null), 3000);
       return;
     }
     if (!serviceDate) {
@@ -221,7 +221,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
     } else {
       setSaveNotice({ message: result.error || 'Unable to save the record. Please try again.', isError: true });
     }
-    setTimeout(() => setSaveNotice(null), 4000);
+    setTimeout(() => setSaveNotice(null), 3000);
   };
 
   // Filter members according to search, cell filter, and optional unmarked-only filter
@@ -270,7 +270,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
         isError: true
       });
     }
-    setTimeout(() => setSaveNotice(null), 4000);
+    setTimeout(() => setSaveNotice(null), 3000);
   };
 
   // Calculate metrics
@@ -436,7 +436,7 @@ export const AttendanceRecording: React.FC<{ embedded?: boolean }> = ({ embedded
       </div>
 
       {saveNotice && (
-        <div data-feedback={saveNotice.isError ? 'error' : 'success'} className={`flex items-center gap-2 rounded-lg  px-4 py-3 text-xs font-semibold ${
+        <div key={saveNotice.message} data-feedback={saveNotice.isError ? 'error' : 'success'} className={`flex items-center gap-2 rounded-lg  px-4 py-3 text-xs font-semibold ${
           saveNotice.isError ? 'border-[#FFFFFF]/20 bg-[#111D35] text-[#FFFFFF]' : 'border-[#FFFFFF]/20 bg-[#111D35] text-[#2563EB]'
         }`}>
           {saveNotice.isError ? <AlertCircle className="w-4 h-4 shrink-0 text-[#FFFFFF]" /> : <CheckCircle2 className="w-4 h-4 shrink-0 text-[#2563EB]" />}

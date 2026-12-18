@@ -92,7 +92,7 @@ export const DirectOutreachModal: React.FC<DirectOutreachModalProps> = ({
   const handleCopy = () => {
     navigator.clipboard.writeText(message);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setTimeout(() => setCopied(false), 3000);
   };
 
   return (
@@ -169,7 +169,7 @@ export const DirectOutreachModal: React.FC<DirectOutreachModalProps> = ({
           </div>
 
           {errorNotice && (
-            <div className="p-3 bg-[#0F172A] text-[#FFFFFF] text-xs flex items-center gap-2">
+            <div key={errorNotice} data-feedback="error" className="p-3 bg-[#0F172A] text-[#FFFFFF] text-xs flex items-center gap-2">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{errorNotice}</span>
             </div>

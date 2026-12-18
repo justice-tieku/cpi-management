@@ -54,7 +54,7 @@ export const PasswordRecovery: React.FC<PasswordRecoveryProps> = ({ onComplete }
         </div>
 
         {message && (
-          <div data-feedback={message.isError ? 'error' : 'success'} className={`mb-5 flex items-start gap-2 rounded-lg p-3 text-sm ${message.isError
+          <div key={message.text} data-feedback={message.isError ? 'error' : 'success'} className={`mb-5 flex items-start gap-2 rounded-lg p-3 text-sm ${message.isError
             ? 'border-[#FFFFFF]/20 bg-[#111D35] text-[#FFFFFF]'
             : 'border-[#FFFFFF]/20 bg-[#111D35] text-[#2563EB]'
           }`} role={message.isError ? 'alert' : 'status'}>

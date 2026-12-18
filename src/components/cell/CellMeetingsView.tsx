@@ -150,7 +150,7 @@ export const CellMeetingsView: React.FC = () => {
         setSubmitted(true);
         setEditingId(null);
         setShowForm(false);
-        setTimeout(() => setSubmitted(false), 4000);
+        setTimeout(() => setSubmitted(false), 3000);
       } else {
         setError(result.error || 'Unable to save the record. Please try again.');
       }
@@ -185,7 +185,7 @@ export const CellMeetingsView: React.FC = () => {
 
       {/* Success banner */}
       {submitted && (
-        <div className="flex items-center gap-2 bg-[#0F172A]/30 text-[#FFFFFF] px-4 py-3 text-sm">
+        <div data-feedback="success" className="flex items-center gap-2 bg-[#0F172A]/30 text-[#FFFFFF] px-4 py-3 text-sm">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           Cell meeting recorded and offering submitted to the finance ledger.
         </div>
@@ -571,7 +571,7 @@ export const CellMeetingsView: React.FC = () => {
               </div>
 
               {error && (
-                <p className="text-sm px-3 py-2 md:col-span-2" role="alert">
+                <p key={error} data-feedback="error" className="text-sm px-3 py-2 md:col-span-2" role="alert">
                   {error}
                 </p>
               )}

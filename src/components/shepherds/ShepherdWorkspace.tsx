@@ -106,7 +106,7 @@ export const ShepherdWorkspace: React.FC = () => {
     }
     setNewNote('');
     setNoteNotice({ message: 'Touchpoint note saved.', isError: false });
-    setTimeout(() => setNoteNotice(null), 3500);
+    setTimeout(() => setNoteNotice(null), 3000);
   };
 
   const handleDeleteNote = async (noteId: string) => {
@@ -486,7 +486,7 @@ export const ShepherdWorkspace: React.FC = () => {
             </div>
 
             {noteNotice && (
-              <div data-feedback={noteNotice.isError ? 'error' : 'success'} className="rounded-lg border border-white/20 bg-[#0F172A] p-2.5 text-xs font-semibold flex items-center gap-2 text-[#FFFFFF]">
+              <div key={noteNotice.message} data-feedback={noteNotice.isError ? 'error' : 'success'} className="rounded-lg border border-white/20 bg-[#0F172A] p-2.5 text-xs font-semibold flex items-center gap-2 text-[#FFFFFF]">
                 {noteNotice.isError ? <AlertCircle className="w-4 h-4 shrink-0 text-[#FFFFFF]" /> : <CheckCircle2 className="w-4 h-4 shrink-0 text-[#FFFFFF]" />}
                 <span>{noteNotice.message}</span>
               </div>

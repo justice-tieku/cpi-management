@@ -82,7 +82,7 @@ export const AnnouncementsBoard: React.FC = () => {
         setEditingId(null);
         setShowModal(false);
         setBannerNotice({ message: editingId ? 'Announcement updated successfully.' : 'Information sent successfully.', isError: false });
-        setTimeout(() => setBannerNotice(null), 4000);
+        setTimeout(() => setBannerNotice(null), 3000);
       } else {
         setFormError(res.error || 'Unable to save the record. Please try again.');
       }
@@ -113,7 +113,7 @@ export const AnnouncementsBoard: React.FC = () => {
   return (
     <div className="p-4 sm:p-6 max-w-4xl mx-auto space-y-5">
       {bannerNotice && (
-        <div data-feedback={bannerNotice.isError ? 'error' : 'success'} className="rounded-xl border border-white/20 bg-[#111D35] p-4 text-xs font-semibold text-[#FFFFFF] flex items-center gap-2">
+        <div key={bannerNotice.message} data-feedback={bannerNotice.isError ? 'error' : 'success'} className="rounded-xl border border-white/20 bg-[#111D35] p-4 text-xs font-semibold text-[#FFFFFF] flex items-center gap-2">
           {bannerNotice.isError ? <AlertCircle className="w-4 h-4 shrink-0 text-[#FFFFFF]" /> : <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-300" />}
           <span>{bannerNotice.message}</span>
         </div>

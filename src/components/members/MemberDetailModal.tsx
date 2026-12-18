@@ -168,7 +168,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
         setTimeout(() => {
           setSaveNotice(null);
           setIsEditing(false);
-        }, 1200);
+        }, 3000);
       } else {
         setSaveNotice({ message: result.error || 'Unable to save the record. Please try again.', isError: true });
       }
@@ -210,7 +210,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
     if (result.success) {
       setSaveNotice({ message: 'Member assigned to shepherd successfully.', isError: false });
       setAssignReason('');
-      setTimeout(() => setSaveNotice(null), 1500);
+      setTimeout(() => setSaveNotice(null), 3000);
     } else {
       setSaveNotice({ message: result.error || 'Unable to assign this member.', isError: true });
     }
@@ -326,7 +326,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
 
         {/* Status feedback alert */}
         {saveNotice && (
-          <div data-feedback={saveNotice.isError ? 'error' : 'success'} className={`mx-5 mt-4 rounded-lg  p-3 text-xs font-semibold flex items-center gap-2 ${
+          <div key={saveNotice.message} data-feedback={saveNotice.isError ? 'error' : 'success'} className={`mx-5 mt-4 rounded-lg  p-3 text-xs font-semibold flex items-center gap-2 ${
             saveNotice.isError ? 'border-[#FFFFFF]/20 bg-[#111D35] text-[#FFFFFF]' : 'border-[#FFFFFF]/20 bg-[#111D35] text-[#2563EB]'
           }`}>
             {saveNotice.isError ? <AlertCircle className="w-4 h-4 shrink-0 text-[#FFFFFF]" /> : <CheckCircle2 className="w-4 h-4 shrink-0 text-[#2563EB]" />}

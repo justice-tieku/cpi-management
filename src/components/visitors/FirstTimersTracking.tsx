@@ -82,7 +82,7 @@ export const FirstTimersTracking: React.FC = () => {
     } else {
       setFeedback({ message: res.error || 'Unable to log contact attempt.', isError: true });
     }
-    setTimeout(() => setFeedback(null), 2500);
+    setTimeout(() => setFeedback(null), 3000);
   };
 
   const handleAdvanceStage = async (visitor: VisitorRecord) => {
@@ -95,7 +95,7 @@ export const FirstTimersTracking: React.FC = () => {
     } else {
       setFeedback({ message: res.error || 'Unable to advance stage.', isError: true });
     }
-    setTimeout(() => setFeedback(null), 2500);
+    setTimeout(() => setFeedback(null), 3000);
   };
 
   const openEditModal = (visitor: VisitorRecord) => {
@@ -227,7 +227,7 @@ export const FirstTimersTracking: React.FC = () => {
       </div>
 
       {feedback && (
-        <div data-feedback={feedback.isError ? 'error' : 'success'} className={`rounded-lg  p-3.5 text-xs font-semibold flex items-center gap-2 ${
+        <div key={feedback.message} data-feedback={feedback.isError ? 'error' : 'success'} className={`rounded-lg  p-3.5 text-xs font-semibold flex items-center gap-2 ${
           feedback.isError ? 'border-[#FFFFFF]/20 bg-[#111D35] text-[#FFFFFF]' : 'border-[#FFFFFF]/20 bg-[#111D35] text-[#2563EB]'
         }`}>
           <CheckCircle2 className={`w-4 h-4 shrink-0 ${feedback.isError ? 'text-[#FFFFFF]' : 'text-[#2563EB]'}`} />
@@ -485,7 +485,7 @@ export const FirstTimersTracking: React.FC = () => {
             </div>
 
             {editError && (
-              <div className="rounded-lg  border-[#FFFFFF]/20 bg-[#111D35] p-3 text-[#FFFFFF] text-xs font-semibold" role="alert">
+              <div key={editError} data-feedback="error" className="rounded-lg  border-[#FFFFFF]/20 bg-[#111D35] p-3 text-[#FFFFFF] text-xs font-semibold" role="alert">
                 {editError}
               </div>
             )}

@@ -39,7 +39,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
   const [requiresEmailVerification, setRequiresEmailVerification] = useState(false);
-  const [verificationStatus, setVerificationStatus] = useState('');
+  const [verificationStatus, setVerificationStatus] = useState<{ message: string; isError: boolean } | null>(null);
   const [isResendingVerification, setIsResendingVerification] = useState(false);
 
   // Forgot password modal
@@ -58,7 +58,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
   useEffect(() => {
     const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
     if (hashParams.get('type') === 'signup' || new URLSearchParams(window.location.search).get('verified') === '1') {
-      setVerificationStatus('Verification successful, please login.');
+      setVerificationStatus({ message: 'Verification successful, please login.', isError: false });
     }
   }, []);
 
@@ -72,7 +72,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
     setRole(selectedRole);
     setError('');
     setRequiresEmailVerification(false);
-    setVerificationStatus('');
+    setVerificationStatus(null);
     setEmail('');
     setPassword('');
   };
@@ -181,8 +181,9 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
   const handleResendVerification = async () => {
     const cleanEmail = email.trim().toLowerCase();
     if (!cleanEmail) return;
+    setError('');
     setIsResendingVerification(true);
-    setVerificationStatus('');
+    setVerificationStatus(null);
     try {
       const { error: resendError } = await supabase.auth.resend({
         type: 'signup',
@@ -190,12 +191,15 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
         options: { emailRedirectTo: getAuthRedirectUrl() }
       });
       if (resendError) throw resendError;
-      setVerificationStatus('A new verification link has been sent. Check your inbox and spam folder.');
+      setVerificationStatus({ message: 'A new verification link has been sent. Check your inbox and spam folder.', isError: false });
     } catch (resendError: any) {
       const message = String(resendError?.message || '').toLowerCase();
-      setVerificationStatus(message.includes('rate') || resendError?.status === 429
-        ? 'Please wait a few minutes before requesting another verification email.'
-        : 'We could not send the verification email. Please contact your pastor.');
+      setVerificationStatus({
+        message: message.includes('rate') || resendError?.status === 429
+          ? 'Please wait a few minutes before requesting another verification email.'
+          : 'We could not send the verification email. Please contact your pastor.',
+        isError: true
+      });
     } finally {
       setIsResendingVerification(false);
     }
@@ -404,12 +408,12 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
 
                 {/* Error Banner */}
                 {verificationStatus && (
-                  <div className="rounded-lg border border-emerald-400/35 bg-emerald-950/25 px-3 py-2.5 text-sm text-emerald-200" role="status">
-                    {verificationStatus}
+                  <div key={verificationStatus.message} data-feedback={verificationStatus.isError ? 'error' : 'success'} className="rounded-lg border border-emerald-400/35 bg-emerald-950/25 px-3 py-2.5 text-sm text-emerald-200" role={verificationStatus.isError ? 'alert' : 'status'}>
+                    {verificationStatus.message}
                   </div>
                 )}
                 {error && (
-                  <div className={`rounded-lg border text-sm font-semibold p-3 flex items-center gap-2 ${requiresEmailVerification ? 'border-amber-400/40 bg-amber-950/25 text-amber-100' : 'border-red-400/40 bg-red-950/30 text-red-300'}`} role="alert">
+                  <div key={error} data-feedback="error" className={`rounded-lg border text-sm font-semibold p-3 flex items-center gap-2 ${requiresEmailVerification ? 'border-amber-400/40 bg-amber-950/25 text-amber-100' : 'border-red-400/40 bg-red-950/30 text-red-300'}`} role="alert">
                     <AlertCircle className={`w-4 h-4 flex-shrink-0 ${requiresEmailVerification ? 'text-amber-200' : 'text-red-300'}`} />
                     <span>{error}</span>
                   </div>
@@ -482,6 +486,7 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
 
               {forgotStatus && (
                 <div
+                  key={forgotStatus.message}
                   data-feedback={forgotStatus.isError ? 'error' : 'success'}
                   className={`rounded-lg  p-3 text-xs font-semibold flex items-center gap-2 ${
                     forgotStatus.isError

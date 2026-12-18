@@ -142,7 +142,7 @@ export const ShepherdReports: React.FC = () => {
         isError: true
       });
     }
-    setTimeout(() => setActionNotice(null), 3500);
+    setTimeout(() => setActionNotice(null), 3000);
   };
 
   const handleExport = async (format: 'excel' | 'pdf') => {
@@ -222,7 +222,7 @@ export const ShepherdReports: React.FC = () => {
           setShowSubmitModal(false);
           setEditingReportId(null);
           setNarrativeInput('');
-        }, 1200);
+        }, 3000);
       } else {
         setStatusError(res.error || 'Unable to save the record. Please try again.');
       }
@@ -263,14 +263,14 @@ export const ShepherdReports: React.FC = () => {
       </div>
 
       {exportError && (
-        <div className="rounded-lg border border-white/20 bg-[#111D35] p-3 text-[#FFFFFF] text-xs font-semibold flex items-center gap-2">
+        <div key={exportError} data-feedback="error" className="rounded-lg border border-white/20 bg-[#111D35] p-3 text-[#FFFFFF] text-xs font-semibold flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0 text-[#FFFFFF]" />
           <span>{exportError}</span>
         </div>
       )}
 
       {actionNotice && (
-        <div className="rounded-lg border border-white/20 bg-[#111D35] p-3 text-[#FFFFFF] text-xs font-semibold flex items-center gap-2">
+        <div key={actionNotice.message} data-feedback={actionNotice.isError ? 'error' : 'success'} className="rounded-lg border border-white/20 bg-[#111D35] p-3 text-[#FFFFFF] text-xs font-semibold flex items-center gap-2">
           {actionNotice.isError ? <AlertCircle className="w-4 h-4 shrink-0" /> : <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-300" />}
           <span>{actionNotice.message}</span>
         </div>
@@ -592,7 +592,7 @@ export const ShepherdReports: React.FC = () => {
             </div>
 
             {submittedNotice && (
-              <div data-feedback="success" className="rounded-lg border border-emerald-400/40 bg-emerald-500/15 p-3 text-sm font-semibold text-emerald-200 flex items-center gap-2">
+              <div key={submittedNotice} data-feedback="success" className="rounded-lg border border-emerald-400/40 bg-emerald-500/15 p-3 text-sm font-semibold text-emerald-200 flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 shrink-0" />
                 <span>{submittedNotice}</span>
               </div>
@@ -619,7 +619,7 @@ export const ShepherdReports: React.FC = () => {
               </div>
 
               {statusError && (
-                <div className="rounded-lg border border-white/20 bg-[#111D35] p-3 text-[#FFFFFF] text-xs font-semibold flex items-center gap-2">
+                <div key={statusError} data-feedback="error" className="rounded-lg border border-white/20 bg-[#111D35] p-3 text-[#FFFFFF] text-xs font-semibold flex items-center gap-2">
                   <AlertCircle className="w-4 h-4 shrink-0 text-[#FFFFFF]" />
                   <span>{statusError}</span>
                 </div>

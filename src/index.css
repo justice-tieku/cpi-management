@@ -53,6 +53,33 @@ body {
   background-color: rgba(127, 29, 29, 0.2) !important;
 }
 
+[data-feedback] {
+  animation: feedback-auto-dismiss 3s ease forwards;
+}
+
+@keyframes feedback-auto-dismiss {
+  0%, 88% {
+    opacity: 1;
+    max-height: 20rem;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    max-height: 0;
+    margin-block: 0;
+    padding-block: 0;
+    border-block-width: 0;
+    overflow: hidden;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-feedback] {
+    animation-timing-function: step-end;
+  }
+}
+
 main .rounded-xl:not(a):not(button):not([role="button"]) {
   cursor: default;
   transition: transform 200ms ease-out, box-shadow 200ms ease-out, background-color 200ms ease-out;

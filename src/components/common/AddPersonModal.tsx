@@ -99,7 +99,7 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
             onClose();
             onRegistered?.();
             resetForm();
-          }, 1200);
+          }, 3000);
         } else {
           setFeedback({
             type: 'error',
@@ -137,7 +137,7 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
             onClose();
             onRegistered?.();
             resetForm();
-          }, 1200);
+          }, 3000);
         } else {
           setFeedback({
             type: 'error',
@@ -231,6 +231,7 @@ export const AddPersonModal: React.FC<AddPersonModalProps> = ({
         {/* Feedback Alert */}
         {feedback && (
           <div
+            key={feedback.message}
             data-feedback={feedback.type}
             className={`mx-4 mt-3 rounded-lg  px-4 py-2.5 text-xs font-semibold flex items-center gap-2 ${
               feedback.type === 'success'

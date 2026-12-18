@@ -241,7 +241,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
           ? `PPIT permission granted to ${activeShepherd.name}.`
           : `PPIT permission revoked from ${activeShepherd.name}.`
       );
-      setTimeout(() => setSuccessNotice(''), 5000);
+      setTimeout(() => setSuccessNotice(''), 3000);
     } else {
       setReassignError(result.error || 'Unable to update PPIT permission.');
     }
@@ -256,7 +256,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
       const result = await deleteShepherd(activeShepherd.id);
       if (result.success) {
         setSuccessNotice('Shepherd deleted successfully.');
-        setTimeout(() => setSuccessNotice(''), 5000);
+        setTimeout(() => setSuccessNotice(''), 3000);
       } else {
         setShepherdActionError(result.error || 'Unable to delete the shepherd.');
       }
@@ -295,7 +295,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
     if (res.success) {
       setTableSelectedIds((prev) => prev.filter((id) => id !== memberId));
       setSuccessNotice(`${memberName} has been unassigned.`);
-      setTimeout(() => setSuccessNotice(''), 5000);
+      setTimeout(() => setSuccessNotice(''), 3000);
     } else {
       setShepherdActionError(res.error || 'Unable to unassign member.');
     }
@@ -317,7 +317,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
           setTableSelectedIds([]);
           setSuccessNotice(`Unassigned ${res.count || selectedModalMemberIds.length} member(s) successfully.`);
           setShowReassignModal(false);
-          setTimeout(() => setSuccessNotice(''), 5000);
+          setTimeout(() => setSuccessNotice(''), 3000);
         } else {
           setReassignError(res.error || 'Unable to unassign selected members.');
         }
@@ -355,7 +355,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
             : `${('count' in res && res.count) || selectedModalMemberIds.length} members assigned successfully.`
         );
         setShowReassignModal(false);
-        setTimeout(() => setSuccessNotice(''), 5000);
+        setTimeout(() => setSuccessNotice(''), 3000);
       } else {
         setReassignError(res.error || 'Unable to assign selected members. Please try again.');
       }
@@ -431,13 +431,13 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
 
       {/* Success Notification Alert */}
       {successNotice && (
-        <div data-feedback="success" className="rounded-lg border p-4 text-xs font-semibold flex items-center gap-2 shadow-sm">
+        <div key={successNotice} data-feedback="success" className="rounded-lg border p-4 text-xs font-semibold flex items-center gap-2 shadow-sm">
           <CheckCircle2 className="w-4 h-4 text-[#2563EB] shrink-0" />
           <span>{successNotice}</span>
         </div>
       )}
       {shepherdActionError && (
-        <div className="rounded-lg  border-[#FFFFFF]/20 bg-[#111D35] p-4 text-[#FFFFFF] text-xs font-semibold flex items-center gap-2 shadow-sm" role="alert">
+        <div key={shepherdActionError} data-feedback="error" className="rounded-lg  border-[#FFFFFF]/20 bg-[#111D35] p-4 text-[#FFFFFF] text-xs font-semibold flex items-center gap-2 shadow-sm" role="alert">
           <AlertCircle className="w-4 h-4 shrink-0 text-[#FFFFFF]" />
           <span>{shepherdActionError}</span>
         </div>
@@ -1121,7 +1121,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                 </div>
 
                 {reassignError && (
-                  <div className="rounded-lg border p-3 text-xs font-semibold flex items-center gap-2" role="alert">
+                  <div key={reassignError} data-feedback="error" className="rounded-lg border p-3 text-xs font-semibold flex items-center gap-2" role="alert">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{reassignError}</span>
                   </div>
@@ -1325,7 +1325,7 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
                 </label>
 
                 {inviteError && (
-                  <div className="p-3 text-sm flex items-center gap-2 md:col-span-2" role="alert">
+                  <div key={inviteError} data-feedback="error" className="p-3 text-sm flex items-center gap-2 md:col-span-2" role="alert">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{inviteError}</span>
                   </div>

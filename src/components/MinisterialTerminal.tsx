@@ -241,11 +241,10 @@ export const MinisterialTerminal: React.FC<MinisterialTerminalProps> = ({ onSucc
             <img
               src={cpiLogo}
               alt="Cross Passion International"
-              className="w-16 h-16 sm:w-20 sm:h-20 lg:w-28 lg:h-28 object-contain drop-shadow-xl"
+              className="w-[4.25rem] h-[4.25rem] sm:w-20 sm:h-20 lg:w-28 lg:h-28 object-contain drop-shadow-xl"
             />
 
-            <p className="hidden text-[10px] sm:block sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#FFFFFF]/65">CPI</p>
-            <h1 className="hidden max-w-xl text-xl font-bold leading-tight tracking-tight text-[#FFFFFF] sm:block sm:text-2xl lg:text-4xl">
+            <h1 className="max-w-xl text-base font-bold leading-snug tracking-tight text-[#FFFFFF] sm:text-2xl lg:text-4xl">
               Extending God&apos;s Kingdom to the ends of the earth.
             </h1>
           </div>

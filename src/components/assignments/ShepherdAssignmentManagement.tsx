@@ -177,26 +177,31 @@ Please sign in and lead your flock in prayer and discipleship. God bless you!`;
     isPpitShepherd: false
   };
   const activeMembers = members.filter(
-    (m) => activeShepherd && (m.currentShepherdId === activeShepherd.id || m.cellGroup === activeShepherd.cell)
+    (m) => activeShepherd && (
+      m.currentShepherdId === activeShepherd.id ||
+      (!m.currentShepherdId && m.cellGroup === activeShepherd.cell)
+    )
   );
   const activeMeetings = cellMeetings.filter(
     (cm) => activeShepherd && (cm.shepherdId === activeShepherd.id || cm.cellName === activeShepherd.cell)
   );
+  const activeMemberIds = new Set(activeMembers.map((member) => member.id));
   const activeAttendance = attendanceRecords.filter(
-    (a) => activeShepherd && (a.shepherdId === activeShepherd.id || a.cellGroup === activeShepherd.cell)
+    (record) => activeMemberIds.has(record.memberId) && record.serviceCategory !== 'cell'
   );
   const activeTasks = followUpTasks.filter((t) => activeShepherd && t.shepherdId === activeShepherd.id);
 
   // Cell Category Stats (Calculated across all cells)
   const cellStats = shepherds.map((sh) => {
     const shMembers = members.filter(
-      (m) => m.currentShepherdId === sh.id || m.cellGroup === sh.cell
+      (m) => m.currentShepherdId === sh.id || (!m.currentShepherdId && m.cellGroup === sh.cell)
     );
+    const shMemberIds = new Set(shMembers.map((member) => member.id));
     const shMeetings = cellMeetings.filter(
       (cm) => cm.shepherdId === sh.id || cm.cellName === sh.cell
     );
     const shAttendance = attendanceRecords.filter(
-      (a) => a.shepherdId === sh.id || a.cellGroup === sh.cell
+      (record) => shMemberIds.has(record.memberId) && record.serviceCategory !== 'cell'
     );
     const presentCount = shAttendance.filter((a) => a.status === 'Present').length;
     const totalOffering = shMeetings.reduce((sum, m) => sum + (m.offeringAmount || 0), 0);
